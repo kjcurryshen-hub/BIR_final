@@ -1,0 +1,127 @@
+"""Run the local BIR app with python app.py."""
+
+import argparse
+import json
+import logging
+import mimetypes
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlsplit
+
+from catalog import WEB, load_catalog, photo_paths, render_page
+
+MAX_REQUEST = 3 * 1024 * 1024
+
+
+def search_inputs(data):
+    if not isinstance(data, dict):
+        raise ValueError("搜尋資料格式錯誤。")
+    mode = data.get("mode")
+    target = data.get("target", "recipe")
+    query = data.get("query", "")
+    photo = data.get("photo")
+    if mode not in ("text", "image", "hybrid") or target not in ("recipe", "photo"):
+        raise ValueError("請選擇有效的搜尋方式。")
+    if not isinstance(query, str) or len(query) > 400:
+        raise ValueError("文字查詢上限為 400 字。")
+    query = query.strip()
+    if mode != "image" and not query:
+        raise ValueError("請輸入料理名稱、食材或描述。")
+    if mode != "text" and not isinstance(photo, str):
+        raise ValueError("請先上傳一張料理照片。")
+    return mode, target, query, photo
+
+
+class RecipeHandler(BaseHTTPRequestHandler):
+    def respond(self, status, body, content_type):
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def respond_json(self, status, payload):
+        data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        self.respond(status, data, "application/json; charset=utf-8")
+
+    def do_GET(self):
+        path = urlsplit(self.path).path
+        if path in ("/", "/index.html"):
+            self.respond(HTTPStatus.OK, self.server.page, "text/html; charset=utf-8")
+        elif path in self.server.assets:
+            file = self.server.assets[path]
+            content_type = mimetypes.guess_type(file.name)[0] or "application/octet-stream"
+            self.respond(HTTPStatus.OK, file.read_bytes(), content_type)
+        elif path == "/favicon.ico":
+            self.respond(HTTPStatus.NO_CONTENT, b"", "image/x-icon")
+        else:
+            self.send_error(HTTPStatus.NOT_FOUND)
+
+    def do_POST(self):
+        if urlsplit(self.path).path != "/api/search" or self.server.index is None:
+            self.respond_json(HTTPStatus.NOT_FOUND, {"error": "目前使用互動預覽模式。"})
+            return
+        if self.headers.get_content_type() != "application/json":
+            self.respond_json(HTTPStatus.UNSUPPORTED_MEDIA_TYPE, {"error": "搜尋資料需使用 JSON。"})
+            return
+        try:
+            size = int(self.headers.get("Content-Length", "0"))
+            if size < 1 or size > MAX_REQUEST:
+                self.respond_json(HTTPStatus.BAD_REQUEST, {"error": "搜尋資料大小超過可處理的範圍。"})
+                return
+            data = json.loads(self.rfile.read(size))
+        except (UnicodeDecodeError, ValueError):
+            self.respond_json(HTTPStatus.BAD_REQUEST, {"error": "搜尋資料格式錯誤。"})
+            return
+
+        try:
+            inputs = search_inputs(data)
+            result = self.server.index.search(*inputs)
+        except ValueError as error:
+            self.respond_json(HTTPStatus.BAD_REQUEST, {"error": str(error)})
+            return
+        except RuntimeError:
+            logging.exception("CLIP 搜尋失敗")
+            self.respond_json(HTTPStatus.SERVICE_UNAVAILABLE, {"error": "模型暫時無法完成搜尋，請再試一次。"})
+            return
+        self.respond_json(HTTPStatus.OK, result)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="台灣小吃圖鑑")
+    parser.add_argument("--preview", action="store_true", help="用瀏覽器端的輕量比對預覽介面")
+    parser.add_argument("--device", choices=("cpu", "cuda"), help="指定 CLIP 執行裝置")
+    parser.add_argument("--port", type=int, default=8765)
+    args = parser.parse_args()
+
+    catalog = load_catalog()
+    assets = {f"/{path}": WEB / path for path in photo_paths(catalog)}
+    for name in ("styles.css", "conditions.js", "preview-search.js", "app.js"):
+        assets[f"/{name}"] = WEB / name
+
+    index = None
+    if not args.preview:
+        try:
+            from retrieval import ClipIndex
+        except ModuleNotFoundError as error:
+            parser.exit(1, f"缺少模型相依套件（{error.name}），請先執行 python -m pip install -r requirements.txt。\n")
+        index = ClipIndex(catalog["recipes"], device=args.device)
+        similar = index.similar_dishes()
+        for recipe in catalog["recipes"]:
+            recipe["similar"] = similar[recipe["id"]]
+
+    engine = "preview" if args.preview else "clip"
+    with ThreadingHTTPServer(("127.0.0.1", args.port), RecipeHandler) as server:
+        server.assets = assets
+        server.index = index
+        server.page = render_page(catalog, engine).encode("utf-8")
+        print(f"台灣小吃圖鑑已啟動，請開啟 http://127.0.0.1:{server.server_port}", flush=True)
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+
+
+if __name__ == "__main__":
+    main()
