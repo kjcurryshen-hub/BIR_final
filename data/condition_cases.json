@@ -1,0 +1,17 @@
+[
+  {"query": "我想找一道適合兩個人吃、含有海鮮，而且製作時間不超過 30 分鐘的台灣料理。",
+   "labels": ["30 分鐘內", "換算 2 人份", "含海鮮"], "includes": ["oyster-omelette", "clam-soup"], "excludes": ["beef-noodles", "bubble-tea"]},
+  {"query": "希望找一道有雞肉、蔬菜，且熱量不要太高的料理",
+   "labels": ["每份 ≤ 550 kcal"], "includes": ["chiayi-turkey-rice", "oyster-omelette", "clam-soup"], "excludes": ["bubble-tea", "braised-pork-rice", "gua-bao"]},
+  {"query": "冰箱有雞蛋、蚵仔和地瓜粉，可以做什麼？",
+   "labels": ["冰箱食材：雞蛋、蚵仔、地瓜粉"], "includes": ["oyster-omelette"], "excludes": ["bubble-tea"]},
+  {"query": "三十分鐘內的高蛋白料理", "labels": ["30 分鐘內", "蛋白質 ≥ 25 g"],
+   "includes": ["fried-chicken-cutlet"], "excludes": ["oyster-omelette", "chiayi-turkey-rice", "beef-noodles"]},
+  {"query": "500大卡以下的點心", "labels": ["每份 ≤ 500 kcal"], "includes": ["tea-egg", "douhua", "stinky-tofu"], "excludes": ["oyster-omelette", "bubble-tea", "gua-bao"]},
+  {"query": "不吃牛肉的麵", "labels": ["不含牛肉"], "includes": ["oyster-omelette", "braised-pork-rice"], "excludes": ["beef-noodles"]},
+  {"query": "吃素", "labels": ["素食"], "includes": ["bubble-tea", "douhua", "scallion-pancake"], "excludes": ["oyster-omelette", "gua-bao", "beef-noodles", "clam-soup"]},
+  {"query": "快速又簡單的飯類", "labels": ["40 分鐘內"], "includes": ["oyster-omelette", "chiayi-turkey-rice", "bubble-tea"], "excludes": ["braised-pork-rice", "beef-noodles"]},
+  {"query": "四人份的滷肉飯", "labels": ["換算 4 人份"], "includes": ["braised-pork-rice", "beef-noodles"], "excludes": []},
+  {"query": "雞肉、白飯、醬油", "labels": [], "includes": ["chiayi-turkey-rice", "bubble-tea"], "excludes": []},
+  {"query": "不要炸物的小吃", "labels": ["不含炸"], "includes": ["oyster-omelette", "tea-egg"], "excludes": ["stinky-tofu", "fried-chicken-cutlet"]}
+]

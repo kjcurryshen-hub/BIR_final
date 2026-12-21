@@ -1,0 +1,150 @@
+const PreviewSearch = (() => {
+  const referencePhotos = new Map();
+
+  function normalized(text) {
+    return text.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  }
+
+  function hasTerm(query, term) {
+    const value = normalized(term);
+    if (!value) return false;
+    if (/^[a-z0-9 ]+$/.test(value)) return (" " + query + " ").includes(" " + value + " ");
+    return query.includes(value);
+  }
+
+  function longestName(query, recipe) {
+    let found = "";
+    for (const text of [recipe.title, recipe.english, ...recipe.aliases]) {
+      const term = normalized(text);
+      if (term && term.length > found.length && hasTerm(query, text)) found = term;
+    }
+    return found;
+  }
+
+  // Keep only the most specific dish names: for 「滷肉飯」, 滷肉飯 wins over 滷五花肉 (alias 滷肉).
+  function nameMatches(query, recipes) {
+    const found = recipes.map((recipe) => longestName(query, recipe));
+    const matched = found.filter(Boolean);
+    return found.map((term) => Boolean(term) && !matched.some((other) => other !== term && other.includes(term)));
+  }
+
+  function textScore(query, recipe, target, nameMatch) {
+    const terms = target === "photo" ? recipe.visual_terms : recipe.search_terms;
+    const clues = [...new Set(terms.filter((term) => hasTerm(query, term)))];
+    const foods = recipe.ingredients
+      .filter(({ name, aliases = [], nutrient_id }) => nutrient_id !== "water" && [name, ...aliases].some((term) => hasTerm(query, term)))
+      .map(({ name }) => name);
+    const score = (nameMatch ? 9 : 0) + clues.length * 2.5 + foods.length * (target === "photo" ? 1 : 2);
+    return { score, signals: { name_match: nameMatch, matched_ingredients: foods, matched_terms: clues } };
+  }
+
+  function loadPhoto(source) {
+    return new Promise((resolve, reject) => {
+      const image = new Image();
+      image.onload = () => resolve(image);
+      image.onerror = () => reject(new Error("照片無法讀取，請換一張再試。"));
+      image.src = source;
+    });
+  }
+
+  async function describePhoto(source) {
+    const image = await loadPhoto(source);
+    const canvas = document.createElement("canvas");
+    canvas.width = 24;
+    canvas.height = 24;
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    const side = Math.min(image.naturalWidth, image.naturalHeight);
+    context.drawImage(image, (image.naturalWidth - side) / 2, (image.naturalHeight - side) / 2,
+      side, side, 0, 0, 24, 24);
+    const { data } = context.getImageData(0, 0, 24, 24);
+    const color = new Float32Array(64);
+    const layout = new Float32Array(48);
+    for (let row = 0; row < 24; row += 1) {
+      for (let column = 0; column < 24; column += 1) {
+        const offset = (row * 24 + column) * 4;
+        const red = data[offset];
+        const green = data[offset + 1];
+        const blue = data[offset + 2];
+        color[(red >> 6) * 16 + (green >> 6) * 4 + (blue >> 6)] += 1 / 576;
+        const cell = (Math.floor(row / 6) * 4 + Math.floor(column / 6)) * 3;
+        layout[cell] += red / (255 * 36);
+        layout[cell + 1] += green / (255 * 36);
+        layout[cell + 2] += blue / (255 * 36);
+      }
+    }
+    return { color, layout };
+  }
+
+  async function photoScores(source, recipes) {
+    const query = await describePhoto(source);
+    return Promise.all(recipes.map(async (recipe) => {
+      if (!recipe.image) return 0;
+      if (!referencePhotos.has(recipe.image)) {
+        referencePhotos.set(recipe.image, describePhoto(recipe.image).catch((error) => {
+          referencePhotos.delete(recipe.image);
+          throw error;
+        }));
+      }
+      const target = await referencePhotos.get(recipe.image);
+      const histogram = query.color.reduce((sum, value, i) => sum + Math.sqrt(value * target.color[i]), 0);
+      const layoutDistance = query.layout.reduce((sum, value, i) => sum + Math.abs(value - target.layout[i]), 0) / 48;
+      return histogram * 0.62 + (1 - layoutDistance) * 0.38;
+    }));
+  }
+
+  function scale(values) {
+    const lower = Math.min(...values);
+    const upper = Math.max(...values);
+    return values.map((value) => upper === lower ? 0 : (value - lower) / (upper - lower));
+  }
+
+  function ranks(values) {
+    const order = values.map((value, i) => [value, i]).sort((a, b) => b[0] - a[0]);
+    const result = new Array(values.length);
+    order.forEach(([, i], position) => { result[i] = position + 1; });
+    return result;
+  }
+
+  async function search({ mode, target, query, photo }, recipes) {
+    const found = QueryConditions.parse(mode === "image" ? "" : query);
+    const terms = normalized(query);
+    const names = nameMatches(terms, recipes);
+    const text = recipes.map((recipe, index) => textScore(terms, recipe, target, names[index]));
+    const signals = text.map(({ signals: values }) => (mode === "image" ? {} : { ...values }));
+    let scores = text.map(({ score }) => score);
+    if (mode !== "text") {
+      const image = await photoScores(photo, recipes);
+      image.forEach((value, i) => { signals[i].image_similarity = value; });
+      if (mode === "image") scores = image;
+      else {
+        const textRanks = ranks(scores);
+        const imageRanks = ranks(image);
+        signals.forEach((value, i) => Object.assign(value, { text_rank: textRanks[i], image_rank: imageRanks[i] }));
+        const lexical = scale(scores);
+        scores = scale(image).map((score, i) => score * 0.5 + lexical[i] * 0.5);
+      }
+    }
+    let results = recipes.map(({ id }, i) => ({ id, score: scores[i], signals: signals[i] }));
+    if (mode === "text") {
+      const anyHit = results.some(({ score }) => score > 0);
+      const hasConditions = QueryConditions.labels(found).length > 0;
+      // With structured conditions the filter decides; otherwise keep only lexical hits.
+      if (!hasConditions) results = anyHit ? results.filter(({ score }) => score > 0) : [];
+    }
+    results.sort((a, b) => b.score - a.score);
+    results = QueryConditions.apply(results, recipes, found).slice(0, 12);
+    return { results, conditions: QueryConditions.labels(found), people: found.people, query };
+  }
+
+  async function similar(recipe, recipes, limit = 3) {
+    if (!recipe.image) return [];
+    const others = recipes.filter(({ id, image }) => id !== recipe.id && image);
+    const scores = await photoScores(recipe.image, others);
+    return others
+      .map(({ id }, i) => ({ id, score: scores[i] }))
+      .sort((a, b) => b.score - a.score)
+      .slice(0, limit);
+  }
+
+  return { search, similar, loadPhoto };
+})();

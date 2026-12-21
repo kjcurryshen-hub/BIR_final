@@ -1,0 +1,2369 @@
+{
+ "water": {
+  "sample": "水（不含熱量與三大營養素）",
+  "per_100g": {
+   "kcal": 0,
+   "protein": 0,
+   "fat": 0,
+   "carbs": 0
+  }
+ },
+ "Q2100401": {
+  "sample": "原味愛玉凍",
+  "per_100g": {
+   "kcal": 2.0,
+   "protein": 0,
+   "fat": 0,
+   "carbs": 0.4
+  }
+ },
+ "N0100201": {
+  "sample": "冰糖",
+  "per_100g": {
+   "kcal": 387.0,
+   "protein": 0,
+   "fat": 0,
+   "carbs": 99.9
+  }
+ },
+ "D38003": {
+  "sample": "檸檬汁平均值",
+  "per_100g": {
+   "kcal": 31.0,
+   "protein": 0.5,
+   "fat": 0.4,
+   "carbs": 7.0
+  }
+ },
+ "L01021": {
+  "sample": "全脂鮮乳平均值",
+  "per_100g": {
+   "kcal": 63.0,
+   "protein": 3.1,
+   "fat": 3.6,
+   "carbs": 4.8
+  }
+ },
+ "M0900301": {
+  "sample": "奶油(液態)",
+  "per_100g": {
+   "kcal": 340.0,
+   "protein": 2.0,
+   "fat": 39.1,
+   "carbs": 0
+  }
+ },
+ "O0702901": {
+  "sample": "乳酸飲料",
+  "per_100g": {
+   "kcal": 45.0,
+   "protein": 0.2,
+   "fat": 0,
+   "carbs": 11.0
+  },
+  "note": "杏仁露以乳酸飲料估算（含糖飲品）"
+ },
+ "zero:洋菜粉": {
+  "sample": "洋菜粉",
+  "per_100g": {
+   "kcal": 0,
+   "protein": 0,
+   "fat": 0,
+   "carbs": 0
+  },
+  "note": "洋菜粉用量極少，以 0 計"
+ },
+ "A0320301": {
+  "sample": "中筋麵粉",
+  "per_100g": {
+   "kcal": 361.0,
+   "protein": 11.5,
+   "fat": 1.3,
+   "carbs": 74.1
+  }
+ },
+ "P1500601": {
+  "sample": "酵母粉",
+  "per_100g": {
+   "kcal": 347.0,
+   "protein": 46.3,
+   "fat": 0,
+   "carbs": 40.4
+  }
+ },
+ "M1800101": {
+  "sample": "芥花油",
+  "per_100g": {
+   "kcal": 883.0,
+   "protein": 0,
+   "fat": 99.9,
+   "carbs": 0
+  }
+ },
+ "K0100101": {
+  "sample": "雞蛋(白殼)",
+  "per_100g": {
+   "kcal": 139.0,
+   "protein": 12.9,
+   "fat": 9.2,
+   "carbs": 1.3
+  }
+ },
+ "I03104": {
+  "sample": "豬絞肉平均值",
+  "per_100g": {
+   "kcal": 212.0,
+   "protein": 18.7,
+   "fat": 14.6,
+   "carbs": 0
+  }
+ },
+ "A0400301": {
+  "sample": "甜玉米",
+  "per_100g": {
+   "kcal": 107.0,
+   "protein": 3.3,
+   "fat": 2.5,
+   "carbs": 17.8
+  }
+ },
+ "E23001": {
+  "sample": "青蔥平均值",
+  "per_100g": {
+   "kcal": 31.0,
+   "protein": 1.3,
+   "fat": 0.2,
+   "carbs": 6.6
+  }
+ },
+ "P0700101": {
+  "sample": "醬油",
+  "per_100g": {
+   "kcal": 90.0,
+   "protein": 7.8,
+   "fat": 0,
+   "carbs": 14.7
+  }
+ },
+ "P0101101": {
+  "sample": "白胡椒粉",
+  "per_100g": {
+   "kcal": 342.0,
+   "protein": 3.7,
+   "fat": 1.1,
+   "carbs": 78.8
+  }
+ },
+ "R2300901": {
+  "sample": "冷凍豬肉包子",
+  "per_100g": {
+   "kcal": 266.0,
+   "protein": 7.6,
+   "fat": 9.2,
+   "carbs": 38.2
+  }
+ },
+ "I0308201": {
+  "sample": "豬帶皮腹脇肉",
+  "per_100g": {
+   "kcal": 368.0,
+   "protein": 14.5,
+   "fat": 33.9,
+   "carbs": 0
+  }
+ },
+ "E2400101": {
+  "sample": "白洋蔥",
+  "per_100g": {
+   "kcal": 42.0,
+   "protein": 1.0,
+   "fat": 0.1,
+   "carbs": 10.0
+  }
+ },
+ "E75001": {
+  "sample": "甜椒平均值(青皮)",
+  "per_100g": {
+   "kcal": 29.0,
+   "protein": 1.0,
+   "fat": 0.4,
+   "carbs": 5.9
+  }
+ },
+ "P0101301": {
+  "sample": "黑胡椒粉",
+  "per_100g": {
+   "kcal": 372.0,
+   "protein": 11.6,
+   "fat": 6.7,
+   "carbs": 67.7
+  }
+ },
+ "P0300101": {
+  "sample": "岩鹽",
+  "per_100g": {
+   "kcal": 2.0,
+   "protein": 0,
+   "fat": 0.1,
+   "carbs": 0.4
+  }
+ },
+ "R4700401": {
+  "sample": "豆腐皮",
+  "per_100g": {
+   "kcal": 209.0,
+   "protein": 25.3,
+   "fat": 11.0,
+   "carbs": 2.4
+  }
+ },
+ "A0550601": {
+  "sample": "白飯",
+  "per_100g": {
+   "kcal": 183.0,
+   "protein": 3.1,
+   "fat": 0.3,
+   "carbs": 41.0
+  }
+ },
+ "P0600101": {
+  "sample": "米醋",
+  "per_100g": {
+   "kcal": 10.0,
+   "protein": 0,
+   "fat": 0,
+   "carbs": 2.4
+  }
+ },
+ "P0200701": {
+  "sample": "梅子粉",
+  "per_100g": {
+   "kcal": 286.0,
+   "protein": 2.0,
+   "fat": 3.9,
+   "carbs": 60.8
+  }
+ },
+ "R0300301": {
+  "sample": "壽司(豆皮壽司)",
+  "per_100g": {
+   "kcal": 194.0,
+   "protein": 6.3,
+   "fat": 4.7,
+   "carbs": 31.7
+  }
+ },
+ "R2000101": {
+  "sample": "乾麵條",
+  "per_100g": {
+   "kcal": 350.0,
+   "protein": 11.6,
+   "fat": 1.5,
+   "carbs": 72.5
+  }
+ },
+ "I0108301": {
+  "sample": "牛後腿腱子心",
+  "per_100g": {
+   "kcal": 139.0,
+   "protein": 19.8,
+   "fat": 6.0,
+   "carbs": 0
+  }
+ },
+ "E7400101": {
+  "sample": "牛番茄",
+  "per_100g": {
+   "kcal": 19.0,
+   "protein": 0.7,
+   "fat": 0.1,
+   "carbs": 4.0
+  }
+ },
+ "P0100101": {
+  "sample": "八角",
+  "per_100g": {
+   "kcal": 360.0,
+   "protein": 4.9,
+   "fat": 3.9,
+   "carbs": 76.2
+  }
+ },
+ "P1004101": {
+  "sample": "豆瓣醬",
+  "per_100g": {
+   "kcal": 178.0,
+   "protein": 14.2,
+   "fat": 8.1,
+   "carbs": 12.2
+  }
+ },
+ "zero:米酒": {
+  "sample": "米酒",
+  "per_100g": {
+   "kcal": 0,
+   "protein": 0,
+   "fat": 0,
+   "carbs": 0
+  },
+  "note": "米酒久煮酒精大多揮發，以 0 計"
+ },
+ "E1900103": {
+  "sample": "老薑",
+  "per_100g": {
+   "kcal": 53.0,
+   "protein": 1.1,
+   "fat": 0.5,
+   "carbs": 11.7
+  }
+ },
+ "E3201202": {
+  "sample": "青江菜(土植)(3月取樣)",
+  "per_100g": {
+   "kcal": 13.0,
+   "protein": 1.2,
+   "fat": 0.1,
+   "carbs": 2.2
+  }
+ },
+ "B0720101": {
+  "sample": "馬鈴薯粉",
+  "per_100g": {
+   "kcal": 346.0,
+   "protein": 0.1,
+   "fat": 0.1,
+   "carbs": 83.8
+  }
+ },
+ "R2700101": {
+  "sample": "蔥油餅",
+  "per_100g": {
+   "kcal": 305.0,
+   "protein": 8.3,
+   "fat": 9.3,
+   "carbs": 46.9
+  }
+ },
+ "E6400201": {
+  "sample": "花胡瓜(有機)",
+  "per_100g": {
+   "kcal": 15.0,
+   "protein": 0.8,
+   "fat": 0.1,
+   "carbs": 3.1
+  }
+ },
+ "P1002601": {
+  "sample": "甜麵醬",
+  "per_100g": {
+   "kcal": 216.0,
+   "protein": 4.5,
+   "fat": 2.4,
+   "carbs": 44.0
+  }
+ },
+ "E2100101": {
+  "sample": "大蒜",
+  "per_100g": {
+   "kcal": 122.0,
+   "protein": 6.7,
+   "fat": 0.2,
+   "carbs": 26.4
+  }
+ },
+ "E3700202": {
+  "sample": "芹菜",
+  "per_100g": {
+   "kcal": 18.0,
+   "protein": 0.8,
+   "fat": 0.2,
+   "carbs": 3.8
+  }
+ },
+ "I01101": {
+  "sample": "牛肉火鍋片平均值",
+  "per_100g": {
+   "kcal": 250.0,
+   "protein": 19.1,
+   "fat": 18.7,
+   "carbs": 0
+  }
+ },
+ "E75006": {
+  "sample": "紅辣椒平均值",
+  "per_100g": {
+   "kcal": 80.0,
+   "protein": 3.6,
+   "fat": 0.9,
+   "carbs": 16.4
+  }
+ },
+ "P1001701": {
+  "sample": "沙茶醬",
+  "per_100g": {
+   "kcal": 729.0,
+   "protein": 10.2,
+   "fat": 71.8,
+   "carbs": 10.4
+  }
+ },
+ "E6500201": {
+  "sample": "苦瓜(青皮)",
+  "per_100g": {
+   "kcal": 20.0,
+   "protein": 0.9,
+   "fat": 0.1,
+   "carbs": 4.2
+  }
+ },
+ "I0304301": {
+  "sample": "豬小排",
+  "per_100g": {
+   "kcal": 287.0,
+   "protein": 18.0,
+   "fat": 23.3,
+   "carbs": 0
+  }
+ },
+ "I0120301": {
+  "sample": "牛筋",
+  "per_100g": {
+   "kcal": 157.0,
+   "protein": 21.7,
+   "fat": 7.2,
+   "carbs": 3.3
+  }
+ },
+ "I0404102": {
+  "sample": "骨腿(肉雞)",
+  "per_100g": {
+   "kcal": 196.0,
+   "protein": 14.4,
+   "fat": 14.9,
+   "carbs": 1.7
+  }
+ },
+ "P0800301": {
+  "sample": "蠔油",
+  "per_100g": {
+   "kcal": 156.0,
+   "protein": 6.5,
+   "fat": 0.1,
+   "carbs": 32.2
+  }
+ },
+ "J04044": {
+  "sample": "日本花鱸平均值",
+  "per_100g": {
+   "kcal": 98.0,
+   "protein": 19.9,
+   "fat": 1.5,
+   "carbs": 0.9
+  }
+ },
+ "E4000101": {
+  "sample": "芫荽",
+  "per_100g": {
+   "kcal": 26.0,
+   "protein": 2.3,
+   "fat": 0.3,
+   "carbs": 4.5
+  }
+ },
+ "P0102201": {
+  "sample": "花椒粒",
+  "per_100g": {
+   "kcal": 359.0,
+   "protein": 10.3,
+   "fat": 12.5,
+   "carbs": 53.6
+  }
+ },
+ "A05002": {
+  "sample": "稉米平均值",
+  "per_100g": {
+   "kcal": 354.0,
+   "protein": 7.0,
+   "fat": 0.7,
+   "carbs": 77.8
+  }
+ },
+ "G0810101": {
+  "sample": "乾香菇",
+  "per_100g": {
+   "kcal": 333.0,
+   "protein": 23.3,
+   "fat": 1.4,
+   "carbs": 66.6
+  }
+ },
+ "E2500101": {
+  "sample": "紅蔥頭",
+  "per_100g": {
+   "kcal": 75.0,
+   "protein": 3.4,
+   "fat": 0.3,
+   "carbs": 16.4
+  }
+ },
+ "R9900201": {
+  "sample": "陳年紹興酒",
+  "per_100g": {
+   "kcal": 133.0,
+   "protein": 1.8,
+   "fat": 0,
+   "carbs": 19.1
+  }
+ },
+ "P1000301": {
+  "sample": "肉燥",
+  "per_100g": {
+   "kcal": 397.0,
+   "protein": 9.5,
+   "fat": 38.1,
+   "carbs": 4.2
+  }
+ },
+ "R4700901": {
+  "sample": "傳統豆腐",
+  "per_100g": {
+   "kcal": 88.0,
+   "protein": 8.5,
+   "fat": 3.4,
+   "carbs": 6.0
+  }
+ },
+ "R4700601": {
+  "sample": "豆豉",
+  "per_100g": {
+   "kcal": 237.0,
+   "protein": 20.4,
+   "fat": 11.5,
+   "carbs": 12.8
+  }
+ },
+ "I0302201": {
+  "sample": "豬後腿肉",
+  "per_100g": {
+   "kcal": 123.0,
+   "protein": 20.4,
+   "fat": 4.0,
+   "carbs": 0.4
+  }
+ },
+ "N0100401": {
+  "sample": "黑砂糖",
+  "per_100g": {
+   "kcal": 369.0,
+   "protein": 0.5,
+   "fat": 0.7,
+   "carbs": 95.3
+  }
+ },
+ "O0700501": {
+  "sample": "紅茶茶湯",
+  "per_100g": {
+   "kcal": 0,
+   "protein": 0.1,
+   "fat": 0,
+   "carbs": 0
+  }
+ },
+ "O0702201": {
+  "sample": "珍珠奶茶(去冰,全糖)",
+  "per_100g": {
+   "kcal": 94.0,
+   "protein": 0.2,
+   "fat": 2.4,
+   "carbs": 17.9
+  }
+ },
+ "J3200201": {
+  "sample": "干貝(乾)",
+  "per_100g": {
+   "kcal": 256.0,
+   "protein": 58.5,
+   "fat": 0.7,
+   "carbs": 15.5
+  }
+ },
+ "E1500101": {
+  "sample": "綠竹筍",
+  "per_100g": {
+   "kcal": 25.0,
+   "protein": 1.7,
+   "fat": 0.2,
+   "carbs": 4.7
+  }
+ },
+ "K0300101": {
+  "sample": "鵪鶉蛋",
+  "per_100g": {
+   "kcal": 172.0,
+   "protein": 12.7,
+   "fat": 13.0,
+   "carbs": 1.2
+  }
+ },
+ "I0400201": {
+  "sample": "肉雞",
+  "per_100g": {
+   "kcal": 248.0,
+   "protein": 16.1,
+   "fat": 19.9,
+   "carbs": 0
+  }
+ },
+ "G0100101": {
+  "sample": "木耳",
+  "per_100g": {
+   "kcal": 38.0,
+   "protein": 0.9,
+   "fat": 0.1,
+   "carbs": 8.8
+  }
+ },
+ "B0400401": {
+  "sample": "紅肉甘藷",
+  "per_100g": {
+   "kcal": 114.0,
+   "protein": 1.8,
+   "fat": 0.2,
+   "carbs": 25.4
+  }
+ },
+ "H0405101x0.65": {
+  "sample": "紅豆（×0.65）",
+  "per_100g": {
+   "kcal": 213.2,
+   "protein": 13.6,
+   "fat": 0.4,
+   "carbs": 40.0
+  },
+  "note": "蜜紅豆以乾紅豆煮熟加糖換算"
+ },
+ "D1710101": {
+  "sample": "葡萄乾",
+  "per_100g": {
+   "kcal": 306.0,
+   "protein": 3.2,
+   "fat": 1.5,
+   "carbs": 78.7
+  }
+ },
+ "C1705201": {
+  "sample": "去膜花生仁(生)",
+  "per_100g": {
+   "kcal": 558.0,
+   "protein": 28.8,
+   "fat": 45.4,
+   "carbs": 19.1
+  }
+ },
+ "E30001": {
+  "sample": "甘藍平均值",
+  "per_100g": {
+   "kcal": 23.0,
+   "protein": 1.3,
+   "fat": 0.1,
+   "carbs": 4.8
+  }
+ },
+ "E1900101": {
+  "sample": "嫩薑",
+  "per_100g": {
+   "kcal": 21.0,
+   "protein": 0,
+   "fat": 0.3,
+   "carbs": 4.8
+  }
+ },
+ "E02001": {
+  "sample": "胡蘿蔔平均值",
+  "per_100g": {
+   "kcal": 39.0,
+   "protein": 1.1,
+   "fat": 0.1,
+   "carbs": 8.9
+  }
+ },
+ "N0100301": {
+  "sample": "紅砂糖",
+  "per_100g": {
+   "kcal": 384.0,
+   "protein": 0,
+   "fat": 0.5,
+   "carbs": 99.3
+  }
+ },
+ "J0800401": {
+  "sample": "柴魚片",
+  "per_100g": {
+   "kcal": 383.0,
+   "protein": 76.5,
+   "fat": 6.2,
+   "carbs": 2.6
+  }
+ },
+ "M1500101": {
+  "sample": "白芝麻油",
+  "per_100g": {
+   "kcal": 884.0,
+   "protein": 0.1,
+   "fat": 100.0,
+   "carbs": 0
+  }
+ },
+ "A0520401": {
+  "sample": "白糯米粉",
+  "per_100g": {
+   "kcal": 360.0,
+   "protein": 4.5,
+   "fat": 0.4,
+   "carbs": 82.3
+  }
+ },
+ "zero:鼠麴草": {
+  "sample": "鼠麴草",
+  "per_100g": {
+   "kcal": 0,
+   "protein": 0,
+   "fat": 0,
+   "carbs": 0
+  },
+  "note": "鼠麴草用量少，以 0 計"
+ },
+ "H0405101": {
+  "sample": "紅豆",
+  "per_100g": {
+   "kcal": 328.0,
+   "protein": 20.9,
+   "fat": 0.6,
+   "carbs": 61.5
+  }
+ },
+ "K0213101": {
+  "sample": "鴨皮蛋",
+  "per_100g": {
+   "kcal": 164.0,
+   "protein": 12.8,
+   "fat": 11.4,
+   "carbs": 2.7
+  }
+ },
+ "I0306101": {
+  "sample": "豬小里肌",
+  "per_100g": {
+   "kcal": 139.0,
+   "protein": 21.1,
+   "fat": 5.4,
+   "carbs": 0
+  }
+ },
+ "R4701201": {
+  "sample": "嫩豆腐",
+  "per_100g": {
+   "kcal": 53.0,
+   "protein": 4.9,
+   "fat": 3.0,
+   "carbs": 1.6
+  }
+ },
+ "P0600701": {
+  "sample": "烏醋",
+  "per_100g": {
+   "kcal": 37.0,
+   "protein": 0.5,
+   "fat": 0,
+   "carbs": 8.7
+  }
+ },
+ "R4401301": {
+  "sample": "榨菜",
+  "per_100g": {
+   "kcal": 27.0,
+   "protein": 1.3,
+   "fat": 0.4,
+   "carbs": 4.6
+  }
+ },
+ "I0402402": {
+  "sample": "去皮清肉(肉雞)",
+  "per_100g": {
+   "kcal": 117.0,
+   "protein": 23.3,
+   "fat": 1.9,
+   "carbs": 0.6
+  }
+ },
+ "I0420801": {
+  "sample": "雞腳(肉雞)",
+  "per_100g": {
+   "kcal": 209.0,
+   "protein": 20.7,
+   "fat": 13.3,
+   "carbs": 1.2
+  }
+ },
+ "N0700201": {
+  "sample": "蜂蜜(春蜜)",
+  "per_100g": {
+   "kcal": 308.0,
+   "protein": 0.2,
+   "fat": 0.2,
+   "carbs": 79.6
+  }
+ },
+ "M0300101": {
+  "sample": "雞油",
+  "per_100g": {
+   "kcal": 891.0,
+   "protein": 0,
+   "fat": 99.8,
+   "carbs": 0
+  }
+ },
+ "J3101001": {
+  "sample": "文蛤",
+  "per_100g": {
+   "kcal": 37.0,
+   "protein": 7.6,
+   "fat": 0.5,
+   "carbs": 2.7
+  }
+ },
+ "Q1000101": {
+  "sample": "土司",
+  "per_100g": {
+   "kcal": 289.0,
+   "protein": 9.5,
+   "fat": 6.3,
+   "carbs": 48.6
+  }
+ },
+ "J2200501": {
+  "sample": "草蝦仁",
+  "per_100g": {
+   "kcal": 44.0,
+   "protein": 9.7,
+   "fat": 0.3,
+   "carbs": 0.9
+  }
+ },
+ "J3500501": {
+  "sample": "台灣鎖管",
+  "per_100g": {
+   "kcal": 72.0,
+   "protein": 16.0,
+   "fat": 0.4,
+   "carbs": 1.6
+  }
+ },
+ "B0700201": {
+  "sample": "馬鈴薯",
+  "per_100g": {
+   "kcal": 77.0,
+   "protein": 2.6,
+   "fat": 0.2,
+   "carbs": 15.8
+  }
+ },
+ "R1600101": {
+  "sample": "玉米粒罐頭",
+  "per_100g": {
+   "kcal": 90.0,
+   "protein": 2.3,
+   "fat": 1.4,
+   "carbs": 16.9
+  }
+ },
+ "M0900101": {
+  "sample": "奶油(固態,不加鹽)",
+  "per_100g": {
+   "kcal": 733.0,
+   "protein": 0.6,
+   "fat": 82.7,
+   "carbs": 0.9
+  }
+ },
+ "R3000401": {
+  "sample": "棺材板",
+  "per_100g": {
+   "kcal": 264.0,
+   "protein": 7.0,
+   "fat": 17.5,
+   "carbs": 19.7
+  }
+ },
+ "P1000901": {
+  "sample": "麻醬",
+  "per_100g": {
+   "kcal": 643.0,
+   "protein": 20.8,
+   "fat": 52.8,
+   "carbs": 21.3
+  }
+ },
+ "R5600201": {
+  "sample": "豬肉酥",
+  "per_100g": {
+   "kcal": 513.0,
+   "protein": 33.0,
+   "fat": 28.3,
+   "carbs": 31.6
+  }
+ },
+ "R5100601": {
+  "sample": "條狀火腿(豬肉)",
+  "per_100g": {
+   "kcal": 145.0,
+   "protein": 16.2,
+   "fat": 3.8,
+   "carbs": 11.5
+  }
+ },
+ "A0420101": {
+  "sample": "玉米粉",
+  "per_100g": {
+   "kcal": 369.0,
+   "protein": 0.3,
+   "fat": 0.4,
+   "carbs": 88.3
+  }
+ },
+ "Q6900501": {
+  "sample": "棉花糖",
+  "per_100g": {
+   "kcal": 331.0,
+   "protein": 3.2,
+   "fat": 0.3,
+   "carbs": 78.9
+  }
+ },
+ "P0200501": {
+  "sample": "咖哩塊",
+  "per_100g": {
+   "kcal": 515.0,
+   "protein": 5.6,
+   "fat": 34.5,
+   "carbs": 45.4
+  }
+ },
+ "R5300201": {
+  "sample": "香腸",
+  "per_100g": {
+   "kcal": 354.0,
+   "protein": 17.0,
+   "fat": 26.3,
+   "carbs": 12.3
+  }
+ },
+ "E5300103": {
+  "sample": "廣東萵苣",
+  "per_100g": {
+   "kcal": 20.0,
+   "protein": 1.0,
+   "fat": 0.2,
+   "carbs": 4.0
+  }
+ },
+ "R4401401": {
+  "sample": "酸菜",
+  "per_100g": {
+   "kcal": 19.0,
+   "protein": 0.8,
+   "fat": 0.3,
+   "carbs": 3.2
+  }
+ },
+ "P0100801": {
+  "sample": "花椒粉",
+  "per_100g": {
+   "kcal": 369.0,
+   "protein": 10.0,
+   "fat": 9.2,
+   "carbs": 63.2
+  }
+ },
+ "C1605101": {
+  "sample": "白芝麻(生)",
+  "per_100g": {
+   "kcal": 598.0,
+   "protein": 22.3,
+   "fat": 54.9,
+   "carbs": 15.0
+  }
+ },
+ "A0320202": {
+  "sample": "低筋麵粉",
+  "per_100g": {
+   "kcal": 364.0,
+   "protein": 8.1,
+   "fat": 1.2,
+   "carbs": 78.2
+  }
+ },
+ "P0100401": {
+  "sample": "五香粉",
+  "per_100g": {
+   "kcal": 363.0,
+   "protein": 8.7,
+   "fat": 8.9,
+   "carbs": 68.1
+  }
+ },
+ "J21009": {
+  "sample": "白對蝦平均值",
+  "per_100g": {
+   "kcal": 99.0,
+   "protein": 21.3,
+   "fat": 0.9,
+   "carbs": 0
+  }
+ },
+ "R2100401": {
+  "sample": "擔仔麵",
+  "per_100g": {
+   "kcal": 124.0,
+   "protein": 4.4,
+   "fat": 6.5,
+   "carbs": 11.9
+  }
+ },
+ "Q2104201": {
+  "sample": "傳統豆花(未加糖)",
+  "per_100g": {
+   "kcal": 39.0,
+   "protein": 3.2,
+   "fat": 1.9,
+   "carbs": 2.1
+  }
+ },
+ "Q2104101": {
+  "sample": "豆花(花生)",
+  "per_100g": {
+   "kcal": 60.0,
+   "protein": 2.0,
+   "fat": 0.9,
+   "carbs": 10.9
+  }
+ },
+ "E0420101": {
+  "sample": "蘿蔔乾",
+  "per_100g": {
+   "kcal": 58.0,
+   "protein": 2.2,
+   "fat": 1.2,
+   "carbs": 10.8
+  }
+ },
+ "I0404501": {
+  "sample": "去皮去骨雞腿(肉雞)",
+  "per_100g": {
+   "kcal": 165.0,
+   "protein": 19.8,
+   "fat": 8.9,
+   "carbs": 0
+  }
+ },
+ "E7210101": {
+  "sample": "枸杞乾",
+  "per_100g": {
+   "kcal": 347.0,
+   "protein": 12.3,
+   "fat": 1.3,
+   "carbs": 77.8
+  }
+ },
+ "zero:當歸": {
+  "sample": "當歸",
+  "per_100g": {
+   "kcal": 0,
+   "protein": 0,
+   "fat": 0,
+   "carbs": 0
+  },
+  "note": "中藥材用量少、不食用，以 0 計"
+ },
+ "D3100401": {
+  "sample": "紅棗(乾)",
+  "per_100g": {
+   "kcal": 227.0,
+   "protein": 3.2,
+   "fat": 0.3,
+   "carbs": 59.5
+  }
+ },
+ "I0520101": {
+  "sample": "鴨血",
+  "per_100g": {
+   "kcal": 29.0,
+   "protein": 6.0,
+   "fat": 0.3,
+   "carbs": 0
+  }
+ },
+ "I0520801": {
+  "sample": "鴨舌",
+  "per_100g": {
+   "kcal": 187.0,
+   "protein": 16.0,
+   "fat": 13.2,
+   "carbs": 0
+  }
+ },
+ "R2001001": {
+  "sample": "意麵",
+  "per_100g": {
+   "kcal": 290.0,
+   "protein": 10.1,
+   "fat": 1.0,
+   "carbs": 60.1
+  }
+ },
+ "J0403801": {
+  "sample": "黃鱔",
+  "per_100g": {
+   "kcal": 88.0,
+   "protein": 17.6,
+   "fat": 1.4,
+   "carbs": 1.0
+  }
+ },
+ "M0200101": {
+  "sample": "豬油",
+  "per_100g": {
+   "kcal": 890.0,
+   "protein": 0,
+   "fat": 99.7,
+   "carbs": 0
+  }
+ },
+ "L0200101": {
+  "sample": "全脂奶粉",
+  "per_100g": {
+   "kcal": 504.0,
+   "protein": 26.4,
+   "fat": 28.2,
+   "carbs": 37.0
+  }
+ },
+ "Q0700301": {
+  "sample": "蛋塔",
+  "per_100g": {
+   "kcal": 376.0,
+   "protein": 4.1,
+   "fat": 21.7,
+   "carbs": 41.1
+  }
+ },
+ "P0201001": {
+  "sample": "糖粉",
+  "per_100g": {
+   "kcal": 399.0,
+   "protein": 0,
+   "fat": 0.2,
+   "carbs": 99.3
+  }
+ },
+ "K0214801": {
+  "sample": "鴨鹹蛋黃",
+  "per_100g": {
+   "kcal": 528.0,
+   "protein": 23.6,
+   "fat": 47.6,
+   "carbs": 1.3
+  }
+ },
+ "C1620101": {
+  "sample": "黑芝麻粉",
+  "per_100g": {
+   "kcal": 601.0,
+   "protein": 15.7,
+   "fat": 55.2,
+   "carbs": 20.8
+  }
+ },
+ "Q0500401": {
+  "sample": "蛋黃酥",
+  "per_100g": {
+   "kcal": 461.0,
+   "protein": 11.4,
+   "fat": 26.4,
+   "carbs": 44.5
+  }
+ },
+ "E7300101": {
+  "sample": "長茄子",
+  "per_100g": {
+   "kcal": 25.0,
+   "protein": 1.2,
+   "fat": 0.2,
+   "carbs": 5.3
+  }
+ },
+ "E2700101": {
+  "sample": "九層塔",
+  "per_100g": {
+   "kcal": 27.0,
+   "protein": 2.9,
+   "fat": 0.3,
+   "carbs": 4.4
+  }
+ },
+ "P0700701": {
+  "sample": "醬油膏",
+  "per_100g": {
+   "kcal": 103.0,
+   "protein": 6.8,
+   "fat": 0,
+   "carbs": 19.0
+  }
+ },
+ "R6100401": {
+  "sample": "冷凍旗魚丸",
+  "per_100g": {
+   "kcal": 160.0,
+   "protein": 12.8,
+   "fat": 6.7,
+   "carbs": 12.0
+  }
+ },
+ "E33001": {
+  "sample": "結球白菜平均值",
+  "per_100g": {
+   "kcal": 17.0,
+   "protein": 1.2,
+   "fat": 0.3,
+   "carbs": 2.9
+  }
+ },
+ "J0411801": {
+  "sample": "尼羅口孵非鯽(含皮)",
+  "per_100g": {
+   "kcal": 125.0,
+   "protein": 19.4,
+   "fat": 4.7,
+   "carbs": 0
+  }
+ },
+ "E7700701": {
+  "sample": "綠豆芽",
+  "per_100g": {
+   "kcal": 24.0,
+   "protein": 2.3,
+   "fat": 0.2,
+   "carbs": 4.1
+  }
+ },
+ "R1100301": {
+  "sample": "細米粉",
+  "per_100g": {
+   "kcal": 355.0,
+   "protein": 0.4,
+   "fat": 0.6,
+   "carbs": 87.2
+  }
+ },
+ "I0321901": {
+  "sample": "豬小腸",
+  "per_100g": {
+   "kcal": 156.0,
+   "protein": 12.5,
+   "fat": 11.4,
+   "carbs": 0.6
+  }
+ },
+ "C1800101": {
+  "sample": "芡實",
+  "per_100g": {
+   "kcal": 343.0,
+   "protein": 9.9,
+   "fat": 0.1,
+   "carbs": 75.4
+  }
+ },
+ "C2305101": {
+  "sample": "蓮子(乾)",
+  "per_100g": {
+   "kcal": 334.0,
+   "protein": 21.8,
+   "fat": 1.2,
+   "carbs": 60.9
+  }
+ },
+ "A1000101": {
+  "sample": "薏仁",
+  "per_100g": {
+   "kcal": 378.0,
+   "protein": 14.1,
+   "fat": 6.1,
+   "carbs": 66.2
+  }
+ },
+ "R2800301": {
+  "sample": "水煎包",
+  "per_100g": {
+   "kcal": 166.0,
+   "protein": 4.3,
+   "fat": 5.4,
+   "carbs": 25.2
+  }
+ },
+ "P1500501": {
+  "sample": "麵包粉",
+  "per_100g": {
+   "kcal": 370.0,
+   "protein": 14.4,
+   "fat": 1.5,
+   "carbs": 74.6
+  }
+ },
+ "J0401101": {
+  "sample": "虱目魚(含皮)",
+  "per_100g": {
+   "kcal": 200.0,
+   "protein": 21.8,
+   "fat": 11.9,
+   "carbs": 0
+  },
+  "note": "虱目魚皮以含皮虱目魚估算"
+ },
+ "F9900201": {
+  "sample": "壽司海苔片",
+  "per_100g": {
+   "kcal": 278.0,
+   "protein": 46.5,
+   "fat": 3.7,
+   "carbs": 32.1
+  }
+ },
+ "G0800101": {
+  "sample": "香菇(大)",
+  "per_100g": {
+   "kcal": 37.0,
+   "protein": 3.0,
+   "fat": 0.2,
+   "carbs": 7.1
+  }
+ },
+ "R2000201": {
+  "sample": "油麵條",
+  "per_100g": {
+   "kcal": 361.0,
+   "protein": 11.4,
+   "fat": 1.2,
+   "carbs": 76.3
+  }
+ },
+ "J3100201": {
+  "sample": "真牡蠣",
+  "per_100g": {
+   "kcal": 49.0,
+   "protein": 9.0,
+   "fat": 1.2,
+   "carbs": 1.8
+  }
+ },
+ "B0420101": {
+  "sample": "甘藷粉",
+  "per_100g": {
+   "kcal": 358.0,
+   "protein": 1.0,
+   "fat": 0.2,
+   "carbs": 85.5
+  }
+ },
+ "R4700301": {
+  "sample": "黑豆干",
+  "per_100g": {
+   "kcal": 197.0,
+   "protein": 19.0,
+   "fat": 12.5,
+   "carbs": 2.1
+  }
+ },
+ "P1003201": {
+  "sample": "辣椒醬",
+  "per_100g": {
+   "kcal": 83.0,
+   "protein": 2.6,
+   "fat": 2.9,
+   "carbs": 11.5
+  }
+ },
+ "D3600101": {
+  "sample": "柳橙",
+  "per_100g": {
+   "kcal": 44.0,
+   "protein": 0.8,
+   "fat": 0.1,
+   "carbs": 11.0
+  }
+ },
+ "D1100201": {
+  "sample": "甘蔗鳳梨",
+  "per_100g": {
+   "kcal": 57.0,
+   "protein": 0.7,
+   "fat": 0.1,
+   "carbs": 15.1
+  }
+ },
+ "E5800402": {
+  "sample": "青花菜(2021年取樣)",
+  "per_100g": {
+   "kcal": 38.0,
+   "protein": 3.4,
+   "fat": 0.4,
+   "carbs": 6.5
+  }
+ },
+ "I0500201": {
+  "sample": "番鴨",
+  "per_100g": {
+   "kcal": 229.0,
+   "protein": 18.2,
+   "fat": 16.7,
+   "carbs": 0
+  }
+ },
+ "R5400201": {
+  "sample": "冷凍貢丸",
+  "per_100g": {
+   "kcal": 244.0,
+   "protein": 16.6,
+   "fat": 20.3,
+   "carbs": 0
+  }
+ },
+ "I0600101": {
+  "sample": "鵝肉",
+  "per_100g": {
+   "kcal": 187.0,
+   "protein": 15.6,
+   "fat": 13.4,
+   "carbs": 2.4
+  }
+ },
+ "H1105101": {
+  "sample": "黃豆",
+  "per_100g": {
+   "kcal": 389.0,
+   "protein": 35.6,
+   "fat": 15.7,
+   "carbs": 33.0
+  }
+ },
+ "Q2100101": {
+  "sample": "仙草凍",
+  "per_100g": {
+   "kcal": 19.0,
+   "protein": 0.9,
+   "fat": 0.1,
+   "carbs": 3.7
+  }
+ },
+ "O0200201": {
+  "sample": "仙草蜜",
+  "per_100g": {
+   "kcal": 35.0,
+   "protein": 0,
+   "fat": 0,
+   "carbs": 8.8
+  }
+ },
+ "H0705102": {
+  "sample": "綠豆",
+  "per_100g": {
+   "kcal": 344.0,
+   "protein": 22.8,
+   "fat": 1.1,
+   "carbs": 63.0
+  }
+ },
+ "G13002": {
+  "sample": "杏鮑菇平均值",
+  "per_100g": {
+   "kcal": 41.0,
+   "protein": 2.7,
+   "fat": 0.2,
+   "carbs": 8.3
+  }
+ },
+ "C1720101": {
+  "sample": "花生粉",
+  "per_100g": {
+   "kcal": 516.0,
+   "protein": 28.5,
+   "fat": 33.8,
+   "carbs": 33.0
+  }
+ },
+ "R2300401": {
+  "sample": "冷凍豆沙包",
+  "per_100g": {
+   "kcal": 247.0,
+   "protein": 7.4,
+   "fat": 1.1,
+   "carbs": 51.8
+  },
+  "note": "紅豆沙以豆沙包估算"
+ },
+ "E7400401": {
+  "sample": "聖女小番茄",
+  "per_100g": {
+   "kcal": 34.0,
+   "protein": 1.1,
+   "fat": 0.5,
+   "carbs": 6.9
+  }
+ },
+ "E3200601": {
+  "sample": "小白菜(土植)(1月取樣)",
+  "per_100g": {
+   "kcal": 10.0,
+   "protein": 1.2,
+   "fat": 0.2,
+   "carbs": 1.5
+  }
+ },
+ "R1100501": {
+  "sample": "米粄條",
+  "per_100g": {
+   "kcal": 129.0,
+   "protein": 1.1,
+   "fat": 0.9,
+   "carbs": 29.2
+  }
+ },
+ "J3500401": {
+  "sample": "泡魷魚",
+  "per_100g": {
+   "kcal": 50.0,
+   "protein": 11.3,
+   "fat": 0.2,
+   "carbs": 3.0
+  }
+ },
+ "E2100301": {
+  "sample": "蒜苗",
+  "per_100g": {
+   "kcal": 54.0,
+   "protein": 2.2,
+   "fat": 0.1,
+   "carbs": 12.0
+  }
+ },
+ "R1800301": {
+  "sample": "餛飩皮",
+  "per_100g": {
+   "kcal": 271.0,
+   "protein": 8.3,
+   "fat": 0.5,
+   "carbs": 58.2
+  }
+ },
+ "G1600101": {
+  "sample": "金針菇",
+  "per_100g": {
+   "kcal": 37.0,
+   "protein": 2.6,
+   "fat": 0.3,
+   "carbs": 7.2
+  }
+ },
+ "P0800101": {
+  "sample": "味醂",
+  "per_100g": {
+   "kcal": 220.0,
+   "protein": 0.5,
+   "fat": 0,
+   "carbs": 54.5
+  }
+ },
+ "K0121101": {
+  "sample": "雞鐵蛋",
+  "per_100g": {
+   "kcal": 288.0,
+   "protein": 26.6,
+   "fat": 17.5,
+   "carbs": 5.9
+  }
+ },
+ "E2600201": {
+  "sample": "韮菜",
+  "per_100g": {
+   "kcal": 23.0,
+   "protein": 1.9,
+   "fat": 0.4,
+   "carbs": 3.9
+  }
+ },
+ "R4600201": {
+  "sample": "冬粉",
+  "per_100g": {
+   "kcal": 351.0,
+   "protein": 0.1,
+   "fat": 0.1,
+   "carbs": 87.5
+  }
+ },
+ "R2800101": {
+  "sample": "韭菜盒子",
+  "per_100g": {
+   "kcal": 217.0,
+   "protein": 7.5,
+   "fat": 12.1,
+   "carbs": 19.5
+  }
+ },
+ "zero:薄荷": {
+  "sample": "薄荷",
+  "per_100g": {
+   "kcal": 0,
+   "protein": 0,
+   "fat": 0,
+   "carbs": 0
+  },
+  "note": "香草用量少，以 0 計"
+ },
+ "zero:紅茶茶葉": {
+  "sample": "紅茶茶葉",
+  "per_100g": {
+   "kcal": 0,
+   "protein": 0,
+   "fat": 0,
+   "carbs": 0
+  },
+  "note": "茶葉以 0 計"
+ },
+ "Q2100501": {
+  "sample": "檸檬愛玉凍",
+  "per_100g": {
+   "kcal": 53.0,
+   "protein": 0,
+   "fat": 0,
+   "carbs": 13.1
+  }
+ },
+ "B0800101": {
+  "sample": "荸薺",
+  "per_100g": {
+   "kcal": 67.0,
+   "protein": 1.7,
+   "fat": 0.1,
+   "carbs": 14.5
+  }
+ },
+ "E6800101": {
+  "sample": "絲瓜",
+  "per_100g": {
+   "kcal": 19.0,
+   "protein": 1.1,
+   "fat": 0.1,
+   "carbs": 3.9
+  }
+ },
+ "L0400201": {
+  "sample": "加糖部份脫脂煉乳",
+  "per_100g": {
+   "kcal": 325.0,
+   "protein": 7.5,
+   "fat": 7.8,
+   "carbs": 56.2
+  }
+ },
+ "D2100101": {
+  "sample": "土芒果",
+  "per_100g": {
+   "kcal": 54.0,
+   "protein": 0.6,
+   "fat": 0.3,
+   "carbs": 13.8
+  }
+ },
+ "R2400201": {
+  "sample": "白饅頭",
+  "per_100g": {
+   "kcal": 248.0,
+   "protein": 8.1,
+   "fat": 1.2,
+   "carbs": 51.3
+  }
+ },
+ "R6700501": {
+  "sample": "冷凍花枝漿",
+  "per_100g": {
+   "kcal": 227.0,
+   "protein": 11.2,
+   "fat": 12.6,
+   "carbs": 17.1
+  }
+ },
+ "I0321801": {
+  "sample": "豬大腸",
+  "per_100g": {
+   "kcal": 198.0,
+   "protein": 6.6,
+   "fat": 18.9,
+   "carbs": 1.9
+  }
+ },
+ "N0300101": {
+  "sample": "果糖",
+  "per_100g": {
+   "kcal": 297.0,
+   "protein": 0,
+   "fat": 0,
+   "carbs": 76.9
+  },
+  "note": "轉化糖漿以果糖估算"
+ },
+ "Q0300201": {
+  "sample": "月餅(棗泥)",
+  "per_100g": {
+   "kcal": 419.0,
+   "protein": 6.0,
+   "fat": 18.2,
+   "carbs": 57.9
+  }
+ },
+ "H0710101": {
+  "sample": "綠豆仁",
+  "per_100g": {
+   "kcal": 339.0,
+   "protein": 24.6,
+   "fat": 1.3,
+   "carbs": 59.6
+  }
+ },
+ "N0200101": {
+  "sample": "麥芽糖",
+  "per_100g": {
+   "kcal": 325.0,
+   "protein": 0,
+   "fat": 0,
+   "carbs": 84.1
+  }
+ },
+ "I0200101": {
+  "sample": "山羊帶皮羊肉塊",
+  "per_100g": {
+   "kcal": 164.0,
+   "protein": 20.3,
+   "fat": 8.6,
+   "carbs": 3.4
+  }
+ },
+ "D3930101": {
+  "sample": "紅甘蔗汁",
+  "per_100g": {
+   "kcal": 76.0,
+   "protein": 0.5,
+   "fat": 0.2,
+   "carbs": 20.2
+  }
+ },
+ "Q0100201": {
+  "sample": "冷藏甜年糕",
+  "per_100g": {
+   "kcal": 242.0,
+   "protein": 2.3,
+   "fat": 0.4,
+   "carbs": 57.2
+  }
+ },
+ "Q6200501": {
+  "sample": "牛軋糖",
+  "per_100g": {
+   "kcal": 477.0,
+   "protein": 9.7,
+   "fat": 21.7,
+   "carbs": 60.8
+  }
+ },
+ "R4701101": {
+  "sample": "小三角油豆腐",
+  "per_100g": {
+   "kcal": 160.0,
+   "protein": 12.7,
+   "fat": 13.3,
+   "carbs": 0
+  }
+ },
+ "zero:烏龍茶茶葉": {
+  "sample": "烏龍茶茶葉",
+  "per_100g": {
+   "kcal": 0,
+   "protein": 0,
+   "fat": 0,
+   "carbs": 0
+  },
+  "note": "茶葉以 0 計"
+ },
+ "O0701201": {
+  "sample": "烏龍茶(去冰,全糖)",
+  "per_100g": {
+   "kcal": 36.0,
+   "protein": 0.1,
+   "fat": 0,
+   "carbs": 8.8
+  }
+ },
+ "P1002501": {
+  "sample": "甜辣醬",
+  "per_100g": {
+   "kcal": 116.0,
+   "protein": 1.0,
+   "fat": 0,
+   "carbs": 28.1
+  }
+ },
+ "R3000301": {
+  "sample": "蚵仔煎",
+  "per_100g": {
+   "kcal": 192.0,
+   "protein": 4.9,
+   "fat": 10.4,
+   "carbs": 19.7
+  }
+ },
+ "R1900201": {
+  "sample": "紅麵線",
+  "per_100g": {
+   "kcal": 307.0,
+   "protein": 11.3,
+   "fat": 1.4,
+   "carbs": 62.3
+  }
+ },
+ "D02001": {
+  "sample": "木瓜平均值",
+  "per_100g": {
+   "kcal": 38.0,
+   "protein": 0.6,
+   "fat": 0.1,
+   "carbs": 9.9
+  }
+ },
+ "L1000201": {
+  "sample": "木瓜牛奶",
+  "per_100g": {
+   "kcal": 42.0,
+   "protein": 1.7,
+   "fat": 0.6,
+   "carbs": 7.7
+  }
+ },
+ "I0100301": {
+  "sample": "沙朗牛排",
+  "per_100g": {
+   "kcal": 162.0,
+   "protein": 20.4,
+   "fat": 8.3,
+   "carbs": 1.5
+  }
+ },
+ "Q0500501": {
+  "sample": "鳳梨酥",
+  "per_100g": {
+   "kcal": 484.0,
+   "protein": 4.2,
+   "fat": 24.4,
+   "carbs": 62.0
+  }
+ },
+ "P1100101": {
+  "sample": "沙拉醬",
+  "per_100g": {
+   "kcal": 645.0,
+   "protein": 1.9,
+   "fat": 65.7,
+   "carbs": 11.4
+  }
+ },
+ "P0201501": {
+  "sample": "山楂",
+  "per_100g": {
+   "kcal": 345.0,
+   "protein": 1.9,
+   "fat": 2.5,
+   "carbs": 78.7
+  }
+ },
+ "O0100501": {
+  "sample": "烏梅汁",
+  "per_100g": {
+   "kcal": 58.0,
+   "protein": 0.3,
+   "fat": 0.2,
+   "carbs": 13.8
+  }
+ },
+ "P0100501": {
+  "sample": "甘草粉",
+  "per_100g": {
+   "kcal": 341.0,
+   "protein": 9.2,
+   "fat": 3.6,
+   "carbs": 73.4
+  }
+ },
+ "E6010101": {
+  "sample": "洛神花乾",
+  "per_100g": {
+   "kcal": 306.0,
+   "protein": 9.0,
+   "fat": 0.6,
+   "carbs": 71.2
+  }
+ },
+ "I0322101": {
+  "sample": "豬前腳",
+  "per_100g": {
+   "kcal": 252.0,
+   "protein": 21.9,
+   "fat": 17.6,
+   "carbs": 0
+  }
+ },
+ "E2400201": {
+  "sample": "紫洋蔥",
+  "per_100g": {
+   "kcal": 32.0,
+   "protein": 0.9,
+   "fat": 0.1,
+   "carbs": 7.3
+  }
+ },
+ "I0320801": {
+  "sample": "豬肝",
+  "per_100g": {
+   "kcal": 137.0,
+   "protein": 20.8,
+   "fat": 5.3,
+   "carbs": 1.7
+  }
+ },
+ "E6300102": {
+  "sample": "台灣南瓜",
+  "per_100g": {
+   "kcal": 49.0,
+   "protein": 1.7,
+   "fat": 0.2,
+   "carbs": 11.1
+  }
+ },
+ "J2500101": {
+  "sample": "紅蟳",
+  "per_100g": {
+   "kcal": 122.0,
+   "protein": 20.9,
+   "fat": 3.6,
+   "carbs": 6.5
+  }
+ },
+ "R1800101": {
+  "sample": "水餃皮",
+  "per_100g": {
+   "kcal": 264.0,
+   "protein": 7.8,
+   "fat": 0.5,
+   "carbs": 57.0
+  }
+ },
+ "R2201401": {
+  "sample": "豬肉鍋貼",
+  "per_100g": {
+   "kcal": 238.0,
+   "protein": 7.8,
+   "fat": 11.3,
+   "carbs": 26.2
+  }
+ },
+ "J2300201": {
+  "sample": "蝦米",
+  "per_100g": {
+   "kcal": 264.0,
+   "protein": 57.1,
+   "fat": 2.2,
+   "carbs": 0
+  }
+ },
+ "E0400101": {
+  "sample": "白蘿蔔",
+  "per_100g": {
+   "kcal": 16.0,
+   "protein": 0.7,
+   "fat": 0.1,
+   "carbs": 3.3
+  }
+ },
+ "A0520201": {
+  "sample": "秈米粉",
+  "per_100g": {
+   "kcal": 363.0,
+   "protein": 4.2,
+   "fat": 0.4,
+   "carbs": 83.4
+  }
+ },
+ "A0500401": {
+  "sample": "秈型糯米(台中糯70號)",
+  "per_100g": {
+   "kcal": 361.0,
+   "protein": 7.9,
+   "fat": 0.9,
+   "carbs": 78.4
+  }
+ },
+ "R3000101": {
+  "sample": "油條",
+  "per_100g": {
+   "kcal": 551.0,
+   "protein": 10.1,
+   "fat": 40.2,
+   "carbs": 37.3
+  }
+ },
+ "R0300201": {
+  "sample": "糯米飯糰",
+  "per_100g": {
+   "kcal": 335.0,
+   "protein": 5.9,
+   "fat": 17.6,
+   "carbs": 38.3
+  }
+ },
+ "B0500101": {
+  "sample": "芋頭",
+  "per_100g": {
+   "kcal": 128.0,
+   "protein": 2.5,
+   "fat": 1.1,
+   "carbs": 26.4
+  }
+ },
+ "P1200101": {
+  "sample": "味噌",
+  "per_100g": {
+   "kcal": 215.0,
+   "protein": 10.6,
+   "fat": 4.5,
+   "carbs": 33.1
+  }
+ },
+ "R0700101": {
+  "sample": "肉圓",
+  "per_100g": {
+   "kcal": 136.0,
+   "protein": 3.1,
+   "fat": 1.6,
+   "carbs": 27.3
+  }
+ },
+ "J2300101": {
+  "sample": "蝦皮",
+  "per_100g": {
+   "kcal": 155.0,
+   "protein": 33.6,
+   "fat": 1.3,
+   "carbs": 2.7
+  }
+ },
+ "R5000101": {
+  "sample": "豆漿",
+  "per_100g": {
+   "kcal": 60.0,
+   "protein": 3.2,
+   "fat": 1.3,
+   "carbs": 9.0
+  }
+ },
+ "R5000301": {
+  "sample": "鹹豆漿",
+  "per_100g": {
+   "kcal": 37.0,
+   "protein": 3.5,
+   "fat": 1.8,
+   "carbs": 1.7
+  }
+ },
+ "R2500101": {
+  "sample": "火腿蛋三明治",
+  "per_100g": {
+   "kcal": 275.0,
+   "protein": 10.9,
+   "fat": 13.2,
+   "carbs": 28.2
+  }
+ },
+ "H1200501": {
+  "sample": "冷凍豌豆仁",
+  "per_100g": {
+   "kcal": 96.0,
+   "protein": 6.1,
+   "fat": 0.6,
+   "carbs": 17.1
+  }
+ },
+ "F0210101": {
+  "sample": "紫菜",
+  "per_100g": {
+   "kcal": 268.0,
+   "protein": 28.1,
+   "fat": 0.9,
+   "carbs": 47.9
+  }
+ },
+ "F0700101": {
+  "sample": "海帶卷",
+  "per_100g": {
+   "kcal": 14.0,
+   "protein": 0.7,
+   "fat": 0.2,
+   "carbs": 2.8
+  }
+ },
+ "D1400101": {
+  "sample": "草莓",
+  "per_100g": {
+   "kcal": 39.0,
+   "protein": 1.0,
+   "fat": 0.2,
+   "carbs": 9.3
+  }
+ },
+ "zero:冰塊": {
+  "sample": "冰塊",
+  "per_100g": {
+   "kcal": 0,
+   "protein": 0,
+   "fat": 0,
+   "carbs": 0
+  },
+  "note": "冰塊、剉冰不含熱量"
+ },
+ "zero:泡打粉": {
+  "sample": "泡打粉",
+  "per_100g": {
+   "kcal": 0,
+   "protein": 0,
+   "fat": 0,
+   "carbs": 0
+  },
+  "note": "膨脹劑用量極少，以 0 計"
+ },
+ "P1003401": {
+  "sample": "糖醋醬",
+  "per_100g": {
+   "kcal": 131.0,
+   "protein": 1.9,
+   "fat": 2.6,
+   "carbs": 25.1
+  },
+  "note": "番茄醬以糖醋醬估算"
+ },
+ "R2200801": {
+  "sample": "冷凍豬肉熟水餃",
+  "per_100g": {
+   "kcal": 235.0,
+   "protein": 7.2,
+   "fat": 10.1,
+   "carbs": 28.9
+  }
+ },
+ "R7300301": {
+  "sample": "鴨賞",
+  "per_100g": {
+   "kcal": 304.0,
+   "protein": 31.1,
+   "fat": 17.6,
+   "carbs": 5.3
+  }
+ },
+ "J0600701": {
+  "sample": "魚漿(旗魚)",
+  "per_100g": {
+   "kcal": 110.0,
+   "protein": 16.8,
+   "fat": 1.3,
+   "carbs": 7.8
+  }
+ },
+ "K01503": {
+  "sample": "蒸蛋平均值",
+  "per_100g": {
+   "kcal": 64.0,
+   "protein": 5.3,
+   "fat": 4.6,
+   "carbs": 2.2
+  }
+ },
+ "R5101101": {
+  "sample": "滷豬腳",
+  "per_100g": {
+   "kcal": 237.0,
+   "protein": 28.4,
+   "fat": 15.4,
+   "carbs": 0
+  }
+ },
+ "E5600101": {
+  "sample": "蕹菜(土植)(1月取樣)",
+  "per_100g": {
+   "kcal": 22.0,
+   "protein": 2.0,
+   "fat": 0.3,
+   "carbs": 3.5
+  }
+ },
+ "Q0500101": {
+  "sample": "太陽餅",
+  "per_100g": {
+   "kcal": 460.0,
+   "protein": 5.3,
+   "fat": 20.5,
+   "carbs": 63.6
+  }
+ },
+ "E3100101": {
+  "sample": "甘藷葉",
+  "per_100g": {
+   "kcal": 28.0,
+   "protein": 3.2,
+   "fat": 0.3,
+   "carbs": 4.4
+  }
+ },
+ "R0800101": {
+  "sample": "甜酒釀",
+  "per_100g": {
+   "kcal": 163.0,
+   "protein": 5.0,
+   "fat": 0.4,
+   "carbs": 34.8
+  }
+ },
+ "R0900101": {
+  "sample": "冷凍芝麻湯圓",
+  "per_100g": {
+   "kcal": 352.0,
+   "protein": 4.8,
+   "fat": 16.3,
+   "carbs": 46.7
+  }
+ },
+ "K0112101": {
+  "sample": "茶葉蛋(市售)",
+  "per_100g": {
+   "kcal": 147.0,
+   "protein": 13.5,
+   "fat": 8.7,
+   "carbs": 3.5
+  }
+ },
+ "J0412002": {
+  "sample": "台灣鯛魚片(生)",
+  "per_100g": {
+   "kcal": 110.0,
+   "protein": 18.2,
+   "fat": 3.6,
+   "carbs": 2.5
+  }
+ },
+ "M1500201": {
+  "sample": "黑芝麻油",
+  "per_100g": {
+   "kcal": 881.0,
+   "protein": 0.1,
+   "fat": 99.7,
+   "carbs": 0.2
+  }
+ },
+ "G0210101": {
+  "sample": "乾銀耳",
+  "per_100g": {
+   "kcal": 310.0,
+   "protein": 9.3,
+   "fat": 1.2,
+   "carbs": 70.8
+  }
+ },
+ "Q0700501": {
+  "sample": "鬆餅",
+  "per_100g": {
+   "kcal": 257.0,
+   "protein": 3.2,
+   "fat": 2.6,
+   "carbs": 55.1
+  }
+ },
+ "Q0400101": {
+  "sample": "車輪餅(紅豆)",
+  "per_100g": {
+   "kcal": 187.0,
+   "protein": 2.1,
+   "fat": 1.1,
+   "carbs": 42.3
+  }
+ },
+ "O0702801": {
+  "sample": "冬瓜茶",
+  "per_100g": {
+   "kcal": 33.0,
+   "protein": 0,
+   "fat": 0,
+   "carbs": 8.3
+  }
+ },
+ "I03214": {
+  "sample": "豬骨湯平均值",
+  "per_100g": {
+   "kcal": 8.0,
+   "protein": 0.9,
+   "fat": 0.4,
+   "carbs": 0
+  },
+  "note": "豬大骨只計熬出的湯（豬骨湯）"
+ },
+ "I0320301": {
+  "sample": "豬皮",
+  "per_100g": {
+   "kcal": 491.0,
+   "protein": 22.1,
+   "fat": 44.0,
+   "carbs": 0
+  },
+  "note": "豬皮凍以豬皮估算（偏高估）"
+ },
+ "R2301101": {
+  "sample": "小籠包",
+  "per_100g": {
+   "kcal": 242.0,
+   "protein": 9.6,
+   "fat": 15.5,
+   "carbs": 15.9
+  }
+ },
+ "zero:小蘇打": {
+  "sample": "小蘇打",
+  "per_100g": {
+   "kcal": 0,
+   "protein": 0,
+   "fat": 0,
+   "carbs": 0
+  },
+  "note": "膨脹劑用量極少，以 0 計"
+ },
+ "R0400101": {
+  "sample": "肉粽",
+  "per_100g": {
+   "kcal": 235.0,
+   "protein": 8.2,
+   "fat": 8.8,
+   "carbs": 30.7
+  }
+ }
+}

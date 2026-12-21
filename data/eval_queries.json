@@ -1,0 +1,421 @@
+{
+ "note": "relevant 列出應該被找到的食譜 id。image 查詢可用 web/ 下的相對路徑，或把自己拍的照片放在 eval_photos/<食譜 id>/ 由 evaluate.py 自動加入。",
+ "queries": [
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "台灣傳統小吃，使用雞肉、米及醬油製作的料理",
+   "relevant": [
+    "chiayi-turkey-rice"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "雞肉、白飯、醬油",
+   "relevant": [
+    "chiayi-turkey-rice"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "蚵仔煎",
+   "relevant": [
+    "oyster-omelette"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "oyster omelette",
+   "relevant": [
+    "oyster-omelette"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "魯肉飯",
+   "relevant": [
+    "braised-pork-rice"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "五花肉滷到軟爛淋在白飯上",
+   "relevant": [
+    "braised-pork-rice"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "番茄和牛腱一起燉的湯麵",
+   "relevant": [
+    "beef-noodles"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "beef noodle soup",
+   "relevant": [
+    "beef-noodles"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "台灣漢堡，夾豬肉和酸菜花生粉",
+   "relevant": [
+    "gua-bao"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "有嚼勁的粉圓加鮮奶紅茶",
+   "relevant": [
+    "bubble-tea"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "甜的手搖飲料",
+   "relevant": [
+    "bubble-tea"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "海鮮加雞蛋，淋甜辣醬",
+   "relevant": [
+    "oyster-omelette"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "我想找一道適合兩個人吃、含有海鮮，而且製作時間不超過 30 分鐘的台灣料理",
+   "relevant": [
+    "oyster-omelette"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "photo",
+   "query": "外皮酥脆、裡面有蚵仔和雞蛋的台灣小吃",
+   "relevant": [
+    "oyster-omelette"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "photo",
+   "query": "a glass of milk tea with black tapioca pearls",
+   "relevant": [
+    "bubble-tea"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "photo",
+   "query": "紅色的碗裡有寬麵條和牛肉塊",
+   "relevant": [
+    "beef-noodles"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "photo",
+   "query": "白飯上鋪著撕成絲的雞肉和黃色醃蘿蔔",
+   "relevant": [
+    "chiayi-turkey-rice"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "photo",
+   "query": "便當盒裡的白飯和醬色肉丁",
+   "relevant": [
+    "braised-pork-rice"
+   ]
+  },
+  {
+   "mode": "hybrid",
+   "query": "希望找一道有雞肉、蔬菜，且熱量不要太高的料理",
+   "photo": "images/chicken.webp",
+   "relevant": [
+    "chiayi-turkey-rice"
+   ]
+  },
+  {
+   "mode": "hybrid",
+   "query": "蚵仔、雞蛋",
+   "photo": "images/example.webp",
+   "relevant": [
+    "oyster-omelette"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "臭豆腐",
+   "relevant": [
+    "stinky-tofu"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "小籠包",
+   "relevant": [
+    "xiaolongbao"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "鳳梨酥",
+   "relevant": [
+    "pineapple-cake"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "珍奶",
+   "relevant": [
+    "bubble-tea"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "滷肉飯",
+   "relevant": [
+    "braised-pork-rice"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "擔仔麵",
+   "relevant": [
+    "danzai-noodles"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "麻婆豆腐",
+   "relevant": [
+    "mapo-tofu"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "雞排",
+   "relevant": [
+    "fried-chicken-cutlet"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "茶葉蛋",
+   "relevant": [
+    "tea-egg"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "肉圓",
+   "relevant": [
+    "rou-yuan"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "三杯雞",
+   "relevant": [
+    "three-cup-chicken"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "stinky tofu",
+   "relevant": [
+    "stinky-tofu"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "soup dumplings",
+   "relevant": [
+    "xiaolongbao"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "pineapple cake",
+   "relevant": [
+    "pineapple-cake"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "fried chicken cutlet",
+   "relevant": [
+    "fried-chicken-cutlet"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "mango shaved ice",
+   "relevant": [
+    "mango-shaved-ice"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "three cup chicken",
+   "relevant": [
+    "three-cup-chicken"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "外酥內軟、配台式泡菜的發酵豆腐",
+   "relevant": [
+    "stinky-tofu"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "薄皮裡有湯汁的豬肉小包子",
+   "relevant": [
+    "xiaolongbao"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "用米酒、麻油、醬油各一杯燒的雞肉",
+   "relevant": [
+    "three-cup-chicken"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "芒果切丁鋪在刨冰上淋煉乳",
+   "relevant": [
+    "mango-shaved-ice"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "冬至吃的糯米圓子甜湯",
+   "relevant": [
+    "tang-yuan"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "用竹葉包糯米和豬肉蒸的端午節食物",
+   "relevant": [
+    "zongzi"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "甘蔗榨的果汁",
+   "relevant": [
+    "sugarcane-juice"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "紅茶煮的滷蛋",
+   "relevant": [
+    "tea-egg"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "recipe",
+   "query": "番茄炒雞蛋",
+   "relevant": [
+    "tomato-egg"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "photo",
+   "query": "竹籠裡一顆顆白色的小籠包",
+   "relevant": [
+    "xiaolongbao"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "photo",
+   "query": "一串串紅色的糖葫蘆",
+   "relevant": [
+    "tanghulu"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "photo",
+   "query": "金黃色的方塊糕點，切開是黃色內餡",
+   "relevant": [
+    "pineapple-cake"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "photo",
+   "query": "炸得金黃的豆腐配泡菜",
+   "relevant": [
+    "stinky-tofu"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "photo",
+   "query": "一大碗芒果冰",
+   "relevant": [
+    "mango-shaved-ice"
+   ]
+  },
+  {
+   "mode": "text",
+   "target": "photo",
+   "query": "褐色殼的滷蛋",
+   "relevant": [
+    "tea-egg"
+   ]
+  }
+ ]
+}

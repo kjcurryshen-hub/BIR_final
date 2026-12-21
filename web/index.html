@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用文字、食材或照片搜尋台灣小吃，查看食譜和每人份營養估算。">
+  <title>台灣小吃圖鑑</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="frame topbar">
+      <a class="brand" href="./" id="browse-home">
+        <span class="brand-mark" aria-hidden="true"><i></i></span>
+        台灣小吃圖鑑
+      </a>
+      <div class="topbar-tools">
+        <span class="engine-label" id="engine-label"><span class="engine-dot" aria-hidden="true"></span><span id="engine-text"></span></span>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
+          <span class="lantern" aria-hidden="true"></span><span>夜市模式</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="frame">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="hero-kicker">CLIP 多模態檢索 · 文字 × 圖片 × 營養</p>
+        <h1 id="page-title">找一道<span class="hero-shine">台灣小吃</span></h1>
+        <p class="hero-lead">輸入菜名、食材、冰箱剩下的東西，或直接丟一張照片。</p>
+        <dl class="hero-stats" id="hero-stats"></dl>
+      </div>
+      <button type="button" class="hero-visual" id="hero-recipe">
+        <span class="hero-slides" id="hero-slides" aria-hidden="true"></span>
+        <span class="hero-caption"><span id="hero-caption"></span><span class="hero-dots" id="hero-dots" aria-hidden="true"></span></span>
+      </button>
+    </section>
+
+    <section class="search-panel" aria-label="搜尋台灣小吃">
+      <div class="search-modes" role="group" aria-label="搜尋方式">
+        <button type="button" data-mode="text" aria-pressed="true"><span class="icon icon-search" aria-hidden="true"></span>文字搜尋</button>
+        <button type="button" data-mode="image" aria-pressed="false"><span class="icon icon-image" aria-hidden="true"></span>圖片搜尋</button>
+        <button type="button" data-mode="hybrid" aria-pressed="false"><span class="icon icon-hybrid" aria-hidden="true"></span>圖文搜尋</button>
+        <span class="mode-indicator" id="mode-indicator" aria-hidden="true"></span>
+      </div>
+      <form class="search-form" id="search-form" novalidate>
+        <div class="search-row">
+          <div class="search-fields">
+            <label class="query-field" id="query-field">
+              <span class="sr-only">料理名稱、食材或描述</span>
+              <span class="icon icon-search" aria-hidden="true"></span>
+              <input type="search" name="query" id="query" maxlength="400" autocomplete="off" placeholder="例如蚵仔和雞蛋，外皮煎得酥脆">
+            </label>
+            <div id="upload-field" class="upload-field" hidden>
+              <input type="file" accept="image/jpeg,image/png,image/webp" id="photo-input" hidden>
+              <button type="button" class="upload-pick" id="photo-pick">
+                <span class="icon icon-upload" aria-hidden="true"></span>
+                <span>上傳、拖曳或貼上照片</span>
+                <span class="upload-types">JPG、PNG、WebP</span>
+              </button>
+              <div class="photo-selection" id="photo-selection" hidden>
+                <span class="photo-thumb-wrap"><img id="photo-thumb" alt=""><span class="scan-line" aria-hidden="true"></span></span>
+                <button type="button" id="photo-replace" class="photo-name" title="更換照片"></button>
+                <button type="button" id="photo-clear" class="round-button" aria-label="移除照片"><span class="icon icon-close" aria-hidden="true"></span></button>
+              </div>
+            </div>
+            <div class="live-conditions" id="live-conditions" aria-live="polite"></div>
+          </div>
+          <button type="submit" class="primary-button" id="search-button">搜尋</button>
+        </div>
+        <div class="search-options">
+          <fieldset class="match-options" id="match-options">
+            <legend>比對</legend>
+            <div>
+              <label><input type="radio" name="target" value="recipe" checked><span>食譜內容</span></label>
+              <label><input type="radio" name="target" value="photo"><span>料理照片</span></label>
+            </div>
+          </fieldset>
+          <div class="search-examples" id="text-examples">
+            <span>試試</span>
+            <button type="button" data-query="雞肉、白飯、醬油">雞肉、白飯、醬油</button>
+            <button type="button" data-query="外皮酥脆、裡面有蚵仔和雞蛋" data-target="photo">酥脆、有蚵仔和雞蛋</button>
+            <button type="button" data-query="兩個人吃、含有海鮮，不超過 30 分鐘">兩人、海鮮、30 分鐘內</button>
+            <button type="button" data-query="冰箱有雞蛋、小白菜和地瓜粉">冰箱有雞蛋、小白菜</button>
+          </div>
+          <button type="button" class="sample-button" id="sample-photo" hidden>使用範例照片</button>
+          <details class="sample-credit" id="sample-credit" hidden>
+            <summary>範例照片來源</summary>
+            <p id="sample-attribution"></p>
+          </details>
+        </div>
+        <p id="search-error" class="form-error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section class="results" aria-labelledby="results-title">
+      <div class="results-heading">
+        <div class="results-label">
+          <h2 id="results-title" tabindex="-1">瀏覽食譜</h2>
+          <p id="result-count" class="result-count" role="status"></p>
+        </div>
+        <button type="button" class="quiet-button" id="reset-results" hidden>清除搜尋</button>
+      </div>
+      <div class="applied-conditions" id="applied-conditions" hidden></div>
+      <div class="recipe-grid" id="recipe-grid"></div>
+      <div class="empty-state" id="empty-state" hidden>
+        <h3>沒有找到相符的食譜</h3>
+        <p id="empty-hint">可以換個料理名稱或只輸入一種食材試試。</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="recipe-dialog" aria-labelledby="recipe-title">
+    <div class="dialog-layout">
+      <button type="button" id="close-recipe" class="round-button dialog-close" aria-label="關閉食譜"><span class="icon icon-close" aria-hidden="true"></span></button>
+      <div id="recipe-detail"></div>
+    </div>
+  </dialog>
+
+  <script id="app-data" type="application/json"></script>
+  <script src="conditions.js" defer></script>
+  <script src="preview-search.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
