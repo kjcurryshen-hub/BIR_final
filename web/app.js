@@ -401,7 +401,7 @@ async function fillSimilar(recipe) {
     const items = recipe.similar || await PreviewSearch.similar(recipe, recipes);
     if (state.recipe === recipe) box.innerHTML = similarHtml(items) || (recipe.image
       ? "<p>目前沒有其他料理可比較。</p>"
-      : "<p>這道菜還沒有照片，無法比較外觀。執行 <code>python tools/fetch_photos.py --clip</code> 下載照片後就會出現。</p>");
+      : "<p>這道菜還沒有照片，無法比較外觀。執行 <code>py tools/fetch_photos.py --clip</code> 下載照片後就會出現。</p>");
   } catch {
     box.innerHTML = "<p>相似料理暫時無法計算。</p>";
   }
@@ -421,14 +421,25 @@ function countUp(root) {
   });
 }
 
+// Credit line of the main photo: Wikimedia author and license, own photo, or the dataset it came from.
+function photoCredit(recipe) {
+  const source = recipe.image ? recipe.photo_source : null;
+  if (!source) return "這道菜還沒有照片，可執行 py tools/fetch_photos.py 從維基共享資源下載，或用 py tools/import_dataset.py 匯入資料集照片。";
+  if (source.source_type === "dataset") {
+    return `照片來源：${link(source.url, source.dataset)}（${escapeHtml(source.license || "學術使用")}，已縮放轉檔）。`;
+  }
+  if (source.source_type === "own") return "照片為本專案自行拍攝。";
+  return `照片 ${link(source.url, source.credit)}（${link(source.license_url, source.license)}，已縮放轉檔，部分裁切）。`;
+}
+
 function openRecipe(id) {
   const recipe = recipeById.get(id);
   if (!recipe) return;
   state.recipe = recipe;
   state.portions = state.people || recipe.servings;
-  const photo = recipe.image && recipe.photo_source
-    ? `照片 ${link(recipe.photo_source.url, recipe.photo_source.credit)}（${link(recipe.photo_source.license_url, recipe.photo_source.license)}，已縮放轉檔，部分裁切）。`
-    : "這道菜還沒有照片，可執行 tools/fetch_photos.py 從維基共享資源下載。";
+  const photo = photoCredit(recipe);
+  const datasetPhoto = recipe.photo_source?.source_type === "dataset"
+    ? `<p><small>照片來源：${escapeHtml(recipe.photo_source.dataset)}（學術使用）</small></p>` : "";
   const ref = recipe.nutrition_reference;
   const nutritionNote = ref
     ? `熱量採食藥署市售成品樣本「${escapeHtml(ref.sample)}」× 店家份量 ${escapeHtml(ref.portion)}（約 ${ref.grams} g）；用食材加總估算則是每份約 ${formatNumber.format(recipe.nutrition_ingredients.kcal)} kcal。`
@@ -442,6 +453,7 @@ function openRecipe(id) {
         <h2 id="recipe-title">${escapeHtml(recipe.title)}</h2>
         <p>${escapeHtml(recipe.description)}</p>
         <p class="time">約 ${recipe.minutes} 分鐘 · 依店家份量約 ${recipe.servings} 份</p>
+        ${datasetPhoto}
       </div>
     </div>
     <div class="detail-body">
@@ -502,7 +514,8 @@ function updatePortions(change) {
 /* ---------- hero, theme and motion ---------- */
 
 function setupHero() {
-  const slides = [hero.id, ...recipes.filter(({ image }) => image).map(({ id }) => id).filter((id) => id !== hero.id)]
+  const slides = [hero.id, ...recipes.filter(({ image, photo_source: source }) => image && source?.source_type !== "dataset")
+    .map(({ id }) => id).filter((id) => id !== hero.id)]
     .map((id) => recipeById.get(id)).filter(Boolean).slice(0, 12);
   $("hero-slides").innerHTML = slides.map((recipe, i) => `
     <img src="${escapeHtml(recipe.id === hero.id ? hero.image : recipe.image)}" alt="" class="${i === 0 ? "is-active" : ""}"

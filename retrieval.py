@@ -1,4 +1,4 @@
-"""Multilingual CLIP embedding, cosine similarity, hybrid rank fusion and explanations."""
+# CLIP embedding (encoders.py: openai-clip or chinese-clip), cosine similarity, hybrid rank fusion and explanations.
 
 import base64
 import hashlib
@@ -12,17 +12,13 @@ from pathlib import Path
 from zipfile import BadZipFile
 
 import numpy as np
-import torch
 from PIL import Image, ImageOps, UnidentifiedImageError
-from sentence_transformers import SentenceTransformer
 
-from catalog import ROOT, WEB
+from catalog import ROOT, photo_file
 from conditions import apply_conditions, clean_query, condition_labels, parse_conditions
+from encoders import load_config, make_encoder
 
-IMAGE_MODEL = "sentence-transformers/clip-ViT-B-32"
-TEXT_MODEL = "sentence-transformers/clip-ViT-B-32-multilingual-v1"
-IMAGE_REVISION = "327ab6726d33c0e22f920c83f2ff9e4bd38ca37f"
-TEXT_REVISION = "58edf8cada9e398793dca955574a48cbb7f18be2"
+# Vector caches: <model>-<fingerprint>.npz, so another model or other recipes and photos build a new index.
 CACHE_DIR = ROOT / ".clip-index"
 IMAGE_FORMATS = ("JPEG", "PNG", "WEBP")
 MAX_PIXELS = 24_000_000
@@ -83,7 +79,7 @@ INGREDIENT_BONUS = 0.09
 
 
 def longest_name_match(query, recipe):
-    """Longest dish name or alias of the recipe found in the normalized query ("" if none)."""
+    # Longest dish name or alias of the recipe found in the normalized query ("" if none).
     found = ""
     for text in [recipe["title"], recipe["english"], *recipe["aliases"]]:
         term = normalize_query(text)
@@ -93,18 +89,16 @@ def longest_name_match(query, recipe):
 
 
 def name_matches(query, recipes):
-    """Which recipes name-match the query, keeping only the most specific names.
-
-    A recipe whose matched name sits inside a longer name matched by another recipe
-    loses its name match: for 「滷肉飯」, 滷肉飯 wins over 滷五花肉 (alias 滷肉).
-    """
+    # Which recipes name-match the query, keeping only the most specific names.
+    # A recipe whose matched name sits inside a longer name matched by another recipe
+    # loses its name match: for 「滷肉飯」, 滷肉飯 wins over 滷五花肉 (alias 滷肉).
     found = [longest_name_match(query, recipe) for recipe in recipes]
     matched = {term for term in found if term}
     return [bool(term) and not any(term != other and term in other for other in matched) for term in found]
 
 
 def recipe_matches(query, recipe, exact_name=None):
-    """Return (dish name matched, matched ingredient names) for a normalized query."""
+    # Return (dish name matched, matched ingredient names) for a normalized query.
     if exact_name is None:
         exact_name = bool(longest_name_match(query, recipe))
     ingredients = [
@@ -119,98 +113,133 @@ def recipe_bonus(query, recipe, exact_name=None):
     return NAME_BONUS * exact_name + INGREDIENT_BONUS * min(3, len(ingredients))
 
 
+def recipe_images(recipe):
+    # Photo paths of a recipe as load_catalog lists them in "photos" (the main photo first).
+    if "photos" in recipe:
+        return [photo["image"] for photo in recipe["photos"]]
+    return [recipe["image"]] if recipe.get("image") else []
+
+
+def best_per_recipe(similarity, owner, count):
+    # Highest similarity per recipe from per-photo similarities; recipes without photos get 0.
+    best = np.full(count, -np.inf, dtype=np.float32)
+    np.maximum.at(best, owner, similarity.astype(np.float32))
+    return np.where(np.isfinite(best), best, 0).astype(np.float32)
+
+
 RRF_K = 10
 
 
 def ranks(scores):
-    """1-based rank of every item, best score first."""
+    # 1-based rank of every item, best score first.
     result = np.empty(len(scores), dtype=np.int64)
     result[np.argsort(-np.asarray(scores), kind="stable")] = np.arange(1, len(scores) + 1)
     return result
 
 
 def rank_fusion(text_scores, image_scores, text_weight=0.5):
-    """Weighted reciprocal rank fusion across the two retrieval lists (equal weight by default)."""
+    # Weighted reciprocal rank fusion across the two retrieval lists (equal weight by default).
     return text_weight / (RRF_K + ranks(text_scores)) + (1 - text_weight) / (RRF_K + ranks(image_scores))
 
 
 class ClipIndex:
-    def __init__(self, recipes, device=None):
+    # model: "openai-clip" or "chinese-clip" (config.json when None). encoder: a ready encoder (tests, evaluate.py).
+    def __init__(self, recipes, device=None, model=None, encoder=None, threshold=None):
         self.recipes = recipes
         self.ids = [recipe["id"] for recipe in recipes]
         self.lock = threading.Lock()
-        device = device or ("cuda" if torch.cuda.is_available() else "cpu")
-        if device == "cpu":
-            torch.set_num_threads(min(torch.get_num_threads(), 4))
-        print(f"正在載入 CLIP 模型（{device}）", flush=True)
-        self.text_model = SentenceTransformer(TEXT_MODEL, revision=TEXT_REVISION, device=device)
-        self.image_model = SentenceTransformer(IMAGE_MODEL, revision=IMAGE_REVISION, device=device)
-        self.text_vectors, self.image_vectors = self._recipe_vectors(recipes)
+        config = load_config()
+        if encoder is None:
+            model = model or config["model"]
+            print(f"正在載入 {model} 模型", flush=True)
+            encoder = make_encoder(model, device)
+        self.encoder = encoder
+        self.model = encoder.name
+        # Photo recognition is 「無法確定」 below this similarity (config.json uncertain_threshold, per model).
+        self.threshold = config["uncertain_threshold"].get(encoder.name, 0.0) if threshold is None else threshold
+        self.text_vectors, self.photo_vectors, self.photo_owner = self._recipe_vectors(recipes)
+        self.has_photo = np.bincount(self.photo_owner, minlength=len(recipes)) > 0
+        # One vector per recipe for 「外觀相似」: the normalised mean of its photo vectors (zero without photos).
+        self.image_vectors = np.zeros_like(self.text_vectors)
+        np.add.at(self.image_vectors, self.photo_owner, self.photo_vectors)
+        norms = np.linalg.norm(self.image_vectors, axis=1, keepdims=True)
+        self.image_vectors = np.divide(self.image_vectors, norms, out=np.zeros_like(self.image_vectors), where=norms > 0)
 
     def _recipe_vectors(self, recipes):
+        # Text vector of every recipe, plus one vector per photo and the recipe each photo belongs to.
         texts = [recipe_text(recipe) for recipe in recipes]
-        photos = [WEB / recipe["image"] if recipe.get("image") else None for recipe in recipes]
-        self.has_photo = np.array([path is not None for path in photos])
-        config = json.dumps([IMAGE_MODEL, IMAGE_REVISION, TEXT_MODEL, TEXT_REVISION, self.ids, texts], ensure_ascii=False)
+        images = [(index, image) for index, recipe in enumerate(recipes) for image in recipe_images(recipe)]
+        photos = [(index, photo_file(image)) for index, image in images]
+        self.photo_images = [image for _, image in images]
+        owner = np.array([index for index, _ in photos], dtype=np.int64)
+        config = json.dumps([self.encoder.fingerprint, self.ids, texts, [[index, path.name] for index, path in photos]],
+                            ensure_ascii=False)
         fingerprint = hashlib.sha256(config.encode("utf-8"))
-        for path in photos:
-            fingerprint.update(hashlib.sha256(path.read_bytes()).digest() if path else b"no-photo")
-        cache = CACHE_DIR / f"{fingerprint.hexdigest()}.npz"
+        for _, path in photos:
+            fingerprint.update(hashlib.sha256(path.read_bytes()).digest())
+        cache = CACHE_DIR / f"{self.encoder.cache_name}-{fingerprint.hexdigest()[:24]}.npz"
+        dimension = self.encoder.dimension
         if cache.is_file():
             try:
                 with np.load(cache, allow_pickle=False) as stored:
                     text_vectors = stored["text"]
-                    image_vectors = stored["image"]
-                shape = (len(recipes), self.text_model.get_sentence_embedding_dimension())
-                if text_vectors.shape == image_vectors.shape == shape:
-                    return text_vectors, image_vectors
+                    photo_vectors = stored["photos"]
+                    stored_owner = stored["owner"]
+                if (text_vectors.shape == (len(recipes), dimension) and photo_vectors.shape == (len(photos), dimension)
+                        and np.array_equal(stored_owner, owner)):
+                    return text_vectors, photo_vectors, owner
             except (OSError, KeyError, ValueError, BadZipFile):
                 pass
 
-        print(f"正在建立 {len(recipes)} 道食譜的文字與圖片索引", flush=True)
-        text_vectors = self.text_model.encode(texts, batch_size=12, normalize_embeddings=True)
-        # Limit decoded images in memory even when the recipe collection grows.
-        # Recipes without a photo keep a zero vector: every photo similarity with them is 0.
-        image_vectors = np.zeros_like(text_vectors)
-        with_photo = [i for i, path in enumerate(photos) if path is not None]
-        for start in range(0, len(with_photo), 12):
-            chunk = with_photo[start:start + 12]
-            images = [read_photo(photos[i]) for i in chunk]
-            image_vectors[chunk] = self.image_model.encode(images, batch_size=12, normalize_embeddings=True)
-        if text_vectors.shape != image_vectors.shape:
+        print(f"正在用 {self.encoder.name} 建立 {len(recipes)} 道食譜的文字索引與 {len(photos)} 張照片的圖片索引",
+              flush=True)
+        text_vectors = self.encoder.encode_texts(texts)
+        # Limit decoded images in memory even when the photo collection grows.
+        photo_vectors = np.zeros((len(photos), dimension), dtype=np.float32)
+        for start in range(0, len(photos), 12):
+            batch = [read_photo(path) for _, path in photos[start:start + 12]]
+            photo_vectors[start:start + len(batch)] = self.encoder.encode_images(batch)
+        if text_vectors.shape[1] != dimension:
             raise RuntimeError("文字模型與圖片模型的向量維度不一致。")
         CACHE_DIR.mkdir(exist_ok=True)
         temporary = None
         try:
             with tempfile.NamedTemporaryFile(dir=CACHE_DIR, suffix=".npz", delete=False) as file:
                 temporary = Path(file.name)
-                np.savez_compressed(file, text=text_vectors, image=image_vectors)
+                np.savez_compressed(file, text=text_vectors, photos=photo_vectors, owner=owner)
             temporary.replace(cache)
         finally:
             if temporary is not None:
                 temporary.unlink(missing_ok=True)
-        return text_vectors, image_vectors
+        # Older caches of the same model are outdated now.
+        pattern = re.compile(re.escape(self.encoder.cache_name) + r"-[0-9a-f]{24}\.npz")
+        for old in CACHE_DIR.glob("*.npz"):
+            if old != cache and pattern.fullmatch(old.name):
+                old.unlink(missing_ok=True)
+        return text_vectors, photo_vectors, owner
+
+    def photo_scores(self, vector):
+        # Similarity of every recipe to a query vector: the best of its photos (0 for recipes without photos).
+        return best_per_recipe(self.photo_vectors @ vector, self.photo_owner, len(self.recipes))
 
     def search(self, mode, target, query, photo, *, use_bonus=True, use_conditions=True, text_weight=0.5):
-        """Rank recipes and explain each result.
-
-        Returns {"results": [...], "conditions": [...], "people": int | None, "query": str}.
-        Every result holds the final score and the signals that produced it.
-        """
+        # Rank recipes and explain each result.
+        # Returns {"results": [...], "conditions": [...], "people": int | None, "query": str}.
+        # Every result holds the final score and the signals that produced it.
         image = read_photo(photo) if mode in ("image", "hybrid") else None
         found = parse_conditions(query) if mode != "image" and use_conditions else parse_conditions("")
         embedded_query = clean_query(query, found) if mode != "image" else ""
-        with self.lock, torch.inference_mode():
+        with self.lock:
             if mode != "image":
-                text_vector = self.text_model.encode([embedded_query], normalize_embeddings=True)[0]
+                text_vector = self.encoder.encode_texts([embedded_query])[0]
             if image is not None:
-                image_vector = self.image_model.encode([image], normalize_embeddings=True)[0]
+                image_vector = self.encoder.encode_images([image])[0]
 
         signals = [{} for _ in self.recipes]
         if mode != "image":
             normalized = normalize_query(query)
             text_similarity = self.text_vectors @ text_vector
-            photo_similarity = self.image_vectors @ text_vector
+            photo_similarity = self.photo_scores(text_vector)
             names = name_matches(normalized, self.recipes)
             for index, recipe in enumerate(self.recipes):
                 exact_name, ingredients = recipe_matches(normalized, recipe, names[index])
@@ -224,7 +253,7 @@ class ClipIndex:
                               for index, recipe in enumerate(self.recipes)], dtype=np.float32)
             recipe_scores = text_similarity + (bonus if use_bonus else 0)
         if image is not None:
-            image_similarity = self.image_vectors @ image_vector
+            image_similarity = self.photo_scores(image_vector)
             for index in range(len(self.recipes)):
                 signals[index]["image_similarity"] = float(image_similarity[index])
 
@@ -250,8 +279,38 @@ class ClipIndex:
             "query": embedded_query,
         }
 
+    def recognize(self, photo, top=5, threshold=None):
+        # Photo recognition: the `top` most similar dishes (only dishes with photos) and whether the answer is
+        # 「無法確定」 (the best similarity is below the threshold). Each result names the closest photo.
+        image = read_photo(photo)
+        with self.lock:
+            vector = self.encoder.encode_images([image])[0]
+        similarity = self.photo_vectors @ vector
+        scores = best_per_recipe(similarity, self.photo_owner, len(self.recipes))
+        order = [index for index in np.argsort(-scores, kind="stable") if self.has_photo[index]][:top]
+        results = []
+        for index in order:
+            members = np.nonzero(self.photo_owner == index)[0]
+            closest = int(members[np.argmax(similarity[members])])
+            results.append({"id": self.ids[index], "score": float(scores[index]), "photo": self.photo_images[closest]})
+        threshold = self.threshold if threshold is None else threshold
+        best = results[0]["score"] if results else 0.0
+        second = results[1]["score"] if len(results) > 1 else 0.0
+        return {"results": results, "uncertain": best < threshold, "threshold": threshold, "margin": best - second,
+                "model": self.model}
+
+    def typical_photos(self):
+        # {recipe id: position in its photo list of the photo closest to the mean of its photos}, for recipes
+        # with more than one photo. Used to pick a representative main photo among dataset photos.
+        result = {}
+        for index, recipe_id in enumerate(self.ids):
+            members = np.nonzero(self.photo_owner == index)[0]
+            if len(members) > 1:
+                result[recipe_id] = int(np.argmax(self.photo_vectors[members] @ self.image_vectors[index]))
+        return result
+
     def similar_dishes(self, limit=3):
-        """Visually similar dishes for every recipe, from photo-to-photo cosine similarity."""
+        # Visually similar dishes for every recipe: cosine similarity of the mean photo vectors of two dishes.
         similarity = self.image_vectors @ self.image_vectors.T
         result = {}
         for index, recipe_id in enumerate(self.ids):

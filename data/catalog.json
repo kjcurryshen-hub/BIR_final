@@ -630,7 +630,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Food_%E7%B4%85%E7%87%92%E7%89%9B%E8%82%89%E9%BA%B5%2C_%E8%89%AF%E5%93%81%E7%89%9B%E8%82%89%E9%BA%B5%2C_%E5%8F%B0%E5%8C%97_%2813511207725%29.jpg",
     "credit": "bryan...",
     "license": "CC BY-SA 2.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -752,7 +754,89 @@
     "另起一鍋水煮熟麵條，燙熟青菜。",
     "麵、青菜與牛肉分碗，盛入紅燒湯。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/beef-noodles/牛肉麵-28.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "牛肉麵",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/beef-noodles/牛肉麵-27.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "牛肉麵",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/beef-noodles/牛肉麵-30.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "牛肉麵",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/beef-noodles/牛肉麵-13.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "牛肉麵",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/beef-noodles/牛肉麵-22.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "牛肉麵",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/beef-noodles/牛肉麵-9.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "牛肉麵",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/beef-noodles/牛肉麵-8.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "牛肉麵",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/beef-noodles/牛肉麵-0.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "牛肉麵",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/beef-noodles/牛肉麵-14.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "牛肉麵",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/beef-noodles/牛肉麵-24.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "牛肉麵",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "beef-rice-bowl",
@@ -1915,7 +1999,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Braised_Pork_and_Rice_%28Taiwan%29.jpg",
     "credit": "Ralff Nestor Nacor",
     "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -2037,7 +2123,89 @@
     ],
     "grams": 260,
     "portion": "一小碗：白飯 200 g＋肉燥 60 g"
-   }
+   },
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/braised-pork-rice/魯肉飯-9.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "魯肉飯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/braised-pork-rice/魯肉飯-3.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "魯肉飯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/braised-pork-rice/魯肉飯-4.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "魯肉飯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/braised-pork-rice/魯肉飯-25.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "魯肉飯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/braised-pork-rice/魯肉飯-21.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "魯肉飯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/braised-pork-rice/魯肉飯-17.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "魯肉飯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/braised-pork-rice/魯肉飯-5.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "魯肉飯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/braised-pork-rice/魯肉飯-28.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "魯肉飯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/braised-pork-rice/魯肉飯-26.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "魯肉飯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/braised-pork-rice/魯肉飯-29.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "魯肉飯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "braised-tofu",
@@ -2225,7 +2393,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Pearl_Milk_Tea_in_Chun_Shui_Tang.jpg",
     "credit": "Battlesnake1",
     "license": "CC0 1.0",
-    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -2305,7 +2475,89 @@
     ],
     "grams": 700,
     "portion": "一杯 700 mL（全糖）"
-   }
+   },
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/bubble-tea/珍珠奶茶-34.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "珍珠奶茶",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/bubble-tea/珍珠奶茶-13.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "珍珠奶茶",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/bubble-tea/珍珠奶茶-33.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "珍珠奶茶",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/bubble-tea/珍珠奶茶-46.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "珍珠奶茶",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/bubble-tea/珍珠奶茶-18.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "珍珠奶茶",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/bubble-tea/珍珠奶茶-24.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "珍珠奶茶",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/bubble-tea/珍珠奶茶-36.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "珍珠奶茶",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/bubble-tea/珍珠奶茶-19.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "珍珠奶茶",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/bubble-tea/珍珠奶茶-41.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "珍珠奶茶",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/bubble-tea/珍珠奶茶-43.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "珍珠奶茶",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "buddha-jumps",
@@ -2748,7 +3000,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Tsukakkue.jpg",
     "credit": "Sjschen",
     "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -3146,7 +3400,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:TurkeyRiceChiayiTaiwan.jpg",
     "credit": "(WT-shared) Shoestring",
     "license": "公有領域",
-    "license_url": "https://commons.wikimedia.org/wiki/File:TurkeyRiceChiayiTaiwan.jpg#Licensing"
+    "license_url": "https://commons.wikimedia.org/wiki/File:TurkeyRiceChiayiTaiwan.jpg#Licensing",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -3533,7 +3789,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Hainanese_chicken_rice.jpg",
     "credit": "Misaochan",
     "license": "CC BY 4.0",
-    "license_url": "https://creativecommons.org/licenses/by/4.0"
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -3822,7 +4080,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Coffin_sandwich_2,_Dec_06.JPG",
     "credit": "Wikimedia Commons contributor",
     "license": "Copyrighted free use",
-    "license_url": ""
+    "license_url": "",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -4008,7 +4268,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Cold_noodles_at_Xinchuan_(20170622163023).jpg",
     "credit": "N509FZ",
     "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -4477,7 +4739,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Cotton_candy_%CE%9C%CE%B1%CE%BB%CE%BB%CE%AF_%CF%84%CE%B7%CF%82_%CE%B3%CF%81%CE%B9%CE%AC%CF%82.JPG",
     "credit": "FocalPoint",
     "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -4744,7 +5008,89 @@
     "底部定型後翻面，煎到兩面微黃。",
     "捲起切段，可依口味淋醬油膏。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/dan-bing/蛋餅-43.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蛋餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/dan-bing/蛋餅-0.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蛋餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/dan-bing/蛋餅-4.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蛋餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/dan-bing/蛋餅-23.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蛋餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/dan-bing/蛋餅-2.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蛋餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/dan-bing/蛋餅-27.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蛋餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/dan-bing/蛋餅-42.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蛋餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/dan-bing/蛋餅-46.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蛋餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/dan-bing/蛋餅-37.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蛋餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/dan-bing/蛋餅-30.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蛋餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "dan-dan-noodles",
@@ -4784,7 +5130,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Dan-dan_noodles,_Shanghai.jpg",
     "credit": "Steven G. Johnson",
     "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -5086,7 +5434,89 @@
     ],
     "grams": 300,
     "portion": "一小碗"
-   }
+   },
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/danzai-noodles/擔仔麵-38.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "擔仔麵",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/danzai-noodles/擔仔麵-39.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "擔仔麵",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/danzai-noodles/擔仔麵-29.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "擔仔麵",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/danzai-noodles/擔仔麵-34.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "擔仔麵",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/danzai-noodles/擔仔麵-12.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "擔仔麵",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/danzai-noodles/擔仔麵-42.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "擔仔麵",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/danzai-noodles/擔仔麵-24.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "擔仔麵",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/danzai-noodles/擔仔麵-9.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "擔仔麵",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/danzai-noodles/擔仔麵-46.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "擔仔麵",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/danzai-noodles/擔仔麵-16.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "擔仔麵",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "dongpo-pork",
@@ -5417,7 +5847,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Food_%E9%86%89%E9%9B%9E,_%E6%B8%85%E7%82%92%E9%B1%94%E7%B3%8A,_%E9%BA%B5%E6%89%98%E9%B1%88%E9%AD%9A,_%E9%9B%AA%E8%8F%9C%E7%99%BE%E9%A0%81,_%E8%94%A5%E9%96%8B%E7%85%A8%E9%BA%B5,_%E5%B7%9D%E6%8F%9A%E9%83%81%E5%9D%8A%E5%B0%8F%E9%A4%A8,_%E5%8F%B0%E5%8C%97,_%E5%8F%B0%E7%81%A3,_Taipei,_Taiwan_(46339220145).jpg",
     "credit": "bryan... from Taipei, Taiwan",
     "license": "CC BY-SA 2.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://icook.tw/recipes/401713",
@@ -5535,7 +5967,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Duck_blood_as_food.jpg",
     "credit": "Pauloleong2002",
     "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -6816,7 +7250,89 @@
     "所有材料加水燉 70 分鐘至軟爛。",
     "加鹽調味，起鍋前淋米酒。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/four-herb-soup/四神湯-34.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "四神湯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/four-herb-soup/四神湯-49.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "四神湯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/four-herb-soup/四神湯-23.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "四神湯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/four-herb-soup/四神湯-21.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "四神湯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/four-herb-soup/四神湯-19.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "四神湯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/four-herb-soup/四神湯-38.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "四神湯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/four-herb-soup/四神湯-6.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "四神湯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/four-herb-soup/四神湯-10.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "四神湯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/four-herb-soup/四神湯-27.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "四神湯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/four-herb-soup/四神湯-42.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "四神湯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "fried-bun",
@@ -7108,7 +7624,89 @@
     "依序沾天婦羅粉、蛋液和麵包糠，壓緊。",
     "170°C 炸 5 分鐘至熟，回炸 1 分鐘逼油，撒椒鹽粉。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/fried-chicken-cutlet/雞排-21.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "雞排",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/fried-chicken-cutlet/雞排-0.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "雞排",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/fried-chicken-cutlet/雞排-47.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "雞排",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/fried-chicken-cutlet/雞排-10.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "雞排",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/fried-chicken-cutlet/雞排-39.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "雞排",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/fried-chicken-cutlet/雞排-4.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "雞排",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/fried-chicken-cutlet/雞排-28.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "雞排",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/fried-chicken-cutlet/雞排-13.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "雞排",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/fried-chicken-cutlet/雞排-49.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "雞排",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/fried-chicken-cutlet/雞排-34.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "雞排",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "fried-fish-skin",
@@ -7492,7 +8090,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Chow_mein_con_carne_y_verduras_-_Restaurante_chino_%C2%ABMimi%C2%BB_de_Puerto_Iguaz%C3%BA.jpg",
     "credit": "Horacio Cambeiro",
     "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://icook.tw/recipes/455106",
@@ -7953,7 +8553,89 @@
     "加入米飯大火翻炒到粒粒分開。",
     "放入小黃瓜，加鹽、砂糖，沿鍋邊淋醬油，撒青蔥拌勻。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "external/food101/fried-rice/fried_rice-04416.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "fried_rice",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/fried-rice/fried_rice-04339.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "fried_rice",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/fried-rice/fried_rice-04379.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "fried_rice",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/fried-rice/fried_rice-04422.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "fried_rice",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/fried-rice/fried_rice-04482.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "fried_rice",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/fried-rice/fried_rice-04276.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "fried_rice",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/fried-rice/fried_rice-04367.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "fried_rice",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/fried-rice/fried_rice-04465.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "fried_rice",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/fried-rice/fried_rice-04454.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "fried_rice",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/fried-rice/fried_rice-04397.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "fried_rice",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    }
+   ]
   },
   {
    "id": "fried-rice-noodles",
@@ -7995,7 +8677,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:%E9%B8%A1%E8%9B%8B%E7%82%92%E5%AE%BD%E7%B2%89.jpg",
     "credit": "蓝芷怡",
     "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://icook.tw/recipes/453217",
@@ -8350,7 +9034,89 @@
     "餅皮包入餡料捲緊，用麵糊封口。",
     "170°C 炸 3 分鐘至金黃。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/fried-spring-roll/炸春捲-38.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "炸春捲",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/food101/fried-spring-roll/spring_rolls-15757.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "spring_rolls",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/tw-dataset-2024/fried-spring-roll/炸春捲-28.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "炸春捲",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/food101/fried-spring-roll/spring_rolls-15784.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "spring_rolls",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/tw-dataset-2024/fried-spring-roll/炸春捲-29.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "炸春捲",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/food101/fried-spring-roll/spring_rolls-15960.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "spring_rolls",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/tw-dataset-2024/fried-spring-roll/炸春捲-44.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "炸春捲",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/food101/fried-spring-roll/spring_rolls-15773.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "spring_rolls",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/tw-dataset-2024/fried-spring-roll/炸春捲-19.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "炸春捲",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/food101/fried-spring-roll/spring_rolls-15880.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "spring_rolls",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    }
+   ]
   },
   {
    "id": "fried-squid-basil",
@@ -9014,7 +9780,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Flickr_spine_472065553--General_Tso%27s_Chicken.jpg",
     "credit": "Rick Audet from Holyoke, Massachusetts, USA",
     "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0"
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -9996,7 +10764,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Gua-bao_by_the_Yuan_Fang_Guabao_at_Huaxi_Street_2023-04-28_01.jpg",
     "credit": "Wang Yu Ching／總統府",
     "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0/"
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -10115,7 +10885,89 @@
     "掀開刈包皮，夾入酸菜和滷肉，撒花生粉與香菜。"
    ],
    "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
-   "note": "現成刈包皮的營養以食藥署白饅頭樣品估算。"
+   "note": "現成刈包皮的營養以食藥署白饅頭樣品估算。",
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/gua-bao/刈包-11.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "刈包",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/gua-bao/割包-5.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "割包",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/gua-bao/刈包-6.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "刈包",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/gua-bao/割包-44.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "割包",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/gua-bao/刈包-33.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "刈包",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/gua-bao/割包-7.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "割包",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/gua-bao/刈包-22.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "刈包",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/gua-bao/割包-25.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "割包",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/gua-bao/刈包-39.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "刈包",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/gua-bao/割包-15.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "割包",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "hakka-mochi",
@@ -10260,7 +11112,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:HofanUpClose.jpg",
     "credit": "Eileen216 from (optional)",
     "license": "CC BY-SA 2.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://icook.tw/recipes/453014",
@@ -10549,7 +11403,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Red_Oil_Wontons_(%E7%BA%A2%E6%B2%B9%E6%8A%84%E6%89%8B).jpg",
     "credit": "NeoBatfreak",
     "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -10716,7 +11572,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Hot_pot_in_Taiwanese_restaurant.jpg",
     "credit": "M. Weitzel",
     "license": "CC BY-SA 3.0",
-    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://icook.tw/recipes/330739",
@@ -10935,7 +11793,89 @@
     "加入肉絲和豆腐煮熟，加鹽和醬油調味，以太白粉水勾芡。",
     "倒入蛋液成蛋花，關火加醋和白胡椒。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "external/food101/hot-sour-soup/hot_and_sour_soup-21659.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "hot_and_sour_soup",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/hot-sour-soup/hot_and_sour_soup-21730.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "hot_and_sour_soup",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/hot-sour-soup/hot_and_sour_soup-21743.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "hot_and_sour_soup",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/hot-sour-soup/hot_and_sour_soup-21636.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "hot_and_sour_soup",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/hot-sour-soup/hot_and_sour_soup-21568.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "hot_and_sour_soup",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/hot-sour-soup/hot_and_sour_soup-21629.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "hot_and_sour_soup",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/hot-sour-soup/hot_and_sour_soup-21612.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "hot_and_sour_soup",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/hot-sour-soup/hot_and_sour_soup-21699.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "hot_and_sour_soup",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/hot-sour-soup/hot_and_sour_soup-21608.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "hot_and_sour_soup",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/hot-sour-soup/hot_and_sour_soup-21694.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "hot_and_sour_soup",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    }
+   ]
   },
   {
    "id": "iron-egg",
@@ -12033,7 +12973,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Taipei_mangguobing.JPG",
     "credit": "(WT-en) SuperMidget at English Wikivoyage",
     "license": "Public domain",
-    "license_url": ""
+    "license_url": "",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -12226,7 +13168,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Billyfoodmabodofu3.jpg",
     "credit": "Archon6812",
     "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://icook.tw/recipes/336502",
@@ -12365,7 +13309,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Fishball.jpg",
     "credit": "Wing11803",
     "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://icook.tw/recipes/453453",
@@ -12490,7 +13436,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Lao-Shu-Fen_Lou-Syu-Fan_Short-Rice-Noodles.jpg",
     "credit": "The original uploader was Michelle Saw at English Wikipedia.",
     "license": "CC BY-SA 3.0",
-    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://icook.tw/recipes/452752",
@@ -13415,7 +14363,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Mooncake.jpg",
     "credit": "Lybil BER",
     "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -14331,7 +15281,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Oyster_Omelette_2008-7-17.jpg",
     "credit": "黃 zero",
     "license": "CC BY-SA 2.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -14439,7 +15391,89 @@
     ],
     "grams": 280,
     "portion": "一盤"
-   }
+   },
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/oyster-omelette/蚵仔煎-5.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蚵仔煎",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/oyster-omelette/蚵仔煎-1.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蚵仔煎",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/oyster-omelette/蚵仔煎-42.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蚵仔煎",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/oyster-omelette/蚵仔煎-31.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蚵仔煎",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/oyster-omelette/蚵仔煎-23.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蚵仔煎",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/oyster-omelette/蚵仔煎-8.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蚵仔煎",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/oyster-omelette/蚵仔煎-21.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蚵仔煎",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/oyster-omelette/蚵仔煎-0.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蚵仔煎",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/oyster-omelette/蚵仔煎-14.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蚵仔煎",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/oyster-omelette/蚵仔煎-11.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蚵仔煎",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "oyster-sauce-lettuce",
@@ -14703,7 +15737,89 @@
     "剩下的太白粉加水，把麵線勾成稠羹。",
     "盛碗放上蚵仔，加蒜泥、烏醋、白胡椒和香菜。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/oyster-vermicelli/蚵仔麵線-5.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蚵仔麵線",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/oyster-vermicelli/蚵仔麵線-29.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蚵仔麵線",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/oyster-vermicelli/蚵仔麵線-45.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蚵仔麵線",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/oyster-vermicelli/蚵仔麵線-17.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蚵仔麵線",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/oyster-vermicelli/蚵仔麵線-12.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蚵仔麵線",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/oyster-vermicelli/蚵仔麵線-32.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蚵仔麵線",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/oyster-vermicelli/蚵仔麵線-15.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蚵仔麵線",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/oyster-vermicelli/蚵仔麵線-22.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蚵仔麵線",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/oyster-vermicelli/蚵仔麵線-18.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蚵仔麵線",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/oyster-vermicelli/蚵仔麵線-1.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蚵仔麵線",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "papaya-milk",
@@ -14801,7 +15917,89 @@
     ],
     "grams": 700,
     "portion": "一杯 700 mL"
-   }
+   },
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/papaya-milk/木瓜牛奶-35.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "木瓜牛奶",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/papaya-milk/木瓜牛奶-44.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "木瓜牛奶",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/papaya-milk/木瓜牛奶-31.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "木瓜牛奶",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/papaya-milk/木瓜牛奶-6.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "木瓜牛奶",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/papaya-milk/木瓜牛奶-12.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "木瓜牛奶",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/papaya-milk/木瓜牛奶-8.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "木瓜牛奶",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/papaya-milk/木瓜牛奶-26.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "木瓜牛奶",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/papaya-milk/木瓜牛奶-30.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "木瓜牛奶",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/papaya-milk/木瓜牛奶-49.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "木瓜牛奶",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/papaya-milk/木瓜牛奶-22.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "木瓜牛奶",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "peanut-mochi",
@@ -15031,7 +16229,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Pepper_bun_at_Raohe_Street_Night_Market_20070622.jpg",
     "credit": "竹筍弟弟",
     "license": "Copyrighted free use",
-    "license_url": ""
+    "license_url": "",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -15411,7 +16611,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Pineapple_Pastry.JPG",
     "credit": "Mk2010",
     "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -15888,7 +17090,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Beef-jerky.jpg",
     "credit": "Severein",
     "license": "CC0",
-    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -16651,7 +17855,89 @@
     ],
     "grams": 250,
     "portion": "10 顆"
-   }
+   },
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/potstickers/煎餃-39.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "煎餃",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/potstickers/鍋貼-17.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "鍋貼",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/food101/potstickers/gyoza-21375.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "gyoza",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/tw-dataset-2024/potstickers/煎餃-13.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "煎餃",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/potstickers/鍋貼-14.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "鍋貼",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/food101/potstickers/gyoza-21422.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "gyoza",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/tw-dataset-2024/potstickers/煎餃-34.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "煎餃",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/potstickers/鍋貼-5.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "鍋貼",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/food101/potstickers/gyoza-21476.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "gyoza",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/tw-dataset-2024/potstickers/煎餃-18.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "煎餃",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "pumpkin-rice-noodles",
@@ -16834,7 +18120,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Chai_tow_kway.jpg",
     "credit": "Ruth Ellison from Canberra, Australia",
     "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0"
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -17431,7 +18719,89 @@
     "在來米粉加水調勻後倒入，煮成濃稠糊，倒入模具。",
     "蒸 50 分鐘，放涼切片煎香。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/rice-cake-turnip/蘿蔔糕-35.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蘿蔔糕",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rice-cake-turnip/蘿蔔糕-44.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蘿蔔糕",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rice-cake-turnip/蘿蔔糕-8.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蘿蔔糕",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rice-cake-turnip/蘿蔔糕-36.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蘿蔔糕",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rice-cake-turnip/蘿蔔糕-26.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蘿蔔糕",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rice-cake-turnip/蘿蔔糕-39.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蘿蔔糕",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rice-cake-turnip/蘿蔔糕-2.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蘿蔔糕",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rice-cake-turnip/蘿蔔糕-4.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蘿蔔糕",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rice-cake-turnip/蘿蔔糕-28.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蘿蔔糕",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rice-cake-turnip/蘿蔔糕-3.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蘿蔔糕",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "rice-noodle-soup",
@@ -17577,7 +18947,89 @@
     "放入白鯧魚和米粉煮 5 分鐘。",
     "撒芹菜末和蔥油酥。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/rice-noodle-soup/米粉湯-10.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "米粉湯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rice-noodle-soup/米粉湯-29.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "米粉湯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rice-noodle-soup/米粉湯-43.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "米粉湯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rice-noodle-soup/米粉湯-4.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "米粉湯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rice-noodle-soup/米粉湯-0.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "米粉湯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rice-noodle-soup/米粉湯-42.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "米粉湯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rice-noodle-soup/米粉湯-16.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "米粉湯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rice-noodle-soup/米粉湯-44.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "米粉湯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rice-noodle-soup/米粉湯-32.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "米粉湯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rice-noodle-soup/米粉湯-30.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "米粉湯",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "rice-pudding-wagui",
@@ -17755,7 +19207,89 @@
     "米漿倒入碗中，放上鹹蛋黃和肉燥。",
     "大火蒸 25 分鐘，放涼稍定型後淋醬油膏。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/rice-pudding-wagui/碗粿-27.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "碗粿",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rice-pudding-wagui/碗粿-13.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "碗粿",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rice-pudding-wagui/碗粿-36.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "碗粿",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rice-pudding-wagui/碗粿-34.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "碗粿",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rice-pudding-wagui/碗粿-8.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "碗粿",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rice-pudding-wagui/碗粿-10.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "碗粿",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rice-pudding-wagui/碗粿-17.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "碗粿",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rice-pudding-wagui/碗粿-18.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "碗粿",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rice-pudding-wagui/碗粿-20.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "碗粿",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rice-pudding-wagui/碗粿-46.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "碗粿",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "roast-duck",
@@ -17876,7 +19410,89 @@
     "片下帶皮鴨肉；小黃瓜切條，荷葉餅蒸熱。",
     "荷葉餅抹甜麵醬，包鴨肉、小黃瓜和蔥絲。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "external/food101/roast-duck/peking_duck-18841.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "peking_duck",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/roast-duck/peking_duck-18876.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "peking_duck",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/roast-duck/peking_duck-18891.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "peking_duck",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/roast-duck/peking_duck-18867.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "peking_duck",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/roast-duck/peking_duck-18833.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "peking_duck",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/roast-duck/peking_duck-18948.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "peking_duck",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/roast-duck/peking_duck-18934.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "peking_duck",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/roast-duck/peking_duck-18858.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "peking_duck",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/roast-duck/peking_duck-18869.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "peking_duck",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/roast-duck/peking_duck-18756.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "peking_duck",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    }
+   ]
   },
   {
    "id": "rou-yuan",
@@ -18050,7 +19666,89 @@
     ],
     "grams": 200,
     "portion": "一顆含醬"
-   }
+   },
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/rou-yuan/肉圓-2.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "肉圓",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rou-yuan/肉圓-10.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "肉圓",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rou-yuan/肉圓-34.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "肉圓",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rou-yuan/肉圓-9.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "肉圓",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rou-yuan/肉圓-35.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "肉圓",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rou-yuan/肉圓-25.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "肉圓",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rou-yuan/肉圓-44.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "肉圓",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rou-yuan/肉圓-0.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "肉圓",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rou-yuan/肉圓-40.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "肉圓",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/rou-yuan/肉圓-23.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "肉圓",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "salt-pepper-shrimp",
@@ -18284,7 +19982,89 @@
     "撈出冰鎮讓皮變脆。",
     "切塊食用。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/salted-chicken/鹽水雞-3.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "鹽水雞",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/salted-chicken/鹽水雞-35.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "鹽水雞",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/salted-chicken/鹽水雞-32.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "鹽水雞",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/salted-chicken/鹽水雞-34.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "鹽水雞",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/salted-chicken/鹽水雞-19.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "鹽水雞",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/salted-chicken/鹽水雞-31.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "鹽水雞",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/salted-chicken/鹽水雞-30.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "鹽水雞",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/salted-chicken/鹽水雞-25.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "鹽水雞",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/salted-chicken/鹽水雞-20.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "鹽水雞",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/salted-chicken/鹽水雞-28.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "鹽水雞",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "salty-crispy-chicken",
@@ -18436,7 +20216,89 @@
     "油溫 170°C 炸 4 分鐘撈起，升溫回炸 1 分鐘。",
     "最後把九層塔下鍋炸 5 秒，和雞塊拌勻。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/salty-crispy-chicken/鹹酥雞-22.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "鹹酥雞",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/salty-crispy-chicken/鹽酥雞-33.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "鹽酥雞",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/salty-crispy-chicken/鹹酥雞-44.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "鹹酥雞",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/salty-crispy-chicken/鹽酥雞-1.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "鹽酥雞",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/salty-crispy-chicken/鹹酥雞-8.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "鹹酥雞",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/salty-crispy-chicken/鹽酥雞-39.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "鹽酥雞",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/salty-crispy-chicken/鹹酥雞-29.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "鹹酥雞",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/salty-crispy-chicken/鹽酥雞-36.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "鹽酥雞",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/salty-crispy-chicken/鹹酥雞-2.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "鹹酥雞",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/salty-crispy-chicken/鹽酥雞-9.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "鹽酥雞",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "salty-soy-milk",
@@ -18595,7 +20457,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Bologna_sandwich.jpg",
     "credit": "Diderot's dreams",
     "license": "CC BY 3.0",
-    "license_url": "https://creativecommons.org/licenses/by/3.0"
+    "license_url": "https://creativecommons.org/licenses/by/3.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -18838,7 +20702,89 @@
     "糯米腸從側面剖開，夾入香腸、酸菜、蒜末和香菜。",
     "刷上醬油膏、滴香油。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/sausage-sticky-rice/大腸包小腸-15.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "大腸包小腸",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/sausage-sticky-rice/大腸包小腸-47.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "大腸包小腸",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/sausage-sticky-rice/大腸包小腸-13.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "大腸包小腸",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/sausage-sticky-rice/大腸包小腸-4.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "大腸包小腸",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/sausage-sticky-rice/大腸包小腸-22.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "大腸包小腸",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/sausage-sticky-rice/大腸包小腸-18.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "大腸包小腸",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/sausage-sticky-rice/大腸包小腸-19.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "大腸包小腸",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/sausage-sticky-rice/大腸包小腸-34.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "大腸包小腸",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/sausage-sticky-rice/大腸包小腸-23.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "大腸包小腸",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/sausage-sticky-rice/大腸包小腸-35.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "大腸包小腸",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "scallion-bun",
@@ -19076,7 +21022,89 @@
     ],
     "grams": 150,
     "portion": "一片"
-   }
+   },
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/scallion-pancake/蔥油餅-8.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蔥油餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/scallion-pancake/蔥油餅-39.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蔥油餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/scallion-pancake/蔥油餅-16.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蔥油餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/scallion-pancake/蔥油餅-47.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蔥油餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/scallion-pancake/蔥油餅-19.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蔥油餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/scallion-pancake/蔥油餅-49.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蔥油餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/scallion-pancake/蔥油餅-14.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蔥油餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/scallion-pancake/蔥油餅-43.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蔥油餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/scallion-pancake/蔥油餅-31.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蔥油餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/scallion-pancake/蔥油餅-32.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "蔥油餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "seafood-congee",
@@ -19731,7 +21759,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Shaobing5.jpg",
     "credit": "C C",
     "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0"
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -19846,7 +21876,89 @@
     "麵團擀開抹油酥、撒小香蔥，捲起分割再擀成長方片。",
     "表面刷蛋液沾白芝麻，220°C 烤 15 分鐘至金黃。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/shaobing-youtiao/燒餅油條-35.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "燒餅油條",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/shaobing-youtiao/燒餅油條-47.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "燒餅油條",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/shaobing-youtiao/燒餅油條-24.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "燒餅油條",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/shaobing-youtiao/燒餅油條-38.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "燒餅油條",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/shaobing-youtiao/燒餅油條-36.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "燒餅油條",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/shaobing-youtiao/燒餅油條-46.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "燒餅油條",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/shaobing-youtiao/燒餅油條-21.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "燒餅油條",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/shaobing-youtiao/燒餅油條-28.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "燒餅油條",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/shaobing-youtiao/燒餅油條-22.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "燒餅油條",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/shaobing-youtiao/燒餅油條-4.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "燒餅油條",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "shaved-ice",
@@ -19969,7 +22081,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Shengjianbao_by_buncheduptv_in_San_Mateo,_CA.jpg",
     "credit": "buncheduptv from Shanghainese restaurant Little Shanghai Restaurant in San Mateo",
     "license": "CC BY-SA 2.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -20066,7 +22180,89 @@
     "麵團分份包入餡料，收口朝下排入抹油平底鍋，醒 15 分鐘。",
     "中火煎到底部微黃，倒入半杯水加蓋燜到水分收乾、底部酥脆。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/shengjian-bao/生煎包-42.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "生煎包",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/shengjian-bao/生煎包-2.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "生煎包",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/shengjian-bao/生煎包-18.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "生煎包",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/shengjian-bao/生煎包-32.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "生煎包",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/shengjian-bao/生煎包-11.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "生煎包",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/shengjian-bao/生煎包-39.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "生煎包",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/shengjian-bao/生煎包-43.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "生煎包",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/shengjian-bao/生煎包-5.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "生煎包",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/shengjian-bao/生煎包-24.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "生煎包",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/shengjian-bao/生煎包-6.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "生煎包",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "shrimp-fried-rice",
@@ -20435,7 +22631,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Jiaozi_at_Xialinyuan_Dumplings_Restaurant,_Beijing_(20190528113622).jpg",
     "credit": "N509FZ",
     "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://icook.tw/recipes/401629",
@@ -20543,7 +22741,89 @@
     ],
     "grams": 250,
     "portion": "10 顆"
-   }
+   },
+   "photos": [
+    {
+     "image": "external/food101/shuijiao/dumplings-11813.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "dumplings",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/shuijiao/dumplings-11922.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "dumplings",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/shuijiao/dumplings-11855.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "dumplings",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/shuijiao/dumplings-11763.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "dumplings",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/shuijiao/dumplings-11796.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "dumplings",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/shuijiao/dumplings-11908.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "dumplings",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/shuijiao/dumplings-11890.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "dumplings",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/shuijiao/dumplings-11867.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "dumplings",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/shuijiao/dumplings-11780.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "dumplings",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/shuijiao/dumplings-11815.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "dumplings",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    }
+   ]
   },
   {
    "id": "smoked-duck",
@@ -20782,7 +23062,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Homemade_Hotpot.jpg",
     "credit": "Jonathan Lin from Singapore, xinjiapore",
     "license": "CC BY-SA 2.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -20901,7 +23183,89 @@
     "放入杏鮑菇和蒜苗煮軟。",
     "放入肉片煮熟。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/spicy-hot-pot/麻辣鍋-34.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "麻辣鍋",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/spicy-hot-pot/麻辣鍋-31.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "麻辣鍋",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/spicy-hot-pot/麻辣鍋-7.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "麻辣鍋",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/spicy-hot-pot/麻辣鍋-29.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "麻辣鍋",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/spicy-hot-pot/麻辣鍋-25.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "麻辣鍋",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/spicy-hot-pot/麻辣鍋-20.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "麻辣鍋",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/spicy-hot-pot/麻辣鍋-15.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "麻辣鍋",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/spicy-hot-pot/麻辣鍋-30.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "麻辣鍋",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/spicy-hot-pot/麻辣鍋-26.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "麻辣鍋",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/spicy-hot-pot/麻辣鍋-45.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "麻辣鍋",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "spring-roll",
@@ -21056,7 +23420,89 @@
     "餅皮撒花生粉和糖粉，鋪上所有配料，抹醬油膏、放香菜。",
     "包捲成筒狀。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/spring-roll/潤餅-36.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "潤餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/spring-roll/潤餅-8.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "潤餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/spring-roll/潤餅-43.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "潤餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/spring-roll/潤餅-30.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "潤餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/spring-roll/潤餅-45.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "潤餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/spring-roll/潤餅-0.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "潤餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/spring-roll/潤餅-32.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "潤餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/spring-roll/潤餅-10.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "潤餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/spring-roll/潤餅-29.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "潤餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/spring-roll/潤餅-9.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "潤餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "squid-thick-soup",
@@ -21216,7 +23662,89 @@
     "地瓜粉加水勾芡，放入魷魚羹煮滾。",
     "盛碗撒紅蔥酥和香菜，滴香油。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/squid-thick-soup/花枝羹-39.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "花枝羹",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/squid-thick-soup/魷魚羹-44.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "魷魚羹",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/squid-thick-soup/花枝羹-0.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "花枝羹",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/squid-thick-soup/魷魚羹-2.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "魷魚羹",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/squid-thick-soup/花枝羹-8.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "花枝羹",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/squid-thick-soup/魷魚羹-24.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "魷魚羹",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/squid-thick-soup/花枝羹-34.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "花枝羹",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/squid-thick-soup/魷魚羹-23.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "魷魚羹",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/squid-thick-soup/花枝羹-28.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "花枝羹",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/squid-thick-soup/魷魚羹-34.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "魷魚羹",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "steamed-egg",
@@ -21255,7 +23783,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Chinese_steamed_eggs_by_Kanko.jpg",
     "credit": "Kanko*",
     "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0"
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -21501,7 +24031,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Jokbal_2.jpg",
     "credit": "국립국어원",
     "license": "CC BY-SA 2.0 kr",
-    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en"
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0/kr/deed.en",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -21765,7 +24297,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Stinky_Tofu_Fried.jpg",
     "credit": "The original uploader was Richy at Chinese Wikipedia.",
     "license": "CC BY-SA 3.0",
-    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -21856,7 +24390,89 @@
     "蒜頭切末，和剁椒、蠔油、香油、孜然粉、鹽和少許水煮成醬汁。",
     "淋在臭豆腐上，撒香菜。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/stinky-tofu/臭豆腐-5.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "臭豆腐",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/stinky-tofu/臭豆腐-15.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "臭豆腐",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/stinky-tofu/臭豆腐-6.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "臭豆腐",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/stinky-tofu/臭豆腐-45.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "臭豆腐",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/stinky-tofu/臭豆腐-38.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "臭豆腐",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/stinky-tofu/臭豆腐-0.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "臭豆腐",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/stinky-tofu/臭豆腐-34.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "臭豆腐",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/stinky-tofu/臭豆腐-17.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "臭豆腐",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/stinky-tofu/臭豆腐-10.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "臭豆腐",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/stinky-tofu/臭豆腐-20.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "臭豆腐",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "stinky-tofu-hotpot",
@@ -22317,7 +24933,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:%E9%85%BF%E8%B1%86%E8%85%90_2.jpg",
     "credit": "Mx. Granger",
     "license": "CC0",
-    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -22431,7 +25049,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Sugarcanejuice.jpg",
     "credit": "Food Trails",
     "license": "CC BY-SA 2.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -23018,7 +25638,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Flickr_-_Sweet_and_Sour_Pork.jpg",
     "credit": "Alpha from Melbourne, Australia",
     "license": "CC BY-SA 2.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -23188,7 +25810,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Oden_by_Mori_Chan.jpg",
     "credit": "Mori Chan",
     "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0"
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -23323,7 +25947,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Pumpkin_tangyuan_(%E6%B1%A4%E5%9C%86)_with_red_bean_baste_and_black_sesame_fillings.jpg",
     "credit": "cherrylet",
     "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0"
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -23416,7 +26042,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:TangHuLu.JPG",
     "credit": "Popo le Chien",
     "license": "CC0",
-    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -23456,7 +26084,89 @@
     "山楂串在糖漿中轉一圈裹勻。",
     "放在烘焙紙上冷卻變脆。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/tanghulu/糖葫蘆-49.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "糖葫蘆",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/tanghulu/糖葫蘆-39.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "糖葫蘆",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/tanghulu/糖葫蘆-32.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "糖葫蘆",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/tanghulu/糖葫蘆-33.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "糖葫蘆",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/tanghulu/糖葫蘆-37.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "糖葫蘆",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/tanghulu/糖葫蘆-2.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "糖葫蘆",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/tanghulu/糖葫蘆-29.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "糖葫蘆",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/tanghulu/糖葫蘆-41.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "糖葫蘆",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/tanghulu/糖葫蘆-20.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "糖葫蘆",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/tanghulu/糖葫蘆-21.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "糖葫蘆",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "taro-balls",
@@ -23709,7 +26419,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Tea_eggs_ez.jpg",
     "credit": "Dllu",
     "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://icook.tw/recipes/343842",
@@ -23937,7 +26649,89 @@
     "雙手沾水，把魚漿捏成扁片。",
     "160°C 炸 4–5 分鐘到浮起金黃，瀝油切塊。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/tempura-tianbula/甜不辣-33.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "甜不辣",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/tempura-tianbula/甜不辣-47.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "甜不辣",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/tempura-tianbula/甜不辣-4.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "甜不辣",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/tempura-tianbula/甜不辣-31.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "甜不辣",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/tempura-tianbula/甜不辣-45.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "甜不辣",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/tempura-tianbula/甜不辣-26.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "甜不辣",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/tempura-tianbula/甜不辣-17.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "甜不辣",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/tempura-tianbula/甜不辣-43.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "甜不辣",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/tempura-tianbula/甜不辣-34.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "甜不辣",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/tempura-tianbula/甜不辣-24.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "甜不辣",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "three-cup-chicken",
@@ -24780,7 +27574,89 @@
     ],
     "grams": 150,
     "portion": "一份"
-   }
+   },
+   "photos": [
+    {
+     "image": "external/food101/waffle-taiwan/waffles-15489.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "waffles",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/waffle-taiwan/waffles-15398.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "waffles",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/waffle-taiwan/waffles-15296.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "waffles",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/waffle-taiwan/waffles-15414.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "waffles",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/waffle-taiwan/waffles-15424.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "waffles",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/waffle-taiwan/waffles-15436.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "waffles",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/waffle-taiwan/waffles-15322.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "waffles",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/waffle-taiwan/waffles-15456.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "waffles",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/waffle-taiwan/waffles-15370.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "waffles",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "external/food101/waffle-taiwan/waffles-15289.webp",
+     "source_type": "dataset",
+     "dataset": "food101",
+     "dataset_class": "waffles",
+     "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
+     "url": "https://huggingface.co/datasets/ethz/food101"
+    }
+   ]
   },
   {
    "id": "wheel-cake",
@@ -24904,7 +27780,89 @@
     ],
     "grams": 100,
     "portion": "一個"
-   }
+   },
+   "photos": [
+    {
+     "image": "external/tw-dataset-2024/wheel-cake/紅豆餅-30.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "紅豆餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/wheel-cake/紅豆餅-47.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "紅豆餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/wheel-cake/紅豆餅-18.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "紅豆餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/wheel-cake/紅豆餅-2.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "紅豆餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/wheel-cake/紅豆餅-6.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "紅豆餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/wheel-cake/紅豆餅-40.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "紅豆餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/wheel-cake/紅豆餅-20.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "紅豆餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/wheel-cake/紅豆餅-1.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "紅豆餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/wheel-cake/紅豆餅-45.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "紅豆餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "external/tw-dataset-2024/wheel-cake/紅豆餅-26.webp",
+     "source_type": "dataset",
+     "dataset": "tw-dataset-2024",
+     "dataset_class": "紅豆餅",
+     "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
+     "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    }
+   ]
   },
   {
    "id": "white-cut-chicken",
@@ -24943,7 +27901,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:BeiQieJi-WhiteCutChicken.jpg",
     "credit": "Sjschen",
     "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -25144,7 +28104,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:CantoneseWontonnoodle.jpg",
     "credit": "avlxyz from (optional)",
     "license": "CC BY-SA 2.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -25444,7 +28406,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Xiao_Long_Bao_by_Junhao!.jpg",
     "credit": "Junhao!",
     "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0"
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",
@@ -25752,7 +28716,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Noodles_with_diced_meat_soybean_paste_before_stirring_(20210102181759).jpg",
     "credit": "N509FZ",
     "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://icook.tw/recipes/328665",
@@ -25922,7 +28888,9 @@
     "url": "https://commons.wikimedia.org/wiki/File:Yellowzongzi.jpg",
     "credit": "Benjwong",
     "license": "Public domain",
-    "license_url": ""
+    "license_url": "",
+    "source_type": "wikimedia",
+    "dataset": null
    },
    "source": {
     "url": "https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus",

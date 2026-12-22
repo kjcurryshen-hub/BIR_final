@@ -1,3 +1,19 @@
+# 2026-12-22：資料集照片匯入
+
+- 新增 `tools/download_datasets.py`：下載 `treeleaves30760/tw-dataset-2024` 的 `foods/` 類別（39 類 × 50 張）與 `ethz/food101` 的 validation split（101 類 × 250 張），存到 `data/external/raw/<資料集>/<類別>/`，並把每個類別的張數寫進 `docs/dataset_inventory.md`。tw-dataset-2024 需要登入 Hugging Face 並接受條件，沒有權限時印出操作步驟並繼續下載另一個資料集；Food-101 以串流讀取，不在 Hugging Face 快取多存一份。已下載的檔案會跳過。
+- 新增 `tools/import_dataset.py map`：用菜名、英文名、別名、描述詞猜每個類別對應的食譜，產生 `data/dataset_mapping.csv`（`dataset, dataset_class, image_count, recipe_id, recipe_title, role, note`）與 `data/recipe_ids.csv`。只有名稱完全相同（含 Food-101 類別的中文名）才自動填 `recipe_id` 與 `role=dish`；不確定的列留空，`note` 列出候選與理由。不會新增食譜；重新執行會保留已填好的列。
+- `data/dataset_mapping.csv` 依確認結果填好：鹹酥雞 → 鹽酥雞；煎餃、gyoza → 鍋貼（和 tw 鍋貼照片比對後外觀接近）；sushi 改 unknown（多為日式握壽司）；spring_rolls 維持炸春捲（抽 30 張，越式生春捲 6 張）；unknown 只留 30 類，其餘 Food-101 類別改 skip。結果：dish 41 類（35 道菜）、unknown 30 類、skip 69 類。
+- 新增 `tools/import_dataset.py apply`：imagehash 感知雜湊去重（也和 `web/images/` 現有照片比對，同一張照片出現在不同菜的類別時兩邊都不用）；每道菜挑 `--index-per-dish`（預設 10）張進索引、`--eval-per-dish`（預設 5）張進 `eval_photos/<recipe_id>/`，張數不夠時依規則調整；unknown 每類挑 `--unknown-per-class`（預設 5）張進 `eval_photos/_unknown/`；固定隨機種子（`--seed`，預設 2026）；照片轉 WebP、最長邊 720 px，索引照片存到 `data/external/<資料集>/<recipe_id>/`；輸出 `docs/import_report.md`。本次用 `--unknown-per-class 3`：索引 350 張（35 道菜）、測試 175 張、未知食物 90 張，去除重複 63 張。
+- `data/catalog.json`：Wikimedia 照片的 `photo_source` 加上 `source_type: "wikimedia"`、`dataset: null`；35 道菜新增 `photos`（`source_type: "dataset"`、`dataset`、`dataset_class`、`license`、`url`）。
+- `catalog.py`：每道菜整理出 `photos`（只列存在的檔案，`wikimedia`／`own` 在前、`dataset` 在後），主照片優先用 Wikimedia 或自己拍的（`web/images/own/<recipe_id>/`），沒有才用資料集照片。`app.py` 從 `data/external/` 提供資料集照片（支援中文檔名）；完整版會把只有資料集照片的菜改用「最接近該菜平均照片向量」的那張當主照片。
+- `retrieval.py`：每張照片都建索引。圖片搜尋與「文字→照片」取每道菜最像的一張；「外觀相似」用每道菜照片向量的平均。快取檔改存每張照片的向量。
+- 詳情頁：主照片是資料集照片時，在菜名下方標示「照片來源：<資料集>（學術使用）」，來源說明也改寫資料集名稱與授權。首頁輪播仍只用 Wikimedia 或自己拍的照片。預覽模式的圖片搜尋也比對每道菜的所有照片。
+- `build_preview.py`：單檔預覽預設不嵌入資料集照片，加 `--with-dataset-photos` 才嵌入。
+- 新增 `tools/coverage_report.py`：分來源統計照片數，以及「完整料理」（照片 ≥ 5、食材克數齊全、營養對應齊全）的數量。匯入後完整料理 35 道。
+- 新增 `.gitignore`（`data/external/`、`eval_photos/`、`__pycache__/`、`.clip-index/`）與 `requirements-datasets.txt`（`huggingface_hub`、`datasets`、`imagehash`）。
+- README 的指令改用 `py`，新增「資料集照片（下載、對應與匯入）」。
+- 新增 `tests/test_datasets.py`（類別猜測、CSV、去重、索引／測試分配、重新匯入、catalog 紀錄）與 `tests/test_photos.py`（主照片選擇、單檔預覽、多照片索引、中文檔名照片、完整度統計），都不需網路與模型。
+
 # V3.1 更新內容（資料修正）
 
 - **棉花糖**：原本把軟糖（marshmallow）的食材和照片，配上棉花糖機的步驟。改用下廚房「棉花糖機棉花糖」食譜，食材只有砂糖，一支以 30 g 計，約 116 kcal；照片換成棉花糖機的照片，也不再用食藥署的「棉花糖」樣本（含蛋白質，是軟糖）。

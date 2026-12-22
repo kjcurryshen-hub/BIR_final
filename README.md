@@ -4,23 +4,21 @@ Biomedical Information Retrieval 期末專案初版。使用和前面 Lab 相同
 
 ## 啟動 CLIP 搜尋
 
-建議使用 Python 3.11 或 3.12。以下為 Conda 的 CPU 安裝方式。
+需要 Python 3.10 以上。以下指令用 Windows 的 `py` 啟動 Python；macOS／Linux 沒有 `py`，把指令開頭的 `py` 換成 `python3`。
 
 ```bash
-conda create -n bir-final python=3.12 -y
-conda activate bir-final
-python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
-python -m pip install -r requirements.txt
-python app.py
+py -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+py -m pip install -r requirements.txt
+py app.py
 ```
 
-出現啟動畫面後，用瀏覽器開啟 `http://127.0.0.1:8765`。首次啟動會從 Hugging Face 下載模型，快取約需 1.7 GB。啟動時會依資料自動產生向量索引，之後可重複使用。如果先前 Lab 仍占用 8765，改用 `python app.py --port 8766`。
+出現啟動畫面後，用瀏覽器開啟 `http://127.0.0.1:8765`。首次啟動會從 Hugging Face 下載模型，快取約需 1.7 GB。啟動時會依資料自動產生向量索引，之後可重複使用。如果先前 Lab 仍占用 8765，改用 `py app.py --port 8766`。
 
 已安裝支援 CUDA 的 PyTorch 時，可以省略 CPU 版 PyTorch 的安裝指令，程式會自動選擇可用的 GPU。
 
 ## 檢查介面
 
-直接在瀏覽器開啟另外附上的 `BIR_Final_Preview.html`，或用 `python app.py --preview` 啟動本機預覽。此模式用文字比對與圖片顏色、構圖特徵排序。重新匯出獨立 HTML 可執行 `python build_preview.py`。
+直接在瀏覽器開啟另外附上的 `BIR_Final_Preview.html`，或用 `py app.py --preview` 啟動本機預覽。此模式用文字比對與圖片顏色、構圖特徵排序。重新匯出獨立 HTML 可執行 `py build_preview.py`。
 
 | 操作 | 可以試的輸入 |
 | --- | --- |
@@ -39,16 +37,59 @@ python app.py
 目前 211 道裡有 49 道附照片，其餘顯示佔位圖，也不參與圖片搜尋與「外觀相似」。`data/photo_manifest.json` 列了其餘料理在 Wikimedia Commons 上的 CC 授權候選照片（已排除禁止商用、禁止改作的授權），在自己的電腦執行：
 
 ```bash
-python tools/fetch_photos.py --clip          # 下載照片，--clip 用 CLIP 從 3 張候選挑最像的一張
+py tools/fetch_photos.py --clip          # 下載照片，--clip 用 CLIP 從 3 張候選挑最像的一張
 ```
 
-完成後打開產生的 `photo_review.html` 逐張檢查，照片不對就執行 `python tools/fetch_photos.py --reject <食譜 id>` 換下一張候選。下載的照片作者與授權會寫回 `catalog.json`，詳情頁會顯示。重新啟動 `app.py` 時會自動重建向量索引。
+完成後打開產生的 `photo_review.html` 逐張檢查，照片不對就執行 `py tools/fetch_photos.py --reject <食譜 id>` 換下一張候選。下載的照片作者與授權會寫回 `catalog.json`，詳情頁會顯示。重新啟動 `app.py` 時會自動重建向量索引。
+
+## 資料集照片（下載、對應與匯入）
+
+公開食物照片資料集用來補充料理照片和測試照片。照片不放進 git（`data/external/` 在 `.gitignore`），每位組員自己下載：
+
+```bash
+py -m pip install -r requirements-datasets.txt
+py -c "from huggingface_hub import login; login()"   # 第一次使用：貼上 Hugging Face 的 Read token
+py tools/download_datasets.py                         # 兩個資料集都下載，並寫 docs/dataset_inventory.md
+py tools/download_datasets.py --only food101          # 只下載其中一個（tw-dataset-2024 或 food101）
+py tools/import_dataset.py map                        # 產生 data/dataset_mapping.csv 與 data/recipe_ids.csv
+py tools/import_dataset.py apply --unknown-per-class 3   # 依 data/dataset_mapping.csv 匯入照片（本專案用的設定）
+py tools/coverage_report.py                           # 各來源照片數與「完整料理」數量
+```
+
+組員第一次拿到專案時，`data/dataset_mapping.csv` 已經確認好，不用再執行 `map`：裝好套件、登入 Hugging Face 後依序執行 `download_datasets.py`、`import_dataset.py apply --unknown-per-class 3` 即可。隨機種子固定（預設 `--seed 2026`），同樣的下載內容會挑出同樣的照片；`data/catalog.json` 已記錄這些照片，沒有匯入的電腦只是不顯示，不會出錯。
+
+| 資料集 | 取用範圍 | 說明 |
+| --- | --- | --- |
+| [treeleaves30760/tw-dataset-2024](https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024) | `foods/` 類別（39 類 × 50 張，約 250 MB） | 需要先登入 Hugging Face，在資料集頁面按「Agree and access repository」接受條件；沒有權限時程式會印出這些步驟。照片來自 Flickr，僅限學術、非商業使用。 |
+| [ethz/food101](https://huggingface.co/datasets/ethz/food101) | validation split（101 類 × 250 張，約 1.3 GB） | 以串流方式讀取，不會在 Hugging Face 快取多存一份。 |
+
+照片存成 `data/external/raw/<資料集>/<類別>/`，已經下載過的檔案會跳過，中斷後重新執行即可。`docs/dataset_inventory.md` 列出每個類別的張數（`--inventory` 只重寫這份清單）。
+
+`map` 依菜名、英文名、別名與描述詞猜每個類別對應哪道食譜，寫進 `data/dataset_mapping.csv`（欄位 `dataset, dataset_class, image_count, recipe_id, recipe_title, role, note`，Excel 可直接開）：
+
+- `role=dish`：我們的食譜（`recipe_id` 填食譜 id，`recipe_title` 會自動帶出中文菜名方便檢查）
+- `role=unknown`：資料庫沒有的食物（例如 pizza），用來測試「無法確定」
+- `role=skip`：不是單一道菜或不適合（例如景點、夜市全景）
+
+只有名稱完全相同時才會自動填入；不確定的列 `recipe_id` 和 `role` 留空，`note` 寫可能的候選與理由，請對照 `data/recipe_ids.csv` 填寫。不會自動新增食譜。再次執行 `map` 會保留已填好的列，只補新的類別；`map --reset` 全部重新猜。
+
+`apply` 只在 CSV 每一列都填好時執行，步驟如下：
+
+1. 用 imagehash 的感知雜湊（pHash，相差 ≤ 6 位元視為同一張）去重，也和 `web/images/` 現有的 Wikimedia 照片比對；同一張照片出現在不同菜的類別時兩邊都不用。
+2. `role=dish`：每道菜挑 `--index-per-dish` 張（預設 10）進索引、另挑 `--eval-per-dish` 張（預設 5）進 `eval_photos/<recipe_id>/`，兩邊不重複；同一道菜有多個來源時輪流挑。總數不夠時：≥ 6 張就索引 5 張、其餘進測試；< 6 張就全部進索引，並列在報告。
+3. `role=unknown`：每類挑 `--unknown-per-class` 張（預設 5）進 `eval_photos/_unknown/`。
+4. 照片轉成 WebP、最長邊 720 px；索引照片存到 `data/external/<資料集>/<recipe_id>/`，並寫進 `data/catalog.json` 該食譜的 `photos`（`source_type=dataset`、`dataset`、`license`）。
+5. 輸出 `docs/import_report.md`：每道菜各來源的索引與測試張數、未知食物的類別、沒有任何照片的菜。
+
+重新執行 `apply` 會先刪掉上一次匯入的檔案（清單在 `data/external/imported.json`），不會動到 `data/external/raw/` 和 `eval_photos/` 裡 `own_` 開頭的照片。
+
+照片的 `source_type` 有三種：`wikimedia`（`tools/fetch_photos.py`）、`own`（自己拍的，放在 `web/images/own/<recipe_id>/`）、`dataset`。詳情頁主照片優先用 Wikimedia 或自己拍的，沒有才用資料集照片，並標示「照片來源：<資料集>（學術使用）」。所有照片都會參與圖片搜尋（每道菜取最像的一張）和「外觀相似」（每道菜照片向量的平均）。`py build_preview.py` 產生的單檔預覽預設不嵌入資料集照片，要嵌入請加 `--with-dataset-photos`。
 
 ## 單元測試與檢索評估
 
 ```bash
-python -m unittest discover -s tests -t .      # 不需下載模型，約 1 秒
-python evaluate.py --report eval_report.md     # 需要 CLIP 模型，輸出 P@1、R@3、MRR、nDCG@3 與消融實驗
+py -m unittest discover -s tests -t .      # 不需下載模型，約 1 秒
+py evaluate.py --report eval_report.md     # 需要 CLIP 模型，輸出 P@1、R@3、MRR、nDCG@3 與消融實驗
 ```
 
 單元測試以假的編碼器取代 CLIP，檢查排序、條件篩選、解釋欄位與 HTTP API；有安裝 Node.js 時也會確認 `web/conditions.js` 與 `conditions.py` 對同一組查詢得到相同結果。評估查詢在 `data/eval_queries.json`，把自己拍的照片放進 `eval_photos/<食譜 id>/` 就會自動加入圖片查詢。
