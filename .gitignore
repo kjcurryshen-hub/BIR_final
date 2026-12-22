@@ -1,0 +1,7 @@
+# Dataset photos (downloaded and imported with tools/download_datasets.py and tools/import_dataset.py)
+data/external/
+# Independent test photos for evaluate.py
+eval_photos/
+# Python and model caches
+__pycache__/
+.clip-index/

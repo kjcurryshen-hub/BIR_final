@@ -75,20 +75,29 @@ const PreviewSearch = (() => {
     return { color, layout };
   }
 
-  async function photoScores(source, recipes) {
+  function reference(image) {
+    if (!referencePhotos.has(image)) {
+      referencePhotos.set(image, describePhoto(image).catch((error) => {
+        referencePhotos.delete(image);
+        throw error;
+      }));
+    }
+    return referencePhotos.get(image);
+  }
+
+  // Every photo of a recipe takes part (main photo, own and dataset photos); the closest one counts.
+  async function photoScores(source, recipes, { allPhotos = true } = {}) {
     const query = await describePhoto(source);
     return Promise.all(recipes.map(async (recipe) => {
       if (!recipe.image) return 0;
-      if (!referencePhotos.has(recipe.image)) {
-        referencePhotos.set(recipe.image, describePhoto(recipe.image).catch((error) => {
-          referencePhotos.delete(recipe.image);
-          throw error;
-        }));
-      }
-      const target = await referencePhotos.get(recipe.image);
-      const histogram = query.color.reduce((sum, value, i) => sum + Math.sqrt(value * target.color[i]), 0);
-      const layoutDistance = query.layout.reduce((sum, value, i) => sum + Math.abs(value - target.layout[i]), 0) / 48;
-      return histogram * 0.62 + (1 - layoutDistance) * 0.38;
+      const images = allPhotos && recipe.photos?.length ? recipe.photos.map(({ image }) => image) : [recipe.image];
+      const scores = await Promise.all(images.map(async (image) => {
+        const target = await reference(image);
+        const histogram = query.color.reduce((sum, value, i) => sum + Math.sqrt(value * target.color[i]), 0);
+        const layoutDistance = query.layout.reduce((sum, value, i) => sum + Math.abs(value - target.layout[i]), 0) / 48;
+        return histogram * 0.62 + (1 - layoutDistance) * 0.38;
+      }));
+      return Math.max(...scores);
     }));
   }
 
@@ -139,12 +148,13 @@ const PreviewSearch = (() => {
   async function similar(recipe, recipes, limit = 3) {
     if (!recipe.image) return [];
     const others = recipes.filter(({ id, image }) => id !== recipe.id && image);
-    const scores = await photoScores(recipe.image, others);
+    // Main photos only: comparing every photo with every other one is too slow in the browser.
+    const scores = await photoScores(recipe.image, others, { allPhotos: false });
     return others
       .map(({ id }, i) => ({ id, score: scores[i] }))
       .sort((a, b) => b.score - a.score)
       .slice(0, limit);
   }
 
-  return { search, similar, loadPhoto };
+  return { search, similar, loadPhoto, photoScores };
 })();

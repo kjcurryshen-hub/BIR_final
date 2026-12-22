@@ -1,0 +1,141 @@
+﻿dataset,dataset_class,image_count,recipe_id,recipe_title,role,note
+tw-dataset-2024,刀削麵,50,,,unknown,人工確認：unknown。原本：資料庫沒有相同或相近的菜名。資料庫確定沒有這道菜就填 role=unknown；其實是某道菜的別稱就填 recipe_id 和 role=dish。
+tw-dataset-2024,刈包,50,gua-bao,台式刈包,dish,菜名「刈包」和別名「刈包」相同。另有相近：肉包 baozi（「刈包」和菜名「肉包」只差一個字）、水煎包 fried-bun（「刈包」和別名「煎包」只差一個字）、生煎包 shengjian-bao（「刈包」和別名「煎包」只差一個字）、小籠包 xiaolongbao（「刈包」和別名「湯包」只差一個字）。
+tw-dataset-2024,割包,50,gua-bao,台式刈包,dish,菜名「割包」和別名「割包」相同。另有相近：肉包 baozi（「割包」和菜名「肉包」只差一個字）、水煎包 fried-bun（「割包」和別名「煎包」只差一個字）、生煎包 shengjian-bao（「割包」和別名「煎包」只差一個字）、小籠包 xiaolongbao（「割包」和別名「湯包」只差一個字）。
+tw-dataset-2024,咖哩魚蛋,50,,,unknown,人工確認：unknown。原本：資料庫沒有相同或相近的菜名。資料庫確定沒有這道菜就填 role=unknown；其實是某道菜的別稱就填 recipe_id 和 role=dish。
+tw-dataset-2024,四神湯,50,four-herb-soup,四神湯,dish,菜名「四神湯」和菜名「四神湯」相同。
+tw-dataset-2024,大腸包小腸,50,sausage-sticky-rice,大腸包小腸,dish,菜名「大腸包小腸」和菜名「大腸包小腸」相同。
+tw-dataset-2024,擔仔麵,50,danzai-noodles,擔仔麵,dish,菜名「擔仔麵」和菜名「擔仔麵」相同。另有相近：擔擔麵 dan-dan-noodles（「擔仔麵」和菜名「擔擔麵」只差一個字）。
+tw-dataset-2024,木瓜牛奶,50,papaya-milk,木瓜牛奶,dish,菜名「木瓜牛奶」和菜名「木瓜牛奶」相同。
+tw-dataset-2024,潤餅,50,spring-roll,潤餅,dish,菜名「潤餅」和菜名「潤餅」相同。另有相近：蛋餅 dan-bing（「潤餅」和菜名「蛋餅」只差一個字）、月餅 moon-cake（「潤餅」和菜名「月餅」只差一個字）、蔥油餅 scallion-pancake（「潤餅」和別名「蔥餅」只差一個字）、燒餅油條 shaobing-youtiao（「潤餅」和別名「燒餅」只差一個字） 等 5 道。
+tw-dataset-2024,炸春捲,50,fried-spring-roll,炸春捲,dish,菜名「炸春捲」和菜名「炸春捲」相同。另有相近：蝦捲 shrimp-roll（「炸春捲」和別名「炸蝦捲」只差一個字）。
+tw-dataset-2024,煎餃,50,potstickers,鍋貼,dish,人工確認：抽 5 張和 tw 鍋貼照片比較，同為煎到金黃、底部焦脆的餃子，外觀接近。原本：不確定，可能是：水煎包 fried-bun（「煎餃」和別名「煎包」只差一個字）、生煎包 shengjian-bao（「煎餃」和別名「煎包」只差一個字）、水餃 shuijiao（「煎餃」和菜名「水餃」只差一個字）。是同一道菜就填 recipe_id 和 role=dish；資料庫沒有這道菜就填 role=unknown。
+tw-dataset-2024,燒餅油條,50,shaobing-youtiao,燒餅油條,dish,菜名「燒餅油條」和菜名「燒餅油條」相同。另有相近：油條 youtiao（「燒餅油條」和菜名「油條」互相包含）。
+tw-dataset-2024,牛肉麵,50,beef-noodles,紅燒牛肉麵,dish,菜名「牛肉麵」和別名「牛肉麵」相同。另有相近：牛肉湯 beef-soup-tainan（「牛肉麵」和菜名「牛肉湯」只差一個字）。
+tw-dataset-2024,珍珠奶茶,50,bubble-tea,珍珠奶茶,dish,菜名「珍珠奶茶」和菜名「珍珠奶茶」相同。另有相近：奶茶 milk-tea（「珍珠奶茶」和菜名「奶茶」互相包含）。
+tw-dataset-2024,甜不辣,50,tempura-tianbula,甜不辣,dish,菜名「甜不辣」和菜名「甜不辣」相同。
+tw-dataset-2024,生煎包,50,shengjian-bao,生煎包,dish,菜名「生煎包」和菜名「生煎包」相同。另有相近：水煎包 fried-bun（「生煎包」和菜名「水煎包」只差一個字；「生煎包」和別名「煎包」互相包含）。
+tw-dataset-2024,當歸鴨,50,,,unknown,人工確認：unknown。原本：資料庫沒有相同或相近的菜名。資料庫確定沒有這道菜就填 role=unknown；其實是某道菜的別稱就填 recipe_id 和 role=dish。
+tw-dataset-2024,碗粿,50,rice-pudding-wagui,碗粿,dish,菜名「碗粿」和菜名「碗粿」相同。另有相近：年糕 nian-gao（「碗粿」和別名「甜粿」只差一個字）、紅龜粿 red-tortoise-cake（「碗粿」和別名「紅粿」只差一個字）、芋頭糕 taro-cake（「碗粿」和別名「芋粿」只差一個字）。
+tw-dataset-2024,米粉湯,50,rice-noodle-soup,米粉湯,dish,菜名「米粉湯」和菜名「米粉湯」相同。另有相近：魚湯米粉 fish-soup-rice-noodles（「米粉湯」和別名「鮮魚米粉湯」互相包含）、油豆腐細粉 oil-tofu-vermicelli（「米粉湯」和別名「細粉湯」只差一個字）。
+tw-dataset-2024,糖葫蘆,50,tanghulu,糖葫蘆,dish,菜名「糖葫蘆」和菜名「糖葫蘆」相同。
+tw-dataset-2024,糯米腸,50,,,unknown,人工確認：unknown。原本：不確定，可能是：大腸包小腸 sausage-sticky-rice（「糯米腸」和別名「糯米腸夾香腸」互相包含；描述詞「糯米腸」）。是同一道菜就填 recipe_id 和 role=dish；資料庫沒有這道菜就填 role=unknown。
+tw-dataset-2024,紅豆餅,50,wheel-cake,車輪餅,dish,菜名「紅豆餅」和別名「紅豆餅」相同。另有相近：紅豆湯 red-bean-soup（「紅豆餅」和菜名「紅豆湯」只差一個字）。
+tw-dataset-2024,肉圓,50,rou-yuan,肉圓,dish,菜名「肉圓」和菜名「肉圓」相同。另有相近：肉包 baozi（「肉圓」和菜名「肉包」只差一個字）、豬肉乾 pork-jerky（「肉圓」和別名「肉乾」只差一個字）、肉羹湯 pork-thick-soup（「肉圓」和別名「肉羹」只差一個字；「肉圓」和別名「肉焿」只差一個字）、湯圓 tang-yuan（「肉圓」和菜名「湯圓」只差一個字） 等 6 道。
+tw-dataset-2024,臭豆腐,50,stinky-tofu,臭豆腐,dish,菜名「臭豆腐」和菜名「臭豆腐」相同。另有相近：滷豆腐 braised-tofu（「臭豆腐」和菜名「滷豆腐」只差一個字）、涼拌豆腐 cold-tofu（「臭豆腐」和別名「冷豆腐」只差一個字）、炸豆腐 fried-tofu（「臭豆腐」和菜名「炸豆腐」只差一個字）、鑲豆腐 stuffed-tofu（「臭豆腐」和菜名「鑲豆腐」只差一個字；「臭豆腐」和別名「釀豆腐」只差一個字）。
+tw-dataset-2024,花枝羹,50,squid-thick-soup,魷魚羹,dish,菜名「花枝羹」和別名「花枝羹」相同。另有相近：花枝丸 meatball-soup-fish（「花枝羹」和菜名「花枝丸」只差一個字）。
+tw-dataset-2024,蔥油餅,50,scallion-pancake,蔥油餅,dish,菜名「蔥油餅」和菜名「蔥油餅」相同。另有相近：牛肉捲餅 beef-roll（描述詞「蔥油餅」）。
+tw-dataset-2024,蘿蔔糕,50,rice-cake-turnip,蘿蔔糕,dish,菜名「蘿蔔糕」和菜名「蘿蔔糕」相同。另有相近：菜頭粿 radish-cake-steamed（「蘿蔔糕」和別名「蘿蔔粿」只差一個字）、蘿蔔排骨湯 radish-pork-soup（「蘿蔔糕」和別名「蘿蔔湯」只差一個字）。
+tw-dataset-2024,蚵仔煎,50,oyster-omelette,蚵仔煎,dish,菜名「蚵仔煎」和菜名「蚵仔煎」相同。另有相近：酥炸蚵仔 fried-oyster（「蚵仔煎」和別名「蚵仔酥」只差一個字）。
+tw-dataset-2024,蚵仔麵線,50,oyster-vermicelli,蚵仔麵線,dish,菜名「蚵仔麵線」和菜名「蚵仔麵線」相同。
+tw-dataset-2024,蛋餅,50,dan-bing,蛋餅,dish,菜名「蛋餅」和菜名「蛋餅」相同。另有相近：蛋塔 egg-tart（「蛋餅」和菜名「蛋塔」只差一個字；「蛋餅」和別名「蛋撻」只差一個字）、月餅 moon-cake（「蛋餅」和菜名「月餅」只差一個字）、蔥油餅 scallion-pancake（「蛋餅」和別名「蔥餅」只差一個字）、燒餅油條 shaobing-youtiao（「蛋餅」和別名「燒餅」只差一個字） 等 6 道。
+tw-dataset-2024,鍋貼,50,potstickers,鍋貼,dish,菜名「鍋貼」和菜名「鍋貼」相同。
+tw-dataset-2024,雞排,50,fried-chicken-cutlet,雞排,dish,菜名「雞排」和菜名「雞排」相同。另有相近：雞腳 chicken-feet（「雞排」和菜名「雞腳」只差一個字）。
+tw-dataset-2024,魯肉飯,50,braised-pork-rice,滷肉飯,dish,菜名「魯肉飯」和別名「魯肉飯」相同。另有相近：嘉義火雞肉飯 chiayi-turkey-rice（「魯肉飯」和別名「雞肉飯」只差一個字）。
+tw-dataset-2024,魷魚羹,50,squid-thick-soup,魷魚羹,dish,菜名「魷魚羹」和菜名「魷魚羹」相同。
+tw-dataset-2024,鹹酥雞,50,salty-crispy-chicken,鹽酥雞,dish,人工確認：鹽酥雞的異寫。原本：不確定，可能是：鹹水雞 salted-chicken（「鹹酥雞」和菜名「鹹水雞」只差一個字）、鹽酥雞 salty-crispy-chicken（「鹹酥雞」和菜名「鹽酥雞」只差一個字）。是同一道菜就填 recipe_id 和 role=dish；資料庫沒有這道菜就填 role=unknown。
+tw-dataset-2024,鹽水雞,50,salted-chicken,鹹水雞,dish,菜名「鹽水雞」和別名「鹽水雞」相同。另有相近：鹽酥雞 salty-crispy-chicken（「鹽水雞」和菜名「鹽酥雞」只差一個字）。
+tw-dataset-2024,鹽酥雞,50,salty-crispy-chicken,鹽酥雞,dish,菜名「鹽酥雞」和菜名「鹽酥雞」相同。另有相近：鹹水雞 salted-chicken（「鹽酥雞」和別名「鹽水雞」只差一個字）。
+tw-dataset-2024,麻辣鍋,50,spicy-hot-pot,麻辣鍋,dish,菜名「麻辣鍋」和菜名「麻辣鍋」相同。
+tw-dataset-2024,鼎邊銼,50,,,unknown,人工確認：unknown。原本：資料庫沒有相同或相近的菜名。資料庫確定沒有這道菜就填 role=unknown；其實是某道菜的別稱就填 recipe_id 和 role=dish。
+food101,apple_pie,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「apple_pie」＝蘋果派。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,baby_back_ribs,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「baby_back_ribs」＝烤豬肋排。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,baklava,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「baklava」＝果仁蜜餅。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,beef_carpaccio,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「beef_carpaccio」＝生牛肉薄片。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,beef_tartare,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「beef_tartare」＝韃靼牛肉。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,beet_salad,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「beet_salad」＝甜菜沙拉。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,beignets,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「beignets」＝法式甜甜圈。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,bibimbap,250,,,unknown,Food-101「bibimbap」＝韓式拌飯。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,bread_pudding,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「bread_pudding」＝麵包布丁。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,breakfast_burrito,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「breakfast_burrito」＝早餐墨西哥捲餅。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,bruschetta,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「bruschetta」＝義式烤麵包片。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,caesar_salad,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「caesar_salad」＝凱薩沙拉。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,cannoli,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「cannoli」＝西西里奶酪捲。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,caprese_salad,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「caprese_salad」＝卡布里沙拉。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,carrot_cake,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「carrot_cake」＝胡蘿蔔蛋糕。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,ceviche,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「ceviche」＝檸汁醃生魚。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,cheese_plate,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「cheese_plate」＝起司拼盤。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,cheesecake,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「cheesecake」＝起司蛋糕。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,chicken_curry,250,,,unknown,人工確認：unknown。原本：Food-101「chicken_curry」＝咖哩雞。不確定，可能是：咖哩飯 curry-rice（外觀相近的「咖哩飯」）。是同一道菜就填 recipe_id 和 role=dish；資料庫沒有這道菜就填 role=unknown。
+food101,chicken_quesadilla,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「chicken_quesadilla」＝雞肉起司薄餅。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,chicken_wings,250,,,unknown,Food-101「chicken_wings」＝烤雞翅。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,chocolate_cake,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「chocolate_cake」＝巧克力蛋糕。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,chocolate_mousse,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「chocolate_mousse」＝巧克力慕斯。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,churros,250,,,unknown,Food-101「churros」＝吉拿棒。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,clam_chowder,250,,,unknown,Food-101「clam_chowder」＝蛤蜊巧達濃湯。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,club_sandwich,250,,,unknown,人工確認：unknown。原本：Food-101「club_sandwich」＝總匯三明治。不確定，可能是：三明治 sandwich-taiwan（「總匯三明治」和菜名「三明治」互相包含）。是同一道菜就填 recipe_id 和 role=dish；資料庫沒有這道菜就填 role=unknown。
+food101,crab_cakes,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「crab_cakes」＝蟹肉餅。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,creme_brulee,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「creme_brulee」＝烤布蕾。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,croque_madame,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「croque_madame」＝法式火腿起司吐司。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,cup_cakes,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「cup_cakes」＝杯子蛋糕。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,deviled_eggs,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「deviled_eggs」＝魔鬼蛋。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,donuts,250,,,unknown,Food-101「donuts」＝甜甜圈。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,dumplings,250,shuijiao,水餃,dish,Food-101「dumplings」＝水餃。中文對照「水餃」和菜名「水餃」相同；英文「dumplings」和「dumplings」相同。另有相近：小籠包 xiaolongbao（英文「dumplings」和「xiaolongbao soup dumplings」互相包含；英文「dumplings」和「soup dumplings」互相包含）、粽子 zongzi（英文「dumplings」和「rice dumpling」互相包含）。
+food101,edamame,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「edamame」＝毛豆。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,eggs_benedict,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「eggs_benedict」＝班尼迪克蛋。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,escargots,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「escargots」＝法式田螺。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,falafel,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「falafel」＝鷹嘴豆泥球。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,filet_mignon,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「filet_mignon」＝菲力牛排。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,fish_and_chips,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「fish_and_chips」＝炸魚薯條。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,foie_gras,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「foie_gras」＝鵝肝。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,french_fries,250,,,unknown,Food-101「french_fries」＝薯條。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,french_onion_soup,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「french_onion_soup」＝法式洋蔥湯。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,french_toast,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「french_toast」＝法式吐司。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,fried_calamari,250,,,unknown,Food-101「fried_calamari」＝炸魷魚圈。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,fried_rice,250,fried-rice,蛋炒飯,dish,Food-101「fried_rice」＝炒飯。中文對照「炒飯」和別名「炒飯」相同。另有相近：炒米粉 fried-rice-noodles（英文「fried rice」和「Taiwanese fried rice vermicelli」互相包含；英文「fried rice」和「fried rice noodles」互相包含）、蝦仁炒飯 shrimp-fried-rice（「炒飯」和菜名「蝦仁炒飯」互相包含；「炒飯」和別名「蝦仁蛋炒飯」互相包含；英文「fried rice」和「shrimp fried rice」互相包含）。
+food101,frozen_yogurt,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「frozen_yogurt」＝優格冰淇淋。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,garlic_bread,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「garlic_bread」＝蒜香麵包。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,gnocchi,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「gnocchi」＝義式麵疙瘩。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,greek_salad,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「greek_salad」＝希臘沙拉。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,grilled_cheese_sandwich,250,,,unknown,人工確認：unknown。原本：Food-101「grilled_cheese_sandwich」＝烤起司三明治。不確定，可能是：三明治 sandwich-taiwan（「烤起司三明治」和菜名「三明治」互相包含）。是同一道菜就填 recipe_id 和 role=dish；資料庫沒有這道菜就填 role=unknown。
+food101,grilled_salmon,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「grilled_salmon」＝烤鮭魚。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,guacamole,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「guacamole」＝酪梨醬。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,gyoza,250,potstickers,鍋貼,dish,人工確認：抽 5 張和 tw 鍋貼照片比較，同為煎到金黃、底部焦脆的餃子（形狀較彎月形），外觀接近。原本：Food-101「gyoza」＝日式煎餃。不確定，可能是：鍋貼 potstickers（外觀相近的「鍋貼」）、水餃 shuijiao（外觀相近的「水餃」）。是同一道菜就填 recipe_id 和 role=dish；資料庫沒有這道菜就填 role=unknown。
+food101,hamburger,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「hamburger」＝漢堡。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,hot_and_sour_soup,250,hot-sour-soup,酸辣湯,dish,Food-101「hot_and_sour_soup」＝酸辣湯。中文對照「酸辣湯」和菜名「酸辣湯」相同；英文「hot and sour soup」和「hot and sour soup」相同。
+food101,hot_dog,250,,,unknown,Food-101「hot_dog」＝熱狗堡。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,huevos_rancheros,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「huevos_rancheros」＝墨西哥牧場蛋。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,hummus,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「hummus」＝鷹嘴豆泥。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,ice_cream,250,,,unknown,Food-101「ice_cream」＝冰淇淋。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,lasagna,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「lasagna」＝千層麵。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,lobster_bisque,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「lobster_bisque」＝龍蝦濃湯。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,lobster_roll_sandwich,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「lobster_roll_sandwich」＝龍蝦堡。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,macaroni_and_cheese,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「macaroni_and_cheese」＝起司通心粉。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,macarons,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「macarons」＝馬卡龍。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,miso_soup,250,,,unknown,Food-101「miso_soup」＝味噌湯。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,mussels,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「mussels」＝淡菜。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,nachos,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「nachos」＝墨西哥玉米片。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,omelette,250,,,unknown,人工確認：unknown。原本：Food-101「omelette」＝歐姆蛋。不確定，可能是：菜脯蛋 dried-radish-omelette（英文「omelette」和「preserved radish omelette」互相包含；英文「omelette」和「radish omelette」互相包含）、蚵仔煎 oyster-omelette（英文「omelette」和「Taiwanese oyster omelette」互相包含；英文「omelette」和「oyster omelette」互相包含）。是同一道菜就填 recipe_id 和 role=dish；資料庫沒有這道菜就填 role=unknown。
+food101,onion_rings,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「onion_rings」＝洋蔥圈。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,oysters,250,,,unknown,人工確認：unknown。原本：Food-101「oysters」＝生蠔。不確定，可能是：酥炸蚵仔 fried-oyster（英文「oysters」和「crispy fried oysters」互相包含；英文「oysters」和「fried oysters」互相包含）、烤杏鮑菇 grilled-king-oyster（英文「oysters」和「grilled king oyster mushroom」互相包含；英文「oysters」和「king oyster mushroom」互相包含）、蚵仔煎 oyster-omelette（英文「oysters」和「Taiwanese oyster omelette」互相包含；英文「oysters」和「oyster omelet」互相包含；英文「oysters」和「oyster omelette」互相包含）、蠔油生菜 oyster-sauce-lettuce（英文「oysters」和「lettuce with oyster sauce」互相包含） 等 5 道。是同一道菜就填 recipe_id 和 role=dish；資料庫沒有這道菜就填 role=unknown。
+food101,pad_thai,250,,,unknown,Food-101「pad_thai」＝泰式炒河粉。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,paella,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「paella」＝西班牙海鮮燉飯。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,pancakes,250,,,unknown,人工確認：unknown。原本：Food-101「pancakes」＝美式鬆餅。不確定，可能是：蔥油餅 scallion-pancake（英文「pancakes」和「Taiwanese scallion pancake」互相包含；英文「pancakes」和「scallion pancake」互相包含）、鬆餅 waffle-taiwan（「美式鬆餅」和菜名「鬆餅」互相包含）。是同一道菜就填 recipe_id 和 role=dish；資料庫沒有這道菜就填 role=unknown。
+food101,panna_cotta,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「panna_cotta」＝義式奶酪。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,peking_duck,250,roast-duck,烤鴨,dish,Food-101「peking_duck」＝北京烤鴨。中文對照「北京烤鴨」和別名「北京烤鴨」相同。
+food101,pho,250,,,unknown,Food-101「pho」＝越南河粉。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,pizza,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「pizza」＝披薩。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,pork_chop,250,,,unknown,人工確認：unknown。原本：Food-101「pork_chop」＝豬排。不確定，可能是：炸排骨 fried-pork-chop（外觀相近的「炸排骨」；英文「pork chop」和「fried pork chop」互相包含）。是同一道菜就填 recipe_id 和 role=dish；資料庫沒有這道菜就填 role=unknown。
+food101,poutine,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「poutine」＝肉汁起司薯條。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,prime_rib,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「prime_rib」＝肋眼牛排。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,pulled_pork_sandwich,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「pulled_pork_sandwich」＝手撕豬肉堡。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,ramen,250,,,unknown,Food-101「ramen」＝拉麵。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,ravioli,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「ravioli」＝義大利方餃。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,red_velvet_cake,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「red_velvet_cake」＝紅絲絨蛋糕。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,risotto,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「risotto」＝義式燉飯。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,samosa,250,,,unknown,Food-101「samosa」＝印度咖哩角。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,sashimi,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「sashimi」＝生魚片。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,scallops,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「scallops」＝干貝。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,seaweed_salad,250,,,unknown,人工確認：unknown。原本：Food-101「seaweed_salad」＝海藻沙拉。不確定，可能是：涼拌海帶 seaweed-salad（和食譜 id「seaweed-salad」相同）。是同一道菜就填 recipe_id 和 role=dish；資料庫沒有這道菜就填 role=unknown。
+food101,shrimp_and_grits,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「shrimp_and_grits」＝鮮蝦玉米粥。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,spaghetti_bolognese,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「spaghetti_bolognese」＝波隆那肉醬麵。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,spaghetti_carbonara,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「spaghetti_carbonara」＝培根蛋黃麵。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,spring_rolls,250,fried-spring-roll,炸春捲,dish,人工確認：抽 30 張，越式生春捲 6 張、炸春捲 24 張，大多是炸春捲，維持 fried-spring-roll。原本：Food-101「spring_rolls」＝春捲。中文對照「春捲」和別名「春捲」相同；英文「spring rolls」和「spring roll」相同。另有相近：潤餅 spring-roll（英文「spring rolls」和「run bing spring roll」互相包含；和食譜 id「spring-roll」相同）。
+food101,steak,250,,,unknown,人工確認：unknown。原本：Food-101「steak」＝牛排。不確定，可能是：夜市牛排 pepper-steak（「牛排」和菜名「夜市牛排」互相包含；「牛排」和別名「鐵板牛排」互相包含；英文「steak」和「night market steak」互相包含）。是同一道菜就填 recipe_id 和 role=dish；資料庫沒有這道菜就填 role=unknown。
+food101,strawberry_shortcake,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「strawberry_shortcake」＝草莓蛋糕。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,sushi,250,,,unknown,人工確認：Food-101 壽司多為日式握壽司，和資料庫的台式壽司捲不同，改 unknown。原本：Food-101「sushi」＝壽司。中文對照「壽司」和菜名「壽司」相同；英文「sushi」和「sushi」相同。另有相近：豆皮壽司 bean-curd-roll（「壽司」和菜名「豆皮壽司」互相包含；「壽司」和別名「稻荷壽司」互相包含；英文「sushi」和「inari sushi」互相包含）。
+food101,tacos,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「tacos」＝墨西哥夾餅。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,takoyaki,250,,,unknown,Food-101「takoyaki」＝章魚燒。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,tiramisu,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「tiramisu」＝提拉米蘇。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,tuna_tartare,250,,,skip,人工確認：unknown 只保留 30 類，這類改 skip。原本：Food-101「tuna_tartare」＝鮪魚韃靼。資料庫沒有相同或相近的菜名，判定為資料庫沒有的食物。
+food101,waffles,250,waffle-taiwan,鬆餅,dish,Food-101「waffles」＝鬆餅。中文對照「鬆餅」和菜名「鬆餅」相同；英文「waffles」和「waffle」相同。

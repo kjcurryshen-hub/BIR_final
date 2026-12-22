@@ -1,4 +1,4 @@
-"""Load recipe records and calculate per-person nutrition from ingredient weights."""
+# Load recipe records and calculate per-person nutrition from ingredient weights.
 
 import base64
 import copy
@@ -9,6 +9,44 @@ ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "web"
 DATA = ROOT / "data"
 MACROS = ("kcal", "protein", "fat", "carbs")
+# Photos of a recipe, by source_type:
+#   wikimedia  the main photo from tools/fetch_photos.py (recipe "image" + "photo_source")
+#   own        photos the team took: web/images/own/<recipe id>/*.webp|jpg|png, or records in "photos"
+#   dataset    photos imported by tools/import_dataset.py apply into data/external/ (records in "photos")
+# A photo's "image" is the path the page loads; dataset photos are served from data/external/.
+OWN_PHOTOS = WEB / "images" / "own"
+PHOTO_SUFFIXES = (".webp", ".jpg", ".jpeg", ".png")
+SOURCE_TYPES = ("wikimedia", "own", "dataset")
+MAIN_PHOTO_ORDER = {"wikimedia": 0, "own": 0, "dataset": 1}
+
+
+def photo_file(image):
+    # Disk path of a photo path from the catalog.
+    return DATA / image if image.startswith("external/") else WEB / image
+
+
+def recipe_photos(recipe, own_root=None):
+    # Photo records of a recipe whose files exist, main-photo candidates first (Wikimedia or own before dataset).
+    own_root = OWN_PHOTOS if own_root is None else own_root
+    records = []
+    credit = recipe.get("photo_source")
+    if recipe.get("image") and photo_file(recipe["image"]).is_file():
+        record = dict(credit or {}, image=recipe["image"])
+        record.setdefault("source_type", "wikimedia")
+        record.setdefault("dataset", None)
+        records.append(record)
+    for photo in recipe.get("photos", []):
+        if photo.get("image") and photo_file(photo["image"]).is_file():
+            records.append(dict(photo, dataset=photo.get("dataset"), source_type=photo.get("source_type", "own")))
+    folder = own_root / recipe["id"]
+    if folder.is_dir():
+        listed = {record["image"] for record in records}
+        for file in sorted(folder.iterdir()):
+            image = file.relative_to(WEB).as_posix() if own_root == OWN_PHOTOS else str(file)
+            if file.suffix.lower() in PHOTO_SUFFIXES and image not in listed:
+                records.append({"image": image, "source_type": "own", "dataset": None, "license": "本專案自行拍攝"})
+    records.sort(key=lambda record: MAIN_PHOTO_ORDER.get(record["source_type"], 1))
+    return records
 
 
 def load_catalog():
@@ -45,9 +83,9 @@ def load_catalog():
         if recipe["id"] in credits and (WEB / downloaded).is_file():
             recipe["image"] = downloaded
             recipe["photo_source"] = {key: credits[recipe["id"]][key] for key in ("url", "credit", "license", "license_url")}
-        recipe["has_photo"] = bool(recipe.get("image")) and (WEB / recipe["image"]).is_file()
-        if not recipe["has_photo"]:
-            recipe["image"] = None
+        # The main photo prefers Wikimedia or own photos; a dataset photo is used only when there is no other.
+        recipe["photos"] = recipe_photos(recipe)
+        set_main_photo(recipe, 0)
     if not ids or catalog["hero"]["id"] not in ids:
         raise ValueError("請在食譜資料中設定有效的首頁料理。")
     return catalog
@@ -64,24 +102,58 @@ def estimate_nutrition(recipe, nutrients):
     return {key: round(value / servings, 0 if key == "kcal" else 1) for key, value in totals.items()}
 
 
+def set_main_photo(recipe, position):
+    # Move photo `position` to the front when every photo of the recipe is a dataset photo (Wikimedia and own
+    # photos always stay first), then refresh the main photo fields.
+    photos = recipe.get("photos") or []
+    if 0 < position < len(photos) and all(photo["source_type"] == "dataset" for photo in photos):
+        photos.insert(0, photos.pop(position))
+    main = photos[0] if photos else None
+    recipe["image"] = main["image"] if main else None
+    recipe["photo_source"] = {key: value for key, value in main.items() if key != "image"} if main else None
+    recipe["has_photo"] = main is not None
+
+
 def photo_paths(catalog):
-    return {
-        item["image"] for item in [catalog["hero"], catalog["sample"], *catalog["recipes"]] if item.get("image")
-    }
+    # Every photo the page may load: hero, sample, the main photos and all other photos of each recipe.
+    paths = {item["image"] for item in [catalog["hero"], catalog["sample"], *catalog["recipes"]] if item.get("image")}
+    paths.update(photo["image"] for recipe in catalog["recipes"] for photo in recipe.get("photos", []))
+    return paths
 
 
-def render_page(catalog, engine, *, standalone=False):
+def standalone_payload(payload, with_dataset_photos=False):
+    # The single-file preview embeds only the main photo of each recipe. Dataset photos are left out unless asked
+    # for, because the datasets are for academic use and data/external/ is not committed (see docs/TODO.md).
+    for recipe in payload["recipes"]:
+        main = recipe["photos"][0] if recipe.get("photos") else None
+        if main and main["source_type"] == "dataset" and not with_dataset_photos:
+            main = next((photo for photo in recipe["photos"] if photo["source_type"] != "dataset"), None)
+        recipe["photos"] = [main] if main else []
+        recipe["image"] = main["image"] if main else None
+        recipe["photo_source"] = {key: value for key, value in main.items() if key != "image"} if main else None
+        recipe["has_photo"] = main is not None
+    embedded = {}
+    for filename in {item["image"] for item in [payload["hero"], payload["sample"], *payload["recipes"]]
+                     if item.get("image")}:
+        mime = "image/jpeg" if filename.lower().endswith((".jpg", ".jpeg")) else (
+            "image/png" if filename.lower().endswith(".png") else "image/webp")
+        raw = photo_file(filename).read_bytes()
+        embedded[filename] = f"data:{mime};base64," + base64.b64encode(raw).decode("ascii")
+    for item in [payload["hero"], payload["sample"], *payload["recipes"]]:
+        if item.get("image"):
+            item["image"] = embedded[item["image"]]
+    for recipe in payload["recipes"]:
+        for photo in recipe["photos"]:
+            photo["image"] = embedded[photo["image"]]
+    return payload
+
+
+def render_page(catalog, engine, *, standalone=False, with_dataset_photos=False):
     payload = copy.deepcopy(catalog)
     payload["engine"] = engine
     template = (WEB / "index.html").read_text(encoding="utf-8")
     if standalone:
-        embedded = {}
-        for filename in photo_paths(payload):
-            raw = (WEB / filename).read_bytes()
-            embedded[filename] = "data:image/webp;base64," + base64.b64encode(raw).decode("ascii")
-        for item in [payload["hero"], payload["sample"], *payload["recipes"]]:
-            if item.get("image"):
-                item["image"] = embedded[item["image"]]
+        payload = standalone_payload(payload, with_dataset_photos)
 
         css = (WEB / "styles.css").read_text(encoding="utf-8")
         template = template.replace('<link rel="stylesheet" href="styles.css">', f"<style>\n{css}\n</style>")

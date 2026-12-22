@@ -1,0 +1,7 @@
+{
+ "model": "openai-clip",
+ "uncertain_threshold": {
+  "openai-clip": 0.8,
+  "chinese-clip": 0.8
+ }
+}

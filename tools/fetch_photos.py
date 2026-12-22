@@ -2,9 +2,9 @@
 
 Run it once on your own computer (normal internet connection) from the project folder:
 
-    python tools/fetch_photos.py            # first usable candidate for each dish
-    python tools/fetch_photos.py --clip     # download up to 3 candidates and let CLIP pick the best match
-    python tools/fetch_photos.py --reject stinky-tofu   # photo is wrong: delete it and try the next candidate
+    py tools/fetch_photos.py            # first usable candidate for each dish
+    py tools/fetch_photos.py --clip     # download up to 3 candidates and let CLIP pick the best match
+    py tools/fetch_photos.py --reject stinky-tofu   # photo is wrong: delete it and try the next candidate
 
 Candidates come from data/photo_manifest.json (Wikidata images and Commons search results, all with free
 licenses). The script saves web/images/dishes/<id>.webp, writes the author and license into
@@ -78,7 +78,7 @@ def update_catalog(credits):
     catalog = json.loads(path.read_text(encoding="utf-8"))
     for recipe in catalog["recipes"]:
         if recipe["id"] in credits:
-            recipe["photo_source"] = credits[recipe["id"]]
+            recipe["photo_source"] = dict(credits[recipe["id"]], source_type="wikimedia", dataset=None)
             recipe["image"] = f"images/dishes/{recipe['id']}.webp"
     path.write_text(json.dumps(catalog, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -90,7 +90,7 @@ def review_page(credits):
                     f' <code>{html.escape(did)}</code><br>{html.escape(credit["credit"])} · {html.escape(credit["license"])}</figcaption></figure>')
     page = ("<!doctype html><meta charset=utf-8><title>照片檢查</title><style>body{font-family:sans-serif;display:grid;"
             "grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;padding:12px}img{width:100%;height:180px;object-fit:cover}"
-            "figure{margin:0}</style><h1 style='grid-column:1/-1'>新下載的照片：不對的請執行 python tools/fetch_photos.py --reject &lt;id&gt;</h1>"
+            "figure{margin:0}</style><h1 style='grid-column:1/-1'>新下載的照片：不對的請執行 py tools/fetch_photos.py --reject &lt;id&gt;</h1>"
             + "".join(rows))
     (ROOT / "photo_review.html").write_text(page, encoding="utf-8")
 

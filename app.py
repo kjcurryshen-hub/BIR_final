@@ -1,4 +1,4 @@
-"""Run the local BIR app with python app.py."""
+# Run the local BIR app with py app.py.
 
 import argparse
 import json
@@ -6,9 +6,10 @@ import logging
 import mimetypes
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
-from catalog import WEB, load_catalog, photo_paths, render_page
+from catalog import WEB, load_catalog, photo_file, photo_paths, render_page, set_main_photo
+from encoders import MODELS
 
 MAX_REQUEST = 3 * 1024 * 1024
 # t
@@ -46,7 +47,8 @@ class RecipeHandler(BaseHTTPRequestHandler):
         self.respond(status, data, "application/json; charset=utf-8")
 
     def do_GET(self):
-        path = urlsplit(self.path).path
+        # Photo file names can be Chinese (data/external/...): compare the decoded path.
+        path = unquote(urlsplit(self.path).path)
         if path in ("/", "/index.html"):
             self.respond(HTTPStatus.OK, self.server.page, "text/html; charset=utf-8")
         elif path in self.server.assets:
@@ -92,11 +94,13 @@ def main():
     parser = argparse.ArgumentParser(description="台灣小吃圖鑑")
     parser.add_argument("--preview", action="store_true", help="用瀏覽器端的輕量比對預覽介面")
     parser.add_argument("--device", choices=("cpu", "cuda"), help="指定 CLIP 執行裝置")
+    parser.add_argument("--model", choices=MODELS, help="使用的模型（預設讀 config.json 的 model）")
     parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
 
     catalog = load_catalog()
-    assets = {f"/{path}": WEB / path for path in photo_paths(catalog)}
+    # Photo URLs as the page writes them; dataset photos are read from data/external/.
+    assets = {f"/{path}": photo_file(path) for path in photo_paths(catalog)}
     for name in ("styles.css", "conditions.js", "preview-search.js", "app.js"):
         assets[f"/{name}"] = WEB / name
 
@@ -105,11 +109,17 @@ def main():
         try:
             from retrieval import ClipIndex
         except ModuleNotFoundError as error:
-            parser.exit(1, f"缺少模型相依套件（{error.name}），請先執行 python -m pip install -r requirements.txt。\n")
-        index = ClipIndex(catalog["recipes"], device=args.device)
+            parser.exit(1, f"缺少模型相依套件（{error.name}），請先執行 py -m pip install -r requirements.txt。\n")
+        try:
+            index = ClipIndex(catalog["recipes"], device=args.device, model=args.model)
+        except ModuleNotFoundError as error:
+            parser.exit(1, f"缺少模型需要的套件（{error.name}），請先執行 py -m pip install -r requirements.txt。\n")
         similar = index.similar_dishes()
+        typical = index.typical_photos()
         for recipe in catalog["recipes"]:
             recipe["similar"] = similar[recipe["id"]]
+            # Dishes that only have dataset photos show their most typical photo first.
+            set_main_photo(recipe, typical.get(recipe["id"], 0))
 
     engine = "preview" if args.preview else "clip"
     with ThreadingHTTPServer(("127.0.0.1", args.port), RecipeHandler) as server:
