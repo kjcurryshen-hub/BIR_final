@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="用對話問台灣小吃：上傳照片辨識、列出條件找料理、問熱量和做法。">
+  <title>聊天問答｜台灣小吃圖鑑</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="chat.css">
+</head>
+<body class="chat-body">
+  <div class="chat-app">
+    <aside class="chat-sidebar" id="chat-sidebar" aria-label="對話清單">
+      <a class="chat-brand" id="home-link" href="./">
+        <span class="brand-mark" aria-hidden="true"><i></i></span>
+        台灣小吃圖鑑
+      </a>
+      <button type="button" class="new-chat" id="new-chat"><span aria-hidden="true">＋</span> 新對話</button>
+      <p class="recent-label">最近</p>
+      <ul class="recent-list" id="recent-list"></ul>
+      <p class="sidebar-note">回答只根據資料庫裡的食譜和食藥署營養資料</p>
+    </aside>
+
+    <main class="chat-main">
+      <header class="chat-header">
+        <button type="button" class="menu-button" id="menu-button" aria-controls="chat-sidebar" aria-expanded="false">對話</button>
+        <span class="chat-title" id="chat-title">聊天問答</span>
+        <span class="engine-note" id="engine-note"></span>
+      </header>
+
+      <div class="chat-scroll" id="chat-scroll">
+        <div class="chat-thread" id="chat-thread" aria-live="polite"></div>
+      </div>
+
+      <form class="chat-composer" id="chat-form" novalidate>
+        <div class="suggestions" id="suggestions" aria-label="建議追問"></div>
+        <div class="composer-box" id="composer-box">
+          <div class="photo-chip" id="photo-chip" hidden>
+            <img id="photo-chip-img" alt="">
+            <span id="photo-chip-name"></span>
+            <button type="button" class="photo-chip-remove" id="photo-remove" aria-label="移除照片">×</button>
+          </div>
+          <div class="composer-row">
+            <input type="file" accept="image/jpeg,image/png,image/webp" id="chat-photo" hidden>
+            <button type="button" class="attach-button" id="attach-button" aria-label="附加照片" title="附加照片（也可以拖曳或 Ctrl+V 貼上）">
+              <span class="attach-icon" aria-hidden="true"></span>
+            </button>
+            <label class="sr-only" for="chat-input">輸入問題</label>
+            <textarea id="chat-input" rows="1" maxlength="400" placeholder="問一道菜、列出條件，或附上一張照片" title="Enter 送出，Shift+Enter 換行"></textarea>
+            <button type="submit" class="send-button" id="send-button">送出</button>
+          </div>
+        </div>
+        <p class="chat-error" id="chat-error" role="alert" hidden></p>
+      </form>
+    </main>
+  </div>
+  <div class="drop-overlay" id="drop-overlay" hidden><span>放開就附上這張照片</span></div>
+
+  <script id="chat-data" type="application/json"></script>
+  <script src="conditions.js" defer></script>
+  <script src="preview-search.js" defer></script>
+  <script src="chat-engine.js" defer></script>
+  <script src="chat.js" defer></script>
+</body>
+</html>

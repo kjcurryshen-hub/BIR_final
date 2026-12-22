@@ -83,6 +83,7 @@ class OpenAIClipEncoder:
         self.dimension = self.text_model.get_sentence_embedding_dimension()
         self.cache_name = self.name
         self.fingerprint = [self.IMAGE_MODEL, self.IMAGE_REVISION, self.TEXT_MODEL, self.TEXT_REVISION]
+        self.image_fingerprint = [self.IMAGE_MODEL, self.IMAGE_REVISION]
 
     def encode_texts(self, texts):
         if not texts:
@@ -126,6 +127,7 @@ class ChineseClipEncoder:
         self.cache_name = self.name if simplified else self.name + "-zh-hant"
         self.label = "Chinese-CLIP ViT-B/16（" + ("文字轉簡體" if simplified else "文字維持繁體") + "）"
         self.fingerprint = [self.MODEL, self.REVISION, "t2s" if simplified else "as-is", self.MAX_TEXT_TOKENS]
+        self.image_fingerprint = [self.MODEL, self.REVISION]
 
     def prepare(self, text):
         return self.convert(text) if self.convert else text

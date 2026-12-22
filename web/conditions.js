@@ -95,7 +95,11 @@ const QueryConditions = (() => {
     found.prefer_tags = found.prefer_tags.filter((tag) => !found.require_tags.includes(tag) && !found.exclude_tags.includes(tag));
     found.require_tags = found.require_tags.filter((tag) => !found.exclude_tags.includes(tag));
 
-    match = text.match(PANTRY);
+    // Read the ingredients on hand with the other condition phrases blanked out, so 「冰箱有雞肉，熱量不要太高」
+    // does not list 「熱量不」 as an ingredient.
+    let blanked = text;
+    found.spans.forEach(([start, end]) => { blanked = blanked.slice(0, start) + " ".repeat(end - start) + blanked.slice(end); });
+    match = blanked.match(PANTRY);
     if (match) {
       const items = match[1].replace(PANTRY_STOP, "");
       found.pantry = items.split(PANTRY_SPLIT).filter((item) => item && item !== "等" && item !== "一些");
@@ -203,7 +207,7 @@ const QueryConditions = (() => {
     return kept.sort((a, b) => b.score - a.score);
   }
 
-  return { parse, labels, clean, apply, pantryCoverage };
+  return { parse, labels, clean, apply, check, pantryCoverage, parseNumber };
 })();
 
 if (typeof module !== "undefined") module.exports = QueryConditions;

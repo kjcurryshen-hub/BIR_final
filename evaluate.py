@@ -6,6 +6,7 @@
 #   py evaluate.py --sweep                          # accuracy and rejection rate for a range of 「無法確定」 thresholds
 #   py evaluate.py --chat                           # only the intent accuracy of chat.py (data/chat_cases.json)
 #   py evaluate.py --compare-models --sweep --chat --report eval_report.md   # everything, written to a report
+#   py evaluate.py --compare-models --limit-per-dish 2                       # quick run: 2 test photos per dish
 #
 # Image queries:
 #   main     eval_photos/<recipe id>/*  photos that are not in the index (dataset test photos from
@@ -85,8 +86,9 @@ def ids(response):
 
 # ---------- queries ----------
 
-def eval_photos(folder=EVAL_PHOTOS, recipe_ids=None):
+def eval_photos(folder=EVAL_PHOTOS, recipe_ids=None, limit=None):
     # (known, unknown, ignored folders). known: photos of our dishes; unknown: eval_photos/_unknown/.
+    # limit: at most this many photos per dish and per unknown class (the first ones by file name).
     known, unknown, ignored = [], [], []
     if not folder.is_dir():
         return known, unknown, ignored
@@ -95,12 +97,17 @@ def eval_photos(folder=EVAL_PHOTOS, recipe_ids=None):
             continue
         files = [file for file in sorted(sub.iterdir()) if file.suffix.lower() in IMAGE_SUFFIXES]
         if sub.name == UNKNOWN_FOLDER:
+            if limit:
+                classes = {}
+                for file in files:
+                    classes.setdefault(file.stem.rsplit("-", 1)[0], []).append(file)
+                files = sorted(file for group in classes.values() for file in group[:limit])
             unknown += [{"label": file.name, "path": file, "own": file.name.startswith(OWN_PREFIX)} for file in files]
         elif recipe_ids is not None and sub.name not in recipe_ids:
             ignored.append(sub.name)
         else:
             known += [{"label": f"{sub.name}/{file.name}", "path": file, "relevant": [sub.name],
-                       "own": file.name.startswith(OWN_PREFIX)} for file in files]
+                       "own": file.name.startswith(OWN_PREFIX)} for file in files[:limit]]
     return known, unknown, ignored
 
 
@@ -303,7 +310,8 @@ def model_section(result, known_count, unknown_count):
     if others:
         lines += ["", "### 文字、圖文與 sanity check", ""]
         lines += groups_table(others)
-        lines += ["", "sanity check 用索引裡照片的變形版本當查詢，只確認變形後仍找得到，不代表對新照片的準確率。"]
+        if any(key.startswith("sanity check") for key in others):
+            lines += ["", "sanity check 用索引裡照片的變形版本當查詢，只確認變形後仍找得到，不代表對新照片的準確率。"]
     misses = [(name, miss) for name, (_, _, items) in result["groups"].items() for miss in items]
     if misses:
         lines += ["", f"第一名沒有命中的查詢（最多列 {MAX_MISSES} 筆）：", ""]
@@ -382,6 +390,13 @@ def recommendation(results, sweeps):
     lines.append(f"- 圖片 Top-1：Chinese-CLIP 比 OpenAI CLIP {'高' if image_gap >= 0 else '低'} {abs(image_gap):.3f}。")
     lines.append(f"- 文字→食譜 P@1（完整系統）：Chinese-CLIP {'高' if text_gap >= 0 else '低'} {abs(text_gap):.3f}。")
     lines.append(f"- 誤拒 10% 時的未知拒答率：Chinese-CLIP {'高' if reject_gap >= 0 else '低'} {abs(reject_gap):.3f}。")
+    traditional = rows.get("chinese-clip-zh-hant")
+    if traditional:
+        only = "文字→食譜｜只用 CLIP 向量"
+        vector_gap = value(traditional, only, "P@1") - value(chinese, only, "P@1")
+        full_gap = value(traditional, text, "P@1") - value(chinese, text, "P@1")
+        lines.append(f"- Chinese-CLIP 文字維持繁體 vs 轉簡體：只用向量的 P@1 {'高' if vector_gap >= 0 else '低'} {abs(vector_gap):.3f}，"
+                     f"完整系統 {'高' if full_gap >= 0 else '低'} {abs(full_gap):.3f}（目前依指示用簡體）。")
     wins = sum(gap > 0.01 for gap in (image_gap, text_gap, reject_gap))
     losses = sum(gap < -0.01 for gap in (image_gap, text_gap, reject_gap))
     if wins > losses:
@@ -440,6 +455,7 @@ def main(argv=None):
     parser.add_argument("--sweep", action="store_true", help="掃描「無法確定」門檻")
     parser.add_argument("--chat", action="store_true", help="聊天意圖判斷正確率（單獨使用時不載入模型）")
     parser.add_argument("--report", type=Path, help="另存 Markdown 報表")
+    parser.add_argument("--limit-per-dish", type=int, help="快速版：每道菜（和每個未知類別）只用前 N 張測試照片")
     args = parser.parse_args(argv)
 
     catalog = load_catalog()
@@ -451,10 +467,11 @@ def main(argv=None):
     only_chat = args.chat and not (args.compare_models or args.sweep or args.model)
     if not only_chat:
         queries = json.loads(args.queries.read_text(encoding="utf-8"))["queries"]
-        known, unknown, ignored = eval_photos(recipe_ids={recipe["id"] for recipe in recipes})
+        known, unknown, ignored = eval_photos(EVAL_PHOTOS, {recipe["id"] for recipe in recipes}, args.limit_per_dish)
         lines += [f"測試資料：eval_photos/ 已知料理 {len(known)} 張（{len({q['relevant'][0] for q in known})} 道菜，"
                   f"其中 own_ {sum(q['own'] for q in known)} 張）、未知食物 {len(unknown)} 張；"
-                  f"文字與圖文查詢 {len(queries)} 句（{args.queries.name}）。", ""]
+                  f"文字與圖文查詢 {len(queries)} 句（{args.queries.name}）。"
+                  + (f"快速版：每道菜和每個未知類別最多 {args.limit_per_dish} 張。" if args.limit_per_dish else ""), ""]
         if ignored:
             lines += [f"eval_photos/ 裡不是食譜 id 的資料夾沒有使用：{'、'.join(ignored)}。", ""]
         variants = list(VARIANTS) if args.compare_models else [(primary, True)]

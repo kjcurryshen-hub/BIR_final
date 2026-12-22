@@ -114,8 +114,9 @@ const PreviewSearch = (() => {
     return result;
   }
 
-  async function search({ mode, target, query, photo }, recipes) {
-    const found = QueryConditions.parse(mode === "image" ? "" : query);
+  // conditions: already parsed (and possibly changed) conditions, used by the chat follow-ups.
+  async function search({ mode, target, query, photo, conditions }, recipes) {
+    const found = conditions || QueryConditions.parse(mode === "image" ? "" : query);
     const terms = normalized(query);
     const names = nameMatches(terms, recipes);
     const text = recipes.map((recipe, index) => textScore(terms, recipe, target, names[index]));

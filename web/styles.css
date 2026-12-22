@@ -771,3 +771,11 @@ dialog[open]::backdrop { animation: fade .3s ease; backdrop-filter: blur(3px); }
 .nutrition-note, .steps-note { font-size: .82rem; opacity: .78; margin: .25rem 0 .75rem; line-height: 1.5; }
 .ingredients-table sup.approx { margin-left: .15rem; opacity: .6; font-size: .7em; }
 .detail-sources ul { margin: .25rem 0 .5rem 1.2rem; font-size: .9em; }
+
+/* Top navigation link to the 聊天問答 page (styled like the theme toggle). */
+.nav-link {
+  display: inline-flex; align-items: center;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--white);
+  padding: 6px 13px; font-size: .875rem; font-weight: 700; text-decoration: none; white-space: nowrap;
+}
+.nav-link:hover { border-color: var(--accent); color: var(--accent); }

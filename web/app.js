@@ -652,8 +652,19 @@ queryInput.addEventListener("input", () => { setError(); showLiveConditions(); }
 form.addEventListener("submit", submitSearch);
 window.addEventListener("resize", moveIndicator);
 
+// 「看食譜」 on the chat page links here with #recipe=<id>: open that recipe's detail window.
+function openFromHash() {
+  const match = location.hash.match(/^#recipe=([\w-]+)$/);
+  if (match && recipeById.has(match[1])) openRecipe(match[1]);
+}
+modal.addEventListener("close", () => {
+  if (location.hash.startsWith("#recipe=")) history.replaceState(null, "", location.pathname + location.search);
+});
+window.addEventListener("hashchange", openFromHash);
+
 setupTheme();
 setupHero();
 setupTilt();
 renderBrowse();
 moveIndicator();
+openFromHash();

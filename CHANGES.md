@@ -1,3 +1,31 @@
+# 2026-12-22：聊天問答頁
+
+- 新增聊天問答頁 `web/chat.html`、`web/chat.js`、`web/chat.css`（沿用 `styles.css` 的顏色變數和字體）：左側深綠底的品牌、「新對話」、最近對話（存 localStorage，讀寫都包 try/catch，空間不夠時刪最舊的對話），右側最寬 820px 的對話區（使用者訊息靠右深綠氣泡，系統回覆靠左加圓形品牌圖示），底部輸入框可附加照片（按鈕、拖曳、Ctrl+V 貼上），Enter 送出、Shift+Enter 換行，上方 2～4 個依上一則回覆變化的建議追問。第一次進來顯示歡迎訊息和 4 個範例。首頁頂部加「聊天問答」連結（只新增一條 `.nav-link` 樣式，原有樣式沒改）；首頁支援 `#recipe=<id>` 直接開啟詳情視窗，讓聊天頁的「看食譜」使用。
+- 新增 `chat.py`（規則判斷意圖，不用語言模型）與 `POST /api/chat`：輸入 `message`、`photo`、`context`，輸出 `intent`、`interpreted`、`reply`、`cards`、`suggestions`、`context`。意圖：照片辨識（Top-5，最高相似度低於門檻時「無法確定」並列候選）、冰箱推薦、條件搜尋、問某道菜（營養、做法、食材、介紹）、追問（大份／小份、幾人份、只要 30 分鐘內、不要炸的、熱量再低一點、不限時間／拿掉「…」、為什麼是這道、附近哪裡吃、第二個呢），其他用語意比對。回覆都是固定句型，數字都來自資料庫或檢索分數；沒有結果時找出拿掉後結果最多的條件並建議放寬；「為什麼是這道？」拆解排名分數（語意相似、菜名與食材加分、條件、冰箱食材覆蓋、照片相似度與門檻）。份量小份 ×0.7、中份 ×1.0、大份 ×1.3，只改一份重量；「附近哪裡吃」連到 Google 地圖搜尋，城市預設台南。
+- `retrieval.py` 新增 `recognize()`（照片 Top-5、是否無法確定、最像的那張照片），`search()` 可以直接傳入條件（追問時合併上一輪的條件）。
+- 預覽模式：`web/chat-engine.js` 用同樣的規則在瀏覽器端回答（文字搜尋用 `web/conditions.js`、`web/preview-search.js`），照片顯示「需要啟動完整版才能辨識照片」。`py build_preview.py` 另外產生 `BIR_Final_Chat.html`，和 `BIR_Final_Preview.html` 互相連結；單檔預覽的料理照片縮成最長邊 480 px 嵌入（兩個檔案各約 9.5 MB），檔案不會因為照片變多而過大。
+- 修正條件解析：「冰箱有雞肉和高麗菜，熱量不要太高」原本把「熱量不」也當成冰箱食材、「我家裡有豆腐和蔥，30分鐘內」把「30分鐘內」當成食材。現在先把其他條件的字遮掉再讀食材（`conditions.py` 與 `web/conditions.js` 同步修改）。
+- 新增 `data/chat_cases.json`（32 句，含 13 句追問，寫好預期意圖、條件、菜名、份量等）、`py evaluate.py --chat`（意圖正確率），以及 `tests/test_chat.py`（意圖判斷、追問條件合併、無結果回覆、照片回覆、份量與地圖連結、API 回傳格式、頁面互相連結；有 Node.js 時比對 JS 與 Python 的判斷結果）。
+
+# 2026-12-22：Chinese-CLIP 比較組與評估
+
+- 新增 `encoders.py`：`openai-clip`（原本的 OpenAI CLIP ViT-B/32 影像編碼器＋多語文字編碼器，預設，行為不變）與 `chinese-clip`（`OFA-Sys/chinese-clip-vit-base-patch16`，transformers 的 ChineseCLIPModel／ChineseCLIPProcessor，圖文同一模型；文字先用 OpenCC 繁轉簡，畫面仍顯示繁體）。兩者都提供 `encode_images`、`encode_texts`，輸出 L2 正規化向量，只用預訓練權重推論。transformers 4.57 的 `get_text_features` 讀不到這個模型的 pooler（會變成 None），改成和模型 forward 一樣取 [CLS] 再投影。
+- 新增 `config.json`（`model`、各模型的「無法確定」門檻 `uncertain_threshold`），`py app.py --model`、`py evaluate.py --model` 可以暫時指定。向量索引快取檔名加上模型名稱（`.clip-index/<模型>-<指紋>.npz`），換模型自動重建，同一模型的舊快取會刪掉；同一個影像模型（Chinese-CLIP 繁體／簡體文字）共用照片向量。`requirements.txt` 加 `opencc-python-reimplemented`。
+- `evaluate.py` 改寫：主要圖片指標只用 `eval_photos/` 的獨立照片（另列各資料集與 `own_` 開頭的照片）；指標為 Top-1/3/5、P@1、MRR、nDCG@3、未知食物拒答率、已知料理誤拒率與平均查詢時間；舊的資料增強結果改名 sanity check 保留。新增 `--compare-models`（同一份測試集比較 openai-clip 與 chinese-clip，chinese-clip 另比較繁體與簡體文字；模型下載或載入失敗就跳過並記在報告）、`--sweep`（掃描「無法確定」門檻的答對率與拒答率）、`--limit-per-dish`（快速版）、`--chat`。每個實驗都寫查詢數量；不會自動改預設模型，建議寫在報告最後。
+- 新增 `tests/test_encoders.py`（假的 Chinese-CLIP 與 OpenCC：繁轉簡、正規化、兩個模型共用介面、快取檔名與重建、無法確定、評估指標、門檻掃描、模型失敗時跳過、不改 config.json）。
+- 重新產生 `eval_report.md`（`py evaluate.py --compare-models --sweep --chat`；已知料理 175 張、未知食物 90 張、文字與圖文查詢 52 句、聊天測試句 32 句）。圖片 Top-1：openai-clip 0.331、chinese-clip 0.469；文字→食譜 P@1（只用向量）：0.103、0.615（繁體文字 0.718）；完整系統：0.769、0.795（繁體 0.821）；誤拒 10% 時的未知食物拒答率：0.211、0.067。預設模型沒有更改。
+
+# 2026-12-22：照片審核頁與 Wikimedia 補照片
+
+- 新增 `tools/photo_review.py`：產生 `docs/photo_review.html`，列出每道菜的資料集照片（索引、測試、未知食物）和 Wikimedia 照片，每張顯示和自己菜名的 CLIP 相似度（預設 Chinese-CLIP），每道菜由低到高排列，可疑的標紅。勾選後「匯出排除清單」：`--serve` 開的頁面直接寫入 `data/photo_exclude.txt`，直接開檔案時下載。
+- `tools/import_dataset.py apply` 讀 `data/photo_exclude.txt`：被排除的照片從索引和測試集移除，用同一道菜沒用到的照片補足張數，其他照片的分配不變（每張照片的順序改由種子和檔名決定，排除一張不會打亂其他照片）。新增 `--rebuild-index`（匯入後重建搜尋索引）。`data/external/imported.json` 記錄每個輸出檔對應的原始照片。
+- `tools/fetch_photos.py` 改寫：`--per-dish N` 替沒有資料集照片的菜補到至少 N 張 Wikimedia 照片；候選來自 `data/photo_manifest.json`、該菜的 Commons 分類，以及用中英文菜名搜尋 Commons（搜尋太忙時略過）；`--clip` 多抓一倍候選，用 CLIP 和菜名的相似度挑最好的；一個 Commons 檔案只給一道菜用；作者與授權寫進 `catalog.json` 的 `photos`（`source_type: "wikimedia"`）；被排除的照片會刪除並補抓；完成後產生審核頁。`--reject` 改成把主照片加進排除清單。
+- `tools/coverage_report.py` 另外統計「至少 3 張照片」的完整料理數，和 5 張的標準比較，`--output` 存成 `docs/coverage_report.md`。
+- 本次補抓 636 張 Wikimedia 照片（約 36 MB，174 道菜有 Wikimedia 照片）：完整料理（照片 ≥ 5）從 35 道增加到 152 道，放寬成 ≥ 3 張時 165 道；仍有 46 道只有 1～4 張、13 道沒有照片（Commons 搜尋一直回覆太忙，或 Commons 上沒有合適的照片）。`--search-tries`、`--max-minutes` 可以調整重試次數和執行時間；Wikimedia 限制同時下載，所以一次只下載一張，並依伺服器要求的時間等待。
+- 產生 `docs/photo_review.html`：1,300 張照片，標紅 221 張。
+- `data/catalog.json` 改用暫存檔再取代的方式寫入，中斷時不會留下寫一半的檔案。
+- 新增 `tests/test_photo_review.py`（審核頁排序、標紅、已排除的照片、匯出寫檔、Commons 回傳解析、分類比對、排除後補抓）；`tests/test_datasets.py` 加排除清單的測試。
+
 # 2026-12-22：資料集照片匯入
 
 - 新增 `tools/download_datasets.py`：下載 `treeleaves30760/tw-dataset-2024` 的 `foods/` 類別（39 類 × 50 張）與 `ethz/food101` 的 validation split（101 類 × 250 張），存到 `data/external/raw/<資料集>/<類別>/`，並把每個類別的張數寫進 `docs/dataset_inventory.md`。tw-dataset-2024 需要登入 Hugging Face 並接受條件，沒有權限時印出操作步驟並繼續下載另一個資料集；Food-101 以串流讀取，不在 Hugging Face 快取多存一份。已下載的檔案會跳過。

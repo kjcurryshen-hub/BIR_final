@@ -257,7 +257,7 @@ class ApplyTest(unittest.TestCase):
     def apply(self, **options):
         settings = dict(index_per_dish=10, eval_per_dish=5, unknown_per_class=3, raw=self.raw, mapping=self.mapping,
                         catalog=self.catalog, external=self.external, eval_dir=self.eval, web=self.web,
-                        report=self.report, hasher=block_hash, out=io.StringIO())
+                        report=self.report, hasher=block_hash, exclude=self.root / "no_exclude.txt", out=io.StringIO())
         settings.update(options)
         return mapper.run_apply(**settings)
 
@@ -329,6 +329,34 @@ class ApplyTest(unittest.TestCase):
         self.assertNotEqual(first["written"]["index"], other["written"]["index"])
         recipes = {recipe["id"]: recipe for recipe in json.loads(self.catalog.read_text(encoding="utf-8"))["recipes"]}
         self.assertEqual(len(recipes["oyster-omelette"]["photos"]), 6)
+
+    def test_excluded_photos_are_replaced_and_the_rest_stays(self):
+        first = self.apply()
+        oyster = first["dishes"]["oyster-omelette"]
+        index_names, eval_names = self.names(oyster["index"]), self.names(oyster["eval"])
+        hot_dog = self.names(first["unknown"][("food101", "hot_dog")]["eval"])
+        exclude = self.root / "photo_exclude.txt"
+        exclude.write_text("# 標錯的照片\n"
+                           f"dataset/tw-dataset-2024/蚵仔煎/{index_names[0]}\n"
+                           f"dataset\\tw-dataset-2024\\蚵仔煎\\{eval_names[0]}  # 反斜線也可以\n\n"
+                           f"dataset/food101/hot_dog/{hot_dog[0]}\n", encoding="utf-8")
+        second = self.apply(exclude=exclude)
+        oyster = second["dishes"]["oyster-omelette"]
+        new_index, new_eval = self.names(oyster["index"]), self.names(oyster["eval"])
+        self.assertEqual((len(new_index), len(new_eval), oyster["excluded"]), (10, 5, 2))
+        self.assertNotIn(index_names[0], new_index + new_eval)
+        self.assertNotIn(eval_names[0], new_index + new_eval)
+        self.assertEqual(len(set(index_names) & set(new_index)), 9)
+        self.assertEqual(len(set(eval_names) & set(new_eval)), 4)
+        self.assertFalse(set(new_index) & set(new_eval))
+        unknown = self.names(second["unknown"][("food101", "hot_dog")]["eval"])
+        self.assertEqual(len(unknown), 3)
+        self.assertNotIn(hot_dog[0], unknown)
+        self.assertEqual(set(hot_dog[1:]), set(unknown) & set(hot_dog))
+        self.assertIn("排除：3 張", self.report.read_text(encoding="utf-8"))
+        sources = second["written"]["sources"]
+        self.assertTrue(all(key.startswith(("index/", "eval/")) for key in sources))
+        self.assertIn(f"dataset/tw-dataset-2024/蚵仔煎/{new_index[0]}", sources.values())
 
     def test_unconfirmed_rows_stop_the_import(self):
         rows = mapper.read_csv(self.mapping)

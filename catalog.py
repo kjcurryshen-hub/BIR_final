@@ -2,6 +2,7 @@
 
 import base64
 import copy
+import io
 import json
 from pathlib import Path
 
@@ -18,6 +19,17 @@ OWN_PHOTOS = WEB / "images" / "own"
 PHOTO_SUFFIXES = (".webp", ".jpg", ".jpeg", ".png")
 SOURCE_TYPES = ("wikimedia", "own", "dataset")
 MAIN_PHOTO_ORDER = {"wikimedia": 0, "own": 0, "dataset": 1}
+
+
+def write_catalog_json(path, catalog):
+    # Save data/catalog.json in its usual format (indent 1, UTF-8), keeping the file's line endings.
+    raw = path.read_bytes().decode("utf-8") if path.is_file() else ""
+    newline = "\r\n" if "\r\n" in raw else "\n"
+    ending = "\n" if not raw or raw.endswith(("\n", "\r\n")) else ""
+    # Write a temporary file first so an interrupted run never leaves half a catalog behind.
+    temporary = path.with_name(path.name + ".tmp")
+    temporary.write_text(json.dumps(catalog, ensure_ascii=False, indent=1) + ending, encoding="utf-8", newline=newline)
+    temporary.replace(path)
 
 
 def photo_file(image):
@@ -121,6 +133,26 @@ def photo_paths(catalog):
     return paths
 
 
+# Single-file previews embed the recipe photos at this size (the hero and sample photos stay as they are), so the
+# files stay small now that almost every dish has a photo.
+EMBED_SIDE = 480
+EMBED_QUALITY = 68
+
+
+def embedded_photo(filename, resize=True):
+    from PIL import Image
+    if not resize:
+        mime = "image/jpeg" if filename.lower().endswith((".jpg", ".jpeg")) else (
+            "image/png" if filename.lower().endswith(".png") else "image/webp")
+        return f"data:{mime};base64," + base64.b64encode(photo_file(filename).read_bytes()).decode("ascii")
+    with Image.open(photo_file(filename)) as image:
+        photo = image.convert("RGB")
+    photo.thumbnail((EMBED_SIDE, EMBED_SIDE))
+    buffer = io.BytesIO()
+    photo.save(buffer, "WEBP", quality=EMBED_QUALITY)
+    return "data:image/webp;base64," + base64.b64encode(buffer.getvalue()).decode("ascii")
+
+
 def standalone_payload(payload, with_dataset_photos=False):
     # The single-file preview embeds only the main photo of each recipe. Dataset photos are left out unless asked
     # for, because the datasets are for academic use and data/external/ is not committed (see docs/TODO.md).
@@ -133,12 +165,12 @@ def standalone_payload(payload, with_dataset_photos=False):
         recipe["photo_source"] = {key: value for key, value in main.items() if key != "image"} if main else None
         recipe["has_photo"] = main is not None
     embedded = {}
-    for filename in {item["image"] for item in [payload["hero"], payload["sample"], *payload["recipes"]]
-                     if item.get("image")}:
-        mime = "image/jpeg" if filename.lower().endswith((".jpg", ".jpeg")) else (
-            "image/png" if filename.lower().endswith(".png") else "image/webp")
-        raw = photo_file(filename).read_bytes()
-        embedded[filename] = f"data:{mime};base64," + base64.b64encode(raw).decode("ascii")
+    for item in [payload["hero"], payload["sample"]]:
+        if item.get("image"):
+            embedded[item["image"]] = embedded_photo(item["image"], resize=False)
+    for recipe in payload["recipes"]:
+        if recipe.get("image") and recipe["image"] not in embedded:
+            embedded[recipe["image"]] = embedded_photo(recipe["image"])
     for item in [payload["hero"], payload["sample"], *payload["recipes"]]:
         if item.get("image"):
             item["image"] = embedded[item["image"]]
@@ -148,19 +180,41 @@ def standalone_payload(payload, with_dataset_photos=False):
     return payload
 
 
-def render_page(catalog, engine, *, standalone=False, with_dataset_photos=False):
+def inline_assets(template, styles, scripts):
+    for name in styles:
+        css = (WEB / name).read_text(encoding="utf-8")
+        template = template.replace(f'<link rel="stylesheet" href="{name}">', f"<style>\n{css}\n</style>")
+    for name in scripts:
+        js = (WEB / name).read_text(encoding="utf-8")
+        template = template.replace(f'<script src="{name}" defer></script>', f"<script>\n{js}\n</script>")
+    return template
+
+
+def with_data(template, payload):
+    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    return template.replace('type="application/json"></script>', f'type="application/json">{data}</script>')
+
+
+def render_page(catalog, engine, *, standalone=False, with_dataset_photos=False, chat_href="BIR_Final_Chat.html"):
+    # chat_href: where the 「聊天問答」 link of the single-file preview points (the chat page is a second file).
     payload = copy.deepcopy(catalog)
     payload["engine"] = engine
     template = (WEB / "index.html").read_text(encoding="utf-8")
     if standalone:
         payload = standalone_payload(payload, with_dataset_photos)
+        template = inline_assets(template, ["styles.css"], ["conditions.js", "preview-search.js", "app.js"])
+        template = template.replace('href="chat.html"', f'href="{chat_href}"')
+    return with_data(template, payload)
 
-        css = (WEB / "styles.css").read_text(encoding="utf-8")
-        template = template.replace('<link rel="stylesheet" href="styles.css">', f"<style>\n{css}\n</style>")
-        for script in ("conditions.js", "preview-search.js", "app.js"):
-            js = (WEB / script).read_text(encoding="utf-8")
-            tag = f'<script src="{script}" defer></script>'
-            template = template.replace(tag, f"<script>\n{js}\n</script>")
 
-    data = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    return template.replace('type="application/json"></script>', f'type="application/json">{data}</script>')
+def render_chat_page(catalog, engine, *, standalone=False, with_dataset_photos=False, home_href="BIR_Final_Preview.html"):
+    # The 「聊天問答」 page. home_href: the main page of the single-file preview, for 「看食譜」 and the brand link.
+    payload = copy.deepcopy(catalog)
+    payload["engine"] = engine
+    payload["links"] = {"home": home_href if standalone else "./"}
+    template = (WEB / "chat.html").read_text(encoding="utf-8")
+    if standalone:
+        payload = standalone_payload(payload, with_dataset_photos)
+        template = inline_assets(template, ["styles.css", "chat.css"],
+                                 ["conditions.js", "preview-search.js", "chat-engine.js", "chat.js"])
+    return with_data(template, payload)

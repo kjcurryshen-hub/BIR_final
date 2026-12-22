@@ -4,7 +4,7 @@
 #   py tools/coverage_report.py --output docs/coverage_report.md
 #
 # A dish is complete (完整料理) when it has
-#   - at least MIN_PHOTOS photos the search can use (Wikimedia, own and dataset index photos; test photos in
+#   - at least MIN_PHOTOS photos the search can use (the report also counts the looser LOOSE_MIN_PHOTOS) (Wikimedia, own and dataset index photos; test photos in
 #     eval_photos/ do not count),
 #   - a weight in grams for every ingredient, and
 #   - a TFDA nutrient entry with all four values for every ingredient (and for every finished-dish sample).
@@ -21,6 +21,7 @@ if str(ROOT) not in sys.path:
 from catalog import DATA, MACROS, load_catalog  # noqa: E402
 
 MIN_PHOTOS = 5
+LOOSE_MIN_PHOTOS = 3
 TARGET = 100
 EVAL = ROOT / "eval_photos"
 SOURCE_LABELS = {"wikimedia": "Wikimedia", "own": "自己拍"}
@@ -72,6 +73,7 @@ def coverage(recipes, nutrients):
         })
     for row in rows:
         row["complete"] = row["photos"] >= MIN_PHOTOS and row["grams"] and row["nutrients"]
+        row["complete_loose"] = row["photos"] >= LOOSE_MIN_PHOTOS and row["grams"] and row["nutrients"]
     return rows
 
 
@@ -100,6 +102,8 @@ def report_markdown(rows, tests):
         f"- 共 {len(rows)} 道。照片 ≥ {MIN_PHOTOS} 張：{sum(1 for row in rows if row['photos'] >= MIN_PHOTOS)} 道；"
         f"食材克數齊全：{sum(1 for row in rows if row['grams'])} 道；營養對應齊全：{sum(1 for row in rows if row['nutrients'])} 道。",
         f"- **完整料理 {len(complete)} 道**，離 {TARGET} 道還差 {max(0, TARGET - len(complete))} 道。",
+        f"- 比較：照片標準放寬成 ≥ {LOOSE_MIN_PHOTOS} 張時，完整料理 {sum(1 for row in rows if row['complete_loose'])} 道，"
+        f"離 {TARGET} 道還差 {max(0, TARGET - sum(1 for row in rows if row['complete_loose']))} 道。",
     ]
     near = sorted((row for row in rows if not row["complete"] and row["photos"]), key=lambda row: -row["photos"])
     if near:
