@@ -14,6 +14,10 @@ MACROS = ("kcal", "protein", "fat", "carbs")
 def load_catalog():
     catalog = json.loads((DATA / "catalog.json").read_text(encoding="utf-8"))
     nutrients = json.loads((DATA / "nutrients.json").read_text(encoding="utf-8"))
+    # Photos downloaded with tools/fetch_photos.py keep their credits in photo_state.json,
+    # so they still show up after catalog.json is replaced by a newer version.
+    state = DATA / "photo_state.json"
+    credits = json.loads(state.read_text(encoding="utf-8")).get("credits", {}) if state.is_file() else {}
     ids = set()
     for recipe in catalog["recipes"]:
         if recipe["id"] in ids:
@@ -37,6 +41,10 @@ def load_catalog():
             recipe["nutrition"] = {key: round(value, 0 if key == "kcal" else 1) for key, value in totals.items()}
         else:
             recipe["nutrition"] = recipe["nutrition_ingredients"]
+        downloaded = f"images/dishes/{recipe['id']}.webp"
+        if recipe["id"] in credits and (WEB / downloaded).is_file():
+            recipe["image"] = downloaded
+            recipe["photo_source"] = {key: credits[recipe["id"]][key] for key in ("url", "credit", "license", "license_url")}
         recipe["has_photo"] = bool(recipe.get("image")) and (WEB / recipe["image"]).is_file()
         if not recipe["has_photo"]:
             recipe["image"] = None

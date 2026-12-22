@@ -123,7 +123,7 @@ class RetrievalTests(unittest.TestCase):
         thread.start()
         try:
             connection = HTTPConnection("127.0.0.1", server.server_port)
-            body = json.dumps({"mode": "text", "target": "recipe", "query": "牛肉麵"})
+            body = json.dumps({"mode": "text", "target": "recipe", "query": "紅燒牛肉麵"})
             connection.request("POST", "/api/search", body, {"Content-Type": "application/json"})
             reply = connection.getresponse()
             payload = json.loads(reply.read())
