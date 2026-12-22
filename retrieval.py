@@ -127,6 +127,20 @@ def best_per_recipe(similarity, owner, count):
     return np.where(np.isfinite(best), best, 0).astype(np.float32)
 
 
+def cached_photo_vectors(image_key, shape):
+    # Photo vectors already computed for the same photos with the same image model, in any cache file.
+    if not CACHE_DIR.is_dir():
+        return None
+    for path in CACHE_DIR.glob("*.npz"):
+        try:
+            with np.load(path, allow_pickle=False) as stored:
+                if "image_key" in stored.files and str(stored["image_key"]) == image_key and stored["photos"].shape == shape:
+                    return stored["photos"]
+        except (OSError, KeyError, ValueError, BadZipFile):
+            continue
+    return None
+
+
 RRF_K = 10
 
 
@@ -172,11 +186,16 @@ class ClipIndex:
         photos = [(index, photo_file(image)) for index, image in images]
         self.photo_images = [image for _, image in images]
         owner = np.array([index for index, _ in photos], dtype=np.int64)
-        config = json.dumps([self.encoder.fingerprint, self.ids, texts, [[index, path.name] for index, path in photos]],
-                            ensure_ascii=False)
-        fingerprint = hashlib.sha256(config.encode("utf-8"))
+        # image_key names the photo vectors alone: encoders with the same image model (Chinese-CLIP with Simplified or
+        # Traditional text) reuse each other's photo vectors instead of encoding every photo again.
+        image_fingerprint = getattr(self.encoder, "image_fingerprint", self.encoder.fingerprint)
+        image_hash = hashlib.sha256(json.dumps([image_fingerprint, [[index, path.name] for index, path in photos]],
+                                               ensure_ascii=False).encode("utf-8"))
         for _, path in photos:
-            fingerprint.update(hashlib.sha256(path.read_bytes()).digest())
+            image_hash.update(hashlib.sha256(path.read_bytes()).digest())
+        image_key = image_hash.hexdigest()
+        config = json.dumps([self.encoder.fingerprint, self.ids, texts, image_key], ensure_ascii=False)
+        fingerprint = hashlib.sha256(config.encode("utf-8"))
         cache = CACHE_DIR / f"{self.encoder.cache_name}-{fingerprint.hexdigest()[:24]}.npz"
         dimension = self.encoder.dimension
         if cache.is_file():
@@ -194,11 +213,13 @@ class ClipIndex:
         print(f"正在用 {self.encoder.name} 建立 {len(recipes)} 道食譜的文字索引與 {len(photos)} 張照片的圖片索引",
               flush=True)
         text_vectors = self.encoder.encode_texts(texts)
-        # Limit decoded images in memory even when the photo collection grows.
-        photo_vectors = np.zeros((len(photos), dimension), dtype=np.float32)
-        for start in range(0, len(photos), 12):
-            batch = [read_photo(path) for _, path in photos[start:start + 12]]
-            photo_vectors[start:start + len(batch)] = self.encoder.encode_images(batch)
+        photo_vectors = cached_photo_vectors(image_key, (len(photos), dimension))
+        if photo_vectors is None:
+            # Limit decoded images in memory even when the photo collection grows.
+            photo_vectors = np.zeros((len(photos), dimension), dtype=np.float32)
+            for start in range(0, len(photos), 12):
+                batch = [read_photo(path) for _, path in photos[start:start + 12]]
+                photo_vectors[start:start + len(batch)] = self.encoder.encode_images(batch)
         if text_vectors.shape[1] != dimension:
             raise RuntimeError("文字模型與圖片模型的向量維度不一致。")
         CACHE_DIR.mkdir(exist_ok=True)
@@ -206,7 +227,7 @@ class ClipIndex:
         try:
             with tempfile.NamedTemporaryFile(dir=CACHE_DIR, suffix=".npz", delete=False) as file:
                 temporary = Path(file.name)
-                np.savez_compressed(file, text=text_vectors, photos=photo_vectors, owner=owner)
+                np.savez_compressed(file, text=text_vectors, photos=photo_vectors, owner=owner, image_key=np.array(image_key))
             temporary.replace(cache)
         finally:
             if temporary is not None:
@@ -222,12 +243,17 @@ class ClipIndex:
         # Similarity of every recipe to a query vector: the best of its photos (0 for recipes without photos).
         return best_per_recipe(self.photo_vectors @ vector, self.photo_owner, len(self.recipes))
 
-    def search(self, mode, target, query, photo, *, use_bonus=True, use_conditions=True, text_weight=0.5):
+    def search(self, mode, target, query, photo, *, use_bonus=True, use_conditions=True, text_weight=0.5,
+               conditions=None):
         # Rank recipes and explain each result.
         # Returns {"results": [...], "conditions": [...], "people": int | None, "query": str}.
         # Every result holds the final score and the signals that produced it.
+        # conditions: already parsed (and possibly changed) conditions of the query, used by the chat follow-ups.
         image = read_photo(photo) if mode in ("image", "hybrid") else None
-        found = parse_conditions(query) if mode != "image" and use_conditions else parse_conditions("")
+        if conditions is not None:
+            found = conditions
+        else:
+            found = parse_conditions(query) if mode != "image" and use_conditions else parse_conditions("")
         embedded_query = clean_query(query, found) if mode != "image" else ""
         with self.lock:
             if mode != "image":

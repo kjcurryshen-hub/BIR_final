@@ -5,3 +5,6 @@ eval_photos/
 # Python and model caches
 __pycache__/
 .clip-index/
+
+# Temporary file while data/catalog.json is being written
+data/*.tmp

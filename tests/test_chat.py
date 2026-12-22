@@ -1,0 +1,301 @@
+# The rule-based chat (chat.py), POST /api/chat and the chat page, with fake encoders and stub searches.
+
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+import unittest
+from http.client import HTTPConnection
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+from unittest import mock
+from urllib.parse import quote
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from tests import fake_models  # noqa: E402
+
+fake_models.install()
+
+import catalog  # noqa: E402
+import chat  # noqa: E402
+import retrieval  # noqa: E402
+from app import RecipeHandler, chat_inputs  # noqa: E402
+from conditions import parse_conditions  # noqa: E402
+from tests.test_encoders import small_recipes  # noqa: E402
+
+RECIPES = catalog.load_catalog()["recipes"]
+BY_ID = {recipe["id"]: recipe for recipe in RECIPES}
+CASES = json.loads((ROOT / "data" / "chat_cases.json").read_text(encoding="utf-8"))["cases"]
+
+
+def stub_search(ids, signals=None):
+    # A search that returns these recipes in this order, filtered by the conditions like the real search.
+    def search(query, found):
+        from conditions import apply_conditions
+        results = [{"id": recipe_id, "score": 0.9 - 0.1 * number, "signals": dict(signals or {})}
+                   for number, recipe_id in enumerate(ids)]
+        return apply_conditions(results, RECIPES, found)
+    return search
+
+
+def ask(message, context=None, photo=None, search=None, recognize=None):
+    return chat.respond(message, photo, context or {}, RECIPES, search or stub_search([]), recognize)
+
+
+class IntentTest(unittest.TestCase):
+    def test_cases_file(self):
+        self.assertGreaterEqual(len(CASES), 20)
+        self.assertGreaterEqual(sum(1 for case in CASES if case.get("context")), 8)
+        intents = {case["intent"] for case in CASES}
+        self.assertLessEqual({"photo", "fridge", "conditions", "dish", "refine", "portion", "people", "why", "nearby",
+                              "ordinal", "search"}, intents)
+
+    def test_every_case_is_understood(self):
+        report = chat.evaluate_cases(CASES, RECIPES)
+        self.assertEqual(report["errors"], [])
+        self.assertEqual(report["accuracy"], 1.0)
+        self.assertEqual(report["conditions_correct"], report["conditions_total"])
+
+    def test_fridge_ingredients_leave_out_other_conditions(self):
+        found = parse_conditions("冰箱有雞肉和高麗菜，熱量不要太高")
+        self.assertEqual(found["pantry"], ["雞肉", "高麗菜"])
+        self.assertEqual(parse_conditions("我家裡有豆腐和蔥，30分鐘內")["pantry"], ["豆腐", "蔥"])
+
+    def test_follow_ups_need_a_dish(self):
+        answer = ask("改成大份")
+        self.assertEqual(answer["intent"], "portion")
+        self.assertIn("請先上傳照片或問一道菜", answer["reply"])
+
+
+class FollowUpTest(unittest.TestCase):
+    def test_conditions_are_merged_over_several_turns(self):
+        first = ask("冰箱有雞肉和高麗菜，熱量不要太高", search=stub_search(["three-cup-chicken", "chiayi-turkey-rice"]))
+        self.assertEqual(first["intent"], "fridge")
+        second = ask("只要 30 分鐘內", first["context"], search=stub_search(["chiayi-turkey-rice"]))
+        self.assertEqual(second["intent"], "refine")
+        self.assertEqual(sorted(second["interpreted"]), sorted(["30 分鐘內", "每份 ≤ 550 kcal", "有：雞肉、高麗菜"]))
+        third = ask("熱量再低一點", second["context"], search=stub_search(["chiayi-turkey-rice"]))
+        self.assertIn("每份 ≤ 440 kcal", third["interpreted"])
+        self.assertIn("30 分鐘內", third["interpreted"])
+        fourth = ask("熱量再低一點", third["context"], search=stub_search([]))
+        self.assertIn("每份 ≤ 350 kcal", fourth["interpreted"])
+        fifth = ask("不限時間", fourth["context"], search=stub_search([]))
+        self.assertNotIn("30 分鐘內", fifth["interpreted"])
+        self.assertIn("每份 ≤ 350 kcal", fifth["interpreted"])
+
+    def test_not_fried_and_remove_again(self):
+        first = ask("雞肉、白飯、醬油", search=stub_search(["chiayi-turkey-rice"]))
+        second = ask("不要炸的", first["context"], search=stub_search(["chiayi-turkey-rice"]))
+        self.assertIn("不含炸", second["interpreted"])
+        third = ask("拿掉「不含炸」", second["context"], search=stub_search(["chiayi-turkey-rice"]))
+        self.assertEqual(third["intent"], "refine")
+        self.assertNotIn("不含炸", third["interpreted"])
+
+    def test_ordinal_portion_people_nearby(self):
+        first = ask("兩人、海鮮、30 分鐘內", search=stub_search(["oyster-omelette", "clam-soup", "fried-oyster"]))
+        ids = first["context"]["results"]
+        second = ask("第二個呢", first["context"])
+        self.assertEqual((second["intent"], second["context"]["selected"]), ("ordinal", ids[1]))
+        large = ask("改成大份", second["context"])
+        card = large["cards"][0]
+        recipe = BY_ID[ids[1]]
+        self.assertEqual(card["kcal"], round(recipe["nutrition"]["kcal"] * 1.3))
+        self.assertEqual(card["portion_label"], "大份（店家一份 ×1.3）")
+        small = chat.dish_card(recipe, "small")
+        self.assertEqual(small["kcal"], round(recipe["nutrition"]["kcal"] * 0.7))
+        people = ask("兩人份", large["context"])
+        rows = people["cards"][0]["ingredients"]
+        first_item = next(item for item in recipe["ingredients"] if item["nutrient_id"] != "water")
+        self.assertAlmostEqual(rows[0]["grams"], round(first_item["grams"] * 1.3 * 2 / recipe["servings"], 1))
+        nearby = ask("附近哪裡吃", large["context"])
+        self.assertEqual(nearby["cards"][0]["url"],
+                         "https://www.google.com/maps/search/?api=1&query=" + quote(f"台南 {recipe['title']}"))
+        taipei = ask("台北哪裡吃得到牛肉麵")
+        self.assertTrue(taipei["cards"][0]["url"].endswith(quote("台北 紅燒牛肉麵")))
+
+    def test_why_breaks_the_score_down(self):
+        signals = {"text_similarity": 0.41, "name_match": True, "matched_ingredients": ["蚵仔", "雞蛋"]}
+        first = ask("蚵仔、雞蛋", search=stub_search(["oyster-omelette"], signals))
+        why = ask("為什麼是這道？", first["context"])
+        self.assertIn("語意相似 0.41", why["reply"])
+        self.assertIn("菜名命中 0.22", why["reply"])
+        self.assertIn("食材命中 2 樣 × 0.09", why["reply"])
+        fridge = ask("冰箱有蚵仔、雞蛋和地瓜粉", search=stub_search(["oyster-omelette", "fried-oyster"]))
+        why = ask("為什麼是這道？", fridge["context"])
+        self.assertIn("0.45 × 食材覆蓋", why["reply"])
+
+
+class ReplyTest(unittest.TestCase):
+    def test_conditions_reply_and_cards(self):
+        answer = ask("冰箱有蚵仔、雞蛋和地瓜粉", search=stub_search(["oyster-omelette", "fried-oyster", "tea-egg", "stinky-tofu"]))
+        self.assertEqual(answer["reply"], "我把條件解讀成：{條件}，符合的有這幾道：")
+        self.assertLessEqual(len(answer["cards"]), 3)
+        card = answer["cards"][0]
+        self.assertEqual(card["type"], "small")
+        self.assertIn("have", card)
+        self.assertIn("missing", card)
+        self.assertEqual(card["kcal"], round(BY_ID[card["id"]]["nutrition"]["kcal"]))
+        self.assertTrue(2 <= len(answer["suggestions"]) <= 4)
+
+    def test_no_result_names_the_strictest_condition(self):
+        answer = ask("十分鐘內的高蛋白料理", search=stub_search([]))
+        self.assertEqual(answer["cards"], [])
+        self.assertIn("沒有料理同時符合", answer["reply"])
+        self.assertRegex(answer["reply"], r"「(10 分鐘內|蛋白質 ≥ 25 g)」最嚴格，拿掉它就有 \d+ 道")
+        self.assertTrue(answer["suggestions"])
+
+    def test_search_fallback_says_it_used_semantic_matching(self):
+        answer = ask("想吃酸酸辣辣的湯", search=stub_search(["hot-sour-soup"]))
+        self.assertEqual(answer["intent"], "search")
+        self.assertIn("語意比對", answer["reply"])
+
+    def test_photo_replies(self):
+        def certain(photo):
+            return {"results": [{"id": "oyster-omelette", "score": 0.91, "photo": BY_ID["oyster-omelette"]["image"]},
+                                {"id": "fried-oyster", "score": 0.80, "photo": None}],
+                    "uncertain": False, "threshold": 0.8, "margin": 0.11, "model": "fake"}
+        answer = ask("這是什麼？", photo="data:image/jpeg;base64,xx", recognize=certain)
+        self.assertEqual(answer["intent"], "photo")
+        self.assertTrue(answer["reply"].startswith("這看起來是<b>蚵仔煎</b>（"))
+        self.assertIn("第二可能是酥炸蚵仔，但照片相似度差距明顯。", answer["reply"])
+        card = answer["cards"][0]
+        self.assertEqual((card["type"], card["id"]), ("dish", "oyster-omelette"))
+        for key in ("image", "portion_label", "kcal", "protein", "fat", "carbs", "minutes"):
+            self.assertIn(key, card)
+        why = ask("為什麼是這道？", answer["context"])
+        self.assertIn("相差 0.11", why["reply"])
+        self.assertIn("門檻是 0.80", why["reply"])
+
+        def unsure(photo):
+            result = certain(photo)
+            result["uncertain"] = True
+            result["results"][1]["score"] = 0.90
+            return result
+        answer = ask("", photo="data:image/jpeg;base64,xx", recognize=unsure)
+        self.assertEqual(answer["reply"], "我不太確定這是哪道菜，以下是最接近的候選：")
+        self.assertEqual([card["type"] for card in answer["cards"]], ["small", "small"])
+
+    def test_preview_has_no_photo_recognition(self):
+        answer = ask("這是什麼？", photo="data:image/jpeg;base64,xx", recognize=None)
+        self.assertIn("需要啟動完整版", answer["reply"])
+
+    def test_dataset_photo_is_labelled_in_cards(self):
+        recipe = dict(BY_ID["four-herb-soup"], image="external/x.webp",
+                      photo_source={"source_type": "dataset", "dataset": "tw-dataset-2024"})
+        self.assertEqual(chat.dish_card(recipe)["photo"], {"source_type": "dataset", "dataset": "tw-dataset-2024"})
+
+    def test_context_from_the_page_is_cleaned(self):
+        context = chat.clean_context({"selected": "nope", "results": ["oyster-omelette", "x"], "extra": {"max_kcal": "9"},
+                                      "query": 3, "portion": "huge", "city": "火星"}, RECIPES)
+        self.assertEqual(context, {"extra": {}, "results": ["oyster-omelette"]})
+
+
+class ChatApiTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.folder = tempfile.TemporaryDirectory()
+        root = Path(cls.folder.name)
+        cls.patch = mock.patch.multiple(catalog, WEB=root / "web", DATA=root / "data")
+        cls.patch.start()
+        cls.cache_dir = retrieval.CACHE_DIR
+        retrieval.CACHE_DIR = root / "cache"
+        cls.recipes = small_recipes(root)
+        for recipe in cls.recipes:
+            recipe.update(steps=["準備食材。", "下鍋。", "盛盤。"], portion_rule={"category": "snack", "grams": 220})
+        cls.index = retrieval.ClipIndex(cls.recipes, model="openai-clip", threshold=0.5)
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), RecipeHandler)
+        cls.server.index, cls.server.recipes, cls.server.assets = cls.index, cls.recipes, {}
+        cls.server.page = cls.server.chat_page = b"<html></html>"
+        threading.Thread(target=cls.server.serve_forever, daemon=True).start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+        retrieval.CACHE_DIR = cls.cache_dir
+        cls.patch.stop()
+        cls.folder.cleanup()
+
+    def post(self, payload):
+        connection = HTTPConnection("127.0.0.1", self.server.server_port)
+        connection.request("POST", "/api/chat", json.dumps(payload, ensure_ascii=False).encode("utf-8"),
+                           {"Content-Type": "application/json"})
+        reply = connection.getresponse()
+        return reply.status, json.loads(reply.read())
+
+    def test_answer_format(self):
+        status, answer = self.post({"message": "滷肉飯熱量多少？"})
+        self.assertEqual(status, 200)
+        self.assertEqual(set(answer), {"intent", "interpreted", "reply", "cards", "suggestions", "context"})
+        self.assertEqual(answer["intent"], "dish")
+        self.assertEqual(answer["context"]["selected"], "rice")
+        status, follow = self.post({"message": "改成大份", "context": answer["context"]})
+        self.assertEqual((status, follow["intent"], follow["cards"][0]["portion"]), (200, "portion", "large"))
+
+    def test_photo_message(self):
+        import base64
+        from io import BytesIO
+        from PIL import Image
+        buffer = BytesIO()
+        Image.new("RGB", (80, 60), "orange").save(buffer, "JPEG")
+        photo = "data:image/jpeg;base64," + base64.b64encode(buffer.getvalue()).decode()
+        status, answer = self.post({"message": "", "photo": photo})
+        self.assertEqual(status, 200)
+        self.assertEqual(answer["intent"], "photo")
+        self.assertEqual(answer["cards"][0]["id"], "oyster")
+
+    def test_bad_requests(self):
+        self.assertEqual(self.post({"message": ""})[0], 400)
+        self.assertEqual(self.post({"message": "x" * 401})[0], 400)
+        self.assertEqual(self.post({"message": "hi", "context": []})[0], 400)
+        with self.assertRaises(ValueError):
+            chat_inputs({"message": "  ", "photo": None})
+
+
+class ChatPageTest(unittest.TestCase):
+    def test_pages_link_to_each_other(self):
+        loaded = catalog.load_catalog()
+        index = catalog.render_page(loaded, "clip")
+        self.assertIn('<a class="nav-link" href="chat.html">聊天問答</a>', index)
+        page = catalog.render_chat_page(loaded, "clip")
+        self.assertIn('<script src="chat.js" defer></script>', page)
+        data = json.loads(page.split('id="chat-data" type="application/json">', 1)[1].split("</script>", 1)[0])
+        self.assertEqual((data["engine"], data["links"]["home"]), ("clip", "./"))
+
+    def test_single_file_previews(self):
+        loaded = catalog.load_catalog()
+        with mock.patch.object(catalog, "embedded_photo", return_value="data:image/webp;base64,AA=="):
+            index = catalog.render_page(loaded, "preview", standalone=True)
+            page = catalog.render_chat_page(loaded, "preview", standalone=True)
+        self.assertIn('href="BIR_Final_Chat.html">聊天問答', index)
+        self.assertIn("const ChatEngine", page)
+        self.assertNotIn('<script src="chat.js"', page)
+        data = json.loads(page.split('id="chat-data" type="application/json">', 1)[1].split("</script>", 1)[0])
+        self.assertEqual(data["links"]["home"], "BIR_Final_Preview.html")
+        self.assertFalse(any(photo["source_type"] == "dataset" for recipe in data["recipes"] for photo in recipe["photos"]))
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is not installed")
+    def test_javascript_mirror_matches_python(self):
+        script = f"""
+        const engine = require({json.dumps(str(ROOT / "web" / "chat-engine.js"))});
+        const recipes = JSON.parse(require("fs").readFileSync(0, "utf8"));
+        const cases = {json.dumps(CASES, ensure_ascii=False)};
+        console.log(JSON.stringify(cases.map((c) => {{
+          const plan = engine.interpret(c.message, Boolean(c.photo), engine.cleanContext(c.context || {{}}, recipes), recipes);
+          return [plan.intent, plan.labels, plan.dish, plan.topic, plan.portion, plan.people, plan.ordinal];
+        }})));
+        """
+        result = subprocess.run(["node", "-e", script], input=json.dumps(RECIPES, ensure_ascii=False),
+                                capture_output=True, text=True, check=True, encoding="utf-8")
+        for case, got in zip(CASES, json.loads(result.stdout)):
+            plan = chat.interpret(case["message"], case.get("photo", False), chat.clean_context(case.get("context"), RECIPES), RECIPES)
+            with self.subTest(message=case["message"]):
+                self.assertEqual(got, [plan[key] for key in ("intent", "labels", "dish", "topic", "portion", "people", "ordinal")])
+
+
+if __name__ == "__main__":
+    unittest.main()

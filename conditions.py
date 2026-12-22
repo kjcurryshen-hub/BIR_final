@@ -1,8 +1,7 @@
-"""Parse structured conditions from a natural-language query and apply them to ranked recipes.
-
-The same rules are mirrored in web/conditions.js for the preview engine. Both are checked
-against data/condition_cases.json by the tests, so keep the two files in step.
-"""
+# Parse structured conditions from a natural-language query and apply them to ranked recipes.
+#
+# The same rules are mirrored in web/conditions.js for the preview engine. Both are checked
+# against data/condition_cases.json by the tests, so keep the two files in step.
 
 import re
 import unicodedata
@@ -43,7 +42,7 @@ def normalize(text):
 
 
 def parse_number(text):
-    """Parse 30、三十、二十五、十 and similar small numbers."""
+    # Parse 30、三十、二十五、十 and similar small numbers.
     if text.isdigit():
         return int(text)
     if "十" in text:
@@ -125,7 +124,12 @@ def parse_conditions(query):
                             if tag not in found["require_tags"] and tag not in found["exclude_tags"]]
     found["require_tags"] = [tag for tag in found["require_tags"] if tag not in found["exclude_tags"]]
 
-    match = PANTRY_PATTERN.search(text)
+    # Read the ingredients on hand with the other condition phrases blanked out, so 「冰箱有雞肉，熱量不要太高」
+    # does not list 「熱量不」 as an ingredient.
+    blanked = text
+    for start, end in found["spans"]:
+        blanked = blanked[:start] + " " * (end - start) + blanked[end:]
+    match = PANTRY_PATTERN.search(blanked)
     if match:
         items = PANTRY_STOP.sub("", match.group(1))
         found["pantry"] = [item for item in PANTRY_SPLIT.split(items) if item and item not in ("等", "一些")]
@@ -152,7 +156,7 @@ def condition_labels(found):
 
 
 def clean_query(query, found):
-    """Drop condition phrases so the embedding focuses on the food itself."""
+    # Drop condition phrases so the embedding focuses on the food itself.
     text = normalize(query)
     for start, end in sorted(found["spans"], reverse=True):
         text = text[:start] + " " + text[end:]
@@ -165,7 +169,7 @@ def _names(item):
 
 
 def pantry_coverage(recipe, pantry):
-    """Return (have, missing) over the recipe's non-staple ingredients."""
+    # Return (have, missing) over the recipe's non-staple ingredients.
     have, missing = [], []
     for item in recipe["ingredients"]:
         if item["nutrient_id"] == "water" or any(hint in item["name"] for hint in STAPLE_HINTS):
@@ -178,7 +182,7 @@ def pantry_coverage(recipe, pantry):
 
 
 def check_recipe(recipe, found):
-    """Return (passes, reasons) where reasons are short explanation strings."""
+    # Return (passes, reasons) where reasons are short explanation strings.
     passes, reasons = True, []
     nutrition = recipe["nutrition"]
     if found["max_minutes"]:
@@ -209,10 +213,8 @@ def check_recipe(recipe, found):
 
 
 def apply_conditions(results, recipes, found):
-    """Filter and re-rank explained results in place of the plain similarity order.
-
-    results: list of dicts with at least "id" and "score", best first.
-    """
+    # Filter and re-rank explained results in place of the plain similarity order.
+    # results: list of dicts with at least "id" and "score", best first.
     by_id = {recipe["id"]: recipe for recipe in recipes}
     kept = []
     for result in results:

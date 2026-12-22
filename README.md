@@ -12,13 +12,22 @@ py -m pip install -r requirements.txt
 py app.py
 ```
 
-出現啟動畫面後，用瀏覽器開啟 `http://127.0.0.1:8765`。首次啟動會從 Hugging Face 下載模型，快取約需 1.7 GB。啟動時會依資料自動產生向量索引，之後可重複使用。如果先前 Lab 仍占用 8765，改用 `py app.py --port 8766`。
+出現啟動畫面後，用瀏覽器開啟 `http://127.0.0.1:8765`（聊天問答頁是 `http://127.0.0.1:8765/chat.html`，首頁右上角也有連結）。首次啟動會從 Hugging Face 下載模型，快取約需 1.7 GB。啟動時會依資料自動產生向量索引，之後可重複使用。如果先前 Lab 仍占用 8765，改用 `py app.py --port 8766`。
+
+使用的模型由 `config.json` 的 `model` 決定，也可以用 `--model` 暫時指定：
+
+```bash
+py app.py --model openai-clip     # 預設：OpenAI CLIP ViT-B/32 影像編碼器＋多語文字編碼器（原本的模型）
+py app.py --model chinese-clip    # OFA-Sys/chinese-clip-vit-base-patch16（圖文同一個模型，約 750 MB）
+```
+
+Chinese-CLIP 的文字送進模型前會用 OpenCC 轉成簡體（模型以簡體資料訓練），畫面仍顯示繁體。兩個模型都只用預訓練權重推論，沒有 fine-tune。向量索引存在 `.clip-index/<模型>-<指紋>.npz`，換模型或資料變動時自動重建。`config.json` 的 `uncertain_threshold` 是各模型的「無法確定」門檻：照片和每道菜最像的照片相似度都低於門檻時，聊天頁只列出候選，不直接回答。
 
 已安裝支援 CUDA 的 PyTorch 時，可以省略 CPU 版 PyTorch 的安裝指令，程式會自動選擇可用的 GPU。
 
 ## 檢查介面
 
-直接在瀏覽器開啟另外附上的 `BIR_Final_Preview.html`，或用 `py app.py --preview` 啟動本機預覽。此模式用文字比對與圖片顏色、構圖特徵排序。重新匯出獨立 HTML 可執行 `py build_preview.py`。
+直接在瀏覽器開啟另外附上的 `BIR_Final_Preview.html`（聊天問答頁是同資料夾的 `BIR_Final_Chat.html`），或用 `py app.py --preview` 啟動本機預覽。此模式用文字比對與圖片顏色、構圖特徵排序，聊天問答的文字問題也在瀏覽器端回答，照片辨識需要啟動完整版。重新匯出兩個獨立 HTML 可執行 `py build_preview.py`。
 
 | 操作 | 可以試的輸入 |
 | --- | --- |
@@ -29,18 +38,35 @@ py app.py
 | 看食譜與營養 | 點開結果，看熱量來源圓餅圖、每日參考值與外觀相似的料理 |
 | 條件篩選 | 輸入「兩個人吃、含有海鮮，不超過 30 分鐘」，搜尋框下方會即時顯示偵測到的條件 |
 | 冰箱食材推薦 | 輸入「冰箱有雞蛋、小白菜和地瓜粉」，結果依已有食材比例排序並列出還缺的食材 |
+| 聊天問答 | 首頁右上角「聊天問答」：輸入「冰箱有雞肉和高麗菜，熱量不要太高」，再追問「只要 30 分鐘內」「為什麼是這道？」「第二個呢」「附近哪裡吃」 |
 
 完整的測試清單與預期結果見 `TESTING.md`。
 
-## 補齊料理照片
+## 補齊料理照片（Wikimedia Commons）
 
-目前 211 道裡有 49 道附照片，其餘顯示佔位圖，也不參與圖片搜尋與「外觀相似」。`data/photo_manifest.json` 列了其餘料理在 Wikimedia Commons 上的 CC 授權候選照片（已排除禁止商用、禁止改作的授權），在自己的電腦執行：
+沒有資料集照片的菜，從 Wikimedia Commons 補照片（Commons 只收自由授權的檔案，作者與授權會寫進 `catalog.json`，詳情頁會顯示）：
 
 ```bash
-py tools/fetch_photos.py --clip          # 下載照片，--clip 用 CLIP 從 3 張候選挑最像的一張
+py tools/fetch_photos.py --per-dish 5 --clip    # 每道菜補到至少 5 張；--clip 多抓一倍候選，用 CLIP 和菜名的相似度挑最像的
+py tools/fetch_photos.py --only stinky-tofu     # 只處理指定的菜
 ```
 
-完成後打開產生的 `photo_review.html` 逐張檢查，照片不對就執行 `py tools/fetch_photos.py --reject <食譜 id>` 換下一張候選。下載的照片作者與授權會寫回 `catalog.json`，詳情頁會顯示。重新啟動 `app.py` 時會自動重建向量索引。
+候選照片來自 `data/photo_manifest.json`、該菜在 Commons 的分類，以及用中英文菜名搜尋 Commons 的結果（Commons 搜尋常回覆「太忙」，失敗的搜尋會略過；之後再執行一次會補上還不夠的菜，已經夠的菜會跳過）。照片存成 `web/images/dishes/<食譜 id>/<雜湊>.webp`（最長邊 720 px）。完成後會產生審核頁 `docs/photo_review.html`。
+
+### 照片審核與排除清單
+
+```bash
+py tools/photo_review.py --serve    # 產生 docs/photo_review.html 並在 http://127.0.0.1:8770/ 開啟
+```
+
+審核頁列出每道菜的資料集照片（索引和測試都有，也包含未知食物的測試照片）和 Wikimedia 照片，每張顯示它和自己菜名的 CLIP 相似度（預設用 Chinese-CLIP，因為菜名是中文）。每道菜由低到高排列，相似度低於全部照片第 15 百分位、或比同一道菜的中位數低 0.05 以上的照片標紅。勾選標錯的照片後按「匯出排除清單」：用 `--serve` 開的頁面會直接寫入 `data/photo_exclude.txt`；直接開檔案時會下載 `photo_exclude.txt`，請放到 `data/`。之後執行：
+
+```bash
+py tools/import_dataset.py apply --unknown-per-class 3 --rebuild-index   # 資料集照片：重新匯入並重建索引
+py tools/fetch_photos.py --per-dish 5 --clip --rebuild-index             # Wikimedia 照片：刪除排除的並補抓
+```
+
+被排除的照片會從索引和測試集移除，並用同一道菜的其他照片補足張數；其他照片維持原本的分配（索引照片不會跑到測試集，反之亦然）。`data/photo_exclude.txt` 每行一張照片：`dataset/<資料集>/<類別>/<檔名>` 或 `wikimedia/<食譜 id>/<Commons 檔名>`，`#` 之後是註解。
 
 ## 資料集照片（下載、對應與匯入）
 
@@ -85,23 +111,46 @@ py tools/coverage_report.py                           # 各來源照片數與「
 
 照片的 `source_type` 有三種：`wikimedia`（`tools/fetch_photos.py`）、`own`（自己拍的，放在 `web/images/own/<recipe_id>/`）、`dataset`。詳情頁主照片優先用 Wikimedia 或自己拍的，沒有才用資料集照片，並標示「照片來源：<資料集>（學術使用）」。所有照片都會參與圖片搜尋（每道菜取最像的一張）和「外觀相似」（每道菜照片向量的平均）。`py build_preview.py` 產生的單檔預覽預設不嵌入資料集照片，要嵌入請加 `--with-dataset-photos`。
 
+## 聊天問答
+
+`web/chat.html`（`chat.js`、`chat.css`）是對話式的查詢頁：左側是對話清單（存在瀏覽器的 localStorage），右側是對話區，底部可以輸入文字、附加照片（按鈕、拖曳或 Ctrl+V 貼上），Enter 送出、Shift+Enter 換行。每則回覆下方有 2～4 個建議追問。
+
+後端是 `POST /api/chat`，輸入 `message`、`photo`（選填，data URL）、`context`（上一輪回覆的 `context`），輸出 `intent`、`interpreted`（解讀出的條件）、`reply`、`cards`、`suggestions`、`context`。意圖用規則判斷（`chat.py`，不使用語言模型），回覆都是固定句型，數字都來自資料庫或檢索分數：
+
+| 意圖 | 例子 | 回覆 |
+| --- | --- | --- |
+| 照片辨識 | 附上一張照片 | Top-5 候選；最高相似度低於「無法確定」門檻時只列候選 |
+| 冰箱推薦 | 冰箱有雞肉和高麗菜，熱量不要太高 | 條件標籤＋最多 3 道菜（已有／還缺的食材） |
+| 條件搜尋 | 兩人、海鮮、30 分鐘內；雞肉、白飯、醬油 | 同上；沒有結果時說明哪個條件最嚴格 |
+| 問某道菜 | 滷肉飯熱量多少？蚵仔煎怎麼做 | 營養、做法或食材 |
+| 追問 | 改成大份／小份、兩人份、只要 30 分鐘內、不要炸的、熱量再低一點、不限時間、為什麼是這道、附近哪裡吃、第二個呢 | 沿用上一輪的條件、結果與選中的菜 |
+| 其他 | 想吃酸酸辣辣的湯 | 語意比對的結果 |
+
+份量：小份 ×0.7、中份 ×1.0、大份 ×1.3，只改一份的重量。「附近哪裡吃」連到 `https://www.google.com/maps/search/?api=1&query=<城市> <菜名>`，城市預設台南（訊息裡有其他縣市就用那個）。「看食譜」會在新分頁開首頁的詳情視窗（`./#recipe=<食譜 id>`）。預覽模式由 `web/chat-engine.js` 在瀏覽器端用同樣的規則回答（文字搜尋用 `web/conditions.js` 與 `web/preview-search.js`），照片則提示需要啟動完整版。`data/chat_cases.json` 有 32 句測試句（13 句是追問），`py evaluate.py --chat` 輸出意圖判斷正確率。
+
 ## 單元測試與檢索評估
 
 ```bash
-py -m unittest discover -s tests -t .      # 不需下載模型，約 1 秒
-py evaluate.py --report eval_report.md     # 需要 CLIP 模型，輸出 P@1、R@3、MRR、nDCG@3 與消融實驗
+py -m unittest discover -s tests -t .                       # 不需下載模型
+py evaluate.py --report eval_report.md                      # 預設模型（config.json）的完整評估
+py evaluate.py --model chinese-clip                         # 指定模型
+py evaluate.py --compare-models --sweep --chat --report eval_report.md   # 兩個模型比較、門檻掃描、聊天意圖
+py evaluate.py --compare-models --limit-per-dish 2          # 快速版：每道菜只用 2 張測試照片
+py evaluate.py --chat                                       # 只算聊天意圖正確率，不載入模型
 ```
 
-單元測試以假的編碼器取代 CLIP，檢查排序、條件篩選、解釋欄位與 HTTP API；有安裝 Node.js 時也會確認 `web/conditions.js` 與 `conditions.py` 對同一組查詢得到相同結果。評估查詢在 `data/eval_queries.json`，把自己拍的照片放進 `eval_photos/<食譜 id>/` 就會自動加入圖片查詢。
+單元測試以假的編碼器取代 CLIP 與 Chinese-CLIP（也不需要 OpenCC），檢查排序、條件篩選、解釋欄位、HTTP API、資料集匯入、照片審核與聊天規則；有安裝 Node.js 時也會確認 `web/conditions.js`、`web/chat-engine.js` 與 Python 版對同一組輸入得到相同結果。
+
+評估的主要圖片指標只用 `eval_photos/` 裡不在索引中的照片（`import_dataset.py apply` 放進去的資料集測試照片，和你自己拍的照片）：Top-1/3/5、P@1、MRR、nDCG@3、平均查詢時間，以及 `eval_photos/_unknown/` 的未知食物拒答率。`eval_photos/<食譜 id>/` 裡檔名以 `own_` 開頭的照片另外統計一組分數。舊的資料增強查詢（照片本身在索引裡）改名為 sanity check 保留。`--compare-models` 用同一份測試集比較 openai-clip 與 chinese-clip（另比較繁體與簡體文字）；某個模型下載或載入失敗會跳過並寫在報告裡。`--sweep` 列出不同「無法確定」門檻的答對率與拒答率。報告不會自動修改 `config.json`，建議寫在報告最後由你決定。文字評估查詢在 `data/eval_queries.json`。
 
 ## 檢索與資料
 
-- 文字以多語模型編碼，圖片以相容的 ViT-B/32 影像編碼器編碼。兩種向量皆做 L2 正規化，以內積計算 cosine similarity。[多語模型](https://huggingface.co/sentence-transformers/clip-ViT-B-32-multilingual-v1) · [影像模型](https://huggingface.co/sentence-transformers/clip-ViT-B-32)
+- 預設（openai-clip）文字以多語模型編碼，圖片以相容的 ViT-B/32 影像編碼器編碼；chinese-clip 的圖文都用 [Chinese-CLIP ViT-B/16](https://huggingface.co/OFA-Sys/chinese-clip-vit-base-patch16)（`encoders.py`）。向量皆做 L2 正規化，以內積計算 cosine similarity。每道菜的每張照片都有向量：圖片搜尋取每道菜最像的一張，「外觀相似」用每道菜照片向量的平均。[多語模型](https://huggingface.co/sentence-transformers/clip-ViT-B-32-multilingual-v1) · [影像模型](https://huggingface.co/sentence-transformers/clip-ViT-B-32)
 - 搜尋前先從查詢解析結構化條件（`conditions.py`，預覽模式用同規則的 `web/conditions.js`）：製作時間、每份熱量（「熱量不要太高」視為每份 ≤ 550 kcal）、高蛋白、人數、要包含或排除的類別（海鮮、豬肉、牛肉、雞肉、飲料、素食），以及「冰箱有…」的食材清單。條件字詞會先從查詢移除再送進 CLIP，避免「30 分鐘」之類的字干擾語意向量。不符條件的料理直接篩掉；冰箱模式以「非調味料食材的命中比例 × 0.45 + 用到幾樣冰箱食材 × 0.25 + 檢索分數 × 0.3」重新排序。
 - 每筆結果都附上解釋：語意相似度、照片相似度、命中的菜名與食材、圖文搜尋時兩個清單各自的名次、條件是否符合，以及冰箱模式還缺的食材。
-- 食譜詳情的「外觀相似的料理」以 CLIP 圖片向量兩兩計算 cosine similarity，啟動時算好放進頁面。
+- 食譜詳情的「外觀相似的料理」以每道菜照片向量的平均兩兩計算 cosine similarity，啟動時算好放進頁面。
 - 「食譜內容」比對文字向量，命中菜名加 0.22 分（多道菜同時命中時，只給最長、最具體的菜名，例如「滷肉飯」不會讓別名「滷肉」的滷五花肉也加分），命中每項食材加 0.09 分，食材加分最多計三項。「料理照片」把文字查詢直接與照片向量比對。「圖片搜尋」比對上傳照片與索引照片。「圖文搜尋」將文字找食譜、圖片找照片的排名用等權重 reciprocal rank fusion 合併，常數為 10。
 - `data/catalog.json` 保存食譜、食材重量、份數、圖片、來源食譜（`source`）、份量規則（`portion_rule`）、調整說明（`adjustments`）與圖片授權。食材用量換算自公開食譜資料集：愛料理（Hugging Face 上的 `AWeirdDev/zh-tw-recipes-sm`、`kevin20694569/icook-llama3`，附 icook.tw 原網址）與下廚房食譜語料庫（`xzm1999/XiaChuFang_Recipe_Corpus`，沒有個別網址，以資料集＋食譜名＋匿名作者編號引用）。料理步驟為自行撰寫，未轉載原文。
 - 份量採店家／夜市一份：飲料 700 mL、飯麵主食 450 g、湯麵 600 g、小吃 220 g、菜餚 250 g 等；油炸料理計入食材重量 12% 的吸油；只寫配料的飯麵補上一碗主食。食藥署有市售成品樣本的 38 道菜（蚵仔煎、珍珠奶茶、肉粽…），熱量改用「成品樣本 × 一份重量」（`nutrition_reference`），食材加總值也顯示在詳情頁。
 - `data/nutrients.json` 保存各食材的食藥署樣品名稱、整合編號與每 100 g 熱量／三大營養素。每項數值乘以食材重量後除以 100，全食譜加總後再除以人份。原表少數空欄以 0 估算，逐筆記在 `assumed_zero`；沒有完全相同樣品的食材以相近樣品代替，記在 `note`。[食品營養成分資料集](https://data.gov.tw/dataset/8543)
-- 要加入新食譜，將照片放到 `web/images/dishes/`，向 `catalog.json` 加入一筆食譜，並確認食材皆有對應的營養資料。重新啟動時會依更新後的資料重建向量索引。
+- 要加入新食譜，向 `catalog.json` 加入一筆食譜並確認食材皆有對應的營養資料，再用 `py tools/fetch_photos.py --only <食譜 id> --per-dish 5 --clip` 補照片（自己拍的照片放進 `web/images/own/<食譜 id>/`）。重新啟動時會依更新後的資料重建向量索引。

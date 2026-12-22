@@ -217,6 +217,8 @@ class CoverageTest(unittest.TestCase):
         self.assertEqual(rows[0]["by_source"], {"tw-dataset-2024": 4, "Wikimedia": 1})
         text = coverage_report.report_markdown(rows, {("food101", "未知食物"): 3})
         self.assertIn("完整料理 1 道**，離 100 道還差 99 道", text)
+        self.assertIn("≥ 3 張時，完整料理 1 道", text)
+        self.assertEqual([row["complete_loose"] for row in rows], [True, False, False, False])
         self.assertIn("| Wikimedia | 4 | 4 | 4 |", text)
         self.assertIn("| tw-dataset-2024 | 13 | 4 | 0 |", text)
         self.assertIn("| food101 | 0 | 3 |", text)

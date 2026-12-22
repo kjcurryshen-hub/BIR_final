@@ -4,6 +4,10 @@
 #   py tools/import_dataset.py map --reset   # guess every row again (overwrites the rows you edited)
 #   py tools/import_dataset.py apply         # import the photos as dataset_mapping.csv says (see run_apply)
 #   py tools/import_dataset.py apply --index-per-dish 10 --eval-per-dish 5 --unknown-per-class 5 --seed 2026
+#   py tools/import_dataset.py apply --unknown-per-class 3 --rebuild-index   # also rebuild the search index
+#
+# Photos listed in data/photo_exclude.txt (written by the review page, py tools/photo_review.py) are left out of the
+# index and the test set, and replaced by other photos of the same dish.
 #
 # Run py tools/download_datasets.py first: the classes and photo counts are read from data/external/raw/.
 # dataset_mapping.csv has one row per dataset class:
@@ -21,7 +25,7 @@ import argparse
 import csv
 import datetime
 import json
-import random
+import hashlib
 import re
 import sys
 import unicodedata
@@ -34,6 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from catalog import write_catalog_json  # noqa: E402
 from tools.download_datasets import RAW, SOURCES, class_counts, class_folder, image_files  # noqa: E402
 
 DATA = ROOT / "data"
@@ -49,6 +54,7 @@ EXTERNAL = DATA / "external"           # index photos: data/external/<dataset>/<
 EVAL = ROOT / "eval_photos"            # test photos: eval_photos/<recipe_id>/ and eval_photos/_unknown/
 WEB = ROOT / "web"                     # existing Wikimedia (and own) photos, compared when removing duplicates
 REPORT = ROOT / "docs" / "import_report.md"
+EXCLUDE = DATA / "photo_exclude.txt"   # one photo per line: dataset/<dataset>/<class>/<file> or wikimedia/<recipe>/<file>
 UNKNOWN_FOLDER = "_unknown"
 OWN_PREFIX = "own_"                    # own test photos in eval_photos/ are never touched
 IMPORTED = "imported.json"             # list of the files apply wrote, so the next run removes them first
@@ -428,11 +434,23 @@ def collect(rows, raw):
     return records
 
 
-def shuffled(items, seed, *key):
-    # The same seed and class always give the same order, whichever other classes are imported.
-    items = list(items)
-    random.Random(":".join(str(part) for part in (seed, *key))).shuffle(items)
-    return items
+def exclusion_key(record):
+    # How a dataset photo is written in data/photo_exclude.txt.
+    return f"dataset/{record['dataset']}/{record['dataset_class']}/{Path(record['path']).name}"
+
+
+def read_exclusions(path=EXCLUDE):
+    # The lines of data/photo_exclude.txt, without comments (#) and blank lines.
+    if not path.is_file():
+        return set()
+    lines = (line.split("#", 1)[0].strip() for line in path.read_text(encoding="utf-8-sig").splitlines())
+    return {line.replace("\\", "/") for line in lines if line}
+
+
+def stable_order(items, seed):
+    # Every photo gets a fixed random key from the seed and its own name, so excluding or removing one photo never
+    # changes the order of the others.
+    return sorted(items, key=lambda record: hashlib.sha256(f"{seed}:{exclusion_key(record)}".encode("utf-8")).hexdigest())
 
 
 def interleave(lists):
@@ -454,26 +472,45 @@ def split_counts(total, index_per_dish, eval_per_dish):
     return total, 0, True
 
 
-def plan_import(records, index_per_dish, eval_per_dish, unknown_per_class, seed=SEED):
+def plan_import(records, index_per_dish, eval_per_dish, unknown_per_class, seed=SEED, excluded=frozenset()):
     # Returns (dishes, unknown):
-    #   dishes   {recipe_id: {"index": [...], "eval": [...], "short": bool, "total": int}}
-    #   unknown  {(dataset, class): {"eval": [...], "total": int}}
+    #   dishes   {recipe_id: {"index": [...], "eval": [...], "short": bool, "total": int, "excluded": int}}
+    #   unknown  {(dataset, class): {"eval": [...], "total": int, "excluded": int}}
+    # total counts the usable photos (not excluded); excluded counts the photos left out by data/photo_exclude.txt.
+    def usable(record):
+        return exclusion_key(record) not in excluded
+
     by_class = {}
     for record in records:
         by_class.setdefault((record["dataset"], record["dataset_class"]), []).append(record)
     per_recipe, unknown = {}, {}
     for (dataset, name), items in by_class.items():
-        items = shuffled(items, seed, dataset, name)
+        items = stable_order(items, seed)
         if items[0]["role"] == "unknown":
-            unknown[(dataset, name)] = {"eval": items[:unknown_per_class], "total": len(items)}
+            kept = [record for record in items if usable(record)]
+            unknown[(dataset, name)] = {"eval": kept[:unknown_per_class], "total": len(kept),
+                                        "excluded": len(items) - len(kept)}
         else:
             per_recipe.setdefault(items[0]["recipe_id"], []).append(items)
     dishes = {}
     for recipe_id, lists in per_recipe.items():
         merged = interleave(lists)
-        index, test, short = split_counts(len(merged), index_per_dish, eval_per_dish)
-        dishes[recipe_id] = {"index": merged[:index], "eval": merged[index:index + test],
-                             "short": short, "total": len(merged)}
+        kept = [record for record in merged if usable(record)]
+        index, test, short = split_counts(len(kept), index_per_dish, eval_per_dish)
+        if short:
+            chosen_index, chosen_eval = kept[:index], kept[index:index + test]
+        else:
+            # Fixed slots: the first photos of the full order fill the index, the next ones the test set. An
+            # excluded photo is replaced by the next unused photo, so the other set does not change.
+            chosen_index = [record for record in merged[:index_per_dish] if usable(record)]
+            chosen_eval = [record for record in merged[index_per_dish:index_per_dish + eval_per_dish] if usable(record)]
+            reserve = [record for record in merged[index_per_dish + eval_per_dish:] if usable(record)]
+            while len(chosen_index) < index_per_dish and reserve:
+                chosen_index.append(reserve.pop(0))
+            while len(chosen_eval) < eval_per_dish and reserve:
+                chosen_eval.append(reserve.pop(0))
+        dishes[recipe_id] = {"index": chosen_index, "eval": chosen_eval, "short": short, "total": len(kept),
+                             "excluded": len(merged) - len(kept)}
     return dishes, unknown
 
 
@@ -549,10 +586,7 @@ def update_catalog(catalog_path, photos):
             recipe["photos"] = records
         else:
             recipe.pop("photos", None)
-    newline = "\r\n" if "\r\n" in text else "\n"
-    ending = "\n" if text.endswith(("\n", "\r\n")) else ""
-    catalog_path.write_text(json.dumps(catalog, ensure_ascii=False, indent=1) + ending,
-                            encoding="utf-8", newline=newline)
+    write_catalog_json(catalog_path, catalog)
 
 
 def existing_photos(web):
@@ -587,6 +621,7 @@ def report_markdown(recipes, dishes, unknown, dropped, settings, web):
         + "（只算 dataset_mapping.csv 裡 role 是 dish 或 unknown 的類別）。",
         "- 去除：" + ("、".join(f"{reason} {count} 張" for reason, count in reasons.items()) or "無")
         + f"（感知雜湊 pHash 相差 ≤ {settings['bits']} 位元視為同一張；也和 web/images/ 現有的照片比對）。",
+        f"- data/photo_exclude.txt 排除：{settings.get('excluded', 0)} 張（從同一道菜其他照片補足張數）。",
         f"- 進索引 {index_total} 張（{sum(1 for plan in dishes.values() if plan['index'])} 道菜），"
         f"進測試 eval_photos/<recipe_id>/ {eval_total} 張（{sum(1 for plan in dishes.values() if plan['eval'])} 道菜），"
         f"未知食物 eval_photos/{UNKNOWN_FOLDER}/ {unknown_total} 張（{len(unknown)} 類）。",
@@ -635,9 +670,10 @@ def report_markdown(recipes, dishes, unknown, dropped, settings, web):
 
 def run_apply(index_per_dish=10, eval_per_dish=5, unknown_per_class=5, seed=SEED, raw=RAW, mapping=MAPPING,
               catalog=CATALOG, external=EXTERNAL, eval_dir=EVAL, web=WEB, report=REPORT, hasher=None,
-              command=None, out=sys.stdout):
+              command=None, exclude=EXCLUDE, out=sys.stdout):
     # Import the photos as dataset_mapping.csv says. hasher(path) -> 64-bit int; imagehash.phash by default.
     recipes = load_recipes(catalog)
+    excluded = read_exclusions(exclude)
     if not mapping.is_file():
         print(f"找不到 {mapping}，先執行 py tools/import_dataset.py map", file=out)
         return None
@@ -670,28 +706,32 @@ def run_apply(index_per_dish=10, eval_per_dish=5, unknown_per_class=5, seed=SEED
     for record in records:
         record["hash"] = hashes[record["path"]]
     kept, dropped = remove_duplicates(records, [hashes[path] for path in existing if hashes[path] is not None])
-    dishes, unknown = plan_import(kept, index_per_dish, eval_per_dish, unknown_per_class, seed)
+    dishes, unknown = plan_import(kept, index_per_dish, eval_per_dish, unknown_per_class, seed, excluded)
 
     removed = remove_previous(external, eval_dir, raw)
     if removed:
         print(f"刪除上次匯入的 {removed} 個檔案", file=out)
-    written = {"index": [], "eval": []}
+    # sources: written file -> its line for data/photo_exclude.txt (read by tools/photo_review.py).
+    written = {"index": [], "eval": [], "sources": {}}
     photos = {}
     for recipe_id, plan in dishes.items():
         for record in plan["index"]:
             relative = Path(record["dataset"]) / recipe_id / output_name(record)
             save_webp(record["path"], external / relative)
             written["index"].append(relative.as_posix())
+            written["sources"]["index/" + relative.as_posix()] = exclusion_key(record)
             photos.setdefault(recipe_id, []).append(dataset_photo(record, "external/" + relative.as_posix()))
         for record in plan["eval"]:
             relative = Path(recipe_id) / f"{record['dataset']}-{output_name(record)}"
             save_webp(record["path"], eval_dir / relative)
             written["eval"].append(relative.as_posix())
+            written["sources"]["eval/" + relative.as_posix()] = exclusion_key(record)
     for plan in unknown.values():
         for record in plan["eval"]:
             relative = Path(UNKNOWN_FOLDER) / f"{record['dataset']}-{output_name(record)}"
             save_webp(record["path"], eval_dir / relative)
             written["eval"].append(relative.as_posix())
+            written["sources"]["eval/" + relative.as_posix()] = exclusion_key(record)
     external.mkdir(parents=True, exist_ok=True)
     (external / IMPORTED).write_text(json.dumps(written, ensure_ascii=False, indent=1), encoding="utf-8")
     update_catalog(catalog, photos)
@@ -700,6 +740,7 @@ def run_apply(index_per_dish=10, eval_per_dish=5, unknown_per_class=5, seed=SEED
     for record in records:
         read[record["dataset"]] = read.get(record["dataset"], 0) + 1
     settings = {"date": datetime.date.today().isoformat(), "seed": seed, "bits": DUPLICATE_BITS, "photos_read": read,
+                "excluded": sum(plan["excluded"] for plan in [*dishes.values(), *unknown.values()]),
                 "command": command or (f"py tools/import_dataset.py apply --index-per-dish {index_per_dish} "
                                        f"--eval-per-dish {eval_per_dish} --unknown-per-class {unknown_per_class}")}
     report.parent.mkdir(parents=True, exist_ok=True)
@@ -707,6 +748,20 @@ def run_apply(index_per_dish=10, eval_per_dish=5, unknown_per_class=5, seed=SEED
     print(f"索引 {len(written['index'])} 張、測試 {len(written['eval'])} 張（含未知食物）；去除 {len(dropped)} 張。"
           f"報告：{report}", file=out)
     return {"dishes": dishes, "unknown": unknown, "dropped": dropped, "written": written}
+
+
+def rebuild_index(model=None, out=sys.stdout):
+    # Build the vector index of the configured model now, so py app.py starts without rebuilding it.
+    try:
+        from catalog import load_catalog
+        from retrieval import ClipIndex
+        ClipIndex(load_catalog()["recipes"], model=model)
+    except ModuleNotFoundError as error:
+        print(f"缺少模型套件（{error.name}），請先執行 py -m pip install -r requirements.txt；"
+              "照片已匯入，下次啟動 py app.py 時會自動重建索引。", file=out)
+        return 1
+    print("搜尋索引已重建。", file=out)
+    return 0
 
 
 def main(argv=None):
@@ -719,6 +774,8 @@ def main(argv=None):
     apply.add_argument("--eval-per-dish", type=int, default=5, help="每道菜進 eval_photos/ 的張數（預設 5）")
     apply.add_argument("--unknown-per-class", type=int, default=5, help="每個 unknown 類別進 eval_photos/_unknown/ 的張數（預設 5）")
     apply.add_argument("--seed", type=int, default=SEED, help=f"隨機種子（預設 {SEED}）")
+    apply.add_argument("--rebuild-index", action="store_true", help="匯入後重建搜尋索引（需要模型套件）")
+    apply.add_argument("--model", help="--rebuild-index 用的模型（預設讀 config.json）")
     args = parser.parse_args(argv)
     if args.command == "map":
         return 0 if run_map(reset=args.reset) is not None else 1
@@ -728,7 +785,11 @@ def main(argv=None):
         command = "py tools/import_dataset.py apply " + " ".join(argv if argv is not None else sys.argv[2:])
         result = run_apply(args.index_per_dish, args.eval_per_dish, args.unknown_per_class, args.seed,
                            command=command.strip())
-        return 0 if result is not None else 1
+        if result is None:
+            return 1
+        if args.rebuild_index:
+            return rebuild_index(args.model)
+        return 0
     return 1
 
 

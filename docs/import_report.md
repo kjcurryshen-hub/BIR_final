@@ -6,6 +6,7 @@
 
 - 讀取：tw-dataset-2024 1,950 張、food101 8,000 張（只算 dataset_mapping.csv 裡 role 是 dish 或 unknown 的類別）。
 - 去除：同一張照片出現在不同的類別 36 張、重複的照片 27 張（感知雜湊 pHash 相差 ≤ 6 位元視為同一張；也和 web/images/ 現有的照片比對）。
+- data/photo_exclude.txt 排除：0 張（從同一道菜其他照片補足張數）。
 - 進索引 350 張（35 道菜），進測試 eval_photos/<recipe_id>/ 175 張（35 道菜），未知食物 eval_photos/_unknown/ 90 張（30 類）。
 - 索引照片存在 data/external/<資料集>/<recipe_id>/，WebP、最長邊 720 px；索引和測試照片不重複。
 

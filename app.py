@@ -8,7 +8,7 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote, urlsplit
 
-from catalog import WEB, load_catalog, photo_file, photo_paths, render_page, set_main_photo
+from catalog import WEB, load_catalog, photo_file, photo_paths, render_chat_page, render_page, set_main_photo
 from encoders import MODELS
 
 MAX_REQUEST = 3 * 1024 * 1024
@@ -33,6 +33,35 @@ def search_inputs(data):
     return mode, target, query, photo
 
 
+def chat_inputs(data):
+    # POST /api/chat: {"message": str, "photo": data URL (optional), "context": dict from the previous answer}.
+    if not isinstance(data, dict):
+        raise ValueError("聊天資料格式錯誤。")
+    message = data.get("message") or ""
+    photo = data.get("photo")
+    context = data.get("context")
+    context = {} if context is None else context
+    if not isinstance(message, str) or len(message) > 400:
+        raise ValueError("訊息上限為 400 字。")
+    if photo is not None and not isinstance(photo, str):
+        raise ValueError("照片資料格式錯誤。")
+    if not isinstance(context, dict):
+        raise ValueError("對話資料格式錯誤。")
+    message = message.strip()
+    if not message and not photo:
+        raise ValueError("請輸入問題，或附上一張料理照片。")
+    return message, photo, context
+
+
+def chat_answer(index, recipes, message, photo, context):
+    import chat
+
+    def search(query, conditions):
+        return index.search("text", "recipe", query, None, conditions=conditions)["results"]
+
+    return chat.respond(message, photo, context, recipes, search, index.recognize)
+
+
 class RecipeHandler(BaseHTTPRequestHandler):
     def respond(self, status, body, content_type):
         self.send_response(status)
@@ -51,6 +80,8 @@ class RecipeHandler(BaseHTTPRequestHandler):
         path = unquote(urlsplit(self.path).path)
         if path in ("/", "/index.html"):
             self.respond(HTTPStatus.OK, self.server.page, "text/html; charset=utf-8")
+        elif path in ("/chat", "/chat.html"):
+            self.respond(HTTPStatus.OK, self.server.chat_page, "text/html; charset=utf-8")
         elif path in self.server.assets:
             file = self.server.assets[path]
             content_type = mimetypes.guess_type(file.name)[0] or "application/octet-stream"
@@ -61,7 +92,8 @@ class RecipeHandler(BaseHTTPRequestHandler):
             self.send_error(HTTPStatus.NOT_FOUND)
 
     def do_POST(self):
-        if urlsplit(self.path).path != "/api/search" or self.server.index is None:
+        route = urlsplit(self.path).path
+        if route not in ("/api/search", "/api/chat") or self.server.index is None:
             self.respond_json(HTTPStatus.NOT_FOUND, {"error": "目前使用互動預覽模式。"})
             return
         if self.headers.get_content_type() != "application/json":
@@ -78,8 +110,10 @@ class RecipeHandler(BaseHTTPRequestHandler):
             return
 
         try:
-            inputs = search_inputs(data)
-            result = self.server.index.search(*inputs)
+            if route == "/api/chat":
+                result = chat_answer(self.server.index, self.server.recipes, *chat_inputs(data))
+            else:
+                result = self.server.index.search(*search_inputs(data))
         except ValueError as error:
             self.respond_json(HTTPStatus.BAD_REQUEST, {"error": str(error)})
             return
@@ -101,7 +135,7 @@ def main():
     catalog = load_catalog()
     # Photo URLs as the page writes them; dataset photos are read from data/external/.
     assets = {f"/{path}": photo_file(path) for path in photo_paths(catalog)}
-    for name in ("styles.css", "conditions.js", "preview-search.js", "app.js"):
+    for name in ("styles.css", "conditions.js", "preview-search.js", "app.js", "chat.css", "chat-engine.js", "chat.js"):
         assets[f"/{name}"] = WEB / name
 
     index = None
@@ -126,7 +160,10 @@ def main():
         server.assets = assets
         server.index = index
         server.page = render_page(catalog, engine).encode("utf-8")
-        print(f"台灣小吃圖鑑已啟動，請開啟 http://127.0.0.1:{server.server_port}", flush=True)
+        server.chat_page = render_chat_page(catalog, engine).encode("utf-8")
+        server.recipes = catalog["recipes"]
+        print(f"台灣小吃圖鑑已啟動，請開啟 http://127.0.0.1:{server.server_port}"
+              f"（聊天問答：http://127.0.0.1:{server.server_port}/chat.html）", flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:
