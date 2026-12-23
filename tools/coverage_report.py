@@ -105,10 +105,18 @@ def report_markdown(rows, tests):
         f"- 比較：照片標準放寬成 ≥ {LOOSE_MIN_PHOTOS} 張時，完整料理 {sum(1 for row in rows if row['complete_loose'])} 道，"
         f"離 {TARGET} 道還差 {max(0, TARGET - sum(1 for row in rows if row['complete_loose']))} 道。",
     ]
-    near = sorted((row for row in rows if not row["complete"] and row["photos"]), key=lambda row: -row["photos"])
+    near = sorted((row for row in rows if 0 < row["photos"] < MIN_PHOTOS), key=lambda row: -row["photos"])
+    empty = [row for row in rows if not row["photos"]]
+    if near or empty:
+        lines += ["", f"### 還缺照片的菜（{len(near) + len(empty)} 道，照片不到 {MIN_PHOTOS} 張）", "",
+                  f"之後可以再執行 py tools/fetch_photos.py --per-dish {MIN_PHOTOS} --clip --search-tries 3 補照片，"
+                  f"或把自己拍的照片放進 web/images/own/<食譜 id>/。"]
     if near:
-        lines += ["", f"### 有照片但不到 {MIN_PHOTOS} 張（{len(near)} 道）", ""]
+        lines += ["", f"#### 有照片但不到 {MIN_PHOTOS} 張（{len(near)} 道）", ""]
         lines.append("、".join(f"{row['title']} {row['photos']} 張" for row in near))
+    if empty:
+        lines += ["", f"#### 還沒有照片（{len(empty)} 道）", ""]
+        lines.append("、".join(f"{row['title']}（{row['id']}）" for row in empty))
     broken = [row for row in rows if not (row["grams"] and row["nutrients"])]
     if broken:
         lines += ["", f"### 食材克數或營養對應不齊全（{len(broken)} 道）", ""]
@@ -124,9 +132,13 @@ def main(argv=None):
     catalog = load_catalog()
     nutrients = json.loads((DATA / "nutrients.json").read_text(encoding="utf-8"))
     text = report_markdown(coverage(catalog["recipes"], nutrients), eval_counts())
-    print(text)
     if args.output:
         args.output.write_text(text, encoding="utf-8")
+    # A console or redirected output that cannot show a character (≥) prints ? instead of failing.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="replace")
+    print(text)
+    if args.output:
         print(f"已寫入 {args.output.resolve()}")
     return 0
 

@@ -66,17 +66,30 @@ class ConfigTest(unittest.TestCase):
     def test_defaults_and_overrides(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "config.json"
-            self.assertEqual(encoders.load_config(path)["model"], "openai-clip")
-            path.write_text(json.dumps({"model": "chinese-clip", "uncertain_threshold": {"chinese-clip": 0.4}}), encoding="utf-8")
+            defaults = encoders.load_config(path)
+            self.assertEqual((defaults["model"], defaults["chinese_clip_simplified"]), ("chinese-clip", False))
+            path.write_text(json.dumps({"model": "openai-clip", "uncertain_threshold": {"chinese-clip": 0.4}}), encoding="utf-8")
             config = encoders.load_config(path)
-            self.assertEqual(config["model"], "chinese-clip")
+            self.assertEqual(config["model"], "openai-clip")
             self.assertEqual(config["uncertain_threshold"], {"openai-clip": 0.8, "chinese-clip": 0.4})
-            path.write_text(json.dumps({"model": "gpt"}), encoding="utf-8")
-            with self.assertRaises(ValueError):
-                encoders.load_config(path)
+            for stored in ({"model": "gpt"}, {"chinese_clip_simplified": "no"}):
+                path.write_text(json.dumps(stored), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    encoders.load_config(path)
 
-    def test_project_config_keeps_openai_clip_as_default(self):
-        self.assertEqual(json.loads((ROOT / "config.json").read_text(encoding="utf-8"))["model"], "openai-clip")
+    def test_project_config_uses_chinese_clip_with_traditional_text(self):
+        config = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+        self.assertEqual(config["model"], "chinese-clip")
+        self.assertIs(config["chinese_clip_simplified"], False)
+        self.assertEqual(config["uncertain_threshold"]["chinese-clip"], 0.77)
+        self.assertEqual(encoders.load_config(), encoders.load_config(ROOT / "config.json"))
+
+    def test_make_encoder_reads_the_text_setting_from_config(self):
+        with mock.patch.object(encoders, "load_config", return_value={"chinese_clip_simplified": False}):
+            self.assertFalse(encoders.make_encoder("chinese-clip").simplified)
+            self.assertTrue(encoders.make_encoder("chinese-clip", simplified=True).simplified)
+        with mock.patch.object(encoders, "load_config", return_value={"chinese_clip_simplified": True}):
+            self.assertTrue(encoders.make_encoder("chinese-clip").simplified)
 
     def test_unknown_model_name(self):
         with self.assertRaises(ValueError):
@@ -85,7 +98,7 @@ class ConfigTest(unittest.TestCase):
 
 class ChineseClipTest(unittest.TestCase):
     def test_text_is_converted_to_simplified_and_vectors_are_normalised(self):
-        encoder = encoders.make_encoder("chinese-clip")
+        encoder = encoders.make_encoder("chinese-clip", simplified=True)
         self.assertEqual(encoder.prepare("滷肉飯、臺灣"), "卤肉饭、台湾".replace("湾", "灣"))
         fake_models.FakeChineseClipProcessor.texts_seen.clear()
         vectors = encoder.encode_texts(["滷肉飯", "蝦仁"])
@@ -101,8 +114,8 @@ class ChineseClipTest(unittest.TestCase):
         fake_models.FakeChineseClipProcessor.texts_seen.clear()
         encoder.encode_texts(["滷肉飯"])
         self.assertEqual(fake_models.FakeChineseClipProcessor.texts_seen, ["滷肉飯"])
-        self.assertNotEqual(encoder.cache_name, encoders.make_encoder("chinese-clip").cache_name)
-        self.assertNotEqual(encoder.fingerprint, encoders.make_encoder("chinese-clip").fingerprint)
+        self.assertNotEqual(encoder.cache_name, encoders.make_encoder("chinese-clip", simplified=True).cache_name)
+        self.assertNotEqual(encoder.fingerprint, encoders.make_encoder("chinese-clip", simplified=True).fingerprint)
 
     def test_both_models_share_the_interface(self):
         for name in encoders.MODELS:
@@ -118,17 +131,19 @@ class IndexCacheTest(TempProject):
 
     def test_cache_file_names_carry_the_model_and_switching_rebuilds(self):
         openai = retrieval.ClipIndex(self.recipes, model="openai-clip")
+        # config.json keeps Chinese-CLIP text in Traditional Chinese (chinese_clip_simplified: false).
         chinese = retrieval.ClipIndex(self.recipes, model="chinese-clip")
-        self.assertEqual(self.caches(), ["chinese-clip", "openai-clip"])
+        self.assertEqual(self.caches(), ["chinese-clip-zh-hant", "openai-clip"])
         self.assertEqual((openai.model, chinese.model), ("openai-clip", "chinese-clip"))
-        traditional = retrieval.ClipIndex(self.recipes, encoder=encoders.make_encoder("chinese-clip", simplified=False))
+        simplified = retrieval.ClipIndex(self.recipes, encoder=encoders.make_encoder("chinese-clip", simplified=True))
         self.assertEqual(self.caches(), ["chinese-clip", "chinese-clip-zh-hant", "openai-clip"])
-        self.assertEqual(traditional.text_vectors.shape, chinese.text_vectors.shape)
-        self.assertTrue(np.array_equal(traditional.photo_vectors, chinese.photo_vectors))
+        self.assertEqual(simplified.text_vectors.shape, chinese.text_vectors.shape)
+        self.assertTrue(np.array_equal(simplified.photo_vectors, chinese.photo_vectors))
+        self.assertEqual(simplified.threshold, chinese.threshold)
 
     def test_same_image_model_reuses_photo_vectors(self):
         retrieval.ClipIndex(self.recipes, model="chinese-clip")
-        encoder = encoders.make_encoder("chinese-clip", simplified=False)
+        encoder = encoders.make_encoder("chinese-clip", simplified=True)
         with mock.patch.object(encoder, "encode_images", side_effect=AssertionError("photos encoded again")):
             retrieval.ClipIndex(self.recipes, encoder=encoder)
         other = encoders.make_encoder("openai-clip")
@@ -182,10 +197,13 @@ class EvaluateTest(TempProject):
     def test_sweep_and_false_reject_threshold(self):
         known = [{"top": value, "metrics": {"Top-1": 1.0}} for value in (0.9, 0.85, 0.8, 0.75, 0.7)]
         unknown = [{"top": value} for value in (0.72, 0.6, 0.5)]
-        table, best = evaluate.sweep(known, unknown)
+        table, marks = evaluate.sweep(known, unknown)
         rejections = [row["未知食物拒答率"] for row in table]
         self.assertEqual(rejections, sorted(rejections))
-        self.assertGreaterEqual(best["未知食物拒答率"] - best["已知料理誤拒率"], 0.6)
+        # The suggested threshold comes from the known photos alone (about 10% of them rejected).
+        self.assertEqual(marks["threshold"], round(evaluate.threshold_at_false_reject(known), 3))
+        self.assertIn(marks["threshold"], [row["門檻"] for row in table])
+        self.assertEqual(marks["labels"], marks["threshold"])
         self.assertAlmostEqual(evaluate.threshold_at_false_reject(known, 0.0), 0.7)
 
     def run_main(self, *arguments, failing=None):
@@ -199,7 +217,7 @@ class EvaluateTest(TempProject):
             {"mode": "text", "target": "photo", "query": "奶茶", "relevant": ["tea"]}]}, ensure_ascii=False), encoding="utf-8")
         real = encoders.make_encoder
 
-        def make(name, device=None, simplified=True):
+        def make(name, device=None, simplified=None):
             if failing and (name, simplified) == failing:
                 raise OSError("模型下載失敗（測試）")
             return real(name, device, simplified=simplified)
@@ -207,6 +225,8 @@ class EvaluateTest(TempProject):
         report = self.root / "report.md"
         config_before = (ROOT / "config.json").read_text(encoding="utf-8")
         with mock.patch.object(evaluate, "EVAL_PHOTOS", folder), \
+                mock.patch.object(evaluate, "RAW_FOOD101", self.root / "raw"), \
+                mock.patch.object(evaluate, "EXCLUDE", self.root / "photo_exclude.txt"), \
                 mock.patch.object(evaluate, "load_catalog", return_value={"recipes": self.recipes}), \
                 mock.patch.object(encoders, "make_encoder", make), redirect_stdout(io.StringIO()), \
                 mock.patch("sys.stderr", io.StringIO()):
@@ -222,6 +242,34 @@ class EvaluateTest(TempProject):
         self.assertIn("sanity check｜資料增強", text)
         self.assertIn("「無法確定」門檻掃描", text)
         self.assertIn("ms", text)
+
+    def test_report_compares_the_runs_before_and_after_the_exclusions(self):
+        write_photo(self.root / "raw" / "pizza" / "00001.jpg", "purple")
+        (self.root / "data").mkdir(exist_ok=True)
+        (self.root / "data" / "unknown_labels.json").write_text(
+            json.dumps({"labels": [{"name": "熱狗堡", "class": "hot_dog", "dataset": "food101"}]}, ensure_ascii=False),
+            encoding="utf-8")
+        first = self.run_main()
+        self.assertIn("未收錄類別候選（zero-shot 拒答）加入前後", first)
+        self.assertIn("| 加入後（門檻＋候選，config.json） | 0.770 |", first)
+        self.assertIn("## 排除標錯照片前後的比較", first)
+        self.assertIn("還沒有排除前的數字", first)
+        self.assertIn("未列入候選的未知食物 1 張", first)
+        (self.root / "photo_exclude.txt").write_text("# 註解\ndataset/food101/x/1.jpg\n", encoding="utf-8")
+        second = self.run_main()
+        self.assertIn("這次排除 1 張照片", second)
+        self.assertIn("排除前：0 張排除；排除後：1 張排除。", second)
+        self.assertRegex(second, r"\| 排除前 \d{4}-\d\d-\d\d \| 4 \| 2 \| 1 \|")
+        # The same exclusions again: the comparison keeps the run before the list changed.
+        third = self.run_main()
+        self.assertIn("排除前：0 張排除；排除後：1 張排除。", third)
+        self.assertEqual(len(evaluate.SUMMARY_RE.findall(third)), 1)
+        stored = json.loads(evaluate.SUMMARY_RE.search(third).group(1))
+        self.assertEqual(stored["current"]["photos"], {"oyster": 1, "beef": 1, "tea": 1, "rice": 1})
+        # Fewer index photos after the exclusions are listed per dish.
+        stored["baseline"]["photos"]["oyster"] = 3
+        lines = evaluate.exclusion_section(stored["baseline"], stored["current"])
+        self.assertIn("索引照片變少的菜（1 道）：oyster 3→1", "\n".join(lines))
 
     def test_compare_models_skips_a_model_that_fails(self):
         text = self.run_main("--compare-models", "--limit-per-dish", "1", failing=("chinese-clip", False))

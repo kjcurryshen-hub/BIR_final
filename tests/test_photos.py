@@ -222,6 +222,12 @@ class CoverageTest(unittest.TestCase):
         self.assertIn("| Wikimedia | 4 | 4 | 4 |", text)
         self.assertIn("| tw-dataset-2024 | 13 | 4 | 0 |", text)
         self.assertIn("| food101 | 0 | 3 |", text)
+        self.assertIn("還缺照片的菜（1 道", text)
+        self.assertIn("少 2 張", text)
+        empty = coverage_report.coverage([recipe("none", "無", photos=[])], nutrients)
+        text = coverage_report.report_markdown(empty, {})
+        self.assertIn("#### 還沒有照片（1 道）", text)
+        self.assertIn("無（none）", text)
 
 
 if __name__ == "__main__":

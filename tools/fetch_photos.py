@@ -7,7 +7,10 @@
 #   py tools/fetch_photos.py --reject stinky-tofu   # the main photo is wrong: exclude it and fetch another one
 #   py tools/fetch_photos.py --all                  # also dishes that already have dataset photos
 #   add --rebuild-index to rebuild the search index afterwards, --no-review to skip the review page,
-#   --search-tries N to ask a busy Commons search N times, --max-minutes M to stop after M minutes
+#   --search-tries N to ask a busy Commons API N times, --max-minutes M to stop after M minutes
+# When Wikimedia rate-limits (HTTP 429/503) or the Commons API is still too busy after --search-tries tries, the run
+# stops and keeps the photos it already saved; run it again later to go on. --wait-when-limited waits for the
+# Retry-After the server asks for (up to 15 minutes) and tries again instead.
 #
 # Candidates come from data/photo_manifest.json (Wikidata images and earlier Commons searches) and from a Commons
 # search for the dish's Chinese and English names. Commons only hosts freely licensed files; the author and license
@@ -52,14 +55,26 @@ USER_AGENT = ("BIRFinalProject-photo-fetch/4.0 (student course project; "
               + os.environ.get("BIR_CONTACT", "no contact given") + ")")
 PAUSE = 0.5
 SEARCH_PAUSE = 2.0
-SEARCH_TRIES = 2      # Commons search is often "too busy": how many times to ask (--search-tries)
+SEARCH_TRIES = 2      # Commons API is often "too busy": how many times to ask (--search-tries)
 WORKERS = 1           # photos downloaded at the same time (Wikimedia rate-limits parallel downloads)
-MAX_WAIT = 900        # longest Retry-After (seconds) that is honoured before giving up on a file
+MAX_WAIT = 900        # longest Retry-After (seconds) that is honoured with --wait-when-limited
+WAIT_WHEN_LIMITED = False   # default: stop the run when Wikimedia rate-limits or is still too busy
 THUMB_WIDTH = 960
 MAX_SIDE = 720
 MIN_SIDE = 300
 SEARCH_LIMIT = 20
 IMAGE_TYPES = ("image/jpeg", "image/png", "image/webp")
+
+
+class Limited(RuntimeError):
+    # Wikimedia rate-limits (HTTP 429/503) or is still too busy after the allowed tries: the run stops and keeps
+    # the photos it already has, instead of retrying again and again.
+    pass
+
+
+def retry_after(error, attempt):
+    value = (error.headers.get("Retry-After") or "").strip() if error.headers else ""
+    return int(value) if value.isdigit() else 10 * (attempt + 1)
 
 
 def fetch(url, tries=4):
@@ -69,11 +84,11 @@ def fetch(url, tries=4):
             with urllib.request.urlopen(request, timeout=60) as response:
                 return response.read()
         except urllib.error.HTTPError as error:
-            if error.code in (429, 503) and attempt + 1 < tries:
-                # Wait as long as the server asks (Retry-After), so the rate limit is respected.
-                wait = int(error.headers.get("Retry-After") or 0) or 10 * (attempt + 1)
-                if wait > MAX_WAIT:
-                    raise
+            if error.code in (429, 503):
+                wait = retry_after(error, attempt)
+                if not WAIT_WHEN_LIMITED or wait > MAX_WAIT or attempt + 1 == tries:
+                    raise Limited(f"Wikimedia 限速（HTTP {error.code}，要求等 {wait} 秒）") from error
+                # --wait-when-limited: wait as long as the server asks (Retry-After), so the rate limit is respected.
                 print(f"  伺服器請稍等，{wait} 秒後重試…", flush=True)
                 time.sleep(wait)
                 continue
@@ -95,15 +110,20 @@ def search_terms(query):
     return f'"{query}"' if re.search(r"[\u4e00-\u9fff]", query) else query
 
 
-def api(params, tries=6):
-    # One Commons API request. Commons answers "too busy" when it is overloaded: wait and try again.
+def api(params, tries=None):
+    # One Commons API request. Commons answers "too busy" when it is overloaded: ask again, at most `tries` times
+    # (--search-tries), then stop the run (Limited).
+    tries = tries or SEARCH_TRIES
     params = dict(params, action="query", format="json", formatversion="2")
     for attempt in range(tries):
         data = json.loads(fetch(API + "?" + urllib.parse.urlencode(params)))
         code = data.get("error", {}).get("code", "")
         if not code:
             return data
-        if attempt + 1 == tries or not re.search(r"too-busy|ratelimited|maxlag", code):
+        busy = re.search(r"too-busy|ratelimited|maxlag", code)
+        if busy and attempt + 1 == tries:
+            raise Limited(f"Commons API 太忙（{code}，已問 {tries} 次）")
+        if not busy:
             raise RuntimeError(f"Commons API：{code}")
         time.sleep(5 * 2 ** attempt)
     return {}
@@ -186,6 +206,8 @@ def candidates(recipe, manifest, search=True, enough=12):
         for category in dish_categories(recipe, [item["file"] for item in found]):
             found += category_files(category)
             time.sleep(PAUSE)
+    except Limited:
+        raise
     except (urllib.error.URLError, OSError, ValueError, RuntimeError) as error:
         print(f"  讀取分類失敗：{error}", flush=True)
     if search:
@@ -195,6 +217,8 @@ def candidates(recipe, manifest, search=True, enough=12):
                 break
             try:
                 found += commons_search(query)
+            except Limited:
+                raise
             except (urllib.error.URLError, OSError, ValueError, RuntimeError) as error:
                 print(f"  搜尋「{query}」失敗：{error}", flush=True)
             time.sleep(SEARCH_PAUSE)
@@ -269,6 +293,8 @@ def fill_recipe(recipe, manifest, excluded, used, per_dish, scorer=None, search=
     def attempt(item):
         try:
             return download(item)
+        except Limited:
+            raise
         except (urllib.error.URLError, OSError, ValueError, RuntimeError) as error:
             print(f"  {item['file']} 下載失敗：{error}", file=out, flush=True)
             return None
@@ -322,7 +348,7 @@ def add_rejections(recipes, ids, exclude=EXCLUDE):
 
 
 def main(argv=None):
-    global SEARCH_TRIES
+    global SEARCH_TRIES, WAIT_WHEN_LIMITED
     parser = argparse.ArgumentParser(description="從 Wikimedia Commons 補料理照片")
     parser.add_argument("--per-dish", type=int, default=1, help="每道菜至少幾張 Wikimedia 照片（預設 1）")
     parser.add_argument("--clip", action="store_true", help="多下載一倍候選，用 CLIP 和菜名的相似度挑最好的")
@@ -333,11 +359,15 @@ def main(argv=None):
     parser.add_argument("--no-search", action="store_true", help="只用 data/photo_manifest.json 的候選")
     parser.add_argument("--no-review", action="store_true", help="不產生 docs/photo_review.html")
     parser.add_argument("--rebuild-index", action="store_true", help="完成後重建搜尋索引")
-    parser.add_argument("--search-tries", type=int, default=SEARCH_TRIES, help="Commons 搜尋太忙時最多問幾次（預設 2）")
+    parser.add_argument("--search-tries", type=int, default=SEARCH_TRIES,
+                        help="Commons API 太忙時最多問幾次（預設 2），還是太忙就停下來")
+    parser.add_argument("--wait-when-limited", action="store_true",
+                        help="被限速時照伺服器要求的秒數等待後重試（預設直接停下來，保留已下載的照片）")
     parser.add_argument("--max-minutes", type=float, help="最多執行幾分鐘，時間到就停下（之後再執行會從還不夠的菜繼續）")
     parser.add_argument("--device", choices=("cpu", "cuda"))
     args = parser.parse_args(argv)
     SEARCH_TRIES = max(1, args.search_tries)
+    WAIT_WHEN_LIMITED = args.wait_when_limited
 
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     recipes = catalog["recipes"]
@@ -362,7 +392,13 @@ def main(argv=None):
             print(f"已達 {args.max_minutes:g} 分鐘，先停在第 {number}/{len(targets)} 道；再執行一次會繼續補還不夠的菜。", flush=True)
             break
         removed += drop_excluded(recipe, excluded)
-        count = fill_recipe(recipe, manifest, excluded, used, args.per_dish, scorer, not args.no_search)
+        try:
+            count = fill_recipe(recipe, manifest, excluded, used, args.per_dish, scorer, not args.no_search)
+        except Limited as error:
+            write_catalog_json(CATALOG, catalog)
+            print(f"{error}：先停在第 {number}/{len(targets)} 道（{recipe['title']}），已下載的照片都保留；"
+                  "稍後再執行一次會繼續補還不夠的菜。", flush=True)
+            break
         added += count
         have = len(wikimedia_photos(recipe))
         print(f"[{number}/{len(targets)}] {recipe['title']}：新增 {count} 張，共 {have} 張", flush=True)

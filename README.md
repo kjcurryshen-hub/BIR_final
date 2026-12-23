@@ -17,11 +17,23 @@ py app.py
 使用的模型由 `config.json` 的 `model` 決定，也可以用 `--model` 暫時指定：
 
 ```bash
-py app.py --model openai-clip     # 預設：OpenAI CLIP ViT-B/32 影像編碼器＋多語文字編碼器（原本的模型）
-py app.py --model chinese-clip    # OFA-Sys/chinese-clip-vit-base-patch16（圖文同一個模型，約 750 MB）
+py app.py --model chinese-clip    # 預設：OFA-Sys/chinese-clip-vit-base-patch16（圖文同一個模型，約 750 MB）
+py app.py --model openai-clip     # 比較用：OpenAI CLIP ViT-B/32 影像編碼器＋多語文字編碼器（原本的模型）
 ```
 
-Chinese-CLIP 的文字送進模型前會用 OpenCC 轉成簡體（模型以簡體資料訓練），畫面仍顯示繁體。兩個模型都只用預訓練權重推論，沒有 fine-tune。向量索引存在 `.clip-index/<模型>-<指紋>.npz`，換模型或資料變動時自動重建。`config.json` 的 `uncertain_threshold` 是各模型的「無法確定」門檻：照片和每道菜最像的照片相似度都低於門檻時，聊天頁只列出候選，不直接回答。
+`config.json`：
+
+| 設定 | 目前值 | 說明 |
+| --- | --- | --- |
+| `model` | `chinese-clip` | 預設模型 |
+| `chinese_clip_simplified` | `false` | Chinese-CLIP 的文字維持繁體；`true` 會先用 OpenCC 轉成簡體再編碼（模型以簡體資料訓練，但評估時繁體的文字檢索較好）。畫面都顯示繁體 |
+| `uncertain_threshold` | `chinese-clip` 0.77、`openai-clip` 0.8 | 「無法確定」門檻：照片和每道菜最像的照片相似度都低於門檻時，只列出候選，不直接回答 |
+
+兩個模型都只用預訓練權重推論，沒有 fine-tune。向量索引存在 `.clip-index/<模型>-<指紋>.npz`，換模型或資料變動時自動重建。
+
+### 資料庫沒有的食物（未收錄類別）
+
+`data/unknown_labels.json` 列出資料庫沒有的 30 類食物（`data/dataset_mapping.csv` 裡 `role=unknown` 的類別，中文名稱可以自己改），例如熱狗堡、日式拉麵、章魚燒。照片辨識時，會把照片和「一張某某的照片」比對：資料庫的每道菜一句，加上這 30 類各一句（或 `prompts` 裡自己寫的句子）。最像的一句如果是這些未收錄類別，就回答「這看起來像熱狗堡，不是資料庫裡的台灣小吃」，並列出照片最接近的 3 道台灣菜當參考，不會硬配成台灣菜。聊天頁和首頁的圖片搜尋都會這樣回答；這些類別只用來拒答，不會出現在食譜搜尋結果裡。`margin` 是未收錄類別要比最像的台灣菜高出多少才拒答（預設 0）。
 
 已安裝支援 CUDA 的 PyTorch 時，可以省略 CPU 版 PyTorch 的安裝指令，程式會自動選擇可用的 GPU。
 
@@ -51,7 +63,7 @@ py tools/fetch_photos.py --per-dish 5 --clip    # 每道菜補到至少 5 張；
 py tools/fetch_photos.py --only stinky-tofu     # 只處理指定的菜
 ```
 
-候選照片來自 `data/photo_manifest.json`、該菜在 Commons 的分類，以及用中英文菜名搜尋 Commons 的結果（Commons 搜尋常回覆「太忙」，失敗的搜尋會略過；之後再執行一次會補上還不夠的菜，已經夠的菜會跳過）。照片存成 `web/images/dishes/<食譜 id>/<雜湊>.webp`（最長邊 720 px）。完成後會產生審核頁 `docs/photo_review.html`。
+候選照片來自 `data/photo_manifest.json`、該菜在 Commons 的分類，以及用中英文菜名搜尋 Commons 的結果。Commons 常回覆「太忙」：每個請求最多問 `--search-tries` 次（預設 2），還是太忙、或下載時被限速（HTTP 429／503），就停下來並保留已下載的照片，不會一直重試；之後再執行一次會從還不夠的菜繼續，已經夠的菜會跳過。要照伺服器要求的秒數等待後重試，加 `--wait-when-limited`。`--max-minutes 30` 可限制最多執行幾分鐘。還缺照片的菜列在 `docs/coverage_report.md`（`py tools/coverage_report.py --output docs/coverage_report.md`）。照片存成 `web/images/dishes/<食譜 id>/<雜湊>.webp`（最長邊 720 px）。完成後會產生審核頁 `docs/photo_review.html`。
 
 ### 照片審核與排除清單
 
@@ -119,7 +131,7 @@ py tools/coverage_report.py                           # 各來源照片數與「
 
 | 意圖 | 例子 | 回覆 |
 | --- | --- | --- |
-| 照片辨識 | 附上一張照片 | Top-5 候選；最高相似度低於「無法確定」門檻時只列候選 |
+| 照片辨識 | 附上一張照片 | Top-5 候選；最高相似度低於「無法確定」門檻時只列候選；像資料庫沒有的食物時回答「這看起來像…」並列 3 道最接近的台灣菜 |
 | 冰箱推薦 | 冰箱有雞肉和高麗菜，熱量不要太高 | 條件標籤＋最多 3 道菜（已有／還缺的食材） |
 | 條件搜尋 | 兩人、海鮮、30 分鐘內；雞肉、白飯、醬油 | 同上；沒有結果時說明哪個條件最嚴格 |
 | 問某道菜 | 滷肉飯熱量多少？蚵仔煎怎麼做 | 營養、做法或食材 |
@@ -137,15 +149,18 @@ py evaluate.py --model chinese-clip                         # 指定模型
 py evaluate.py --compare-models --sweep --chat --report eval_report.md   # 兩個模型比較、門檻掃描、聊天意圖
 py evaluate.py --compare-models --limit-per-dish 2          # 快速版：每道菜只用 2 張測試照片
 py evaluate.py --chat                                       # 只算聊天意圖正確率，不載入模型
+py tools/calorie_audit.py                                   # 熱量檢查報告 docs/calorie_audit.md（只分析，不改資料）
 ```
 
 單元測試以假的編碼器取代 CLIP 與 Chinese-CLIP（也不需要 OpenCC），檢查排序、條件篩選、解釋欄位、HTTP API、資料集匯入、照片審核與聊天規則；有安裝 Node.js 時也會確認 `web/conditions.js`、`web/chat-engine.js` 與 Python 版對同一組輸入得到相同結果。
 
-評估的主要圖片指標只用 `eval_photos/` 裡不在索引中的照片（`import_dataset.py apply` 放進去的資料集測試照片，和你自己拍的照片）：Top-1/3/5、P@1、MRR、nDCG@3、平均查詢時間，以及 `eval_photos/_unknown/` 的未知食物拒答率。`eval_photos/<食譜 id>/` 裡檔名以 `own_` 開頭的照片另外統計一組分數。舊的資料增強查詢（照片本身在索引裡）改名為 sanity check 保留。`--compare-models` 用同一份測試集比較 openai-clip 與 chinese-clip（另比較繁體與簡體文字）；某個模型下載或載入失敗會跳過並寫在報告裡。`--sweep` 列出不同「無法確定」門檻的答對率與拒答率。報告不會自動修改 `config.json`，建議寫在報告最後由你決定。文字評估查詢在 `data/eval_queries.json`。
+評估的主要圖片指標只用 `eval_photos/` 裡不在索引中的照片（`import_dataset.py apply` 放進去的資料集測試照片，和你自己拍的照片）：Top-1/3/5、P@1、MRR、nDCG@3、平均查詢時間，以及 `eval_photos/_unknown/` 的未知食物拒答率。`eval_photos/<食譜 id>/` 裡檔名以 `own_` 開頭的照片另外統計一組分數。舊的資料增強查詢（照片本身在索引裡）改名為 sanity check 保留。`--compare-models` 用同一份測試集比較 openai-clip 與 chinese-clip（另比較繁體與簡體文字）；某個模型下載或載入失敗會跳過並寫在報告裡。`--sweep` 列出不同「無法確定」門檻的答對率與拒答率（只用門檻、以及再加上未收錄類別候選），建議門檻取已知料理誤拒率約 10% 的位置，只用已知料理照片決定。每個模型另有「未收錄類別候選加入前後」一節：比較已知料理答對率、誤拒率、未知食物拒答率，並另外用 Food-101 另外 20 類（披薩、漢堡等，不在候選名單裡，從 `data/external/raw/food101/` 取每類前 3 張）測試沒列入候選的食物。`eval_photos/_unknown/` 的照片只用來計算拒答率，不拿來決定門檻或候選。報告最後存了一份數字摘要（HTML 註解）：照片排除清單改變後重跑，會自動加上「排除標錯照片前後的比較」。報告不會自動修改 `config.json`，建議寫在報告最後由你決定。文字評估查詢在 `data/eval_queries.json`。
+
+`py tools/calorie_audit.py` 檢查每份熱量是否偏低：每份熱量最低的 20 道菜和每樣食材的克數、對應樣品，以及漏掉的油、熱量當成 0 的食材、生重與熟重、份數、樣品是否對應錯誤，並和 10 道常見小吃的公開數字比較（參考值在 `data/calorie_references.json`）。這個工具只讀資料，不會改熱量。
 
 ## 檢索與資料
 
-- 預設（openai-clip）文字以多語模型編碼，圖片以相容的 ViT-B/32 影像編碼器編碼；chinese-clip 的圖文都用 [Chinese-CLIP ViT-B/16](https://huggingface.co/OFA-Sys/chinese-clip-vit-base-patch16)（`encoders.py`）。向量皆做 L2 正規化，以內積計算 cosine similarity。每道菜的每張照片都有向量：圖片搜尋取每道菜最像的一張，「外觀相似」用每道菜照片向量的平均。[多語模型](https://huggingface.co/sentence-transformers/clip-ViT-B-32-multilingual-v1) · [影像模型](https://huggingface.co/sentence-transformers/clip-ViT-B-32)
+- 預設（chinese-clip）的圖文都用 [Chinese-CLIP ViT-B/16](https://huggingface.co/OFA-Sys/chinese-clip-vit-base-patch16)；openai-clip 文字以多語模型編碼，圖片以相容的 ViT-B/32 影像編碼器編碼（`encoders.py`）。向量皆做 L2 正規化，以內積計算 cosine similarity。每道菜的每張照片都有向量：圖片搜尋取每道菜最像的一張，「外觀相似」用每道菜照片向量的平均。[多語模型](https://huggingface.co/sentence-transformers/clip-ViT-B-32-multilingual-v1) · [影像模型](https://huggingface.co/sentence-transformers/clip-ViT-B-32)
 - 搜尋前先從查詢解析結構化條件（`conditions.py`，預覽模式用同規則的 `web/conditions.js`）：製作時間、每份熱量（「熱量不要太高」視為每份 ≤ 550 kcal）、高蛋白、人數、要包含或排除的類別（海鮮、豬肉、牛肉、雞肉、飲料、素食），以及「冰箱有…」的食材清單。條件字詞會先從查詢移除再送進 CLIP，避免「30 分鐘」之類的字干擾語意向量。不符條件的料理直接篩掉；冰箱模式以「非調味料食材的命中比例 × 0.45 + 用到幾樣冰箱食材 × 0.25 + 檢索分數 × 0.3」重新排序。
 - 每筆結果都附上解釋：語意相似度、照片相似度、命中的菜名與食材、圖文搜尋時兩個清單各自的名次、條件是否符合，以及冰箱模式還缺的食材。
 - 食譜詳情的「外觀相似的料理」以每道菜照片向量的平均兩兩計算 cosine similarity，啟動時算好放進頁面。
