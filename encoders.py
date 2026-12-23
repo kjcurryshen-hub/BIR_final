@@ -3,11 +3,12 @@
 #   encode_texts(list of str)         -> array (n, dimension)
 #
 # Models (config.json "model"; py app.py --model and py evaluate.py --model override it):
-#   openai-clip   the project's original pair, the default: OpenAI CLIP ViT-B/32 for photos and its multilingual
-#                 distilled text encoder (sentence-transformers).
+#   openai-clip   the project's original pair: OpenAI CLIP ViT-B/32 for photos and its multilingual distilled text
+#                 encoder (sentence-transformers).
 #   chinese-clip  OFA-Sys/chinese-clip-vit-base-patch16 (transformers ChineseCLIPModel): photos and text in one
-#                 model. Text is converted to Simplified Chinese with OpenCC (t2s) before encoding, because the
-#                 model was trained on Simplified captions; the page still shows Traditional Chinese.
+#                 model, the default. config.json "chinese_clip_simplified": false keeps the text in Traditional
+#                 Chinese (the default, it scored higher in eval_report.md); true converts it to Simplified Chinese
+#                 with OpenCC (t2s) before encoding, as the model was trained on Simplified captions.
 # Only the pretrained weights are used, for inference; nothing is fine-tuned.
 
 import json
@@ -18,9 +19,12 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent
 CONFIG = ROOT / "config.json"
 MODELS = ("openai-clip", "chinese-clip")
-# Values used when config.json does not set them. uncertain_threshold: a photo is 「無法確定」 when its most
-# similar dish scores below this (cosine similarity, per model; see py evaluate.py --sweep).
-DEFAULT_CONFIG = {"model": "openai-clip", "uncertain_threshold": {"openai-clip": 0.8, "chinese-clip": 0.8}}
+# Values used when config.json does not set them (the same as the project's config.json).
+#   uncertain_threshold      a photo is 「無法確定」 when its most similar dish scores below this (cosine similarity,
+#                            per model; see py evaluate.py --sweep)
+#   chinese_clip_simplified  false: Chinese-CLIP reads the text as it is (Traditional); true: converted to Simplified
+DEFAULT_CONFIG = {"model": "chinese-clip", "chinese_clip_simplified": False,
+                  "uncertain_threshold": {"openai-clip": 0.8, "chinese-clip": 0.77}}
 
 
 def load_config(path=CONFIG):
@@ -37,6 +41,8 @@ def load_config(path=CONFIG):
                 config[key] = value
     if config["model"] not in MODELS:
         raise ValueError(f"config.json 的 model 必須是 {' 或 '.join(MODELS)}，目前是「{config['model']}」。")
+    if not isinstance(config["chinese_clip_simplified"], bool):
+        raise ValueError("config.json 的 chinese_clip_simplified 必須是 true 或 false。")
     return config
 
 
@@ -154,10 +160,13 @@ class ChineseClipEncoder:
         return normalize(np.concatenate(rows)) if rows else np.zeros((0, self.dimension), dtype=np.float32)
 
 
-def make_encoder(name, device=None, simplified=True):
-    # simplified only matters for chinese-clip: False keeps the Traditional Chinese text (for comparison).
+def make_encoder(name, device=None, simplified=None):
+    # simplified only matters for chinese-clip: True converts the text to Simplified Chinese, False keeps it as it is,
+    # None reads config.json (chinese_clip_simplified).
     if name == "openai-clip":
         return OpenAIClipEncoder(device)
     if name == "chinese-clip":
+        if simplified is None:
+            simplified = load_config()["chinese_clip_simplified"]
         return ChineseClipEncoder(device, simplified=simplified)
     raise ValueError(f"不支援的模型「{name}」，請用 {' 或 '.join(MODELS)}。")

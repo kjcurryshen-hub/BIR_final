@@ -10,7 +10,8 @@
 # data/chat_cases.json (py evaluate.py --chat).
 #
 # Intents, checked in this order:
-#   photo       a photo is attached: the Top-5 dishes, or 「無法確定」 below the similarity threshold
+#   photo       a photo is attached: the Top-5 dishes, 「無法確定」 below the similarity threshold, or 「這看起來像…，
+#               不是資料庫裡的台灣小吃」 when it looks more like a food of data/unknown_labels.json than any dish
 #   portion     改成大份／小份／中份 (the current dish)
 #   why         為什麼是這道 (score breakdown of the current dish)
 #   nearby      附近哪裡吃 (Google Maps search link)
@@ -40,6 +41,7 @@ DEFAULT_CITY = "台南"
 CLEAR_GAP = 0.05        # photo similarities further apart than this are a clear winner
 LOWER_KCAL = 0.8        # 「熱量再低一點」: the calorie limit times this, rounded to 10 kcal
 RESULT_CARDS = 3
+REFERENCE_CARDS = 3     # closest dishes shown for a photo of food the database does not have
 REMEMBER = 5            # results kept in the context for 「第二個呢」
 NAME_BONUS, INGREDIENT_BONUS = 0.22, 0.09   # as in retrieval.py, for the score breakdown
 
@@ -396,6 +398,14 @@ def explain_result(result, found):
 
 def why_sentence(recipe, entry, by_id):
     title = bold(recipe["title"])
+    unknown = entry.get("unknown")
+    if (entry["kind"] == "photo" and isinstance(unknown, dict) and isinstance(unknown.get("name"), str)
+            and all(isinstance(unknown.get(key), (int, float)) for key in ("score", "dish_score", "candidates"))):
+        dish = by_id.get(unknown.get("dish"), recipe)["title"]
+        return (f"我把照片和 {unknown['candidates']} 句「一張某某的照片」比對（資料庫的每道菜，加上資料庫沒有的食物）："
+                f"最像的是「{unknown['name']}」{unknown['score']:.2f}，最像的台灣菜「{dish}」只有 {unknown['dish_score']:.2f}，"
+                f"所以判斷這不是資料庫裡的菜。直接比對資料庫照片時，{title}最接近（相似度 {entry['score']:.2f}，"
+                f"排第 {entry.get('rank', 1)} 名），只當參考。")
     if entry["kind"] == "photo":
         rank = entry.get("rank", 1)
         parts = [f"我比對了資料庫裡每道菜的照片：{title}最像的一張相似度 {entry['score']:.2f}"
@@ -508,10 +518,23 @@ def respond(message, photo, context, recipes, search, recognize):
             if len(results) > 1:
                 entry.update(second=other["id"], second_score=round(other["score"], 4))
             explain[item["id"]] = entry
+        unknown = recognition.get("unknown")
+        if unknown:
+            results = results[:REFERENCE_CARDS]
+            note = {key: (round(unknown[key], 4) if isinstance(unknown[key], float) else unknown[key])
+                    for key in ("name", "score", "dish", "dish_score", "candidates")}
+            explain = {key: dict(value, unknown=note) for key, value in explain.items() if key in {item["id"] for item in results}}
         new.update(results=[item["id"] for item in results][:REMEMBER], selected=top["id"], portion="medium",
                    explain=explain)
         new.pop("query", None)
         new.pop("extra", None)
+        if unknown:
+            answer["reply"] = (f"這看起來像{bold(unknown['name'])}，不是資料庫裡的台灣小吃。"
+                               f"以下是照片最接近的 {len(results)} 道台灣菜，只當參考：")
+            answer["cards"] = [dict(small_card(by_id[item["id"]]), similarity=round(item["score"], 3)) for item in results]
+            answer["suggestions"] = ["為什麼這樣判斷？", "第一個的熱量", "第二個呢"]
+            answer["interpreted"] = [f"資料庫沒有：{unknown['name']}"]
+            return answer
         if recognition["uncertain"]:
             answer["reply"] = "我不太確定這是哪道菜，以下是最接近的候選："
             answer["cards"] = [dict(small_card(by_id[item["id"]]), similarity=round(item["score"], 3)) for item in results]

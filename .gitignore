@@ -8,3 +8,6 @@ __pycache__/
 
 # Temporary file while data/catalog.json is being written
 data/*.tmp
+
+# Photo review page (py tools/photo_review.py): rebuilt on each machine, its photos are in data/external/
+docs/photo_review.html

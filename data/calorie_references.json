@@ -1,0 +1,210 @@
+{
+  "note": "熱量檢查（py tools/calorie_audit.py → docs/calorie_audit.md）用的參考資料。網站的熱量不會讀這個檔，改這裡不會改到任何熱量。",
+  "tfda": {
+    "name": "衛生福利部食品藥物管理署「食品營養成分資料集」",
+    "url": "https://data.gov.tw/dataset/8543",
+    "version": "2026-10-05 版",
+    "download": "https://data.fda.gov.tw/data/opendata/export/20/csv"
+  },
+  "dishes": [
+    {
+      "id": "braised-pork-rice",
+      "kcal": 440,
+      "portion": "一小份",
+      "source": "好食課（營養師楊婷貽）",
+      "publisher": "元氣網",
+      "date": "2024-06-25",
+      "url": "https://health.udn.com/health/story/11189/8052625",
+      "note": "本專案一份是白飯 200 g＋肉燥 60 g（260 g），比一般「小碗」大；食藥署肉燥樣品每 100 g 397 kcal，油脂多。"
+    },
+    {
+      "id": "beef-noodles",
+      "kcal": 870,
+      "portion": "一碗",
+      "source": "營養師高敏敏",
+      "publisher": "TVBS 健康2.0",
+      "date": "2024-12-10",
+      "url": "https://health.tvbs.com.tw/regimen/351544",
+      "note": "湯頭只算成水，沒有牛油或炒料用的油（步驟寫「鍋中放油炒香薑片」，食材卻沒有油）；一碗 486 g、牛肉 125 g，比市售大碗小。"
+    },
+    {
+      "id": "oyster-omelette",
+      "kcal": 490,
+      "portion": "一份",
+      "source": "好食課（營養師楊婷貽）",
+      "publisher": "元氣網",
+      "date": "2024-06-25",
+      "url": "https://health.udn.com/health/story/11189/8052625",
+      "note": "成品樣本不含醬料，加上甜辣醬會再高一些。"
+    },
+    {
+      "id": "fried-chicken-cutlet",
+      "kcal": 630,
+      "portion": "一片",
+      "source": "營養師高敏敏",
+      "publisher": "TVBS 健康2.0",
+      "date": "2024-12-10",
+      "url": "https://health.tvbs.com.tw/regimen/351544",
+      "note": "原食譜一塊雞胸分成 2 份，每份雞肉約 95 g，比夜市一片雞排小。"
+    },
+    {
+      "id": "bubble-tea",
+      "kcal": 650,
+      "portion": "一杯",
+      "source": "營養師高敏敏",
+      "publisher": "TVBS 健康2.0",
+      "date": "2024-12-10",
+      "url": "https://health.tvbs.com.tw/regimen/351544",
+      "note": "成品樣本只分析茶湯（不含珍珠），但整杯 700 g 都用茶湯計算，結果剛好接近公開數字；食材加總 489 kcal 偏低。"
+    },
+    {
+      "id": "stinky-tofu",
+      "kcal": 550,
+      "portion": "一份（油炸）",
+      "source": "好食課（營養師楊婷貽）",
+      "publisher": "元氣網",
+      "date": "2024-06-25",
+      "url": "https://health.udn.com/health/story/11189/8052625",
+      "note": "原食譜是湖南長沙風味的做法，沒有台式泡菜和醬汁；豆腐用傳統豆腐樣品，吸油只算 12%。"
+    },
+    {
+      "id": "xiaolongbao",
+      "tfda": "R2301101",
+      "kcal_per_100g": 242,
+      "portion": "食藥署成品樣本每 100 g，乘本專案一籠 240 g",
+      "source": "食藥署市售成品樣本「小籠包」",
+      "publisher": "食品營養成分資料集",
+      "date": "2026-10-05",
+      "url": "https://data.gov.tw/dataset/8543",
+      "note": "參考值就是本專案用的成品樣本，所以差距是 0；食材加總 729 kcal，比樣本高約 26%。"
+    },
+    {
+      "id": "salty-crispy-chicken",
+      "kcal": 600,
+      "portion": "一份",
+      "source": "營養師高敏敏",
+      "publisher": "TVBS 健康2.0",
+      "date": "2024-12-10",
+      "url": "https://health.tvbs.com.tw/regimen/351544",
+      "note": "接近公開數字。"
+    },
+    {
+      "id": "sausage-sticky-rice",
+      "kcal": 580,
+      "portion": "一份",
+      "source": "好食課（營養師楊婷貽）",
+      "publisher": "元氣網",
+      "date": "2024-06-25",
+      "url": "https://health.udn.com/health/story/11189/8052625",
+      "note": "一份 400 g（用飯麵主食的份量）比夜市一份大：每份生糯米 107 g、香腸 53 g、花生 32 g。"
+    },
+    {
+      "id": "douhua",
+      "kcal": 350,
+      "portion": "一碗：純豆花約 200 g＋糖水＋花生仁（分項相加）",
+      "source": "營養師楊婷貽（好食課）分項熱量：純豆花 100 g 約 50 大卡、糖水一碗 100 大卡、花生仁一份 150 大卡",
+      "publisher": "TVBS 健康2.0",
+      "date": "2024-04-15",
+      "url": "https://health.tvbs.com.tw/nutrition/346250",
+      "derived": true,
+      "note": "成品樣本「豆花(花生)」每 100 g 只有 60 kcal，乘 400 g 是 240 kcal；食材裡沒有糖（沒有糖水），食材加總 390 kcal 主要來自花生。"
+    }
+  ],
+  "tfda_sample_notes": {
+    "O0702201": "現調飲料（大杯約 700 mL）；取上層澄清液分析，所以不含珍珠",
+    "R3000301": "樣品狀態：不含醬料",
+    "R0700101": "樣品狀態：未炸半成品，不加醬料",
+    "O0200201": "罐裝仙草蜜（飲料），不是一碗仙草甜湯",
+    "R2100401": "含肉燥、去湯"
+  },
+  "substitutes": {
+    "米酒": {
+      "sample": "陳年紹興酒",
+      "tfda": "R9900201",
+      "kcal": 133,
+      "why": "食藥署沒有米酒樣品，本專案的黃酒用紹興酒；煮過酒精會部分揮發，所以這是上限"
+    },
+    "料酒": {
+      "sample": "陳年紹興酒",
+      "tfda": "R9900201",
+      "kcal": 133,
+      "why": "同米酒；煮過酒精會部分揮發，所以這是上限"
+    },
+    "吉利丁粉": {
+      "sample": "吉利丁（明膠）",
+      "kcal": 335,
+      "why": "食藥署沒有明膠樣品；明膠幾乎全是蛋白質，以每 100 g 約 335 kcal 估（美國 USDA FoodData Central「Gelatins, dry powder, unsweetened」）"
+    },
+    "泡軟的魚膠片": {
+      "sample": "吉利丁（明膠）",
+      "kcal": 335,
+      "why": "同吉利丁粉"
+    },
+    "抹茶粉": {
+      "sample": "抹茶粉",
+      "tfda": "O0901601",
+      "kcal": 361,
+      "why": "食藥署有抹茶粉樣品，目前對應到 0 kcal 的香料"
+    },
+    "油蔥酥": {
+      "sample": "油蔥酥",
+      "tfda": "P0200601",
+      "kcal": 518,
+      "why": "目前對應到生的紅蔥頭（75 kcal），油蔥酥是油炸過的"
+    },
+    "紅蔥酥": {
+      "sample": "油蔥酥",
+      "tfda": "P0200601",
+      "kcal": 518,
+      "why": "同油蔥酥"
+    },
+    "蔥油酥": {
+      "sample": "油蔥酥",
+      "tfda": "P0200601",
+      "kcal": 518,
+      "why": "目前對應到生的青蔥（31 kcal）"
+    },
+    "油蔥": {
+      "sample": "油蔥酥",
+      "tfda": "P0200601",
+      "kcal": 518,
+      "why": "同油蔥酥"
+    },
+    "蒜頭酥": {
+      "sample": "蒜頭酥",
+      "tfda": "P0200901",
+      "kcal": 452,
+      "why": "目前對應到生的大蒜（122 kcal）"
+    },
+    "蒜風味油": {
+      "sample": "芥花油",
+      "tfda": "M1800101",
+      "kcal": 883,
+      "why": "是油，目前對應到生的大蒜"
+    },
+    "魷魚乾": {
+      "sample": "魷魚乾（由泡魷魚換算）",
+      "kcal": 244,
+      "why": "食藥署只有泡魷魚（水分 84.6%、50 kcal）；原食譜寫的是乾魷魚重量，以乾物換算、乾魷魚水分以 25% 估：50 × 75 / 15.4 ≈ 244 kcal（估計值）"
+    },
+    "乾辣椒": {
+      "sample": "乾辣椒（由紅辣椒換算）",
+      "kcal": 327,
+      "why": "食藥署只有生的紅辣椒（水分 78%、80 kcal）；以乾物換算、乾辣椒水分以 10% 估：80 × 90 / 22 ≈ 327 kcal（估計值）"
+    },
+    "乾辣椒段": {
+      "sample": "乾辣椒（由紅辣椒換算）",
+      "kcal": 327,
+      "why": "同乾辣椒"
+    },
+    "乾辣椒碎": {
+      "sample": "乾辣椒（由紅辣椒換算）",
+      "kcal": 327,
+      "why": "同乾辣椒"
+    }
+  },
+  "uncertain_zero": {
+    "仙草粉": "市售燒仙草粉多半含澱粉，熱量依品牌而定；食藥署沒有仙草粉樣品，需要看包裝營養標示",
+    "雞骨架": "熬湯會把油脂和膠質煮進湯裡，但吃不到骨頭；食藥署沒有對應樣品，可以改用高湯樣品估計湯的熱量"
+  }
+}

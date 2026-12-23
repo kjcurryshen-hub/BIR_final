@@ -14,6 +14,7 @@ from zipfile import BadZipFile
 import numpy as np
 from PIL import Image, ImageOps, UnidentifiedImageError
 
+import catalog
 from catalog import ROOT, photo_file
 from conditions import apply_conditions, clean_query, condition_labels, parse_conditions
 from encoders import load_config, make_encoder
@@ -141,6 +142,35 @@ def cached_photo_vectors(image_key, shape):
     return None
 
 
+# Food the database does not have (data/unknown_labels.json). Only used to reject photos: never a search result.
+UNKNOWN_LABELS = "unknown_labels.json"
+UNKNOWN_TEMPLATE = "一張{name}的照片"
+
+
+def load_unknown_labels(path=None):
+    # {"template", "margin", "labels": [{"name", "class", "dataset", "prompts"}]}; no labels without the file.
+    path = path or catalog.DATA / UNKNOWN_LABELS
+    empty = {"template": UNKNOWN_TEMPLATE, "margin": 0.0, "labels": []}
+    if not path.is_file():
+        return empty
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as error:
+        raise ValueError(f"{path.name} 格式錯誤：{error}") from error
+    template = str(data.get("template") or UNKNOWN_TEMPLATE)
+    if "{name}" not in template:
+        raise ValueError(f"{path.name} 的 template 必須包含 {{name}}。")
+    labels = []
+    for item in data.get("labels", []):
+        name = str(item.get("name", "")).strip()
+        if not name:
+            continue
+        prompts = [str(text).strip() for text in item.get("prompts") or [] if str(text).strip()]
+        labels.append({"name": name, "class": str(item.get("class", "")), "dataset": str(item.get("dataset", "")),
+                       "prompts": prompts or [template.format(name=name)]})
+    return {"template": template, "margin": float(data.get("margin", 0.0)), "labels": labels}
+
+
 RRF_K = 10
 
 
@@ -158,7 +188,8 @@ def rank_fusion(text_scores, image_scores, text_weight=0.5):
 
 class ClipIndex:
     # model: "openai-clip" or "chinese-clip" (config.json when None). encoder: a ready encoder (tests, evaluate.py).
-    def __init__(self, recipes, device=None, model=None, encoder=None, threshold=None):
+    # unknown_labels: as load_unknown_labels returns it (None reads data/unknown_labels.json).
+    def __init__(self, recipes, device=None, model=None, encoder=None, threshold=None, unknown_labels=None):
         self.recipes = recipes
         self.ids = [recipe["id"] for recipe in recipes]
         self.lock = threading.Lock()
@@ -171,7 +202,21 @@ class ClipIndex:
         self.model = encoder.name
         # Photo recognition is 「無法確定」 below this similarity (config.json uncertain_threshold, per model).
         self.threshold = config["uncertain_threshold"].get(encoder.name, 0.0) if threshold is None else threshold
-        self.text_vectors, self.photo_vectors, self.photo_owner = self._recipe_vectors(recipes)
+        # Zero-shot rejection: 「一張<dish>的照片」 for every recipe and the prompts of every food the database does
+        # not have. A photo whose most similar prompt belongs to such a food is not matched to a Taiwanese dish.
+        unknown = load_unknown_labels() if unknown_labels is None else unknown_labels
+        self.unknown_labels = unknown["labels"]
+        self.unknown_margin = float(unknown.get("margin", 0.0))
+        prompts = []
+        if self.unknown_labels:
+            template = unknown.get("template", UNKNOWN_TEMPLATE)
+            prompts = [template.format(name=recipe["title"]) for recipe in recipes]
+            prompts += [text for label in self.unknown_labels for text in label["prompts"]]
+        self.unknown_owner = np.array([number for number, label in enumerate(self.unknown_labels)
+                                       for _ in label["prompts"]], dtype=np.int64)
+        self.text_vectors, self.photo_vectors, self.photo_owner, prompt_vectors = self._recipe_vectors(recipes, prompts)
+        self.dish_prompt_vectors = prompt_vectors[:len(recipes) if prompts else 0]
+        self.unknown_prompt_vectors = prompt_vectors[len(recipes) if prompts else 0:]
         self.has_photo = np.bincount(self.photo_owner, minlength=len(recipes)) > 0
         # One vector per recipe for 「外觀相似」: the normalised mean of its photo vectors (zero without photos).
         self.image_vectors = np.zeros_like(self.text_vectors)
@@ -179,9 +224,11 @@ class ClipIndex:
         norms = np.linalg.norm(self.image_vectors, axis=1, keepdims=True)
         self.image_vectors = np.divide(self.image_vectors, norms, out=np.zeros_like(self.image_vectors), where=norms > 0)
 
-    def _recipe_vectors(self, recipes):
-        # Text vector of every recipe, plus one vector per photo and the recipe each photo belongs to.
+    def _recipe_vectors(self, recipes, prompts=()):
+        # Text vector of every recipe, one vector per photo and the recipe each photo belongs to, and the vectors of
+        # the zero-shot prompts.
         texts = [recipe_text(recipe) for recipe in recipes]
+        prompts = list(prompts)
         images = [(index, image) for index, recipe in enumerate(recipes) for image in recipe_images(recipe)]
         photos = [(index, photo_file(image)) for index, image in images]
         self.photo_images = [image for _, image in images]
@@ -194,7 +241,7 @@ class ClipIndex:
         for _, path in photos:
             image_hash.update(hashlib.sha256(path.read_bytes()).digest())
         image_key = image_hash.hexdigest()
-        config = json.dumps([self.encoder.fingerprint, self.ids, texts, image_key], ensure_ascii=False)
+        config = json.dumps([self.encoder.fingerprint, self.ids, texts, image_key, prompts], ensure_ascii=False)
         fingerprint = hashlib.sha256(config.encode("utf-8"))
         cache = CACHE_DIR / f"{self.encoder.cache_name}-{fingerprint.hexdigest()[:24]}.npz"
         dimension = self.encoder.dimension
@@ -204,15 +251,18 @@ class ClipIndex:
                     text_vectors = stored["text"]
                     photo_vectors = stored["photos"]
                     stored_owner = stored["owner"]
+                    prompt_vectors = stored["prompts"]
                 if (text_vectors.shape == (len(recipes), dimension) and photo_vectors.shape == (len(photos), dimension)
-                        and np.array_equal(stored_owner, owner)):
-                    return text_vectors, photo_vectors, owner
+                        and prompt_vectors.shape == (len(prompts), dimension) and np.array_equal(stored_owner, owner)):
+                    return text_vectors, photo_vectors, owner, prompt_vectors
             except (OSError, KeyError, ValueError, BadZipFile):
                 pass
 
         print(f"正在用 {self.encoder.name} 建立 {len(recipes)} 道食譜的文字索引與 {len(photos)} 張照片的圖片索引",
               flush=True)
         text_vectors = self.encoder.encode_texts(texts)
+        prompt_vectors = (self.encoder.encode_texts(prompts) if prompts
+                          else np.zeros((0, dimension), dtype=np.float32))
         photo_vectors = cached_photo_vectors(image_key, (len(photos), dimension))
         if photo_vectors is None:
             # Limit decoded images in memory even when the photo collection grows.
@@ -227,7 +277,8 @@ class ClipIndex:
         try:
             with tempfile.NamedTemporaryFile(dir=CACHE_DIR, suffix=".npz", delete=False) as file:
                 temporary = Path(file.name)
-                np.savez_compressed(file, text=text_vectors, photos=photo_vectors, owner=owner, image_key=np.array(image_key))
+                np.savez_compressed(file, text=text_vectors, photos=photo_vectors, owner=owner, prompts=prompt_vectors,
+                                    image_key=np.array(image_key))
             temporary.replace(cache)
         finally:
             if temporary is not None:
@@ -237,7 +288,22 @@ class ClipIndex:
         for old in CACHE_DIR.glob("*.npz"):
             if old != cache and pattern.fullmatch(old.name):
                 old.unlink(missing_ok=True)
-        return text_vectors, photo_vectors, owner
+        return text_vectors, photo_vectors, owner, prompt_vectors
+
+    def unknown_match(self, vector):
+        # The food the database does not have that a photo vector looks like, or None. It counts when its prompt is
+        # more similar to the photo than the prompt of every recipe (by more than the margin of unknown_labels.json).
+        if not self.unknown_labels:
+            return None
+        dish_scores = self.dish_prompt_vectors @ vector
+        label_scores = best_per_recipe(self.unknown_prompt_vectors @ vector, self.unknown_owner, len(self.unknown_labels))
+        best, dish = int(np.argmax(label_scores)), int(np.argmax(dish_scores))
+        if label_scores[best] <= dish_scores[dish] + self.unknown_margin:
+            return None
+        label = self.unknown_labels[best]
+        return {"name": label["name"], "class": label["class"], "dataset": label["dataset"],
+                "score": float(label_scores[best]), "dish": self.ids[dish], "dish_score": float(dish_scores[dish]),
+                "candidates": len(self.recipes) + len(self.unknown_labels)}
 
     def photo_scores(self, vector):
         # Similarity of every recipe to a query vector: the best of its photos (0 for recipes without photos).
@@ -303,11 +369,15 @@ class ClipIndex:
             "conditions": condition_labels(found),
             "people": found["people"],
             "query": embedded_query,
+            # Photo search: the food the database does not have that the photo looks like (the page then shows
+            # 「這看起來像…」 and the closest dishes only as a reference).
+            "unknown": self.unknown_match(image_vector) if mode == "image" else None,
         }
 
     def recognize(self, photo, top=5, threshold=None):
-        # Photo recognition: the `top` most similar dishes (only dishes with photos) and whether the answer is
-        # 「無法確定」 (the best similarity is below the threshold). Each result names the closest photo.
+        # Photo recognition: the `top` most similar dishes (only dishes with photos), whether the answer is
+        # 「無法確定」 (the best similarity is below the threshold) and the food the database does not have that the
+        # photo looks like ("unknown", see unknown_match). Each result names the closest photo.
         image = read_photo(photo)
         with self.lock:
             vector = self.encoder.encode_images([image])[0]
@@ -323,7 +393,7 @@ class ClipIndex:
         best = results[0]["score"] if results else 0.0
         second = results[1]["score"] if len(results) > 1 else 0.0
         return {"results": results, "uncertain": best < threshold, "threshold": threshold, "margin": best - second,
-                "model": self.model}
+                "model": self.model, "unknown": self.unknown_match(vector)}
 
     def typical_photos(self):
         # {recipe id: position in its photo list of the photo closest to the mean of its photos}, for recipes

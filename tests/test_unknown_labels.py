@@ -1,0 +1,243 @@
+# Rejecting photos of food the database does not have (data/unknown_labels.json): zero-shot prompts in retrieval.py,
+# the chat reply, the photo search response and the evaluation, with a small fake encoder (no model is downloaded).
+
+import csv
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+import numpy as np
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from tests import fake_models  # noqa: E402
+
+fake_models.install()
+
+import catalog  # noqa: E402
+import chat  # noqa: E402
+import evaluate  # noqa: E402
+import retrieval  # noqa: E402
+
+# Every key is one direction of the vector space: a text or photo is the sum of the keys it contains.
+KEYS = ("熱狗堡", "蚵仔煎", "牛肉麵", "奶茶")
+COLORS = {"red": "熱狗堡", "orange": "蚵仔煎", "brown": "牛肉麵", "beige": "奶茶"}
+
+
+class KeyEncoder:
+    name = "fake"
+    cache_name = "fake"
+    label = "fake"
+    dimension = len(KEYS) + 1
+    fingerprint = ["keys"]
+
+    def __init__(self):
+        self.texts = []
+
+    def encode_texts(self, texts):
+        self.texts += list(texts)
+        rows = np.zeros((len(texts), self.dimension), dtype=np.float32)
+        for row, text in zip(rows, texts):
+            for number, key in enumerate(KEYS):
+                row[number] += text.count(key)
+            row[-1] = 0.1
+        return rows / np.linalg.norm(rows, axis=1, keepdims=True)
+
+    def encode_images(self, images):
+        rows = np.zeros((len(images), self.dimension), dtype=np.float32)
+        for row, image in zip(rows, images):
+            color = image.getpixel((0, 0))
+            name = next(name for name, value in COLORS.items() if Image.new("RGB", (1, 1), name).getpixel((0, 0)) == color)
+            row[KEYS.index(COLORS[name])] = 1.0
+            row[-1] = 0.2
+        return rows / np.linalg.norm(rows, axis=1, keepdims=True)
+
+
+LABELS = {"template": "一張{name}的照片", "margin": 0.0,
+          "labels": [{"name": "熱狗堡", "class": "hot_dog", "dataset": "food101", "prompts": ["一張熱狗堡的照片"]}]}
+
+
+def write_photo(path, color):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    Image.new("RGB", (40, 30), color).save(path, "WEBP", lossless=True)
+
+
+class TempIndex(unittest.TestCase):
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.root = Path(self.folder.name)
+        self.patch = mock.patch.multiple(catalog, WEB=self.root / "web", DATA=self.root / "data")
+        self.patch.start()
+        self.cache_dir = retrieval.CACHE_DIR
+        retrieval.CACHE_DIR = self.root / "cache"
+        self.recipes = []
+        for recipe_id, title, color in (("oyster", "蚵仔煎", "orange"), ("beef", "牛肉麵", "brown"), ("tea", "奶茶", "beige")):
+            image = f"images/dishes/{recipe_id}.webp"
+            write_photo(self.root / "web" / image, color)
+            self.recipes.append({"id": recipe_id, "title": title, "english": recipe_id, "description": title,
+                                 "aliases": [], "search_terms": [], "tags": [], "minutes": 20, "servings": 1,
+                                 "nutrition": {"kcal": 300, "protein": 10, "fat": 10, "carbs": 40},
+                                 "ingredients": [{"name": "雞蛋", "grams": 50, "nutrient_id": "egg"}], "image": image,
+                                 "photos": [{"image": image, "source_type": "wikimedia", "dataset": None}]})
+
+    def tearDown(self):
+        retrieval.CACHE_DIR = self.cache_dir
+        self.patch.stop()
+        self.folder.cleanup()
+
+    def index(self, labels=LABELS, encoder=None):
+        return retrieval.ClipIndex(self.recipes, encoder=encoder or KeyEncoder(), threshold=0.5, unknown_labels=labels)
+
+
+class UnknownMatchTest(TempIndex):
+    def test_photo_of_unknown_food_is_named_but_dishes_are_still_ranked(self):
+        index = self.index()
+        result = index.recognize(Image.new("RGB", (40, 30), "red"))
+        self.assertEqual(result["unknown"]["name"], "熱狗堡")
+        self.assertEqual(result["unknown"]["class"], "hot_dog")
+        self.assertGreater(result["unknown"]["score"], result["unknown"]["dish_score"])
+        self.assertEqual(result["unknown"]["candidates"], 4)
+        self.assertEqual(len(result["results"]), 3)
+        self.assertIsNone(index.recognize(Image.new("RGB", (40, 30), "orange"))["unknown"])
+
+    def test_margin_and_empty_labels(self):
+        photo = Image.new("RGB", (40, 30), "red")
+        self.assertIsNone(self.index(dict(LABELS, margin=2.0)).recognize(photo)["unknown"])
+        index = self.index({"labels": []})
+        self.assertIsNone(index.recognize(photo)["unknown"])
+        self.assertEqual(index.dish_prompt_vectors.shape[0], 0)
+
+    def test_labels_are_never_search_results(self):
+        index = self.index()
+        recipe_ids = {recipe["id"] for recipe in self.recipes}
+        for query in ("熱狗堡", "一張熱狗堡的照片", "hot_dog"):
+            for target in ("recipe", "photo"):
+                response = index.search("text", target, query, None)
+                self.assertTrue({item["id"] for item in response["results"]} <= recipe_ids)
+                self.assertIsNone(response["unknown"])
+        photo = Image.new("RGB", (40, 30), "red")
+        response = index.search("image", "recipe", "", photo)
+        self.assertEqual(response["unknown"]["name"], "熱狗堡")
+        self.assertTrue({item["id"] for item in response["results"]} <= recipe_ids)
+        self.assertIsNone(index.search("hybrid", "recipe", "蚵仔煎", photo)["unknown"])
+
+    def test_prompts_are_cached_with_the_index(self):
+        self.index()
+        encoder = KeyEncoder()
+        self.index(encoder=encoder)
+        self.assertEqual(encoder.texts, [])
+        changed = KeyEncoder()
+        self.index(dict(LABELS, labels=[dict(LABELS["labels"][0], prompts=["熱狗堡"])]), encoder=changed)
+        self.assertIn("熱狗堡", changed.texts)
+        self.assertIn("一張蚵仔煎的照片", changed.texts)
+
+    def test_load_unknown_labels(self):
+        path = self.root / "labels.json"
+        self.assertEqual(retrieval.load_unknown_labels(path)["labels"], [])
+        path.write_text(json.dumps({"labels": [{"name": "薯條"}, {"name": " "}, {"name": "拉麵", "prompts": ["日式拉麵"]}]},
+                                   ensure_ascii=False), encoding="utf-8")
+        loaded = retrieval.load_unknown_labels(path)
+        self.assertEqual([label["prompts"] for label in loaded["labels"]], [["一張薯條的照片"], ["日式拉麵"]])
+        path.write_text(json.dumps({"template": "沒有名稱", "labels": []}), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            retrieval.load_unknown_labels(path)
+
+
+class ProjectLabelsTest(unittest.TestCase):
+    def test_every_unknown_class_of_the_mapping_has_a_label(self):
+        labels = retrieval.load_unknown_labels(ROOT / "data" / "unknown_labels.json")["labels"]
+        with open(ROOT / "data" / "dataset_mapping.csv", encoding="utf-8-sig", newline="") as file:
+            unknown = {(row["dataset"], row["dataset_class"]) for row in csv.DictReader(file) if row["role"] == "unknown"}
+        self.assertEqual({(label["dataset"], label["class"]) for label in labels}, unknown)
+        self.assertEqual(len({label["name"] for label in labels}), len(labels))
+
+    def test_label_names_are_not_dishes_of_the_database(self):
+        recipes = json.loads((ROOT / "data" / "catalog.json").read_text(encoding="utf-8"))["recipes"]
+        names = {name for recipe in recipes for name in [recipe["title"], *recipe.get("aliases", [])]}
+        labels = retrieval.load_unknown_labels(ROOT / "data" / "unknown_labels.json")["labels"]
+        self.assertEqual([label["name"] for label in labels if label["name"] in names], [])
+
+
+class ChatReplyTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.recipes = catalog.load_catalog()["recipes"]
+        cls.ids = [recipe["id"] for recipe in cls.recipes if recipe.get("image")][:5]
+
+    def recognize(self, photo):
+        results = [{"id": recipe_id, "score": 0.7 - number / 100, "photo": None} for number, recipe_id in enumerate(self.ids)]
+        return {"results": results, "uncertain": True, "threshold": 0.77, "margin": 0.01, "model": "fake",
+                "unknown": {"name": "熱狗堡", "class": "hot_dog", "dataset": "food101", "score": 0.41,
+                            "dish": self.ids[0], "dish_score": 0.33, "candidates": 241}}
+
+    def test_reply_names_the_food_and_lists_three_dishes_as_reference(self):
+        answer = chat.respond("這是什麼？", "data:image/jpeg;base64,xx", {}, self.recipes, None, self.recognize)
+        self.assertEqual(answer["intent"], "photo")
+        self.assertTrue(answer["reply"].startswith("這看起來像<b>熱狗堡</b>，不是資料庫裡的台灣小吃。"))
+        self.assertEqual([card["id"] for card in answer["cards"]], self.ids[:3])
+        self.assertEqual(answer["interpreted"], ["資料庫沒有：熱狗堡"])
+        self.assertEqual(answer["context"]["results"], self.ids[:3])
+        why = chat.respond("為什麼這樣判斷？", None, answer["context"], self.recipes, None, None)
+        self.assertEqual(why["intent"], "why")
+        self.assertIn("最像的是「熱狗堡」0.41", why["reply"])
+        self.assertIn("241 句", why["reply"])
+        second = chat.respond("第二個呢", None, answer["context"], self.recipes, None, None)
+        self.assertEqual(second["cards"][0]["id"], self.ids[1])
+
+    def test_a_changed_context_falls_back_to_the_photo_explanation(self):
+        answer = chat.respond("", "data:image/jpeg;base64,xx", {}, self.recipes, None, self.recognize)
+        context = json.loads(json.dumps(answer["context"]))
+        context["explain"][self.ids[0]]["unknown"]["score"] = "很高"
+        why = chat.respond("為什麼？", None, context, self.recipes, None, None)
+        self.assertIn("門檻是 0.77", why["reply"])
+
+
+class EvaluateUnknownTest(unittest.TestCase):
+    def rows(self):
+        known = [{"top": top, "unknown": unknown, "metrics": {"Top-1": hit}}
+                 for top, unknown, hit in ((0.9, None, 1.0), (0.85, None, 1.0), (0.8, "西式牛排", 1.0), (0.75, None, 0.0),
+                                           (0.7, None, 1.0))]
+        unknown = [{"top": top, "unknown": name, "label": f"food101-{label}-1.webp"}
+                   for top, name, label in ((0.88, "熱狗堡", "hot_dog"), (0.76, None, "ramen"), (0.6, "薯條", "hot_dog"))]
+        return known, unknown
+
+    def test_outcome_before_and_after_the_labels(self):
+        known, unknown = self.rows()
+        before = evaluate.outcome(known, unknown, 0.77, use_labels=False)
+        after = evaluate.outcome(known, unknown, 0.77, use_labels=True)
+        self.assertAlmostEqual(before["已知料理答對率"], 0.6)
+        self.assertAlmostEqual(before["已知料理誤拒率"], 0.4)
+        self.assertAlmostEqual(before["未知食物拒答率"], 2 / 3)
+        self.assertAlmostEqual(after["已知料理答對率"], 0.4)
+        self.assertAlmostEqual(after["已知料理誤拒率"], 0.6)
+        self.assertAlmostEqual(after["未知食物拒答率"], 1.0)
+
+    def test_threshold_for_a_false_reject_rate_counts_label_rejections(self):
+        known, _ = self.rows()
+        self.assertAlmostEqual(evaluate.threshold_at_false_reject(known, 0.0), 0.7)
+        # One of five known photos is already rejected by its label: 20% leaves no room for the threshold.
+        threshold = evaluate.threshold_at_false_reject(known, 0.2, use_labels=True)
+        self.assertAlmostEqual(evaluate.outcome(known, [], threshold, use_labels=True)["已知料理誤拒率"], 0.2)
+        self.assertIsNone(evaluate.threshold_at_false_reject(known, 0.1, use_labels=True))
+
+    def test_holdout_photos_come_from_classes_without_labels(self):
+        labels = {label["class"] for label in retrieval.load_unknown_labels(ROOT / "data" / "unknown_labels.json")["labels"]}
+        self.assertFalse(set(evaluate.HOLDOUT_CLASSES) & labels)
+        with tempfile.TemporaryDirectory() as folder:
+            raw = Path(folder)
+            for name in ("pizza", "tacos"):
+                for number in range(5):
+                    write_photo(raw / name / f"{number:05d}.jpg", "red")
+            photos = evaluate.holdout_photos(raw, per_class=3)
+            self.assertEqual(len(photos), 6)
+            self.assertEqual(photos[0]["label"], "food101-pizza-00000.jpg")
+            self.assertEqual(evaluate.holdout_photos(raw / "missing"), [])
+
+
+if __name__ == "__main__":
+    unittest.main()

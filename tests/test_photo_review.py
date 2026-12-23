@@ -1,11 +1,13 @@
 # The photo review page (tools/photo_review.py) and the Wikimedia photo fetcher (tools/fetch_photos.py), with fake
 # encoders and without network access.
 
+import io
 import json
 import sys
 import tempfile
 import threading
 import unittest
+from contextlib import redirect_stdout
 from http.client import HTTPConnection
 from pathlib import Path
 from unittest import mock
@@ -221,6 +223,54 @@ class FetchPhotosTest(unittest.TestCase):
         self.assertEqual([item["file"] for item in items], ["A.png", "B.jpg"])
         self.assertEqual(items[1]["credit"], "Ann & Bo")
         self.assertEqual(items[0]["credit"], "Wikimedia Commons")
+
+    def test_rate_limit_stops_without_waiting(self):
+        import urllib.error
+        from email.message import Message
+        headers = Message()
+        headers["Retry-After"] = "600"
+        error = urllib.error.HTTPError("https://upload.wikimedia.org/x.jpg", 429, "Too Many Requests", headers, None)
+        with mock.patch("urllib.request.urlopen", side_effect=error) as opened, \
+                mock.patch.object(fetch_photos.time, "sleep") as slept:
+            with self.assertRaises(fetch_photos.Limited) as raised:
+                fetch_photos.fetch("https://upload.wikimedia.org/x.jpg")
+        self.assertEqual(opened.call_count, 1)
+        slept.assert_not_called()
+        self.assertIn("600", str(raised.exception))
+        # --wait-when-limited honours a short Retry-After once before trying again.
+        headers.replace_header("Retry-After", "3")
+        answers = [error, mock.MagicMock(__enter__=lambda self: mock.Mock(read=lambda: b"ok"), __exit__=lambda *a: None)]
+        with mock.patch("urllib.request.urlopen", side_effect=answers), \
+                mock.patch.object(fetch_photos.time, "sleep") as slept, \
+                mock.patch.object(fetch_photos, "WAIT_WHEN_LIMITED", True):
+            self.assertEqual(fetch_photos.fetch("https://upload.wikimedia.org/x.jpg"), b"ok")
+        slept.assert_called_once_with(3)
+
+    def test_busy_api_stops_after_the_allowed_tries(self):
+        busy = json.dumps({"error": {"code": "cirrussearch-too-busy-error"}}).encode()
+        with mock.patch.object(fetch_photos, "fetch", return_value=busy) as fetched, \
+                mock.patch.object(fetch_photos.time, "sleep"), mock.patch.object(fetch_photos, "SEARCH_TRIES", 3):
+            with self.assertRaises(fetch_photos.Limited):
+                fetch_photos.commons_search("蚵仔煎")
+            self.assertEqual(fetched.call_count, 3)
+            with self.assertRaises(fetch_photos.Limited):
+                fetch_photos.candidates({"id": "x", "title": "蚵仔煎", "english": "oyster omelette"}, {})
+        other = json.dumps({"error": {"code": "badvalue"}}).encode()
+        with mock.patch.object(fetch_photos, "fetch", return_value=other):
+            with self.assertRaises(RuntimeError) as raised:
+                fetch_photos.api({"list": "x"})
+        self.assertNotIsInstance(raised.exception, fetch_photos.Limited)
+
+    def test_a_limited_download_stops_the_recipe(self):
+        recipe = {"id": "x", "title": "蚵仔煎", "photos": []}
+        pool = [{"file": "A.jpg", "thumb": "a"}, {"file": "B.jpg", "thumb": "b"}]
+        with mock.patch.object(fetch_photos, "candidates", return_value=pool), \
+                mock.patch.object(fetch_photos, "download", side_effect=fetch_photos.Limited("HTTP 429")), \
+                mock.patch.object(fetch_photos, "PAUSE", 0), redirect_stdout(io.StringIO()), \
+                tempfile.TemporaryDirectory() as folder:
+            with self.assertRaises(fetch_photos.Limited):
+                fetch_photos.fill_recipe(recipe, {}, set(), set(), 2, web=Path(folder))
+        self.assertEqual(recipe["photos"], [])
 
     def test_reject_adds_the_main_photo_to_the_exclusion_list(self):
         exclude = Path(self.folder.name) / "photo_exclude.txt"

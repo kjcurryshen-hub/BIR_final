@@ -1417,17 +1417,24 @@ function renderBrowse() {
   $("recipe-grid").innerHTML = ordered.map((recipe, i) => cardHtml(recipe, i)).join("");
 }
 
+// A photo of food the database does not have (data/unknown_labels.json): only the closest dishes, as a reference.
+const REFERENCE_RESULTS = 3;
+
 function renderResults(response, mode, target) {
-  const results = response.results.filter(({ id }) => recipeById.has(id));
+  const unknown = mode === "image" ? response.unknown : null;
+  let results = response.results.filter(({ id }) => recipeById.has(id));
+  if (unknown) results = results.slice(0, REFERENCE_RESULTS);
   state.people = response.people || null;
   $("results-title").textContent = "搜尋結果";
-  $("result-count").textContent = `${results.length} 道料理`;
+  $("result-count").textContent = `${results.length} 道料理${unknown ? "（僅供參考）" : ""}`;
   $("reset-results").hidden = false;
   const conditions = response.conditions || [];
-  $("applied-conditions").hidden = conditions.length === 0;
-  $("applied-conditions").innerHTML = conditions.length
-    ? `<span>已套用條件</span>${conditions.map((label) => chip(label, "condition")).join("")}`
-    : "";
+  $("applied-conditions").hidden = conditions.length === 0 && !unknown;
+  $("applied-conditions").innerHTML = unknown
+    ? `<span>這看起來像</span>${chip(unknown.name, "miss")}<span>不是資料庫裡的台灣小吃，以下是照片最接近的 ${results.length} 道台灣菜，只當參考。</span>`
+    : conditions.length
+      ? `<span>已套用條件</span>${conditions.map((label) => chip(label, "condition")).join("")}`
+      : "";
   $("empty-state").hidden = results.length !== 0;
   $("empty-hint").textContent = conditions.length
     ? "沒有料理同時符合所有條件，試著放寬時間、熱量或食材限制。"
