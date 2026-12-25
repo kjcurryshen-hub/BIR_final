@@ -260,8 +260,17 @@ class ChatPageTest(unittest.TestCase):
     def test_pages_link_to_each_other(self):
         loaded = catalog.load_catalog()
         index = catalog.render_page(loaded, "clip")
-        self.assertIn('<a class="nav-link" href="chat.html">聊天問答</a>', index)
         page = catalog.render_chat_page(loaded, "clip")
+        # Both pages have the same navigation bar; only the marked tab differs.
+        self.assertIn('<a class="nav-tab" href="./" data-nav-home aria-current="page">CLIP 搜尋</a>', index)
+        self.assertIn('<a class="nav-tab" href="chat.html">聊天問答</a>', index)
+        self.assertIn('<a class="nav-tab" href="chat.html" aria-current="page">聊天問答</a>', page)
+        bars = [text[text.index("<header"):text.index("</header>")].replace(' aria-current="page"', "") for text in (index, page)]
+        self.assertEqual(*bars)
+        for text in (index, page):
+            self.assertEqual(text.count('class="site-header"'), 1)
+            self.assertIn('<script src="nav.js" defer></script>', text)
+            self.assertNotIn("nav.html", text)
         self.assertIn('<script src="chat.js" defer></script>', page)
         data = json.loads(page.split('id="chat-data" type="application/json">', 1)[1].split("</script>", 1)[0])
         self.assertEqual((data["engine"], data["links"]["home"]), ("clip", "./"))
@@ -272,6 +281,10 @@ class ChatPageTest(unittest.TestCase):
             index = catalog.render_page(loaded, "preview", standalone=True)
             page = catalog.render_chat_page(loaded, "preview", standalone=True)
         self.assertIn('href="BIR_Final_Chat.html">聊天問答', index)
+        self.assertIn('href="BIR_Final_Preview.html" data-nav-home>CLIP 搜尋', page)
+        for text in (index, page):
+            self.assertNotIn('<script src="nav.js"', text)
+            self.assertIn('getElementById("theme-toggle")', text)
         self.assertIn("const ChatEngine", page)
         self.assertNotIn('<script src="chat.js"', page)
         data = json.loads(page.split('id="chat-data" type="application/json">', 1)[1].split("</script>", 1)[0])

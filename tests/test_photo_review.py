@@ -34,6 +34,8 @@ def write_photo(path, color, size=(64, 48)):
 class ScoreEncoder:
     # Similarity decided by the photo colour: red photos are far from every name, the others close.
     name = "fake"
+    fingerprint = ["fake-score"]
+    dimension = 2
 
     def encode_texts(self, texts):
         return encoders.normalize([[1.0, 0.0] for _ in texts])
@@ -116,6 +118,7 @@ class ReviewServerTest(unittest.TestCase):
             exclude = Path(folder) / "photo_exclude.txt"
             server = review.ThreadingHTTPServer(("127.0.0.1", 0), review.ReviewHandler)
             server.exclude = exclude
+            server.quarantine = Path(folder) / "photo_quarantine.txt"
             thread = threading.Thread(target=server.serve_forever, daemon=True)
             thread.start()
             try:

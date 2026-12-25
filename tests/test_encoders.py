@@ -81,7 +81,7 @@ class ConfigTest(unittest.TestCase):
         config = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
         self.assertEqual(config["model"], "chinese-clip")
         self.assertIs(config["chinese_clip_simplified"], False)
-        self.assertEqual(config["uncertain_threshold"]["chinese-clip"], 0.77)
+        self.assertEqual(config["uncertain_threshold"]["chinese-clip"], 0.72)
         self.assertEqual(encoders.load_config(), encoders.load_config(ROOT / "config.json"))
 
     def test_make_encoder_reads_the_text_setting_from_config(self):
@@ -251,7 +251,7 @@ class EvaluateTest(TempProject):
             encoding="utf-8")
         first = self.run_main()
         self.assertIn("未收錄類別候選（zero-shot 拒答）加入前後", first)
-        self.assertIn("| 加入後（門檻＋候選，config.json） | 0.770 |", first)
+        self.assertIn("| 加入後（門檻＋候選，config.json） | 0.720 |", first)
         self.assertIn("## 排除標錯照片前後的比較", first)
         self.assertIn("還沒有排除前的數字", first)
         self.assertIn("未列入候選的未知食物 1 張", first)

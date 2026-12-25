@@ -12,7 +12,7 @@ py -m pip install -r requirements.txt
 py app.py
 ```
 
-出現啟動畫面後，用瀏覽器開啟 `http://127.0.0.1:8765`（聊天問答頁是 `http://127.0.0.1:8765/chat.html`，首頁右上角也有連結）。首次啟動會從 Hugging Face 下載模型，快取約需 1.7 GB。啟動時會依資料自動產生向量索引，之後可重複使用。如果先前 Lab 仍占用 8765，改用 `py app.py --port 8766`。
+出現啟動畫面後，用瀏覽器開啟 `http://127.0.0.1:8765`（聊天問答頁是 `http://127.0.0.1:8765/chat.html`，也可以從頁面最上方的導覽列切換）。首次啟動會從 Hugging Face 下載模型，快取約需 1.7 GB。啟動時會依資料自動產生向量索引，之後可重複使用。如果先前 Lab 仍占用 8765，改用 `py app.py --port 8766`。
 
 使用的模型由 `config.json` 的 `model` 決定，也可以用 `--model` 暫時指定：
 
@@ -27,7 +27,7 @@ py app.py --model openai-clip     # 比較用：OpenAI CLIP ViT-B/32 影像編�
 | --- | --- | --- |
 | `model` | `chinese-clip` | 預設模型 |
 | `chinese_clip_simplified` | `false` | Chinese-CLIP 的文字維持繁體；`true` 會先用 OpenCC 轉成簡體再編碼（模型以簡體資料訓練，但評估時繁體的文字檢索較好）。畫面都顯示繁體 |
-| `uncertain_threshold` | `chinese-clip` 0.77、`openai-clip` 0.8 | 「無法確定」門檻：照片和每道菜最像的照片相似度都低於門檻時，只列出候選，不直接回答 |
+| `uncertain_threshold` | `chinese-clip` 0.72、`openai-clip` 0.8 | 「無法確定」門檻：照片和每道菜最像的照片相似度都低於門檻時，只列出候選，不直接回答 |
 
 兩個模型都只用預訓練權重推論，沒有 fine-tune。向量索引存在 `.clip-index/<模型>-<指紋>.npz`，換模型或資料變動時自動重建。
 
@@ -50,7 +50,7 @@ py app.py --model openai-clip     # 比較用：OpenAI CLIP ViT-B/32 影像編�
 | 看食譜與營養 | 點開結果，看熱量來源圓餅圖、每日參考值與外觀相似的料理 |
 | 條件篩選 | 輸入「兩個人吃、含有海鮮，不超過 30 分鐘」，搜尋框下方會即時顯示偵測到的條件 |
 | 冰箱食材推薦 | 輸入「冰箱有雞蛋、小白菜和地瓜粉」，結果依已有食材比例排序並列出還缺的食材 |
-| 聊天問答 | 首頁右上角「聊天問答」：輸入「冰箱有雞肉和高麗菜，熱量不要太高」，再追問「只要 30 分鐘內」「為什麼是這道？」「第二個呢」「附近哪裡吃」 |
+| 聊天問答 | 頂部導覽列「聊天問答」：輸入「冰箱有雞肉和高麗菜，熱量不要太高」，再追問「只要 30 分鐘內」「為什麼是這道？」「第二個呢」「附近哪裡吃」 |
 
 完整的測試清單與預期結果見 `TESTING.md`。
 
@@ -79,6 +79,16 @@ py tools/fetch_photos.py --per-dish 5 --clip --rebuild-index             # Wikim
 ```
 
 被排除的照片會從索引和測試集移除，並用同一道菜的其他照片補足張數；其他照片維持原本的分配（索引照片不會跑到測試集，反之亦然）。`data/photo_exclude.txt` 每行一張照片：`dataset/<資料集>/<類別>/<檔名>` 或 `wikimedia/<食譜 id>/<Commons 檔名>`，`#` 之後是註解。
+
+### 停用不確定的照片
+
+```bash
+py tools/photo_quality.py                      # 算每張照片的三個分數，寫 data/photo_quarantine.txt 和 docs/photo_quality.md（要有模型套件）
+py tools/photo_quality.py --report             # 只重寫報告，停用清單不變
+py tools/photo_review.py --serve --no-build    # 開啟現有的審核頁，不用模型
+```
+
+`data/photo_quarantine.txt` 每行一張停用的照片和原因，網站、索引和預覽版都不使用這些照片，但檔案沒有刪除。照片的排名不在前 5、和菜名或同一道菜其他照片的相似度在最低 10%，或看圖不正確（`data/photo_visual_check.csv`），就會停用。在審核頁勾「只看停用的照片」，把正確的照片取消勾選「停用」，按「儲存停用清單」，再重新啟動 `py app.py`；加回的照片會記成 `# 加回：`，之後重跑檢查也不會再停用。
 
 ## 資料集照片（下載、對應與匯入）
 
@@ -125,6 +135,8 @@ py tools/coverage_report.py                           # 各來源照片數與「
 
 ## 聊天問答
 
+兩個頁面最上方的導覽列是同一份：`web/nav.html`（內容）和 `web/nav.js`（夜市模式按鈕），`catalog.py` 產生頁面時放進去。
+
 `web/chat.html`（`chat.js`、`chat.css`）是對話式的查詢頁：左側是對話清單（存在瀏覽器的 localStorage），右側是對話區，底部可以輸入文字、附加照片（按鈕、拖曳或 Ctrl+V 貼上），Enter 送出、Shift+Enter 換行。每則回覆下方有 2～4 個建議追問。
 
 後端是 `POST /api/chat`，輸入 `message`、`photo`（選填，data URL）、`context`（上一輪回覆的 `context`），輸出 `intent`、`interpreted`（解讀出的條件）、`reply`、`cards`、`suggestions`、`context`。意圖用規則判斷（`chat.py`，不使用語言模型），回覆都是固定句型，數字都來自資料庫或檢索分數：
@@ -150,6 +162,7 @@ py evaluate.py --compare-models --sweep --chat --report eval_report.md   # 兩�
 py evaluate.py --compare-models --limit-per-dish 2          # 快速版：每道菜只用 2 張測試照片
 py evaluate.py --chat                                       # 只算聊天意圖正確率，不載入模型
 py tools/calorie_audit.py                                   # 熱量檢查報告 docs/calorie_audit.md（只分析，不改資料）
+py tools/flavor_review.py                                   # 「原味」檢查清單 docs/recipe_flavor_review.md（只列建議，不改資料）
 ```
 
 單元測試以假的編碼器取代 CLIP 與 Chinese-CLIP（也不需要 OpenCC），檢查排序、條件篩選、解釋欄位、HTTP API、資料集匯入、照片審核與聊天規則；有安裝 Node.js 時也會確認 `web/conditions.js`、`web/chat-engine.js` 與 Python 版對同一組輸入得到相同結果。
@@ -166,6 +179,7 @@ py tools/calorie_audit.py                                   # 熱量檢查報告
 - 食譜詳情的「外觀相似的料理」以每道菜照片向量的平均兩兩計算 cosine similarity，啟動時算好放進頁面。
 - 「食譜內容」比對文字向量，命中菜名加 0.22 分（多道菜同時命中時，只給最長、最具體的菜名，例如「滷肉飯」不會讓別名「滷肉」的滷五花肉也加分），命中每項食材加 0.09 分，食材加分最多計三項。「料理照片」把文字查詢直接與照片向量比對。「圖片搜尋」比對上傳照片與索引照片。「圖文搜尋」將文字找食譜、圖片找照片的排名用等權重 reciprocal rank fusion 合併，常數為 10。
 - `data/catalog.json` 保存食譜、食材重量、份數、圖片、來源食譜（`source`）、份量規則（`portion_rule`）、調整說明（`adjustments`）與圖片授權。食材用量換算自公開食譜資料集：愛料理（Hugging Face 上的 `AWeirdDev/zh-tw-recipes-sm`、`kevin20694569/icook-llama3`，附 icook.tw 原網址）與下廚房食譜語料庫（`xzm1999/XiaChuFang_Recipe_Corpus`，沒有個別網址，以資料集＋食譜名＋匿名作者編號引用）。料理步驟為自行撰寫，未轉載原文。
-- 份量採店家／夜市一份：飲料 700 mL、飯麵主食 450 g、湯麵 600 g、小吃 220 g、菜餚 250 g 等；油炸料理計入食材重量 12% 的吸油；只寫配料的飯麵補上一碗主食。食藥署有市售成品樣本的 38 道菜（蚵仔煎、珍珠奶茶、肉粽…），熱量改用「成品樣本 × 一份重量」（`nutrition_reference`），食材加總值也顯示在詳情頁。
+- 份量採店家／夜市一份：飲料 700 mL、飯麵主食 450 g、湯麵 600 g、小吃 220 g、菜餚 250 g 等；油炸料理計入食材重量 12% 的吸油；只寫配料的飯麵補上一碗主食。食藥署有市售成品樣本的 38 道菜（蚵仔煎、珍珠奶茶、肉粽…），熱量改用「成品樣本 × 一份重量」（`nutrition_reference`），食材加總值也顯示在詳情頁。步驟有用油但原食譜沒寫油量的菜，另計沙拉油每份 10 g（湯類 5 g、抹油的模具 2 g）。
+- 「一份的重量」有三種算法：（1）116 道用食材重量（不含湯水）除以店家份量，**一份的重量以生食材計**，煮好後會比較輕，詳情頁有註明；（2）38 道顯示食藥署成品樣本的熱量，是**可以直接吃的成品重量**，其中 13 道的食材加總用第（1）種算法；（3）其餘的菜依主食或肉的用量、個數、碗數或熟重分份，寫在詳情頁的「份量調整」。
 - `data/nutrients.json` 保存各食材的食藥署樣品名稱、整合編號與每 100 g 熱量／三大營養素。每項數值乘以食材重量後除以 100，全食譜加總後再除以人份。原表少數空欄以 0 估算，逐筆記在 `assumed_zero`；沒有完全相同樣品的食材以相近樣品代替，記在 `note`。[食品營養成分資料集](https://data.gov.tw/dataset/8543)
 - 要加入新食譜，向 `catalog.json` 加入一筆食譜並確認食材皆有對應的營養資料，再用 `py tools/fetch_photos.py --only <食譜 id> --per-dish 5 --clip` 補照片（自己拍的照片放進 `web/images/own/<食譜 id>/`）。重新啟動時會依更新後的資料重建向量索引。

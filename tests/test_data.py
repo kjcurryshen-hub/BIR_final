@@ -27,6 +27,26 @@ class DataTests(unittest.TestCase):
                 with self.subTest(recipe=recipe["title"]):
                     self.assertTrue(0.4 <= ratio <= 1.7, f"食材加總／成品樣本 = {ratio:.2f}")
 
+    def test_bubble_tea_adds_the_pearls_to_the_tea_sample(self):
+        recipe = RECIPES["bubble-tea"]
+        self.assertEqual([part["nutrient_id"] for part in recipe["nutrition_reference"]["items"]], ["O0702201", "R4100201"])
+        self.assertEqual(recipe["nutrition"]["kcal"], 744)
+
+    def test_added_oil_matches_its_note(self):
+        noted = [recipe for recipe in RECIPES.values() if any("原食譜沒有寫油量" in note for note in recipe["adjustments"])]
+        self.assertEqual(len(noted), 37)
+        for recipe in noted:
+            with self.subTest(recipe=recipe["title"]):
+                oil = [item for item in recipe["ingredients"] if item["nutrient_id"] == "M1800101"]
+                self.assertEqual(len(oil), 1)
+                self.assertIn(f"（共 {oil[0]['grams']:g} g）", recipe["adjustments"][-1])
+
+    def test_fried_shallots_use_the_fried_sample(self):
+        for recipe in RECIPES.values():
+            for item in recipe["ingredients"]:
+                if item["name"] in ("油蔥酥", "紅蔥酥", "蔥油酥", "油蔥"):
+                    self.assertEqual(item["nutrient_id"], "P0200601", recipe["title"])
+
     def test_every_recipe_is_complete(self):
         for recipe in RECIPES.values():
             with self.subTest(recipe=recipe["title"]):
