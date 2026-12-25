@@ -161,7 +161,7 @@ class IndexCacheTest(TempProject):
         self.assertNotEqual(first, second)
 
     def test_recognize_reports_top_five_and_uncertainty(self):
-        index = retrieval.ClipIndex(self.recipes, model="chinese-clip", threshold=0.5)
+        index = retrieval.ClipIndex(self.recipes, model="chinese-clip", threshold=0.5, name_weight=0)
         photo = Image.new("RGB", (80, 60), "orange")
         sure = index.recognize(photo)
         self.assertEqual(sure["results"][0]["id"], "oyster")

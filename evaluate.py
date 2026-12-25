@@ -51,7 +51,7 @@ MAX_MISSES = 40
 RAW_FOOD101 = DATA / "external" / "raw" / "food101"
 HOLDOUT_CLASSES = ("apple_pie", "caesar_salad", "cheesecake", "chocolate_cake", "eggs_benedict", "falafel",
                    "fish_and_chips", "guacamole", "hamburger", "hummus", "lasagna", "macarons", "nachos", "paella",
-                   "pizza", "poutine", "risotto", "spaghetti_bolognese", "tacos", "tiramisu")
+                   "pizza", "poutine", "ravioli", "risotto", "scallops", "tiramisu")
 HOLDOUT_PER_CLASS = 3
 EXCLUDE = DATA / "photo_exclude.txt"
 SUMMARY_RE = re.compile(r"<!-- eval-summary (\{.*\}) -->")
@@ -173,7 +173,7 @@ def run_images(index, queries):
         ranked = ids(response)
         unknown = response.get("unknown") or {}
         row = {"label": query["label"], "own": query.get("own", False), "ranked": ranked[:5], "seconds": seconds,
-               "top": response["results"][0]["score"] if response["results"] else 0.0,
+               "top": response["best_photo"],
                "unknown": unknown.get("name"), "unknown_class": unknown.get("class")}
         if query.get("relevant"):
             row["relevant"] = query["relevant"]

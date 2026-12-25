@@ -171,6 +171,13 @@ def load_unknown_labels(path=None):
     return {"template": template, "margin": float(data.get("margin", 0.0)), "labels": labels}
 
 
+# Dishes without photos take this quantile of the photo similarities of the other dishes, so they can still be found by
+# their name instead of always coming last.
+MISSING_PHOTO_QUANTILE = 0.9
+# From this similarity on, two photos are the same picture (cropped or resized): the dish name does not matter then.
+SAME_PHOTO = 0.97
+
+
 RRF_K = 10
 
 
@@ -189,7 +196,9 @@ def rank_fusion(text_scores, image_scores, text_weight=0.5):
 class ClipIndex:
     # model: "openai-clip" or "chinese-clip" (config.json when None). encoder: a ready encoder (tests, evaluate.py).
     # unknown_labels: as load_unknown_labels returns it (None reads data/unknown_labels.json).
-    def __init__(self, recipes, device=None, model=None, encoder=None, threshold=None, unknown_labels=None):
+    # name_weight: how much the dish name counts in photo search (config.json photo_name_weight when None).
+    def __init__(self, recipes, device=None, model=None, encoder=None, threshold=None, unknown_labels=None,
+                 name_weight=None):
         self.recipes = recipes
         self.ids = [recipe["id"] for recipe in recipes]
         self.lock = threading.Lock()
@@ -202,15 +211,17 @@ class ClipIndex:
         self.model = encoder.name
         # Photo recognition is 「無法確定」 below this similarity (config.json uncertain_threshold, per model).
         self.threshold = config["uncertain_threshold"].get(encoder.name, 0.0) if threshold is None else threshold
-        # Zero-shot rejection: 「一張<dish>的照片」 for every recipe and the prompts of every food the database does
-        # not have. A photo whose most similar prompt belongs to such a food is not matched to a Taiwanese dish.
+        self.name_weight = float(config["photo_name_weight"].get(encoder.name, 0.0) if name_weight is None else name_weight)
+        # Zero-shot prompts: 「一張<dish>的照片」 for every recipe (also used to rank dishes, see photo_ranking) and the
+        # prompts of every food the database does not have. A photo that fits such a food better than every dish is
+        # not matched to a Taiwanese dish.
         unknown = load_unknown_labels() if unknown_labels is None else unknown_labels
         self.unknown_labels = unknown["labels"]
         self.unknown_margin = float(unknown.get("margin", 0.0))
         prompts = []
-        if self.unknown_labels:
+        if self.unknown_labels or self.name_weight:
             template = unknown.get("template", UNKNOWN_TEMPLATE)
-            prompts = [template.format(name=recipe["title"]) for recipe in recipes]
+            prompts = [template.format(name=recipe.get("photo_prompt") or recipe["title"]) for recipe in recipes]
             prompts += [text for label in self.unknown_labels for text in label["prompts"]]
         self.unknown_owner = np.array([number for number, label in enumerate(self.unknown_labels)
                                        for _ in label["prompts"]], dtype=np.int64)
@@ -290,15 +301,39 @@ class ClipIndex:
                 old.unlink(missing_ok=True)
         return text_vectors, photo_vectors, owner, prompt_vectors
 
+    def photo_ranking(self, vector):
+        # (score, photo similarity, score of a food without photos and with a name similarity of 0) for a photo vector.
+        # score = similarity of the closest photo of the dish + name_weight x (similarity to 「一張<dish>的照片」 - the
+        # best name similarity of all dishes). The dish whose name fits best keeps its photo similarity; a dish that
+        # only has a similar-looking photo loses points. With name_weight 0 only the photos count. A recipe can set
+        # "photo_prompt" in catalog.json when its name alone is misleading (獅子頭 is a meatball, not a lion's head).
+        similarity = self.photo_scores(vector)
+        if not self.name_weight or not len(self.dish_prompt_vectors):
+            return similarity, similarity, None
+        base = similarity.copy()
+        missing = float(np.quantile(similarity[self.has_photo], MISSING_PHOTO_QUANTILE)) if self.has_photo.any() else 0.0
+        base[~self.has_photo] = missing
+        names = self.dish_prompt_vectors @ vector
+        best_name = float(names.max())
+        scores = base + self.name_weight * (names - best_name)
+        scores = np.where(similarity >= SAME_PHOTO, similarity, scores)
+        return scores, similarity, missing - self.name_weight * best_name
+
     def unknown_match(self, vector):
-        # The food the database does not have that a photo vector looks like, or None. It counts when its prompt is
-        # more similar to the photo than the prompt of every recipe (by more than the margin of unknown_labels.json).
+        # The food the database does not have that a photo vector looks like, or None. It counts when it fits the photo
+        # better than every recipe, by more than the margin of unknown_labels.json. These foods have no photos, so they
+        # are scored like a dish without photos; with name_weight 0 only the prompts are compared.
         if not self.unknown_labels:
             return None
         dish_scores = self.dish_prompt_vectors @ vector
         label_scores = best_per_recipe(self.unknown_prompt_vectors @ vector, self.unknown_owner, len(self.unknown_labels))
         best, dish = int(np.argmax(label_scores)), int(np.argmax(dish_scores))
-        if label_scores[best] <= dish_scores[dish] + self.unknown_margin:
+        ranking, _, offset = self.photo_ranking(vector)
+        if offset is None:
+            fits = label_scores[best] > dish_scores[dish] + self.unknown_margin
+        else:
+            fits = offset + self.name_weight * label_scores[best] > ranking.max() + self.unknown_margin
+        if not fits:
             return None
         label = self.unknown_labels[best]
         return {"name": label["name"], "class": label["class"], "dataset": label["dataset"],
@@ -345,17 +380,17 @@ class ClipIndex:
                               for index, recipe in enumerate(self.recipes)], dtype=np.float32)
             recipe_scores = text_similarity + (bonus if use_bonus else 0)
         if image is not None:
-            image_similarity = self.photo_scores(image_vector)
+            image_scores, image_similarity, _ = self.photo_ranking(image_vector)
             for index in range(len(self.recipes)):
                 signals[index]["image_similarity"] = float(image_similarity[index])
 
         if mode == "text":
             scores = photo_similarity if target == "photo" else recipe_scores
         elif mode == "image":
-            scores = image_similarity
+            scores = image_scores
         else:
-            scores = rank_fusion(recipe_scores, image_similarity, text_weight)
-            for index, (text_rank, image_rank) in enumerate(zip(ranks(recipe_scores), ranks(image_similarity))):
+            scores = rank_fusion(recipe_scores, image_scores, text_weight)
+            for index, (text_rank, image_rank) in enumerate(zip(ranks(recipe_scores), ranks(image_scores))):
                 signals[index].update(text_rank=int(text_rank), image_rank=int(image_rank))
 
         order = np.argsort(-scores, kind="stable")
@@ -372,27 +407,33 @@ class ClipIndex:
             # Photo search: the food the database does not have that the photo looks like (the page then shows
             # 「這看起來像…」 and the closest dishes only as a reference).
             "unknown": self.unknown_match(image_vector) if mode == "image" else None,
+            # Similarity of the closest photo of any dish, compared with the 「無法確定」 threshold.
+            "best_photo": float(image_similarity.max()) if mode == "image" else None,
         }
 
     def recognize(self, photo, top=5, threshold=None):
-        # Photo recognition: the `top` most similar dishes (only dishes with photos), whether the answer is
-        # 「無法確定」 (the best similarity is below the threshold) and the food the database does not have that the
-        # photo looks like ("unknown", see unknown_match). Each result names the closest photo.
+        # Photo recognition: the `top` best dishes (see photo_ranking), whether the answer is 「無法確定」 (no photo in
+        # the index is similar enough) and the food the database does not have that the photo looks like ("unknown",
+        # see unknown_match). Each result names the closest photo, or None for a dish without photos.
         image = read_photo(photo)
         with self.lock:
             vector = self.encoder.encode_images([image])[0]
         similarity = self.photo_vectors @ vector
-        scores = best_per_recipe(similarity, self.photo_owner, len(self.recipes))
-        order = [index for index in np.argsort(-scores, kind="stable") if self.has_photo[index]][:top]
+        scores, photo_similarity, _ = self.photo_ranking(vector)
+        order = [index for index in np.argsort(-scores, kind="stable") if self.has_photo[index] or self.name_weight][:top]
         results = []
         for index in order:
             members = np.nonzero(self.photo_owner == index)[0]
-            closest = int(members[np.argmax(similarity[members])])
-            results.append({"id": self.ids[index], "score": float(scores[index]), "photo": self.photo_images[closest]})
+            closest = self.photo_images[int(members[np.argmax(similarity[members])])] if len(members) else None
+            results.append({"id": self.ids[index], "score": float(scores[index]),
+                            "photo_similarity": float(photo_similarity[index]) if len(members) else None,
+                            "photo": closest})
         threshold = self.threshold if threshold is None else threshold
         best = results[0]["score"] if results else 0.0
         second = results[1]["score"] if len(results) > 1 else 0.0
-        return {"results": results, "uncertain": best < threshold, "threshold": threshold, "margin": best - second,
+        best_photo = float(photo_similarity.max()) if results else 0.0
+        return {"results": results, "uncertain": best_photo < threshold, "threshold": threshold,
+                "margin": best - second, "best_photo": best_photo,
                 "model": self.model, "unknown": self.unknown_match(vector)}
 
     def typical_photos(self):

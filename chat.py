@@ -403,12 +403,12 @@ def why_sentence(recipe, entry, by_id):
             and all(isinstance(unknown.get(key), (int, float)) for key in ("score", "dish_score", "candidates"))):
         dish = by_id.get(unknown.get("dish"), recipe)["title"]
         return (f"我把照片和 {unknown['candidates']} 句「一張某某的照片」比對（資料庫的每道菜，加上資料庫沒有的食物）："
-                f"最像的是「{unknown['name']}」{unknown['score']:.2f}，最像的台灣菜「{dish}」只有 {unknown['dish_score']:.2f}，"
-                f"所以判斷這不是資料庫裡的菜。直接比對資料庫照片時，{title}最接近（相似度 {entry['score']:.2f}，"
+                f"最像的是「{unknown['name']}」{unknown['score']:.2f}，最像的台灣菜「{dish}」是 {unknown['dish_score']:.2f}，"
+                f"所以判斷這不是資料庫裡的菜。資料庫裡{title}最接近（綜合照片和菜名的分數 {entry['score']:.2f}，"
                 f"排第 {entry.get('rank', 1)} 名），只當參考。")
     if entry["kind"] == "photo":
         rank = entry.get("rank", 1)
-        parts = [f"我比對了資料庫裡每道菜的照片：{title}最像的一張相似度 {entry['score']:.2f}"
+        parts = [f"我比對了資料庫裡每道菜的照片和菜名：{title}的分數 {entry['score']:.2f}"
                  + (f"（{entry['source']}）" if entry.get("source") else "")
                  + (f"，排第 {rank} 名" if rank > 1 else "")]
         if entry.get("second") in by_id:
@@ -417,9 +417,11 @@ def why_sentence(recipe, entry, by_id):
                 parts.append(f"第二名{other} {entry['second_score']:.2f}，相差 {entry['score'] - entry['second_score']:.2f}")
             else:
                 parts.append(f"第一名{other} {entry['second_score']:.2f}，比它低 {entry['second_score'] - entry['score']:.2f}")
-        verdict = "高於" if entry["score"] >= entry["threshold"] else "低於"
+        best_photo = entry.get("best_photo")
+        best_photo = best_photo if isinstance(best_photo, (int, float)) else entry["score"]
+        verdict = "高於" if best_photo >= entry["threshold"] else "低於"
         action = "所以直接回答" if verdict == "高於" else "所以只列出候選"
-        parts.append(f"「無法確定」的門檻是 {entry['threshold']:.2f}，第一名{verdict}門檻，{action}。")
+        parts.append(f"「無法確定」的門檻是 {entry['threshold']:.2f}，最像的照片相似度 {best_photo:.2f} {verdict}門檻，{action}。")
         return "，".join(parts[:-1]) + "。" + parts[-1]
     if entry["kind"] == "fridge" and entry.get("pantry"):
         pantry = entry["pantry"]
@@ -513,6 +515,7 @@ def respond(message, photo, context, recipes, search, recognize):
         explain = {}
         for rank, item in enumerate(results[:REMEMBER], start=1):
             entry = {"kind": "photo", "rank": rank, "score": round(item["score"], 4), "threshold": recognition["threshold"],
+                     "best_photo": round(recognition.get("best_photo", results[0]["score"]), 4),
                      "source": photo_source_label(by_id[item["id"]], item.get("photo"))}
             other = results[1] if rank == 1 else results[0]
             if len(results) > 1:
@@ -546,8 +549,8 @@ def respond(message, photo, context, recipes, search, recognize):
         if len(results) > 1:
             second = by_id[results[1]["id"]]["title"]
             gap = results[0]["score"] - results[1]["score"]
-            sentence += (f"第二可能是{second}，但照片相似度差距明顯。" if gap >= CLEAR_GAP
-                         else f"第二可能是{second}，兩者照片相似度很接近（{results[0]['score']:.2f}／{results[1]['score']:.2f}）。")
+            sentence += (f"第二可能是{second}，但分數差距明顯。" if gap >= CLEAR_GAP
+                         else f"第二可能是{second}，兩者分數很接近（{results[0]['score']:.2f}／{results[1]['score']:.2f}）。")
         answer["reply"] = sentence
         answer["cards"] = [card]
         answer["suggestions"] = ["改成大份", "為什麼是這道？", "附近哪裡吃", "怎麼做？"]

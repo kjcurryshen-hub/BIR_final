@@ -1,0 +1,177 @@
+# 不放進索引的 Wikimedia 照片（2026-12-25 逐張看過照片和檔名後整理）。格式：wikimedia/<食譜 id>/<檔名>  # 原因
+# 「已移到」的照片改放在正確的菜底下。資料集照片請用 py tools/photo_review.py 審核後加在後面。
+wikimedia/aiyu-jelly/Awkeotsang Makino Corner.JPG  # 愛玉：植物，不是食物
+wikimedia/aiyu-jelly/F pumila.jpg  # 愛玉：薜荔果實，不是愛玉成品
+wikimedia/baozi/Chinese-Dumplings-BoaZi-4914.jpg  # 肉包：俄式小麵包
+wikimedia/baozi/Cuisine of China 0050.JPG  # 肉包：油酥餅
+wikimedia/barbecue-skewers/Cooked shashlik 0376.jpg  # 烤肉串：只有烤爐
+wikimedia/barbecue-skewers/Bamboo Skewers.jpg  # 烤肉串：竹籤
+wikimedia/barbecue-skewers/Wooden skewers.jpg  # 烤肉串：竹籤
+wikimedia/beef-roll/Smoked chicken and avocado wrap.jpg  # 牛肉捲餅：雞肉酪梨墨西哥捲餅（wrap）
+wikimedia/beef-roll/Mmm... Italian beef with giardiniera on a fresh baked roll. (6689875427).jpg  # 牛肉捲餅：義式牛肉三明治
+wikimedia/beef-roll/Beef maki sushi roll.jpg  # 牛肉捲餅：日式壽司捲
+wikimedia/beef-soup-tainan/Soup and bread.jpg  # 牛肉湯：番茄燉湯
+wikimedia/beef-stir-fry-satay/Chaoshan Beef Hot Pot at Baheli Haiji, ZGC1 (20221003132726).jpg  # 沙茶牛肉：火鍋食材整桌
+wikimedia/beef-stir-fry-satay/Beef Ball Soup and Shacha Noodle - 20170301.jpg  # 沙茶牛肉：沙茶麵與牛丸湯
+wikimedia/beef-stir-fry-satay/Shacha Beef Fried Rice (Taichung).jpg  # 沙茶牛肉：沙茶牛肉炒飯
+wikimedia/bitter-melon-egg/Plain rice with egg curry dal bhorta & bitter melon fry.jpg  # 苦瓜炒蛋：咖哩蛋飯
+wikimedia/bitter-melon-egg/HK SW Sheung Wan Wing Lok Street 1150am August 2026 N13P 104.jpg  # 苦瓜炒蛋：菜單
+wikimedia/bitter-melon-soup/Food 魯肉飯, 筒仔米糕, 排骨酥湯, 苦瓜排骨湯, 魯白菜, 油豆腐, 魯蛋, 五分埔食堂, 五分埔魯肉飯館, 台北 (24018219410).jpg  # 苦瓜排骨湯：整桌多道菜
+wikimedia/braised-chicken/Coxa de Frango 02.jpg  # 滷雞腿：巴西烤雞腿
+wikimedia/braised-chicken/Miss Parloa's young housekeeper - designed especially to aid beginners. (1894) (14781384654).jpg  # 滷雞腿：書籍插圖
+wikimedia/braised-chicken/Coxa de Frango 01.jpg  # 滷雞腿：巴西烤雞腿
+wikimedia/braised-chicken/Memoirs and recollections of C. W. Goodlander of the early days of Fort Scott, from April 29, 1858, to January 1, 1870, covering the time prior to the advent of the railroad and during the days of the (14574443057).jpg  # 滷雞腿：街景
+wikimedia/braised-fish/Sinaing na Tulingan (braised fish).jpg  # 紅燒魚：只看到陶鍋
+wikimedia/braised-tofu/Food 魚皮湯, 煎魚腸, 滷豆腐, 煎魚肚, 魚鬆飯, 古早味乾麵線, 景庭, 景庭虱目魚專賣店, 景庭台南古早味, 台北 (14286554643).jpg  # 滷豆腐：整桌多道菜
+wikimedia/braised-tofu/Skyline view from Dadaocheng Wharf 20130827.jpg  # 滷豆腐：風景
+wikimedia/braised-tofu/Food 滷肉飯, 海鮮粥, 海產粥, 煎魚肚, 煎魚腸, 肉燥油條, 滷油豆腐, 滷丸, 香腸, 荷包蛋, 南明肉燥飯, 自強夜市, 高雄 (15749506952).jpg  # 滷豆腐：整桌多道菜
+wikimedia/caozai-guo/仁利菜包店頭照片.jpg  # 草仔粿：店面與人像
+wikimedia/caozai-guo/Distributing auspicious offerings at the Yuanjiao Festival of Nanliao Fumei Temple.jpg  # 草仔粿：活動人群
+wikimedia/clam-soup/Korean cuisine-Jeju Island-Obunjagi ttukbaegi-01.jpg  # 蛤蜊湯：鮑魚大醬湯
+wikimedia/cold-tofu/Dinner at Terre à Terre 2023-07-30.jpg  # 涼拌豆腐：餐廳桌面
+wikimedia/congee-sweet-potato/Make corn porridge 2021-02-05.jpg  # 地瓜粥：玉米粥製作現場
+wikimedia/congee-sweet-potato/Make corn porridge 2021-02-05 1.jpg  # 地瓜粥：玉米粥製作現場
+wikimedia/congee-sweet-potato/Purple sweet potato and black rice porridge.jpg  # 地瓜粥：生的雜糧
+wikimedia/congee-sweet-potato/Yonghui purple sweet potato and black rice porridge.jpg  # 地瓜粥：生的雜糧
+wikimedia/corn-soup/Corn soup.jpg  # 玉米濃湯：畫面看不出玉米濃湯
+wikimedia/dongpo-pork/東坡肉.jpg  # 東坡肉：空陶罐
+wikimedia/dried-radish-omelette/Vermicelles, œufs au radis salé et marmite de mouton.jpg  # 菜脯蛋：整桌多道菜
+wikimedia/duck-blood/Tiết canh vịt (92161).jpg  # 鴨血：越南生鴨血
+wikimedia/duck-blood/Tiết canh vịt (46800).jpg  # 鴨血：越南生鴨血
+wikimedia/duck-blood/Tiết canh vịt.jpg  # 鴨血：越南生鴨血
+wikimedia/eel-noodles/台南土魠魚羹 (14370940821).jpg  # 鱔魚意麵：土魠魚羹
+wikimedia/eel-noodles/蚵仔煎 (2171257403).jpg  # 鱔魚意麵：不是鱔魚意麵
+wikimedia/eel-noodles/15-台南早餐富盛號碗粿 (29484620896).jpg  # 鱔魚意麵：碗粿醬汁
+wikimedia/eel-noodles/丹丹漢堡 Dain Dain Burger (30957912775).jpg  # 鱔魚意麵：漢堡店套餐
+wikimedia/egg-cake/In suite breakfast experience (3119861609).jpg  # 雞蛋糕：飯店早餐
+wikimedia/egg-cake/HK Food Egg-Cake 雞蛋糕.jpg  # 雞蛋糕：蛋糕切片展示
+wikimedia/egg-cake/20250806 202503 Daqing night market eggcake booth.jpg  # 雞蛋糕：攤位
+wikimedia/egg-tart/Porto -i---i- (40992589741).jpg  # 蛋塔：糕點櫃
+wikimedia/eggplant-basil/Penne with eggplant and basil in yogurt-tomato sauce.jpg  # 塔香茄子：義大利麵
+wikimedia/eggplant-basil/Pizza with roasted eggplant, marinara, spicy breadcrumbs, parmigiana, basil - San Francisco, CA.jpg  # 塔香茄子：披薩
+wikimedia/eggplant-basil/The Food at Davids Kitchen 029.jpg  # 塔香茄子：麵包
+wikimedia/fried-bun/Sheng jian bao - Cheung Hing Kee, Hong Kong (2024).jpg  # 水煎包：是生煎包，已移到生煎包
+wikimedia/fried-bun/Shengjian mantou.jpg  # 水煎包：是生煎包，已移到生煎包
+wikimedia/fried-bun/Sunjingbao shop by Jim Epler in Taipei.jpg  # 水煎包：店面街景
+wikimedia/fried-fish-skin/Triodon macropterus JNC2989 Spot.JPG  # 炸魚皮：魚鱗特寫
+wikimedia/fried-fish-skin/マルハゲの皮を剥いた姿PB112236.jpg  # 炸魚皮：生魚
+wikimedia/fried-milk/French fries and halo-halo.jpg  # 炸鮮奶：薯條與冰品
+wikimedia/fried-mushroom/Easy vegan pho (48839662497).jpg  # 炸香菇：越南河粉
+wikimedia/fried-mushroom/Beef and Pea Pod Stir Fry (4423896316).jpg  # 炸香菇：炒牛肉
+wikimedia/fried-mushroom/Vegan BBQ Boss Loaded Waffle Fries - Brewhouse & Kitchen, Worthing 2026-06-08.jpg  # 炸香菇：鬆餅薯條
+wikimedia/fried-noodles/TPE Cathay Pacific Business Class Lounge (4875285976).jpg  # 炒麵：機上貴賓室套餐
+wikimedia/fried-noodles/Kung Pao Chicken (in Fresno, California) - 宮保雞丁（在加利福尼亞州的弗雷斯諾）.jpg  # 炒麵：宮保雞丁
+wikimedia/fried-oyster/Jamur crispy.jpg  # 酥炸蚵仔：炸菇
+wikimedia/fried-oyster/Green Curry with Crispy Pulled Pork - Eem (cropped).jpg  # 酥炸蚵仔：綠咖哩
+wikimedia/fried-oyster/Green Curry with Crispy Pulled Pork - Eem.jpg  # 酥炸蚵仔：綠咖哩
+wikimedia/fried-pork-chop/Noodle soup with fried pork chop of DinTaiFung Xinyi Restaurant.jpg  # 炸排骨：排骨湯麵
+wikimedia/fried-pork-chop/2581Foods Fruits Vegetables Cuisine Bulacan 15.jpg  # 炸排骨：炸豬皮
+wikimedia/fried-sweet-potato/Recette paléo steak haché + patates douces (15852910182).jpg  # 炸地瓜：煎漢堡排與地瓜
+wikimedia/fruit-tea/Mixture for herbal tea 01.jpg  # 水果茶：乾燥茶葉
+wikimedia/garlic-broccoli/Black pan with stir-fried vegetables (broccoli, onion, red pepper).jpg  # 蒜炒花椰菜：平底鍋商品圖
+wikimedia/garlic-broccoli/Noodle stir fry with chicken, shrimp, and broccoli (18471621051).jpg  # 蒜炒花椰菜：炒麵
+wikimedia/goose-meat/Roast pork Sunday roast at The Stag, Little Easton, Essex, England.jpg  # 鵝肉：英式烤豬肉
+wikimedia/goose-meat/Roast beef Sunday roast at The Stag, Little Easton, Essex, England.jpg  # 鵝肉：英式烤牛肉
+wikimedia/hakka-mochi/Bánh giầy giò.JPG  # 麻糬：越南糕點夾火腿
+wikimedia/hakka-mochi/Kirimochi.kakumochi.jpg  # 麻糬：包裝商品
+wikimedia/hakka-mochi/Noshimochi.kirimochi.kakumochi.jpg  # 麻糬：包裝商品
+wikimedia/hakka-mochi/Zoni by atmo in Nagoya, with rice cake.jpg  # 麻糬：人像
+wikimedia/hakka-rice-noodles/113年貓裏客家粄條節-苗栗農工.jpg  # 客家粄條：頒獎活動
+wikimedia/hakka-rice-noodles/113年貓裏客家粄條節 苗栗農工.jpg  # 客家粄條：頒獎活動
+wikimedia/hakka-stir-fry/Hakka Mee, Ipoh, Malaysia.JPG  # 客家小炒：福建麵類
+wikimedia/hakka-stir-fry/Hakka noodles.JPG  # 客家小炒：印度式炒麵
+wikimedia/hakka-stir-fry/Fried Rice and Hakka Noodles.jpg  # 客家小炒：炒飯與炒麵
+wikimedia/hakka-stir-fry/Hakka yong tau foo.jpg  # 客家小炒：釀豆腐
+wikimedia/iron-egg/Tamsui 淡水老街 - panoramio (15).jpg  # 鐵蛋：街景
+wikimedia/iron-egg/淡水老街的小巷 - panoramio.jpg  # 鐵蛋：街景
+wikimedia/iron-egg/Tamsui 淡水老街 - panoramio (2).jpg  # 鐵蛋：街景
+wikimedia/iron-egg/Shop selling the "iron eggs" at Tamsui 2007-07-09.jpg  # 鐵蛋：店面街景
+wikimedia/kung-pao-chicken/Kai phat met mamuang himaphan 2.jpg  # 宮保雞丁：泰式腰果雞
+wikimedia/lion-head/Shizi District Administration Center Pingtung County.jpg  # 獅子頭：行政中心
+wikimedia/lion-head/V31-20170701-072 (35492858753).jpg  # 獅子頭：蛾
+wikimedia/lu-wei/PigsearJellyfish.jpg  # 滷味：豬耳朵海蜇皮
+wikimedia/lu-wei/HK STT 石塘咀 Shek Tong Tsui 皇后大道西 Queen's Road West shop 唐順興 Tang Shun Hing siu mei January 2022 Px3.jpg  # 滷味：燒臘攤
+wikimedia/lu-wei/Vegetarian mock meat (braised mock meat).JPG  # 滷味：素料飯
+wikimedia/meatball-soup-fish/Homemade bento.jpg  # 花枝丸：便當
+wikimedia/meatball-soup-fish/Udon- Cuttlefish Bento (2786018434).jpg  # 花枝丸：便當
+wikimedia/mian-xian-pig-intestine/Oystervermicelli lugang.jpg  # 大腸麵線：是蚵仔麵線，已移到蚵仔麵線
+wikimedia/milk-tea/Classic bubble tea.jpg  # 奶茶：是珍珠奶茶，已移到珍珠奶茶
+wikimedia/milk-tea/משקה עם כדורי טפיוקה (cropped).jpg  # 奶茶：是珍珠奶茶，已移到珍珠奶茶
+wikimedia/milk-tea/Home-Brewed Thai Tea with Tapioca - Rosa's Thai 2025-07-22.jpg  # 奶茶：泰式珍珠奶茶
+wikimedia/milkfish-belly-congee/臺南飲食 虱目魚肚.jpg  # 虱目魚粥：煎虱目魚肚
+wikimedia/milkfish-belly-congee/Food 蚵仔煎, 煎虱目魚肚, 東石吳蚵仔煎小吃店, 南機場夜市, 台北 (21489256048).jpg  # 虱目魚粥：煎虱目魚肚
+wikimedia/milkfish-soup/Susu at Giant Hypermarket Kota Damansara 20230203 105744.jpg  # 虱目魚湯：生魚
+wikimedia/milkfish-soup/Food 雞肉飯, 魯肉飯, 金針赤肉湯, 虱目魚湯, 梁記嘉義雞肉飯, 台北 (24266650095).jpg  # 虱目魚湯：整桌多道菜
+wikimedia/mixed-noodles-oil/曾家公園乾麵.jpg  # 乾麵：街景
+wikimedia/mongolian-bbq/Mongolianbbq.jpg  # 蒙古烤肉：烹調現場
+wikimedia/mongolian-bbq/Mongolian Barbeque 05.JPG  # 蒙古烤肉：人像
+wikimedia/mongolian-bbq/Mongolian Barbeque 04.JPG  # 蒙古烤肉：人像
+wikimedia/mongolian-bbq/Mongolian Barbeque 06.JPG  # 蒙古烤肉：烹調現場
+wikimedia/nougat/Breton Nougat Salon Du Chocolat (55775652).jpeg  # 牛軋糖：法式糕點
+wikimedia/nougat/Bruges Belgium Belgian-Nougat-01.jpg  # 牛軋糖：價目牌
+wikimedia/nougat/Nougat de Montélimar.JPG  # 牛軋糖：製作機器
+wikimedia/oil-tofu-vermicelli/Dinner at Pho Brighton 2023-09-04.jpg  # 油豆腐細粉：整桌多道菜
+wikimedia/oyster-sauce-lettuce/Lactuca sativa 1 2018-06-17.JPG  # 蠔油生菜：生菜
+wikimedia/oyster-sauce-lettuce/Lactuca sativa结球莴苣 包心生菜 Iceberg lettuce1.jpg  # 蠔油生菜：生菜
+wikimedia/oyster-sauce-lettuce/Romaine lettuce.jpg  # 蠔油生菜：生菜
+wikimedia/oyster-sauce-lettuce/AlfaceDSC7235.jpg  # 蠔油生菜：生菜
+wikimedia/oyster-sauce-lettuce/HK YTM Jordan Road n Canton Road 青葉海鮮酒家 Holly Seafood Restaurant diner sauce oyster n salt prawn n vegetable June 2025 R12S.jpg  # 蠔油生菜：沙拉與醬料
+wikimedia/peanut-mochi/Various mochi icecream.jpg  # 花生麻糬：冰淇淋麻糬
+wikimedia/pork-jerky/Super G Dong booth and Hou Li Shu booth 20250810.jpg  # 豬肉乾：攤位
+wikimedia/pork-jerky/Hou Li Shu booth, Super G Dong booth and baby carriage 20251017.jpg  # 豬肉乾：攤位
+wikimedia/pork-liver-soup/金边粉 Cambodian Rice Noodle Soup - Thanh Ha AUD7.50 (3438081634).jpg  # 豬肝湯：柬埔寨粿條
+wikimedia/pork-liver-soup/Vegetable pork barley soup with chicken livers and sour cream, by Silar 2010 I.JPG  # 豬肝湯：大麥湯
+wikimedia/pork-ribs-herbal-soup/藥燉排骨 (37606124825).jpg  # 藥燉排骨：街景
+wikimedia/pork-ribs-herbal-soup/藥燉排骨攤販 (52445026978).jpg  # 藥燉排骨：街景
+wikimedia/pork-thick-soup/FarmSoup.jpg  # 肉羹湯：農家湯
+wikimedia/pork-thick-soup/HK Food Snake Soup 太史五蛇羹 a.jpg  # 肉羹湯：蛇羹
+wikimedia/pumpkin-rice-noodles/貢丸米粉湯.jpg  # 金瓜米粉：貢丸米粉湯
+wikimedia/pumpkin-rice-noodles/Food 涼麵, 炒米粉, 貢丸湯, 三好一公道涼麵攤, 台北 (23477768174).jpg  # 金瓜米粉：涼麵等多道菜
+wikimedia/red-bean-soup/Black bean soup.jpg  # 紅豆湯：黑豆湯
+wikimedia/red-bean-soup/Black Bean Soup Cup Ruby Slipper NOLA.JPG  # 紅豆湯：黑豆湯
+wikimedia/red-bean-soup/Habitas con Jamón-Granada.jpg  # 紅豆湯：蠶豆
+wikimedia/rice-ball-fantuan/Onigiri combo meal from Minneapolis, Minnesota.jpg  # 飯糰：日式便當
+wikimedia/rice-ball-fantuan/Poha Cutlet.jpg  # 飯糰：炸薯餅
+wikimedia/rice-ball-fantuan/Taiwanese rice balls.jpg  # 飯糰：包裝
+wikimedia/scallion-bun/Sam's Anchor Cafe - April 2019 - Stierch 05.jpg  # 蔥花捲：熱狗堡
+wikimedia/scallion-bun/Sam's Anchor Cafe - April 2019 - Stierch 08.jpg  # 蔥花捲：塔可
+wikimedia/scallion-bun/Lobster Roll at the Lobster Claw, Bar Harbor.jpg  # 蔥花捲：龍蝦堡
+wikimedia/scallion-bun/Cousins Maine Lobster - SF Bay Area - June 2023 - Sarah Stierch 03.jpg  # 蔥花捲：龍蝦堡
+wikimedia/seafood-congee/Food 炸四破魚, 炸虱目魚, 鮑魚海鮮粥, 嘉義鮑魚海產粥, 台北 (25362628825).jpg  # 海鮮粥：炸魚
+wikimedia/seafood-congee/Food 炸蝦仁酥, 炸四破魚, 炸虱目魚, 鮑魚海鮮粥, 嘉義鮑魚海產粥, 台北 (25244376422).jpg  # 海鮮粥：炸物
+wikimedia/seaweed-egg-soup/Chicken and egg domburi over brown rice with seaweed and scallion miso soup 玄米の親子丼とワカメとネギの味噌汁.jpg  # 紫菜蛋花湯：親子丼
+wikimedia/seaweed-salad/SARP Flikr 23 (36065403843).jpg  # 涼拌海帶：人像
+wikimedia/seaweed-salad/Tendon set by avlxyz.jpg  # 涼拌海帶：天丼
+wikimedia/sesame-oil-chicken/Sesame oil chicken (4849352485).jpg  # 麻油雞：不是麻油雞
+wikimedia/sesame-oil-chicken/環記麻油雞 20080415.jpg  # 麻油雞：店面
+wikimedia/shaved-ice/雪花冰 (11942430544).jpg  # 剉冰：是雪花冰，已移到雪花冰
+wikimedia/shaved-ice/雪花冰 (11942654434).jpg  # 剉冰：是雪花冰，已移到雪花冰
+wikimedia/shaved-ice/雪花冰 (11942969266).jpg  # 剉冰：是雪花冰，已移到雪花冰
+wikimedia/shrimp-fried-rice/Fried shrimp sandwich with rice and beans.jpg  # 蝦仁炒飯：炸蝦三明治
+wikimedia/shrimp-roll/ChousShrimpRoll1.jpg  # 蝦捲：店面
+wikimedia/shrimp-wonton/Lotus of siam shrimp wontons.jpg  # 鮮蝦餛飩：炸物拼盤
+wikimedia/shrimp-wonton/Soi Sathon 12, cart-style shrimp wonton noodles stall.jpg  # 鮮蝦餛飩：街景
+wikimedia/smoked-duck/Smoked Duck Breast Pizza.jpg  # 鴨賞：披薩
+wikimedia/snow-ice/Snowflake - Flickr - Alexey Kljatov.jpg  # 雪花冰：雪花晶體
+wikimedia/snow-ice/Snowflake macro photography 1.jpg  # 雪花冰：雪花晶體
+wikimedia/snow-ice/Snowflake (lumehelves).jpg  # 雪花冰：雪花晶體
+wikimedia/snow-ice/Flacher Eiskristall.jpg  # 雪花冰：雪花晶體
+wikimedia/snow-ice/Fernlike stellar dendrite snowflake, brightfield, focus stack.jpg  # 雪花冰：雪花晶體
+wikimedia/stewed-pig-trotters/Machilus thunbergii.jpg  # 豬腳：紅楠植物
+wikimedia/stewed-pig-trotters/Machilus thunbergii3.jpg  # 豬腳：紅楠植物
+wikimedia/stewed-pig-trotters/후박나무 (1).jpg  # 豬腳：紅楠植物
+wikimedia/stewed-pig-trotters/Machilus thunbergii2.jpg  # 豬腳：紅楠植物
+wikimedia/sticky-rice/202503 用報紙包覆一份用塑膠袋包裝的油飯(Photo by Junyu-K).jpg  # 油飯：紙包，看不到內容
+wikimedia/stinky-tofu-hotpot/斗南 文元街 - panoramio.jpg  # 臭臭鍋：街景
+wikimedia/stir-fried-bean-sprouts/Teppanyaki Pepper Pork with Vegetables, Rice and Miso Soup 20180404.jpg  # 炒豆芽菜：鐵板燒套餐
+wikimedia/stir-fried-cabbage/Plates of stir-fried vegetables in Din Tai Fung.jpg  # 炒高麗菜：多盤青菜
+wikimedia/stir-fried-cabbage/Kangkungblacan.jpg  # 炒高麗菜：是炒空心菜，已移到炒空心菜
+wikimedia/sun-cake/Recipe of suncake at the culinary class in Baozhong Junior High School 20130301.jpg  # 太陽餅：白板
+wikimedia/sun-cake/Suncakes in taichung.jpg  # 太陽餅：人像
+wikimedia/sweet-potato-leaves/Sweet potato leaves insect damage.jpg  # 地瓜葉：田間葉片
+wikimedia/sweet-potato-leaves/Ipomoea batatas (Sweet Potato) Flower.jpg  # 地瓜葉：花
+wikimedia/sweet-potato-leaves/Framed by Sweet Potato Leaves, A Cat in Nature’s Circle.jpg  # 地瓜葉：植物與貓
+wikimedia/sweet-potato-leaves/Framed by Sweet Potato Leaves – A Cat in Nature’s Circle.jpg  # 地瓜葉：植物與貓
+wikimedia/taro-cake/A Taro cake.jpg  # 芋頭糕：整盆糕體
+wikimedia/winter-melon-tea/Popcorn iced latte - Iydea 2025-06-21.jpg  # 冬瓜茶：冰拿鐵
+wikimedia/wonton-soup/Salmon Ravioli - tall - Green Tangerine VND169k set lunch (4730428704).jpg  # 餛飩湯：義大利餃

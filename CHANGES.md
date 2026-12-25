@@ -1,3 +1,22 @@
+# 2026-12-25：圖片搜尋修正（放錯的照片、相似料理、外國食物）
+
+- 索引照片：逐張看過 GitHub 上的 685 張 Wikimedia 照片，166 張放錯或不是成品（例如雪花冰放成雪花晶體、豬腳放成紅楠樹、獅子頭放成蛾、牛肉捲餅放成雞肉酪梨墨西哥捲餅和壽司捲），從 `data/catalog.json` 移除並列在 `data/photo_exclude.txt`（每行附原因）。另外 9 張移到正確的菜（奶茶裡的珍珠奶茶、水煎包裡的生煎包、剉冰裡的雪花冰等）。圖檔本身沒有刪。資料集照片（`data/external/`）不在 GitHub，這次沒有檢查。
+- `retrieval.py`：圖片搜尋、圖文搜尋與聊天頁的照片辨識，除了照片對照片，再加上照片對「一張<菜名>的照片」（`config.json` 的 `photo_name_weight`，chinese-clip 3.0、openai-clip 0）。沒有照片的菜現在也能被找到。「無法確定」門檻仍然只看最像的照片相似度，數值沒改。`catalog.json` 可用 `photo_prompt` 換掉容易誤會的菜名（獅子頭、棺材板、鍋貼、仙草）。
+- `data/unknown_labels.json`：加入 19 類常被認成台灣菜的外國食物（墨西哥捲餅、塔可、墨西哥起司薄餅原本多半被認成牛肉捲餅），用 `similar_to` 標出像哪道菜。`evaluate.py` 的 HOLDOUT_CLASSES 因此把 tacos、spaghetti_bolognese 換成 ravioli、scallops，和舊報告的「未列入候選」數字不能直接比較。
+- `eval_report.md` 還是修改前的結果，需要在有 `data/external/` 和 `eval_photos/` 的電腦重跑。
+
+- 測試（只用 GitHub 上有的 Wikimedia 照片，沒有資料集照片）：
+
+| 測試 | 修改前 | 修改後 |
+| --- | ---: | ---: |
+| UEC FOOD 256 的 45 種菜 540 張，第 1 名正確 | 0.204 | 0.496 |
+| 同上，正確答案在前 3 名 | 0.350 | 0.722 |
+| 墨西哥捲餅 40 張（Food-101），判斷為資料庫沒有 | 0.125 | 0.700 |
+| 墨西哥塔可 40 張，判斷為資料庫沒有 | 0.050 | 0.950 |
+| 墨西哥起司薄餅 40 張，判斷為資料庫沒有 | 0.175 | 0.875 |
+| 台灣菜照片被誤判成外國食物（UEC 540 張） | 0.076 | 0.070 |
+
+  `photo_name_weight` 用索引照片（每次排除自己）決定；四道菜的 `photo_prompt` 是看過這份測試結果後才加的，所以修改後的數字略偏樂觀（加之前是 0.467／0.702）。UEC 照片裁切過，有些很模糊。
 # 2026-12-23：預設改用 Chinese-CLIP（繁體文字）、資料庫沒有的食物改成直接說明
 
 - `config.json`：`model` 改成 `chinese-clip`；新增 `chinese_clip_simplified: false`（Chinese-CLIP 的文字維持繁體，評估時繁體的文字檢索比轉簡體好）；chinese-clip 的「無法確定」門檻改成 0.77。`encoders.make_encoder` 沒有指定時讀這個設定，`encoders.DEFAULT_CONFIG` 和 `config.json` 一致。

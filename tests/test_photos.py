@@ -136,7 +136,7 @@ class MultiPhotoIndexTest(unittest.TestCase):
                 photos.append(dataset_photo(image))
             cls.recipes.append(recipe(recipe_id, recipe_id, photos=photos))
         cls.root = root
-        cls.index = retrieval.ClipIndex(cls.recipes)
+        cls.index = retrieval.ClipIndex(cls.recipes, name_weight=0)  # the fake text vectors do not match the fake photo vectors
 
     @classmethod
     def tearDownClass(cls):
@@ -178,7 +178,7 @@ class MultiPhotoIndexTest(unittest.TestCase):
         self.assertEqual(mixed["image"], "w.webp")
 
     def test_cache_is_reused(self):
-        again = retrieval.ClipIndex(self.recipes)
+        again = retrieval.ClipIndex(self.recipes, name_weight=0)
         self.assertTrue(np.array_equal(again.photo_vectors, self.index.photo_vectors))
         self.assertEqual(len(list((self.root / "cache").glob("*.npz"))), 1)
 

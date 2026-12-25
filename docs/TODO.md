@@ -38,3 +38,10 @@
 - 預設模型改成 chinese-clip，文字維持繁體（`chinese_clip_simplified: false`），chinese-clip 門檻 0.77（2026-12-23）。
 - Wikimedia 照片（`web/images/dishes/`）不放進 `.gitignore`；`docs/photo_review.html` 放進 `.gitignore`。
 - 補照片時 Wikimedia 太忙或被限速就停下來，不一直重試。
+
+## 2026-12-25 圖片搜尋修正後待處理
+
+- `tools/calorie_audit.py` 和 `tests/test_calorie_audit.py` 在 GitHub 上的內容全部是空位元組，無法執行，需要從原本的電腦重新上傳。
+- 在有資料集照片的電腦重跑 `py evaluate.py --compare-models --sweep --chat --report eval_report.md`，並重新確認「無法確定」門檻。
+- 資料集照片還要用 `py tools/photo_review.py --serve` 審核。匯出時會改寫 `data/photo_exclude.txt`，請先備份並保留現有的 Wikimedia 清單。
+- 45 道菜沒有 Wikimedia 照片（其中一部分有資料集照片），只能靠菜名比對，建議優先自己拍照補上。

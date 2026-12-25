@@ -79,7 +79,9 @@ function reasonChips(result, mode, target) {
     if (target === "photo") chips.push(chip("文字↔照片 " + similarityLabel(s.photo_similarity), "vector"));
     else chips.push(chip("語意相似 " + similarityLabel(s.text_similarity), "vector"));
   }
-  if (s.image_similarity !== undefined) {
+  if (s.image_similarity !== undefined && engine === "clip" && !recipeById.get(result.id)?.image) {
+    chips.push(chip("尚無照片，以菜名比對", "vector"));
+  } else if (s.image_similarity !== undefined) {
     chips.push(chip((engine === "clip" ? "照片相似 " : "外觀相近 ") + similarityLabel(s.image_similarity), "vector"));
   }
   if (s.text_rank) chips.push(chip(`文字第 ${s.text_rank} 名 · 圖片第 ${s.image_rank} 名`, "fusion"));

@@ -23,7 +23,10 @@ MODELS = ("openai-clip", "chinese-clip")
 #   uncertain_threshold      a photo is 「無法確定」 when its most similar dish scores below this (cosine similarity,
 #                            per model; see py evaluate.py --sweep)
 #   chinese_clip_simplified  false: Chinese-CLIP reads the text as it is (Traditional); true: converted to Simplified
+#   photo_name_weight        photo search: how much 「一張<dish>的照片」 counts next to the most similar photo of the
+#                            dish (0: photos only; per model, see retrieval.ClipIndex.photo_ranking)
 DEFAULT_CONFIG = {"model": "chinese-clip", "chinese_clip_simplified": False,
+                  "photo_name_weight": {"openai-clip": 0.0, "chinese-clip": 3.0},
                   "uncertain_threshold": {"openai-clip": 0.8, "chinese-clip": 0.77}}
 
 

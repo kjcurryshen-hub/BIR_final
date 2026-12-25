@@ -110,7 +110,7 @@ function smallCardsHtml(cards) {
       <span class="card-image">${photoHtml(card)}</span>
       <span class="small-body">
         <span class="small-title">${escapeHtml(card.title)}</span>
-        <span class="kcal">${card.kcal} kcal · ${card.minutes} 分鐘${typeof card.similarity === "number" ? ` · 照片相似度 ${card.similarity.toFixed(2)}` : ""}</span>
+        <span class="kcal">${card.kcal} kcal · ${card.minutes} 分鐘${typeof card.similarity === "number" ? ` · 相符分數 ${card.similarity.toFixed(2)}` : ""}</span>
         ${card.have ? `<span class="have"><b>已有：</b>${escapeHtml(card.have.join("、") || "—")}</span>` : ""}
         ${card.have ? `<span class="missing"><b>還缺：</b>${escapeHtml(card.missing.join("、") || "都有了")}</span>` : ""}
         ${card.matched ? `<span class="have"><b>命中食材：</b>${escapeHtml(card.matched.join("、"))}</span>` : ""}

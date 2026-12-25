@@ -1,5 +1,5 @@
 {
-  "note": "資料庫沒有的食物（dataset_mapping.csv 裡 role=unknown 的 30 類）。只用在照片辨識的拒答：照片和「一張某某的照片」的文字比對後，最像的是這裡的類別，就回答「這看起來像某某，不是資料庫裡的台灣小吃」。不會出現在食譜搜尋結果裡。name 可以自己改；prompts 可以填好幾句來取代 template；margin 是未收錄類別要比最像的台灣菜高出多少才拒答（0 就是只要比較像就拒答）。",
+  "note": "資料庫沒有的食物（dataset_mapping.csv 裡 role=unknown 的 30 類）。只用在照片辨識的拒答：照片和「一張某某的照片」的文字比對後，最像的是這裡的類別，就回答「這看起來像某某，不是資料庫裡的台灣小吃」。不會出現在食譜搜尋結果裡。name 可以自己改；prompts 可以填好幾句來取代 template；margin 是未收錄類別要比最像的台灣菜高出多少才拒答（0 就是只要比較像就拒答）。有 similar_to 的 19 類不在 dataset_mapping.csv 的 unknown 裡，是測試時常被認成某道台灣菜（similar_to 的食譜 id）的外國食物，例如墨西哥捲餅會被認成牛肉捲餅。",
   "template": "一張{name}的照片",
   "margin": 0.0,
   "labels": [
@@ -32,6 +32,25 @@
     {"dataset": "food101", "class": "seaweed_salad", "name": "日式海藻沙拉"},
     {"dataset": "food101", "class": "steak", "name": "西式牛排"},
     {"dataset": "food101", "class": "sushi", "name": "日式握壽司"},
-    {"dataset": "food101", "class": "takoyaki", "name": "章魚燒"}
+    {"dataset": "food101", "class": "takoyaki", "name": "章魚燒"},
+    {"dataset": "food101", "class": "breakfast_burrito", "name": "墨西哥捲餅", "similar_to": "beef-roll"},
+    {"dataset": "food101", "class": "chicken_quesadilla", "name": "墨西哥起司薄餅", "similar_to": "beef-roll"},
+    {"dataset": "food101", "class": "tacos", "name": "墨西哥塔可", "similar_to": "beef-roll"},
+    {"dataset": "food101", "class": "baby_back_ribs", "name": "美式烤肋排", "similar_to": "fried-pork-chop"},
+    {"dataset": "food101", "class": "beignets", "name": "法式炸甜甜圈", "similar_to": "fried-milk"},
+    {"dataset": "food101", "class": "caprese_salad", "name": "番茄起司沙拉", "similar_to": "tomato-egg"},
+    {"dataset": "food101", "class": "cup_cakes", "name": "杯子蛋糕", "similar_to": "egg-cake"},
+    {"dataset": "food101", "class": "mussels", "name": "白酒淡菜", "similar_to": "garlic-clams"},
+    {"dataset": "food101", "class": "panna_cotta", "name": "義式奶酪", "similar_to": "almond-tofu"},
+    {"dataset": "food101", "class": "sashimi", "name": "生魚片", "similar_to": "sushi-taiwan"},
+    {"dataset": "food101", "class": "spaghetti_bolognese", "name": "義大利肉醬麵", "similar_to": "dan-dan-noodles"},
+    {"dataset": "food101", "class": "spaghetti_carbonara", "name": "培根蛋麵", "similar_to": "dan-dan-noodles"},
+    {"dataset": "food101", "class": "grilled_salmon", "name": "烤鮭魚", "similar_to": "steamed-fish"},
+    {"dataset": "food101", "class": "greek_salad", "name": "希臘沙拉", "similar_to": "cold-tofu"},
+    {"dataset": "food101", "class": "filet_mignon", "name": "菲力牛排", "similar_to": "pepper-steak"},
+    {"dataset": "food101", "class": "prime_rib", "name": "爐烤牛肋排", "similar_to": "pepper-steak"},
+    {"dataset": "food101", "class": "red_velvet_cake", "name": "紅絲絨蛋糕", "similar_to": "nian-gao"},
+    {"dataset": "food101", "class": "french_toast", "name": "法式吐司", "similar_to": "waffle-taiwan"},
+    {"dataset": "food101", "class": "escargots", "name": "法式焗田螺", "similar_to": "scallion-bun"}
   ]
 }

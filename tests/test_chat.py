@@ -161,7 +161,7 @@ class ReplyTest(unittest.TestCase):
         answer = ask("這是什麼？", photo="data:image/jpeg;base64,xx", recognize=certain)
         self.assertEqual(answer["intent"], "photo")
         self.assertTrue(answer["reply"].startswith("這看起來是<b>蚵仔煎</b>（"))
-        self.assertIn("第二可能是酥炸蚵仔，但照片相似度差距明顯。", answer["reply"])
+        self.assertIn("第二可能是酥炸蚵仔，但分數差距明顯。", answer["reply"])
         card = answer["cards"][0]
         self.assertEqual((card["type"], card["id"]), ("dish", "oyster-omelette"))
         for key in ("image", "portion_label", "kcal", "protein", "fat", "carbs", "minutes"):
