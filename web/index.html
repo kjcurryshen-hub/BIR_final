@@ -11,18 +11,35 @@
   <!-- nav.html -->
 
   <main class="frame">
-    <section class="hero" aria-labelledby="page-title">
-      <div class="hero-copy">
-        <p class="hero-kicker">CLIP 多模態檢索 · 文字 × 圖片 × 營養</p>
-        <h1 id="page-title">找一道<span class="hero-shine">台灣小吃</span></h1>
-        <p class="hero-lead">輸入菜名、食材、冰箱剩下的東西，或直接丟一張照片。</p>
-        <dl class="hero-stats" id="hero-stats"></dl>
+    <section class="cover" id="cover" aria-labelledby="page-title">
+      <p class="cover-shout" aria-hidden="true"><span>今天</span><span>吃啥</span></p>
+      <div class="round-table" id="round-table" aria-hidden="true"></div>
+      <div class="plates" id="plates"></div>
+      <div class="cover-text cover-whole" id="cover-whole">
+        <h1 id="page-title"><span id="dish-count"></span> 道<br>台灣小吃</h1>
+        <p>查熱量，也找得到店</p>
+        <button type="button" class="cover-main" id="cover-sit">開動</button>
       </div>
-      <button type="button" class="hero-visual" id="hero-recipe">
-        <span class="hero-slides" id="hero-slides" aria-hidden="true"></span>
-        <span class="hero-caption"><span id="hero-caption"></span><span class="hero-dots" id="hero-dots" aria-hidden="true"></span></span>
-      </button>
+      <div class="cover-text cover-dish" id="cover-dish" hidden>
+        <div aria-live="polite">
+          <h2 id="cover-title"></h2>
+          <p class="cover-kcal" id="cover-kcal"></p>
+          <p class="cover-intro" id="cover-intro"></p>
+        </div>
+        <div class="cover-actions">
+          <button type="button" class="turn-button" id="turn-back" aria-label="上一道"><span aria-hidden="true">←</span></button>
+          <button type="button" class="cover-main" id="cover-open">看這道菜</button>
+          <button type="button" class="turn-button" id="turn-next" aria-label="下一道"><span aria-hidden="true">→</span></button>
+          <button type="button" class="cover-link" id="cover-back">看整桌</button>
+        </div>
+      </div>
+      <button type="button" class="cover-down" id="cover-down">搜尋和全部菜單 <span aria-hidden="true">↓</span></button>
     </section>
+
+    <div class="lead" id="lead">
+      <h2>打菜名、打食材，或丟一張照片</h2>
+      <a class="street-meal" href="chat.html" data-nav-chat>拍照算這一餐的營養</a>
+    </div>
 
     <section class="search-panel" aria-label="搜尋台灣小吃">
       <div class="search-modes" role="group" aria-label="搜尋方式">
@@ -37,7 +54,7 @@
             <label class="query-field" id="query-field">
               <span class="sr-only">料理名稱、食材或描述</span>
               <span class="icon icon-search" aria-hidden="true"></span>
-              <input type="search" name="query" id="query" maxlength="400" autocomplete="off" placeholder="例如蚵仔和雞蛋，外皮煎得酥脆">
+              <input type="search" name="query" id="query" maxlength="400" autocomplete="off" placeholder="例如：蚵仔煎，或「兩人、海鮮、30 分鐘內」">
             </label>
             <div id="upload-field" class="upload-field" hidden>
               <input type="file" accept="image/jpeg,image/png,image/webp" id="photo-input" hidden>
@@ -90,6 +107,17 @@
         <button type="button" class="quiet-button" id="reset-results" hidden>清除搜尋</button>
       </div>
       <div class="applied-conditions" id="applied-conditions" hidden></div>
+      <div class="browse-tools" id="browse-tools">
+        <div class="category-tabs" id="category-tabs" role="group" aria-label="分類"></div>
+        <label class="sort-field">排序
+          <select id="sort">
+            <option value="">常見的先</option>
+            <option value="kcal-asc">熱量低到高</option>
+            <option value="kcal-desc">熱量高到低</option>
+            <option value="protein-desc">蛋白質多到少</option>
+          </select>
+        </label>
+      </div>
       <div class="recipe-grid" id="recipe-grid"></div>
       <div class="empty-state" id="empty-state" hidden>
         <h3>沒有找到相符的食譜</h3>
@@ -99,16 +127,15 @@
   </main>
 
   <dialog id="recipe-dialog" aria-labelledby="recipe-title">
-    <div class="dialog-layout">
-      <button type="button" id="close-recipe" class="round-button dialog-close" aria-label="關閉食譜"><span class="icon icon-close" aria-hidden="true"></span></button>
-      <div id="recipe-detail"></div>
-    </div>
+    <div class="dish-bar"><button type="button" id="close-recipe" class="dish-back"><span aria-hidden="true">←</span> 回圖鑑</button></div>
+    <div id="recipe-detail"></div>
   </dialog>
 
   <script id="app-data" type="application/json"></script>
   <script src="nav.js" defer></script>
   <script src="conditions.js" defer></script>
   <script src="preview-search.js" defer></script>
+  <script src="dish-art.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

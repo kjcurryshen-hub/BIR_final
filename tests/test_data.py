@@ -32,6 +32,19 @@ class DataTests(unittest.TestCase):
         self.assertEqual([part["nutrient_id"] for part in recipe["nutrition_reference"]["items"]], ["O0702201", "R4100201"])
         self.assertEqual(recipe["nutrition"]["kcal"], 744)
 
+    def test_sweet_dishes_count_the_syrup(self):
+        # A shop bowl or cup: grams of sugar per serving, and a sensible range of kcal.
+        expected = {"mango-shaved-ice": (25, 400, 520), "shaved-ice": (28, 300, 420), "douhua": (25, 300, 400),
+                    "aiyu-jelly": (35, 120, 160), "green-bean-soup": (35, 220, 280), "red-bean-soup": (35, 280, 350),
+                    "burning-grass-jelly": (30, 380, 490), "taro-balls": (25, 380, 470), "milk-tea": (48, 320, 400),
+                    "fruit-tea": (35, 230, 290)}
+        for recipe_id, (sugar, low, high) in expected.items():
+            recipe = RECIPES[recipe_id]
+            with self.subTest(recipe=recipe["title"]):
+                total = sum(item["grams"] for item in recipe["ingredients"] if item["nutrient_id"] == "N0100201")
+                self.assertAlmostEqual(total / recipe["servings"], sugar, delta=1)
+                self.assertTrue(low <= recipe["nutrition"]["kcal"] <= high, recipe["nutrition"]["kcal"])
+
     def test_added_oil_matches_its_note(self):
         noted = [recipe for recipe in RECIPES.values() if any("原食譜沒有寫油量" in note for note in recipe["adjustments"])]
         self.assertEqual(len(noted), 37)

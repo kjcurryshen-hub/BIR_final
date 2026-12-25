@@ -6,6 +6,8 @@
 #   py tools/fetch_photos.py --only stinky-tofu     # only these dishes
 #   py tools/fetch_photos.py --reject stinky-tofu   # the main photo is wrong: exclude it and fetch another one
 #   py tools/fetch_photos.py --all                  # also dishes that already have dataset photos
+#   py tools/fetch_photos.py --missing              # one more photo for every dish the site shows without a photo
+#                                                   # (switched-off photos do not count)
 #   add --rebuild-index to rebuild the search index afterwards, --no-review to skip the review page,
 #   --search-tries N to ask a busy Commons API N times, --max-minutes M to stop after M minutes
 # When Wikimedia rate-limits (HTTP 429/503) or the Commons API is still too busy after --search-tries tries, the run
@@ -42,7 +44,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from catalog import write_catalog_json  # noqa: E402
+from catalog import load_catalog, write_catalog_json  # noqa: E402
 from tools.import_dataset import EXCLUDE, read_exclusions  # noqa: E402
 from tools.photo_review import commons_file, wikimedia_line, wikimedia_photos  # noqa: E402
 
@@ -356,6 +358,7 @@ def main(argv=None):
     parser.add_argument("--only", nargs="*", help="只處理這些食譜 id")
     parser.add_argument("--reject", nargs="*", default=[], help="主照片不對的食譜 id：排除後重新抓")
     parser.add_argument("--all", action="store_true", help="也處理已經有資料集照片的菜")
+    parser.add_argument("--missing", action="store_true", help="只處理網站上沒有照片的菜，每道多抓 --per-dish 張（停用的照片不算）")
     parser.add_argument("--no-search", action="store_true", help="只用 data/photo_manifest.json 的候選")
     parser.add_argument("--no-review", action="store_true", help="不產生 docs/photo_review.html")
     parser.add_argument("--rebuild-index", action="store_true", help="完成後重建搜尋索引")
@@ -378,6 +381,9 @@ def main(argv=None):
     used = used_files(recipes)
     targets = [recipe for recipe in recipes if (args.all or not has_dataset_photos(recipe))
                and (not args.only or recipe["id"] in args.only)]
+    if args.missing:
+        shown = {recipe["id"] for recipe in load_catalog()["recipes"] if recipe.get("image")}
+        targets = [recipe for recipe in recipes if recipe["id"] not in shown and (not args.only or recipe["id"] in args.only)]
     scorer, encoder = (None, None)
     if args.clip:
         try:
@@ -393,7 +399,8 @@ def main(argv=None):
             break
         removed += drop_excluded(recipe, excluded)
         try:
-            count = fill_recipe(recipe, manifest, excluded, used, args.per_dish, scorer, not args.no_search)
+            per_dish = args.per_dish + (len(wikimedia_photos(recipe)) if args.missing else 0)
+            count = fill_recipe(recipe, manifest, excluded, used, per_dish, scorer, not args.no_search)
         except Limited as error:
             write_catalog_json(CATALOG, catalog)
             print(f"{error}：先停在第 {number}/{len(targets)} 道（{recipe['title']}），已下載的照片都保留；"

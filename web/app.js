@@ -1,5 +1,5 @@
 const $ = (id) => document.getElementById(id);
-const { recipes, engine, sample, hero } = JSON.parse($("app-data").textContent);
+const { recipes, engine, sample, wheel = [], stories = {}, links = {}, eat = null } = JSON.parse($("app-data").textContent);
 const recipeById = new Map(recipes.map((recipe) => [recipe.id, recipe]));
 const formatNumber = new Intl.NumberFormat("zh-TW", { maximumFractionDigits: 1 });
 // Whole grams from 10 g up; one decimal below, where it still matters (salt, spices).
@@ -12,6 +12,8 @@ const photoInput = $("photo-input");
 const uploadField = $("upload-field");
 const modal = $("recipe-dialog");
 const tabs = [...document.querySelectorAll("[data-mode]")];
+const chatPage = links.chat || "chat.html";
+const placesPage = links.places || "places.html";
 const DAILY = { kcal: 2000, protein: 60, fat: 65, carbs: 300 };
 
 const state = {
@@ -22,7 +24,8 @@ const state = {
   recipe: null,
   portions: 0,
   people: null,
-  heroIndex: 0,
+  category: "",
+  sort: "",
 };
 
 function escapeHtml(value) {
@@ -79,7 +82,9 @@ function reasonChips(result, mode, target) {
     if (target === "photo") chips.push(chip("文字↔照片 " + similarityLabel(s.photo_similarity), "vector"));
     else chips.push(chip("語意相似 " + similarityLabel(s.text_similarity), "vector"));
   }
-  if (s.image_similarity !== undefined) {
+  if (s.image_similarity !== undefined && engine === "clip" && !recipeById.get(result.id)?.image) {
+    chips.push(chip("尚無照片，以菜名比對", "vector"));
+  } else if (s.image_similarity !== undefined) {
     chips.push(chip((engine === "clip" ? "照片相似 " : "外觀相近 ") + similarityLabel(s.image_similarity), "vector"));
   }
   if (s.text_rank) chips.push(chip(`文字第 ${s.text_rank} 名 · 圖片第 ${s.image_rank} 名`, "fusion"));
@@ -94,9 +99,30 @@ function reasonChips(result, mode, target) {
 
 function photoTag(recipe, attrs = 'alt="" loading="lazy" decoding="async"') {
   if (!recipe.image) {
-    return `<span class="photo-placeholder" aria-hidden="true"><b>${escapeHtml(recipe.title.slice(0, 1))}</b><small>尚無照片</small></span>`;
+    return `<span class="drawn-photo">${DishArt.svg(recipe)}<small>示意圖</small></span>`;
   }
   return `<img src="${escapeHtml(recipe.image)}" ${attrs} style="object-position:${escapeHtml(recipe.photo_position)}">`;
+}
+
+const CATEGORIES = [["", "全部"], ["snack", "小吃"], ["main", "飯麵"], ["bowl-soup", "湯麵粥"], ["dish", "菜餚"], ["soup", "湯和鍋"],
+  ["sweet", "甜湯冰品"], ["pastry", "糕餅點心"], ["drink", "飲料"]];
+
+// When browsing, the dishes on the turntable and other well-known snacks come first, then the order of the catalog.
+const WELL_KNOWN = [...wheel.map(({ id }) => id),
+  "bubble-tea", "xiaolongbao", "gong-wan-soup", "danzai-noodles", "coffin-bread", "eel-noodles", "shrimp-roll",
+  "rice-pudding-wagui", "pepper-bun", "oyster-vermicelli", "pork-ribs-herbal-soup", "taro-balls", "iron-egg",
+  "fish-ball-soup", "caozai-guo", "tempura-tianbula", "pork-thick-soup", "hakka-rice-noodles", "fried-rice-noodles",
+  "lei-cha", "peanut-mochi", "sun-cake", "pineapple-cake", "rou-yuan", "egg-yolk-pastry", "chiayi-turkey-rice",
+  "grass-jelly", "papaya-milk", "duck-blood", "stewed-pig-trotters", "fish-soup-rice-noodles", "scallion-pancake",
+  "smoked-duck", "hakka-mochi", "wonton-soup", "mi-tai-mu", "pumpkin-rice-noodles", "grilled-squid"];
+function browseRank(recipe) {
+  const rank = WELL_KNOWN.indexOf(recipe.id);
+  return rank < 0 ? WELL_KNOWN.length : rank;
+}
+
+function categoryOf(recipe) {
+  const category = recipe.portion_rule?.category;
+  return category === "sweet-soup" || category === "ice" ? "sweet" : category;
 }
 
 function cardHtml(recipe, index, extra = "") {
@@ -113,22 +139,29 @@ function cardHtml(recipe, index, extra = "") {
           <span class="card-time">${recipe.minutes} 分</span>
         </span>
         <span class="card-ingredients">${escapeHtml(recipe.main_ingredients.join("、"))}</span>
-        <span class="card-kcal">每份約 ${formatNumber.format(recipe.nutrition.kcal)} kcal</span>
+        <span class="card-kcal"><b>${Math.round(recipe.nutrition.kcal)}</b> kcal<i>蛋白質 ${formatNumber.format(recipe.nutrition.protein)} g</i></span>
         ${extra}
       </span>
     </button>`;
 }
 
 function renderBrowse() {
-  $("results-title").textContent = "瀏覽食譜";
-  $("result-count").textContent = `${recipes.length} 道料理`;
+  const shown = recipes.filter((recipe) => !state.category || categoryOf(recipe) === state.category);
+  const [key, direction] = state.sort.split("-");
+  if (key) shown.sort((a, b) => (a.nutrition[key] - b.nutrition[key]) * (direction === "asc" ? 1 : -1));
+  else shown.sort((a, b) => browseRank(a) - browseRank(b));
+  $("results-title").textContent = "全部小吃";
+  $("result-count").textContent = `${shown.length} 道`;
+  $("browse-tools").hidden = false;
   $("reset-results").hidden = true;
   $("applied-conditions").hidden = true;
   $("empty-state").hidden = true;
   $("recipe-grid").classList.remove("is-results");
-  // Dishes with photos first, so the first screen is not full of placeholders.
-  const ordered = [...recipes.filter(({ image }) => image), ...recipes.filter(({ image }) => !image)];
-  $("recipe-grid").innerHTML = ordered.map((recipe, i) => cardHtml(recipe, i)).join("");
+  // The dishes with a photo first, then the ones with a drawing; a sort by numbers keeps its own order.
+  if (!key) shown.sort((a, b) => Boolean(b.image) - Boolean(a.image));
+  $("recipe-grid").innerHTML = shown.map((recipe, i) => cardHtml(recipe, i)).join("");
+  document.querySelectorAll("[data-category]").forEach((button) =>
+    button.setAttribute("aria-pressed", String(button.dataset.category === state.category)));
 }
 
 // A photo of food the database does not have (data/unknown_labels.json): only the closest dishes, as a reference.
@@ -139,6 +172,7 @@ function renderResults(response, mode, target) {
   let results = response.results.filter(({ id }) => recipeById.has(id));
   if (unknown) results = results.slice(0, REFERENCE_RESULTS);
   state.people = response.people || null;
+  $("browse-tools").hidden = true;
   $("results-title").textContent = "搜尋結果";
   $("result-count").textContent = `${results.length} 道料理${unknown ? "（僅供參考）" : ""}`;
   $("reset-results").hidden = false;
@@ -321,7 +355,7 @@ async function submitSearch(event) {
       setBusy(false);
       renderResults(response, mode, target);
       $("results-title").focus({ preventScroll: true });
-      if (window.innerWidth < 650) $("results-title").scrollIntoView({ block: "start" });
+      $("results-title").scrollIntoView({ block: "start" });
     }
   } catch (error) {
     if (state.searchRequest === request) {
@@ -408,7 +442,7 @@ async function fillSimilar(recipe) {
     const items = recipe.similar || await PreviewSearch.similar(recipe, recipes);
     if (state.recipe === recipe) box.innerHTML = similarHtml(items) || (recipe.image
       ? "<p>目前沒有其他料理可比較。</p>"
-      : "<p>這道菜還沒有照片，無法比較外觀。執行 <code>py tools/fetch_photos.py --clip</code> 下載照片後就會出現。</p>");
+      : "<p>這道菜還沒有照片，無法比較外觀。</p>");
   } catch {
     box.innerHTML = "<p>相似料理暫時無法計算。</p>";
   }
@@ -431,7 +465,7 @@ function countUp(root) {
 // Credit line of the main photo: Wikimedia author and license, own photo, or the dataset it came from.
 function photoCredit(recipe) {
   const source = recipe.image ? recipe.photo_source : null;
-  if (!source) return "這道菜還沒有照片，可執行 py tools/fetch_photos.py 從維基共享資源下載，或用 py tools/import_dataset.py 匯入資料集照片。";
+  if (!source) return "這道菜還沒有可用的照片，畫面上是依料理顏色畫的示意圖。";
   if (source.source_type === "dataset") {
     return `照片來源：${link(source.url, source.dataset)}（${escapeHtml(source.license || "學術使用")}，已縮放轉檔）。`;
   }
@@ -439,14 +473,71 @@ function photoCredit(recipe) {
   return `照片 ${link(source.url, source.credit)}（${link(source.license_url, source.license)}，已縮放轉檔，部分裁切）。`;
 }
 
-function openRecipe(id) {
+// 「其他推薦小吃」: dishes of the same kind or with the same main ingredients, then the ones closest in calories.
+function recommended(recipe) {
+  const points = (other) => (categoryOf(other) === categoryOf(recipe) ? 2 : 0)
+    + other.main_ingredients.filter((name) => recipe.main_ingredients.includes(name)).length * 1.5
+    + (other.tags || []).filter((tag) => (recipe.tags || []).includes(tag)).length * .5
+    + (other.image ? .8 : 0) - Math.abs(other.nutrition.kcal - recipe.nutrition.kcal) / 600;
+  return recipes.filter((other) => other !== recipe).map((other) => [points(other), other]).sort((a, b) => b[0] - a[0]).slice(0, 6).map(([, other]) => other);
+}
+
+// A dish as a round plate that turns while the page scrolls (--spin, see turnPlates).
+function roundPlate(recipe) {
+  const plate = wheel.find(({ id }) => id === recipe.id);
+  return `<span class="spinning-plate">${plate ? `<img src="${escapeHtml(plate.image)}" alt="">` : photoTag(recipe, 'alt=""')}</span>`;
+}
+
+function storyHtml(recipe) {
+  const story = stories[recipe.id];
+  if (!story) return "";
+  return `<section class="dish-story"><h3>背景故事</h3><p>${escapeHtml(story.text)}</p>
+    <p class="story-source">參考：${link(story.url, story.source)}</p></section>`;
+}
+
+// Where to eat the dish: a small drawn map with every shop as a dot, and a few shops. All of it opens 「找店家」.
+function whereHtml(recipe) {
+  const { area, cities, counties, dishes } = eat;
+  const found = dishes[recipe.id];
+  const page = `${placesPage}#dish=${encodeURIComponent(recipe.id)}`;
+  if (!found) {
+    const query = encodeURIComponent(`${recipe.title} 台南 高雄`);
+    return `<section class="dish-where is-empty" id="dish-where"><h3>哪裡吃得到</h3>
+      <p>${area}的店家資料裡沒有寫${escapeHtml(recipe.title)}的店。<a href="https://www.google.com/maps/search/?api=1&query=${query}" target="_blank" rel="noopener noreferrer">在 Google 地圖找找看</a></p></section>`;
+  }
+  const total = Object.values(found.cities).reduce((sum, count) => sum + count, 0);
+  const land = counties.map(({ path }) => path).join("");
+  const size = found.dots.length > 150 ? 9 : found.dots.length > 40 ? 12 : 16;
+  return `<section class="dish-where" id="dish-where">
+    <div>
+      <h3>哪裡吃得到</h3>
+      <p>${area}有 <b>${total}</b> 家店賣${escapeHtml(recipe.title)}</p>
+      <div class="where-cities">${cities.filter((city) => found.cities[city]).map((city) =>
+        `<a href="${page}&city=${encodeURIComponent(city)}">${city} <b>${found.cities[city]}</b></a>`).join("")}</div>
+      <ul>${found.shops.map((shop) => `<li><a href="${page}&shop=${encodeURIComponent(shop.name)}"><b>${escapeHtml(shop.name)}</b>${(shop.awards || []).map((name) => `<i>${escapeHtml(name)}</i>`).join("")}<small>${escapeHtml(shop.address)}</small></a></li>`).join("")}</ul>
+      <a class="action-primary" href="${page}">看全部店家</a>
+    </div>
+    <a class="where-map" href="${page}" aria-label="打開${escapeHtml(recipe.title)}的店家地圖">
+      <svg viewBox="10 278 1080 1345" aria-hidden="true">
+        <path class="where-side" d="${land}" transform="translate(5 17)"/>
+        ${counties.map(({ path }) => `<path class="where-land" d="${path}"/>`).join("")}
+        ${[["嘉義", 690, 520], ["台南", 420, 720], ["高雄", 690, 1040]].map(([name, x, y]) => `<text x="${x}" y="${y}">${name}</text>`).join("")}
+        ${found.dots.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${size}"/>`).join("")}
+      </svg>
+    </a>
+  </section>`;
+}
+
+// Opening a dish adds an entry to the browser's history, so 「上一頁」 returns to the list.
+let dishInHistory = false;
+function openRecipe(id, fromHash = false) {
   const recipe = recipeById.get(id);
   if (!recipe) return;
   state.recipe = recipe;
   state.portions = state.people || recipe.servings;
   const photo = photoCredit(recipe);
   const datasetPhoto = recipe.photo_source?.source_type === "dataset"
-    ? `<p><small>照片來源：${escapeHtml(recipe.photo_source.dataset)}（學術使用）</small></p>` : "";
+    ? `<p class="photo-note"><small>照片來源：${escapeHtml(recipe.photo_source.dataset)}（學術使用）</small></p>` : "";
   const ref = recipe.nutrition_reference;
   // Portions counted as 「不含湯水」 divide the raw ingredient weight; a finished sample is a ready-to-eat weight.
   const rawWeight = (recipe.adjustments || []).some((item) => item.includes("不含湯水"))
@@ -456,17 +547,27 @@ function openRecipe(id) {
     : `熱量依食材重量與店家份量（一份約 ${recipe.portion_rule ? recipe.portion_rule.grams : "—"} g）換算。`) + rawWeight;
   const dataset = recipe.source.dataset ? `（資料集 ${link(recipe.source.dataset_url, recipe.source.dataset)}）` : "";
   $("recipe-detail").innerHTML = `
-    <div class="detail-intro">
-      ${photoTag(recipe, `alt="${escapeHtml(recipe.title)}"`)}
-      <div class="detail-summary">
+    <header class="dish-top">
+      <div class="dish-name">
         <p class="detail-tags">${(recipe.tags || []).map((tag) => `<span>${escapeHtml(tag)}</span>`).join("")}</p>
         <h2 id="recipe-title">${escapeHtml(recipe.title)}</h2>
-        <p>${escapeHtml(recipe.description)}</p>
-        <p class="time">約 ${recipe.minutes} 分鐘 · 依店家份量約 ${recipe.servings} 份</p>
+        <p class="dish-intro">${escapeHtml(recipe.description)}</p>
+        <div class="detail-actions">
+          <a class="action-primary" href="${chatPage}#meal=${encodeURIComponent(recipe.id)}">加到這一餐</a>
+          <a class="action-outline" href="${placesPage}#dish=${encodeURIComponent(recipe.id)}">在地圖上找店家</a>
+        </div>
         ${datasetPhoto}
       </div>
-    </div>
+      <div class="dish-plate">${roundPlate(recipe)}${recipe.image ? "" : "<small>示意圖</small>"}</div>
+      <dl class="dish-facts">
+        <div><dt>一份熱量</dt><dd>${Math.round(recipe.nutrition.kcal)} kcal</dd></div>
+        <div><dt>蛋白質</dt><dd>${formatNumber.format(recipe.nutrition.protein)} g</dd></div>
+        <div><dt>主要食材</dt><dd>${escapeHtml(recipe.main_ingredients.slice(0, 3).join("、"))}</dd></div>
+        <div><dt>自己做</dt><dd>約 ${recipe.minutes} 分鐘，${recipe.servings} 份</dd></div>
+      </dl>
+    </header>
     <div class="detail-body">
+      ${storyHtml(recipe)}
       <section aria-label="每人份預估營養" class="nutrition-panel">
         <h3>每人份預估營養</h3>
         <p class="nutrition-note">${nutritionNote}</p>
@@ -474,6 +575,12 @@ function openRecipe(id) {
           ${macroDonut(recipe.nutrition)}
           ${dailyBars(recipe.nutrition)}
         </div>
+      </section>
+      ${whereHtml(recipe)}
+      <section class="more-dishes">
+        <h3>其他推薦小吃</h3>
+        <div class="more-list">${recommended(recipe).map((other) => `<button type="button" data-recipe="${escapeHtml(other.id)}">
+          ${roundPlate(other)}<b>${escapeHtml(other.title)}</b><small>${Math.round(other.nutrition.kcal)} kcal</small></button>`).join("")}</div>
       </section>
       <div class="detail-columns">
         <section>
@@ -507,10 +614,28 @@ function openRecipe(id) {
       </details>
     </div>`;
   updatePortions(0);
+  if (fromHash) dishInHistory = false;
+  else if (modal.open) history.replaceState(null, "", `#recipe=${id}`);
+  else { history.pushState(null, "", `#recipe=${id}`); dishInHistory = true; }
   if (!modal.open) modal.showModal();
   $("recipe-detail").scrollTop = 0;
+  turnPlates();
   countUp($("recipe-detail"));
   void fillSimilar(recipe);
+}
+
+function turnPlates() {
+  if (reduceMotion) return;
+  // At most 45 degrees either way. The large plate starts upright; the others are upright in the middle of the window.
+  const page = $("recipe-detail");
+  const middle = page.clientHeight / 2;
+  const turn = (plate, share) => plate.style.setProperty("--spin", `${(45 * Math.max(-1, Math.min(1, share))).toFixed(1)}deg`);
+  turn(page.querySelector(".dish-plate .spinning-plate"), page.scrollTop / page.clientHeight);
+  const top = page.getBoundingClientRect().top;
+  page.querySelectorAll(".more-list .spinning-plate").forEach((plate) => {
+    const box = plate.getBoundingClientRect();
+    turn(plate, (middle - (box.top + box.height / 2 - top)) / middle * .8);
+  });
 }
 
 function updatePortions(change) {
@@ -521,64 +646,229 @@ function updatePortions(change) {
   modal.querySelector('[data-portion="1"]').disabled = state.portions === 12;
 }
 
-/* ---------- hero and motion ---------- */
+/* ---------- the round table on the cover ---------- */
 
-function setupHero() {
-  const slides = [hero.id, ...recipes.filter(({ image, photo_source: source }) => image && source?.source_type !== "dataset")
-    .map(({ id }) => id).filter((id) => id !== hero.id)]
-    .map((id) => recipeById.get(id)).filter(Boolean).slice(0, 12);
-  $("hero-slides").innerHTML = slides.map((recipe, i) => `
-    <img src="${escapeHtml(recipe.id === hero.id ? hero.image : recipe.image)}" alt="" class="${i === 0 ? "is-active" : ""}"
-      style="object-position:${escapeHtml(recipe.photo_position)}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>`).join("");
-  $("hero-dots").innerHTML = slides.map((_, i) => `<i class="${i === 0 ? "is-active" : ""}"></i>`).join("");
-  const show = (index) => {
-    state.heroIndex = index;
-    const recipe = slides[index];
-    $("hero-caption").textContent = recipe.title;
-    $("hero-recipe").setAttribute("aria-label", `查看${recipe.title}食譜`);
-    $("hero-slides").querySelectorAll("img").forEach((img, i) => img.classList.toggle("is-active", i === index));
-    $("hero-dots").querySelectorAll("i").forEach((dot, i) => dot.classList.toggle("is-active", i === index));
-  };
-  show(0);
-  $("hero-recipe").addEventListener("click", () => openRecipe(slides[state.heroIndex].id));
-  if (!reduceMotion && slides.length > 1) {
-    setInterval(() => {
-      if (!document.hidden && !modal.open) show((state.heroIndex + 1) % slides.length);
-    }, 4200);
-  }
-  const ingredients = new Set(recipes.flatMap((recipe) => recipe.ingredients.map(({ nutrient_id }) => nutrient_id)));
-  $("hero-stats").innerHTML = [
-    [recipes.length, "道小吃"],
-    [ingredients.size, "種食材"],
-    [3, "種搜尋方式"],
-  ].map(([value, label]) => `<div><dt>${label}</dt><dd data-count="${value}">0</dd></div>`).join("");
-  countUp($("hero-stats"));
+// The cover is a round table seen from above with the plates of `wheel` around its edge. zoom 0 shows the whole table,
+// zoom 1 sits down at it: the table is larger than the screen and the front plate is at the top of the circle.
+// turn is the dish in front, also between two dishes while the table turns; it is not limited to 0…n.
+const cover = {
+  turn: 0, turnTarget: 0, zoom: 0, zoomTarget: 0, frame: 0, front: -1, size: null,
+  wheelRun: 0, wheelTime: 0, wheelFree: false, scrollTime: 0, settle: 0, drag: null, dragged: false,
+};
+const plateCount = wheel.length;
+const wrap = (value) => ((value % plateCount) + plateCount) % plateCount;
+const mix = (from, to, share) => from + (to - from) * share;
+const ORBIT = .8;         // the plates' distance from the centre, as a share of the table's radius
+const PLATE = .23;        // the size of a plate, likewise
+const NAMES = .55;       // the dish names inside the plates, likewise
+
+function measureCover() {
+  const width = $("cover").clientWidth;
+  const height = $("cover").clientHeight;
+  const narrow = width < 720;
+  const whole = { radius: Math.min(.47 * height, .485 * width), y: height * (narrow ? .47 : .5) };
+  const orbit = Math.min(.91 * height, 1.12 * width);
+  const front = Math.min(.5 * height, .62 * width);
+  const frontY = narrow ? Math.max(.3 * height, front / 2 + 84) : .285 * height;
+  cover.size = { whole, front, near: { radius: orbit / ORBIT, y: frontY + orbit } };
+  // The table is drawn at its near size and scaled down, so it stays sharp when sitting down.
+  const side = 2 * cover.size.near.radius;
+  Object.assign($("round-table").style, { width: `${side}px`, height: `${side}px`, margin: `${-side / 2}px 0 0 ${-side / 2}px` });
+  $("cover-dish").style.top = `${frontY + front / 2 + (narrow ? 12 : 10)}px`;
+  $("cover-whole").style.top = `${whole.y}px`;
+  $("plates").classList.toggle("is-narrow", narrow);
+  drawCover();
 }
 
-function setupTilt() {
-  if (reduceMotion || !window.matchMedia("(pointer: fine)").matches) return;
-  const grid = $("recipe-grid");
-  grid.addEventListener("pointermove", (event) => {
-    const card = event.target.closest(".recipe-card:not(.skeleton)");
-    if (!card) return;
-    const box = card.getBoundingClientRect();
-    card.style.setProperty("--rx", `${((event.clientY - box.top) / box.height - 0.5) * -5}deg`);
-    card.style.setProperty("--ry", `${((event.clientX - box.left) / box.width - 0.5) * 6}deg`);
-    card.style.setProperty("--mx", `${((event.clientX - box.left) / box.width) * 100}%`);
-    card.style.setProperty("--my", `${((event.clientY - box.top) / box.height) * 100}%`);
+function drawCover() {
+  const { whole, near, front } = cover.size;
+  const { zoom, turn } = cover;
+  // The radius grows by a constant factor per step, which looks like coming closer at an even speed.
+  const radius = whole.radius * (near.radius / whole.radius) ** zoom;
+  const y = mix(whole.y, near.y, (radius - whole.radius) / (near.radius - whole.radius));
+  const step = 360 / plateCount;
+  const size = PLATE * radius;
+  $("round-table").style.transform = `translateY(${y.toFixed(1)}px) rotate(${(-turn * step).toFixed(3)}deg) scale(${(radius / near.radius).toFixed(4)})`;
+  $("plates").style.setProperty("--names", Math.max(0, 1 - zoom * 3).toFixed(3));
+  [...$("plates").children].forEach((place, index) => {
+    let offset = wrap(index - turn);
+    if (offset > plateCount / 2) offset -= plateCount;
+    const distance = Math.abs(offset);
+    // Sitting down, the front plate grows and pushes its neighbours aside.
+    const angle = offset * step + zoom * 8 * Math.max(-1, Math.min(1, offset));
+    const large = zoom * Math.max(0, 1 - distance);
+    const scale = mix(size, front, large) / PLATE_PIXELS;
+    const sin = Math.sin(angle * Math.PI / 180);
+    const cos = Math.cos(angle * Math.PI / 180);
+    const [plate, name] = place.children;
+    plate.style.transform = `translate(${(sin * ORBIT * radius).toFixed(1)}px, ${(y - cos * ORBIT * radius).toFixed(1)}px) rotate(${(45 * sin).toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+    plate.style.zIndex = large > .4 ? "2" : "1";
+    name.style.transform = `translate(${(sin * NAMES * radius).toFixed(1)}px, ${(y - cos * NAMES * radius).toFixed(1)}px) translate(-50%, -50%)`;
+    name.style.fontSize = `${(.043 * whole.radius).toFixed(1)}px`;
   });
-  grid.addEventListener("pointerout", (event) => {
-    const card = event.target.closest(".recipe-card");
-    if (card && !card.contains(event.relatedTarget)) {
-      card.style.removeProperty("--rx");
-      card.style.removeProperty("--ry");
-    }
+  $("cover-whole").style.opacity = Math.max(0, 1 - zoom * 3);
+  $("cover-dish").style.opacity = Math.max(0, zoom * 3 - 2);
+  $("cover-whole").hidden = zoom > .34;
+  $("cover-dish").hidden = zoom < .66;
+  const index = wrap(Math.round(turn));
+  if (index !== cover.front) showFront(index);
+}
+
+function showFront(index) {
+  cover.front = index;
+  const recipe = recipeById.get(wheel[index].id);
+  $("cover-title").textContent = recipe.title;
+  $("cover-kcal").innerHTML = `一份 <b>${Math.round(recipe.nutrition.kcal)}</b> kcal，蛋白質 ${formatNumber.format(recipe.nutrition.protein)} g`;
+  $("cover-intro").textContent = recipe.description;
+}
+
+function moveCover({ turn = cover.turnTarget, zoom = cover.zoomTarget }) {
+  cover.turnTarget = turn;
+  cover.zoomTarget = zoom;
+  if (reduceMotion) {
+    Object.assign(cover, { turn, zoom });
+    drawCover();
+    return;
+  }
+  if (cover.frame) return;
+  let last = performance.now();
+  const step = (now) => {
+    const time = Math.max(0, Math.min(50, now - last));
+    last = now;
+    cover.turn = mix(cover.turn, cover.turnTarget, 1 - Math.exp(-time / 120));
+    cover.zoom = mix(cover.zoom, cover.zoomTarget, 1 - Math.exp(-time / 230));
+    const done = Math.abs(cover.turnTarget - cover.turn) < .001 && Math.abs(cover.zoomTarget - cover.zoom) < .001;
+    if (done) Object.assign(cover, { turn: cover.turnTarget, zoom: cover.zoomTarget });
+    drawCover();
+    cover.frame = done ? 0 : requestAnimationFrame(step);
+  };
+  cover.frame = requestAnimationFrame(step);
+}
+
+// ← and →: the next dish, sitting down first when the whole table is shown.
+const turnBy = (steps) => moveCover({ turn: Math.round(cover.turnTarget) + steps, zoom: 1 });
+
+// The mouse wheel first sits down at the table, then turns it. It leaves the page alone when the page is already being
+// scrolled past the cover or can still go up, and after one full round, so nobody gets stuck on the cover.
+function turnByWheel(event) {
+  if (event.ctrlKey || (!event.deltaY && !event.deltaX)) return;
+  const pause = event.timeStamp - cover.wheelTime > 400;
+  cover.wheelTime = event.timeStamp;
+  if (pause) cover.wheelFree = event.timeStamp - cover.scrollTime < 300;
+  const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+  const steps = Math.max(-1, Math.min(1, event.deltaMode ? Math.sign(delta) : delta / 100));
+  if (Math.sign(steps) !== Math.sign(cover.wheelRun)) cover.wheelRun = 0;
+  if (cover.wheelFree || cover.wheelRun >= plateCount || (steps < 0 && window.scrollY > 0)) return;
+  event.preventDefault();
+  if (!cover.zoomTarget) {
+    if (steps > 0) moveCover({ zoom: 1 });
+    return;
+  }
+  // The gesture that sat down does not turn the table as well.
+  if (cover.zoom < .7) return;
+  cover.wheelRun += steps;
+  moveCover({ turn: cover.turnTarget + steps });
+  clearTimeout(cover.settle);
+  cover.settle = setTimeout(() => moveCover({ turn: Math.round(cover.turnTarget) }), 160);
+}
+
+function dragTable(event) {
+  if (event.type === "pointerdown") {
+    if (!event.button) cover.drag = { x: event.clientX, from: cover.turnTarget, moved: false };
+    return;
+  }
+  if (!cover.drag) return;
+  const distance = event.clientX - cover.drag.x;
+  if (event.type === "pointermove") {
+    if (!cover.drag.moved && Math.abs(distance) < 8) return;
+    if (!cover.drag.moved) $("cover").setPointerCapture(event.pointerId);
+    cover.drag.moved = true;
+    const { whole, near } = cover.size;
+    const radius = mix(whole.radius, near.radius, cover.zoom) * ORBIT;
+    moveCover({ turn: cover.drag.from - distance / (radius * 2 * Math.PI / plateCount) });
+    return;
+  }
+  // The click that ends a drag must not open a dish.
+  cover.dragged = cover.drag.moved;
+  cover.drag = null;
+  if (cover.dragged) {
+    moveCover({ turn: Math.round(cover.turnTarget) });
+    setTimeout(() => { cover.dragged = false; }, 0);
+  }
+}
+
+// The table itself: the stripes of the market bag on its edge, begonia flowers like on old window glass between the plates.
+function tableDrawing() {
+  const petals = "M0 0C-30-26-26-58 0-62C26-58 30-26 0 0C26-30 58-26 62 0C58 26 26 30 0 0C30 26 26 58 0 62C-26 58-30 26 0 0C-26 30-58 26-62 0C-58-26-26-30 0 0Z";
+  const around = (count, shift, content) => Array.from({ length: count }, (_, i) =>
+    `<g transform="rotate(${(i + shift) * 360 / count}) translate(0 -${ORBIT * 1000 - 20})">${content}</g>`).join("");
+  const stripes = [["#b8442f", 0], ["#1b4c9b", -4], ["#0a6847", -8]].map(([color, start]) =>
+    `<circle r="955" fill="none" stroke="${color}" stroke-width="62" pathLength="${plateCount * 36}" stroke-dasharray="3.2 8.8" stroke-dashoffset="${start}"/>`).join("");
+  return `<svg viewBox="-1000 -1000 2000 2000"><circle r="1000" fill="#f4b60d"/><circle r="992" fill="#fff"/>${stripes}
+    <circle r="918" fill="#f4b60d"/><circle r="910" class="table-ring"/>
+    ${around(plateCount, .5, `<path d="${petals}" fill="#fff3dc" transform="scale(1.12)"/><path d="${petals}" fill="#b8442f" transform="rotate(45) scale(.5)"/><circle r="11" fill="#f4b60d"/>
+      <path d="M0-112L13-92L0-72L-13-92ZM0 112L13 92L0 72L-13 92Z" fill="#f4b60d"/>`)}
+    ${around(plateCount, 0, `<path d="${petals}" fill="#f4b60d" transform="rotate(45) scale(.9)"/>`)}
+    <circle r="650" fill="#f4b60d"/><circle r="643" class="table-ring"/><circle r="630" fill="#f4b60d"/><circle r="626" class="table-middle"/></svg>`;
+}
+
+const PLATE_PIXELS = 400;   // the size of a plate in the style sheet, before scaling
+
+function showMenu() {
+  $("lead").scrollIntoView({ block: "start", behavior: reduceMotion ? "auto" : "smooth" });
+}
+
+function setupCover() {
+  $("dish-count").textContent = recipes.length;
+  $("round-table").innerHTML = tableDrawing();
+  $("plates").innerHTML = wheel.map(({ id, image }) => {
+    const title = escapeHtml(recipeById.get(id).title);
+    return `<div><button type="button" class="plate" data-recipe="${escapeHtml(id)}" aria-label="看${title}"><img src="${escapeHtml(image)}" alt="" draggable="false"></button><span class="plate-name" aria-hidden="true">${title}</span></div>`;
+  }).join("");
+  $("plates").addEventListener("click", (event) => {
+    const button = event.target.closest("button[data-recipe]");
+    if (!button || cover.dragged) return;
+    const offset = wrap(wheel.findIndex(({ id }) => id === button.dataset.recipe) - Math.round(cover.turnTarget));
+    turnBy(offset > plateCount / 2 ? offset - plateCount : offset);
+    openRecipe(button.dataset.recipe);
   });
+  $("cover").addEventListener("wheel", turnByWheel, { passive: false });
+  $("cover").addEventListener("pointerleave", () => { cover.wheelRun = 0; });
+  ["pointerdown", "pointermove", "pointerup", "pointercancel"].forEach((type) => $("cover").addEventListener(type, dragTable));
+  window.addEventListener("scroll", () => { cover.scrollTime = performance.now(); }, { passive: true });
+  window.addEventListener("resize", measureCover);
+  $("cover").addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    turnBy(event.key === "ArrowLeft" ? -1 : 1);
+  });
+  $("turn-back").addEventListener("click", () => turnBy(-1));
+  $("turn-next").addEventListener("click", () => turnBy(1));
+  $("cover-sit").addEventListener("click", () => moveCover({ zoom: 1 }));
+  $("cover-back").addEventListener("click", () => moveCover({ zoom: 0 }));
+  $("cover-open").addEventListener("click", () => openRecipe(wheel[wrap(Math.round(cover.turnTarget))].id));
+  $("cover-down").addEventListener("click", showMenu);
+  measureCover();
+}
+
+function openClicked(event) {
+  const button = event.target.closest("button[data-recipe]");
+  if (button) openRecipe(button.dataset.recipe);
+}
+
+function setupBrowse() {
+  $("category-tabs").innerHTML = CATEGORIES.map(([id, label]) => `<button type="button" data-category="${id}">${label}</button>`).join("");
+  $("category-tabs").addEventListener("click", (event) => {
+    if (event.target.dataset.category === undefined) return;
+    state.category = event.target.dataset.category;
+    renderBrowse();
+  });
+  $("sort").addEventListener("change", () => { state.sort = $("sort").value; renderBrowse(); });
 }
 
 /* ---------- wiring ---------- */
 
-// The brand and the 「CLIP 搜尋」 tab of the navigation bar: this page is already open, so only start over.
+// The brand and the 「小吃圖鑑」 tab of the navigation bar: this page is already open, so only start over.
 document.querySelectorAll("[data-nav-home]").forEach((link) => link.addEventListener("click", (event) => {
   event.preventDefault();
   reset();
@@ -587,16 +877,12 @@ document.querySelectorAll("[data-nav-home]").forEach((link) => link.addEventList
 $("reset-results").addEventListener("click", () => { reset(); queryInput.focus(); });
 $("close-recipe").addEventListener("click", () => modal.close());
 modal.addEventListener("click", (event) => {
-  if (event.target === modal) modal.close();
   const button = event.target.closest("button[data-portion]");
   if (button) updatePortions(Number(button.dataset.portion));
   const similar = event.target.closest("button[data-recipe]");
   if (similar) openRecipe(similar.dataset.recipe);
 });
-$("recipe-grid").addEventListener("click", (event) => {
-  const button = event.target.closest("button[data-recipe]");
-  if (button) openRecipe(button.dataset.recipe);
-});
+$("recipe-grid").addEventListener("click", openClicked);
 $("text-examples").addEventListener("click", (event) => {
   const example = event.target.closest("[data-query]");
   if (!example) return;
@@ -646,15 +932,19 @@ window.addEventListener("resize", moveIndicator);
 // 「看食譜」 on the chat page links here with #recipe=<id>: open that recipe's detail window.
 function openFromHash() {
   const match = location.hash.match(/^#recipe=([\w-]+)$/);
-  if (match && recipeById.has(match[1])) openRecipe(match[1]);
+  if (match && recipeById.has(match[1])) openRecipe(match[1], true);
+  else if (modal.open) modal.close();
 }
 modal.addEventListener("close", () => {
-  if (location.hash.startsWith("#recipe=")) history.replaceState(null, "", location.pathname + location.search);
+  if (!location.hash.startsWith("#recipe=")) return;
+  if (dishInHistory) history.back();
+  else history.replaceState(null, "", location.pathname + location.search);
 });
+$("recipe-detail").addEventListener("scroll", turnPlates, { passive: true });
 window.addEventListener("hashchange", openFromHash);
 
-setupHero();
-setupTilt();
+setupCover();
+setupBrowse();
 renderBrowse();
 moveIndicator();
 openFromHash();

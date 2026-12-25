@@ -1,0 +1,992 @@
+{
+ "aiyu-jelly": {
+  "text": "愛玉凍是把愛玉子放進水裡搓洗，讓果膠釋出後自然結成的。台語叫「薁蕘」，常見於夜市和菜市場附近的攤子；在台灣和新馬以外的地方很少見。",
+  "source": "維基百科「愛玉冰」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%84%9B%E7%8E%89%E5%86%B0"
+ },
+ "lemon-aiyu": {
+  "text": "愛玉本身味道很淡，所以多半靠糖水和檸檬提味，加了檸檬汁的就叫檸檬愛玉。夏天在夜市和菜市場旁最容易遇到。",
+  "source": "維基百科「愛玉冰」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%84%9B%E7%8E%89%E5%86%B0"
+ },
+ "almond-tofu": {
+  "text": "名字有豆腐，其實沒有豆子：用南杏仁磨漿加糖，再凝成白嫩的凍，因為樣子像豆腐而得名。在台灣原本是街頭小吃，後來也進了飯店餐廳。",
+  "source": "維基百科「杏仁豆腐」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%9D%8F%E4%BB%81%E8%B1%86%E8%85%90"
+ },
+ "baozi": {
+  "text": "包子在古代也叫「饅頭」，後來才慢慢分成有餡的包子和沒餡的饅頭。做法是發酵麵團包餡再蒸，各地都有自己的招牌，例如天津狗不理、上海生煎和廣東叉燒包。",
+  "source": "維基百科「肉包」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E5%8C%85%E5%AD%90"
+ },
+ "barbecue-skewers": {
+  "text": "把食物放在火上烤，常被認為是人類最早的烹調方式。到了現代，烤肉除了是吃，也成了朋友家人聚在一起的活動，很少有人自己一個人烤。",
+  "source": "維基百科「燒烤」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%87%92%E7%83%A4"
+ },
+ "bean-curd-roll": {
+  "text": "就是日本的稻荷壽司，用甜甜的油炸豆皮包住醋飯。名稱來自稻荷神：傳說神的使者狐狸愛吃炸物，人們便用炸豆皮做成供品。在日本是平價的家常料理。",
+  "source": "維基百科「稻荷壽司」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%A8%BB%E8%8D%B7%E5%A3%BD%E5%8F%B8"
+ },
+ "beef-noodles": {
+  "text": "二戰後來台的外省老兵，把家鄉口味和台灣在地食材放在一起，慢慢煮出今天的台灣牛肉麵。它自成一派，和中國各地的牛肉麵做法不同。",
+  "source": "維基百科「台灣牛肉麵」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E7%81%A3%E7%89%9B%E8%82%89%E9%BA%B5"
+ },
+ "beef-soup-tainan": {
+  "text": "牛肉湯各地做法不同，有的久燉，有的現燙。台南常見的吃法是把生牛肉片放進碗裡，直接沖入滾燙的高湯，肉片剛轉成粉紅就上桌。",
+  "source": "維基百科「台灣牛肉湯」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%89%9B%E8%82%89%E6%B9%AF"
+ },
+ "beef-rice-bowl": {
+  "text": "燴飯是蓋飯的一種：盤子裡盛一人份的白飯，再淋上勾了芡的熱菜。醬汁滲進飯裡，做得快又有飽足感，一般餐館和路邊攤都看得到。",
+  "source": "維基百科「燴飯」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%87%B4%E9%A3%AF"
+ },
+ "beef-stir-fry-satay": {
+  "text": "關鍵在沙茶醬。它源自東南亞的沙嗲醬，傳到潮汕、福建和台灣後各自改了樣子；台灣的版本顆粒較粗，扁魚味重，鹹鮮帶一點甜，而且不放花生。",
+  "source": "維基百科「沙茶醬」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%B2%99%E8%8C%B6%E9%85%B1"
+ },
+ "bitter-melon-egg": {
+  "text": "苦瓜原產非洲，很早就傳遍亞洲熱帶地區。因為吃起來清爽，也被叫做涼瓜；和蛋一起炒，是讓苦味變得溫和的家常做法。",
+  "source": "維基百科「苦瓜」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%8B%A6%E7%93%9C"
+ },
+ "bitter-melon-soup": {
+  "text": "苦瓜又名涼瓜，原產非洲，後來在亞洲各地落地生根。和排骨一起久煮，苦味會變淡，湯反而帶一點回甘。",
+  "source": "維基百科「苦瓜」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%8B%A6%E7%93%9C"
+ },
+ "braised-beef-tendon": {
+  "text": "「紅燒」是先把主料煮或煎過，再加醬油等調味，用中小火燒到入味軟爛，最後大火收汁。牛筋很硬，正適合這種需要時間的做法。",
+  "source": "維基百科「紅燒」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%84%96%E7%83%A7%20%28%E9%A5%AE%E9%A3%9F%29"
+ },
+ "braised-fish": {
+  "text": "「紅燒」是先把主料煎過或煮過，加醬油調味後用小火燒入味，最後再收汁。煎過的魚皮不容易破，也更能吸住醬汁。",
+  "source": "維基百科「紅燒」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%84%96%E7%83%A7%20%28%E9%A5%AE%E9%A3%9F%29"
+ },
+ "braised-chicken": {
+  "text": "滷是以醬油為底，加上香料，用小火長時間把食材煮到入味。滷汁反覆使用、放得越久，通常味道越好，所以老店都很寶貝自己的那鍋老滷。",
+  "source": "維基百科「滷」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%BB%B7"
+ },
+ "braised-tofu": {
+  "text": "滷是以醬油和香料調成滷汁，用小火慢慢把味道煮進食材。豆腐本身味道淡、孔隙多，是滷鍋裡很會吸湯汁的一樣。",
+  "source": "維基百科「滷」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%BB%B7"
+ },
+ "lu-wei": {
+  "text": "滷味靠的是一鍋滷汁：醬油加上香料，把肉、蛋、豆干、海帶一起煮到入味。在廣東潮汕、福建、香港和台灣都很流行，各家配方不同。",
+  "source": "維基百科「滷水」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%BB%B7%E6%B0%B4"
+ },
+ "braised-pork-belly": {
+  "text": "大塊五花肉用醬油、糖和香料小火滷到軟，就是台語說的「炕肉」。放在白飯上就成了炕肉飯，配筍絲或醃黃瓜解膩；彰化的做法則常用豬後腿肉。",
+  "source": "維基百科「焢肉飯」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%82%95%E8%82%89%E9%A3%AF"
+ },
+ "braised-pork-rice": {
+  "text": "同一個名字，南北端出來的不一樣：北部說的滷肉飯是淋上碎肉臊的飯，南部說的滷肉飯常是放一大塊五花肉的炕肉飯，碎肉那種則叫肉燥飯。",
+  "source": "維基百科「滷肉飯」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%BB%B7%E8%82%89%E9%A3%AF"
+ },
+ "bubble-tea": {
+  "text": "1980 年代在台灣出現，是泡沫紅茶店的文化和粉圓碰在一起的結果。後來一路紅到國外，成為最有代表性的台灣手搖飲，也叫波霸奶茶。",
+  "source": "維基百科「珍珠奶茶」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%8F%8D%E7%8F%A0%E5%A5%B6%E8%8C%B6"
+ },
+ "milk-tea": {
+  "text": "茶加奶的喝法在世界各地都有，起源和做法各不相同。台灣的手搖飲店用鮮奶或奶精來調，再往下發展，就有了珍珠奶茶。",
+  "source": "維基百科「奶茶」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E5%A5%B6%E8%8C%B6"
+ },
+ "oolong-tea": {
+  "text": "烏龍茶最早產於福建一帶，是部分發酵的茶，介於綠茶的清新和紅茶的甘醇之間。福建的鐵觀音和台灣的凍頂烏龍都屬於這一類。",
+  "source": "維基百科「烏龍茶」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E4%B9%8C%E9%BE%99%E8%8C%B6"
+ },
+ "buddha-jumps": {
+  "text": "閩菜裡的名菜，也叫福壽全。民間傳說它出現在清代光緒年間，距今一百多年，把多種材料放進罈子裡慢慢煨成。在台灣常出現在辦桌和年菜裡。",
+  "source": "維基百科「佛跳牆」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E4%BD%9B%E8%B7%B3%E5%A2%99"
+ },
+ "burning-grass-jelly": {
+  "text": "仙草凍加熱後還沒凝固、趁熱喝的吃法。仙草凍在客家話叫仙人粄，在港澳叫涼粉，樣子像龜苓膏，但材料和味道都不同。",
+  "source": "維基百科「燒仙草」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%87%92%E4%BB%99%E8%8D%89"
+ },
+ "grass-jelly": {
+  "text": "仙草是唇形科植物，曬乾後久煮，汁液冷卻就會結成黑亮的凍。它又叫仙人草、涼粉草，原產東亞，夏天切塊加糖水，冬天就熱熱地喝。",
+  "source": "維基百科「仙草」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E4%BB%99%E8%8D%89"
+ },
+ "caozai-guo": {
+  "text": "草仔粿的綠色來自揉進粿皮裡的草，名字也由此而來。因為方便攜帶，很適合帶著走。潮州人說的「草粿」則是另一種東西，指仙草凍。",
+  "source": "維基百科「草粿」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%8D%89%E7%B2%BF"
+ },
+ "century-egg-congee": {
+  "text": "廣東、香港和澳門最常見的粥之一，幾乎每家粥麵店都有。皮蛋切小塊，配上鹹瘦肉，肉有的切絲、有的絞碎，口感各有不同。",
+  "source": "維基百科「皮蛋瘦肉粥」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%9A%AE%E8%9B%8B%E7%98%A6%E8%82%89%E7%B2%A5"
+ },
+ "century-egg-tofu": {
+  "text": "皮蛋大約在明代出現，把鴨蛋裹上石灰、草木灰等鹼性材料，封幾週到幾個月，蛋白就變成半透明的深褐色凍。配冰涼的豆腐，是不必開火的下酒菜。",
+  "source": "維基百科「皮蛋」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%9A%AE%E8%9B%8B"
+ },
+ "chiayi-turkey-rice": {
+  "text": "發源於嘉義，把一般雞肉飯的雞肉換成火雞肉，撕成絲或切片鋪在白飯上，再淋雞油和醬汁。它和放一整隻腿的雞腿飯是兩回事。",
+  "source": "維基百科「火雞肉飯」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E5%98%89%E7%BE%A9%E7%81%AB%E9%9B%9E%E8%82%89%E9%A3%AF"
+ },
+ "chicken-feet": {
+  "text": "廣東話習慣用「鳳」代替「雞」，所以雞爪上了茶樓就叫鳳爪，先炸再燜，蒸熱上桌。在台灣，去了骨的才常叫鳳爪，帶骨的仍叫雞腳。",
+  "source": "維基百科「鳳爪」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E5%87%A4%E7%88%AA"
+ },
+ "chicken-rice-hainan": {
+  "text": "源頭在海南島，隨著移民帶到東南亞後發揚光大。新加坡和馬來西亞都為它的發明權爭過，新加坡更把它當成國菜來宣傳。",
+  "source": "維基百科「海南雞飯」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%B5%B7%E5%8D%97%E9%9B%9E%E9%A3%AF"
+ },
+ "coffin-bread": {
+  "text": "台南的代表小吃，花蓮也很有名。厚片吐司炸過，挖空後填進濃稠的餡，再蓋回一片麵包，樣子像一口小棺材，名字就這麼直白地叫開了。",
+  "source": "維基百科「棺材板」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%A3%BA%E6%9D%90%E6%9D%BF"
+ },
+ "cold-noodles": {
+  "text": "涼麵說的是一種組合：放涼的油麵配上醬油、麻醬和小黃瓜絲。天氣熱的時候，在台灣的便利商店和早餐攤都很容易買到。",
+  "source": "維基百科「涼麵」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%B6%BC%E9%BA%B5"
+ },
+ "sesame-noodles": {
+  "text": "名字就來自芝麻醬。它是乾拌麵，芝麻醬加上醬油和麻油調開，拌進剛煮好的麵條；放涼了吃就是夏天的涼麵。",
+  "source": "維基百科「麻醬麵」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%BA%BB%E9%86%AC%E9%BA%B5"
+ },
+ "congee-sweet-potato": {
+  "text": "番薯原產南美洲，在哥倫布到美洲之後才傳到世界各地。它好種、產量高，歷史上常用來度過饑荒；加進粥裡，米湯會帶一點自然的甜，是清粥小菜店的招牌。",
+  "source": "維基百科「番薯」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%95%AA%E8%96%AF"
+ },
+ "fried-sweet-potato": {
+  "text": "番薯原產南美洲熱帶地區，經由歐洲傳往世界各地，因為好種又耐餓，常在饑荒時救急。切條裹粉下鍋炸，外酥內軟，是夜市炸物攤的常客。",
+  "source": "維基百科「番薯」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%95%AA%E8%96%AF"
+ },
+ "sweet-potato-balls": {
+  "text": "主角番薯原產南美洲，傳到亞洲後成了重要的糧食。夜市的地瓜球把番薯泥和澱粉揉成小球，一邊炸一邊用鍋鏟壓，球就會膨脹成中空的樣子。",
+  "source": "維基百科「番薯」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%95%AA%E8%96%AF"
+ },
+ "sweet-potato-leaves": {
+  "text": "早年農家種番薯是為了地下的塊根，葉子長得又快又多，台語和客語都叫它「豬菜」，常拿去餵豬。後來才變成餐桌上受歡迎的青菜，燙熟淋蒜油就很好吃。",
+  "source": "維基百科「番薯葉」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%95%AA%E8%96%AF%E8%91%89"
+ },
+ "corn-soup": {
+  "text": "加了奶的濃湯是歐美的做法，北美新英格蘭的巧達湯就是代表；廣東和香港的玉米湯則是和豬肉、蔬菜一起煮成清湯。台灣的早餐店和鐵板麵攤多半是濃湯這一派。",
+  "source": "維基百科「玉米濃湯」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%8E%89%E7%B1%B3%E6%B9%AF"
+ },
+ "grilled-corn": {
+  "text": "玉米原產美洲，由當地原住民最早種植，後來傳遍世界，成為全球產量最高的糧食作物。台灣夜市的烤玉米會一層層刷上醬料，慢慢烤到入味。",
+  "source": "維基百科「玉米」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%8E%89%E7%B1%B3"
+ },
+ "curry-rice": {
+  "text": "咖哩一詞源自坦米爾語，意思是「醬」，指用薑黃、孜然、胡椒等香料煮成的醬汁料理。印度、泰國、日本各有版本；台灣常見的咖哩飯口味偏甜，比較接近日式。",
+  "source": "維基百科「咖哩飯」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E5%92%96%E5%93%A9"
+ },
+ "dan-bing": {
+  "text": "台灣早餐店最常見的品項之一。蛋液和蔥花煎在麵皮上捲起來切段，可以再加火腿、起司、鮪魚，最後淋醬油膏或甜辣醬。各家的差別多半在餅皮：有的酥，有的軟 Q。",
+  "source": "維基百科「台式蛋餅」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E5%8F%B0%E5%BC%8F%E8%9B%8B%E9%A4%85"
+ },
+ "dan-dan-noodles": {
+  "text": "四川自貢的小吃，因為小販挑著擔子沿街叫賣而得名。相傳 1841 年由當地一位姓陳的小販所創，也有起於成都的說法。拌上紅油、芝麻醬、肉末和花椒。",
+  "source": "維基百科「擔擔麵」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%8B%85%E6%8B%85%E9%9D%A2"
+ },
+ "danzai-noodles": {
+  "text": "發源於台南，「擔仔」在台語是挑扁擔的意思，指早年挑著擔子賣麵。小小一碗，有肉臊、蝦仁和一點湯。2017 年台南市的文化關鍵詞票選，它拿下網路票選第一名。",
+  "source": "維基百科「擔仔麵」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%93%94%E4%BB%94%E9%BA%B5"
+ },
+ "dongpo-pork": {
+  "text": "相傳是蘇東坡改良古法做出來的，用醬油、冰糖和紹興酒慢火燒方塊五花肉。「東坡肉」這個詞在明代的書裡正式出現，後來經海上貿易傳到琉球和日本，影響了當地的角煮。",
+  "source": "維基百科「東坡肉」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E4%B8%9C%E5%9D%A1%E8%82%89"
+ },
+ "douhua": {
+  "text": "黃豆漿加凝固劑結成的軟凍，比豆腐更嫩。中國北方多叫豆腐腦，常吃鹹的；台灣習慣吃甜的，加糖水、花生和粉圓，夏天冰、冬天熱。",
+  "source": "維基百科「豆花」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%B1%86%E8%8A%B1"
+ },
+ "tofu-pudding-salty": {
+  "text": "同樣是凝固的豆漿，北方叫豆腐腦，常淋上鹹的滷汁；台灣則多半吃甜豆花。鹹豆花就是走北方路線，把醬油、辣油和配料加進滑嫩的豆花裡。",
+  "source": "維基百科「豆花」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%B1%86%E8%8A%B1"
+ },
+ "dried-radish-omelette": {
+  "text": "台語把蘿蔔叫「菜頭」，醃過曬乾的蘿蔔就叫「菜脯」。切碎和蛋一起煎，鹹香又下飯，是台灣、福建和潮汕共有的家常菜。",
+  "source": "維基百科「菜脯蛋」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%8F%9C%E8%84%AF%E5%8D%B5"
+ },
+ "drunken-chicken": {
+  "text": "浙江名菜，用紹興酒把雞肉醃到入味，通常當冷盤吃。台灣的餐廳常把去骨雞腿捲起來蒸熟再泡酒，切片後擺成一盤。",
+  "source": "維基百科「醉雞」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%86%89%E9%9B%9E"
+ },
+ "duck-blood": {
+  "text": "鴨血和豬血、雞血一樣是常見食材，多半用來煮湯，南京的鴨血粉絲湯就靠它撐場。台灣則常把它放進麻辣鍋和臭豆腐鍋，煮得越久越入味。",
+  "source": "維基百科「鴨血」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%B4%A8%E8%A1%80"
+ },
+ "eel-noodles": {
+  "text": "台灣的夜市和台菜館都吃得到，台南最有名。大火快炒讓鱔魚保持脆口，再勾芡成酸甜的醬汁，配上炸過的意麵。",
+  "source": "維基百科「鱔魚意麵」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%B1%94%E9%AD%9A%E6%84%8F%E9%BA%B5"
+ },
+ "egg-cake": {
+  "text": "台灣街頭的雞蛋糕，源頭可以追到二戰後日本關西的迷你長崎蛋糕。麵糊倒進鐵模裡烤，造型從圓球到動物都有；它和香港的雞蛋仔是兩種東西。",
+  "source": "維基百科「雞蛋糕」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%9B%9E%E8%9B%8B%E7%B3%95"
+ },
+ "egg-drop-soup": {
+  "text": "把打散的蛋淋進熱湯裡，瞬間結成一片片蛋花，再撒點蔥花就完成。便宜又快，是最普及的中式家常湯。",
+  "source": "維基百科「蛋花湯」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%9B%8B%E8%8A%B1%E6%B9%AF"
+ },
+ "seaweed-egg-soup": {
+  "text": "蛋花湯的做法是把蛋液淋進滾湯，便宜又好做。加了紫菜就多一點海味；紫菜是生長在海邊的紅藻，乾燥後很好保存，家裡隨時都能煮。",
+  "source": "維基百科「蛋花湯」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%9B%8B%E8%8A%B1%E6%B9%AF"
+ },
+ "egg-tart": {
+  "text": "源自中世紀英國的卡士達塔，20 世紀初傳到廣州，和中式酥皮結合後，在香港的茶餐廳發揚光大。港澳寫作「蛋撻」，「撻」就是英文 tart 的粵語音譯。",
+  "source": "維基百科「蛋塔」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%9B%8B%E6%92%BB"
+ },
+ "egg-yolk-pastry": {
+  "text": "台灣中秋月餅的一種，油酥皮包著豆沙和鹹蛋黃。1986 年的烘焙雜誌記載，它是豐原老餅店「寶泉」的第三代陳增雄所研發，結合了和菓子與台灣糕餅的技術。",
+  "source": "維基百科「蛋黃酥」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%9B%8B%E9%BB%83%E9%85%A5"
+ },
+ "eggplant-basil": {
+  "text": "香氣來自九層塔。它是羅勒的一種，原產東南亞，在廣東叫金不換。台灣人炒茄子、炒海鮮、炸鹽酥雞都愛放一把，起鍋前下最香。",
+  "source": "維基百科「九層塔」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%B3%B0%E5%9C%8B%E7%BE%85%E5%8B%92"
+ },
+ "fried-squid-basil": {
+  "text": "九層塔是原產東南亞的羅勒，廣東人叫它金不換。台式熱炒店常用它搭海鮮，蛤蜊開口後丟一把進去，香氣馬上不一樣。",
+  "source": "維基百科「九層塔」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%B3%B0%E5%9C%8B%E7%BE%85%E5%8B%92"
+ },
+ "fish-ball-soup": {
+  "text": "魚丸用魚肉加澱粉打成，是靠海靠水的地方常見的小吃，香港、澳門和廣東叫它魚蛋。台灣各地的湯頭都很簡單，多半只加芹菜末和白胡椒。",
+  "source": "維基百科「花枝丸」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%B1%BC%E4%B8%B8"
+ },
+ "meatball-soup-fish": {
+  "text": "和魚丸是同一家的：把海鮮打成漿，加澱粉做成有彈性的丸子。花枝丸混進花枝丁，咬起來更有口感，下鍋炸或煮湯都可以。",
+  "source": "維基百科「花枝丸」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%B1%BC%E4%B8%B8"
+ },
+ "fish-soup-rice-noodles": {
+  "text": "米粉用稻米做成細條，盛產稻米的中國南方、台灣和東南亞都吃。日文的「ビーフン」和印尼、馬來文的「bihun」，都是從閩南語的發音來的。",
+  "source": "維基百科「米粉」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%B1%B3%E7%B2%89"
+ },
+ "rice-noodle-soup": {
+  "text": "米粉是用米做的細麵條，煮久了也不容易糊，很適合放在大鍋裡賣。日文、馬來文的米粉都借用閩南語的發音，可見它跟著移民走了多遠。",
+  "source": "維基百科「米粉」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%B1%B3%E7%B2%89"
+ },
+ "fried-rice-noodles": {
+  "text": "台語叫「米粉炒」。以前在廟會拜拜、選舉流水席上，常是一大盤端出來讓大家盡量吃，所以也是台灣人記憶中很有人情味的一道菜。",
+  "source": "維基百科「炒米粉」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%82%92%E7%B1%B3%E7%B2%89"
+ },
+ "pumpkin-rice-noodles": {
+  "text": "米粉炒是閩菜宴席和廟會流水席上的常客。加進金瓜，也就是南瓜，米粉會染成金黃色，帶一點甜味。",
+  "source": "維基百科「炒米粉」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%82%92%E7%B1%B3%E7%B2%89"
+ },
+ "four-herb-soup": {
+  "text": "名字來自四味材料：淮山、芡實、蓮子和茯苓，另一說原本寫作「四臣」。在台灣為了口感和成本，常用薏仁代替茯苓，甚至只剩薏仁配豬腸。",
+  "source": "維基百科「四神湯」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E5%9B%9B%E7%A5%9E%E6%B9%AF"
+ },
+ "fried-bun": {
+  "text": "和上海的生煎包很像，從中國北方到廣東、福建和台灣都有。台灣的水煎包常包高麗菜，煎的時候倒入麵粉水，底部會結成一片薄薄的脆皮。",
+  "source": "維基百科「水煎包」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%B0%B4%E7%85%8E%E5%8C%85"
+ },
+ "shengjian-bao": {
+  "text": "上海、蘇州一帶的傳統小吃，當地叫「生煎饅頭」，常當早餐，配一碗油豆腐粉絲湯。底部煎得焦脆，上面撒芝麻和蔥花。",
+  "source": "維基百科「生煎包」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%94%9F%E7%85%8E%E9%A6%92%E5%A4%B4"
+ },
+ "fried-chicken-cutlet": {
+  "text": "台灣夜市的國民小吃：雞胸肉切成一大片，醃過後裹上地瓜粉或麵包粉下鍋炸，撒胡椒鹽，裝進紙袋邊走邊吃。",
+  "source": "維基百科「炸雞排」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%A6%99%E9%9B%9E%E6%8E%92"
+ },
+ "salty-crispy-chicken": {
+  "text": "台灣最常見的炸雞塊，特別之處是和九層塔一起炸。後來攤子上的東西越來越多，花椰菜、杏鮑菇、雞皮、四季豆都有，「買鹽酥雞」就成了買一整袋炸物的意思。",
+  "source": "維基百科「鹽酥雞」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%B9%B9%E9%85%A5%E9%9B%9E"
+ },
+ "fried-fish-skin": {
+  "text": "潮汕地區的傳統小吃，在香港的餛飩麵店也很常見，可以沾湯吃，也可以當零食。台灣則多半在火鍋店和小吃攤看到。",
+  "source": "維基百科「炸魚皮」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%82%B8%E9%AD%9A%E7%9A%AE"
+ },
+ "fried-milk": {
+  "text": "起源於廣東順德的甜點。把牛奶和澱粉煮成濃稠的糊，放涼凝固後裹粉下鍋，外皮酥脆，裡面是軟滑的牛奶餡。",
+  "source": "維基百科「炸鮮奶」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%82%B8%E9%B2%9C%E5%A5%B6"
+ },
+ "fried-mushroom": {
+  "text": "香菇原產東亞和東南亞，是全世界都在吃的菇類。最高級的叫「花菇」，菌傘厚，表面有像花一樣的裂紋。裹粉炸過之後，汁水會鎖在裡面。",
+  "source": "維基百科「香菇」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%A6%99%E8%8F%87"
+ },
+ "grilled-king-oyster": {
+  "text": "原生在中東、北非和亞洲部分地區，是同類菇裡體型最大的，現在已經大量人工栽培。肉厚又有彈性，烤起來口感接近肉，是夜市烤攤上常見的素食選擇。",
+  "source": "維基百科「杏鮑菇」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%9D%8F%E9%AE%91%E8%8F%87"
+ },
+ "fried-noodles": {
+  "text": "把麵條和配料大火快炒，口味以醬油為主，各地有上海、廣東和日式等不同做法。台灣的麵攤多半用油麵，加上肉絲、高麗菜和紅蘿蔔。",
+  "source": "維基百科「炒麵」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%82%92%E9%9D%A2"
+ },
+ "fried-oyster": {
+  "text": "蚵仔就是牡蠣，香港叫蠔。裹地瓜粉下鍋快炸，起鍋前丟進九層塔，外酥內嫩。",
+  "source": "維基百科「牡蠣」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%89%A1%E8%A0%A3"
+ },
+ "fried-pork-chop": {
+  "text": "排骨飯是以排骨或肉排當主菜的飯，各地做法不同。台灣的便當店多半先用醬油和五香粉醃過，裹粉炸酥，再配白飯和幾樣小菜。",
+  "source": "維基百科「排骨飯」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%8E%92%E9%AA%A8%E9%A3%AF"
+ },
+ "chicken-leg-rice": {
+  "text": "雞腿飯和雞肉飯常被搞混：雞腿飯是整隻腿放在飯上，雞肉飯則是撕成絲或切塊的雞肉。台灣的便當店通常可以選炸的或滷的。",
+  "source": "維基百科「雞肉飯」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%9B%9E%E8%82%89%E9%A3%AF"
+ },
+ "fried-rice": {
+  "text": "用剩飯加上手邊的食材快炒，是東亞和東南亞都有的家常菜，在印尼甚至是國菜之一。因為材料隨人變化，蛋炒飯常被當成檢驗廚師火候的基本功。",
+  "source": "維基百科「蛋炒飯」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%82%92%E9%A3%AF"
+ },
+ "shrimp-fried-rice": {
+  "text": "炒飯通常用吃剩的飯和配料做成，所以變化無數，揚州炒飯和福建炒飯是最有名的兩種。加了蝦仁，多了鮮甜和彈牙的口感。",
+  "source": "維基百科「蛋炒飯」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%82%92%E9%A3%AF"
+ },
+ "fried-shrimp-roll": {
+  "text": "留著尾巴的蝦裹上麵衣炸到金黃，是日本洋食店的經典，日文叫「海老フライ」，常配高麗菜絲和塔塔醬。",
+  "source": "維基百科「炸蝦」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%82%B8%E8%9D%A6"
+ },
+ "fried-spring-roll": {
+  "text": "春捲從古代的春餅演變而來，歷史很久，也曾是滿漢全席裡的一道。薄皮包餡、捲成圓筒再油炸；在台灣，不炸的那種多半叫潤餅。",
+  "source": "維基百科「春捲」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%98%A5%E5%8D%B7"
+ },
+ "spring-roll": {
+  "text": "閩南和台灣人在清明、寒食或尾牙時會準備潤餅皮和一桌配菜，先祭祖，全家人再圍著桌子各自包喜歡的料。花生糖粉是靈魂，包好直接吃，不用炸。",
+  "source": "維基百科「潤餅」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%BD%A4%E9%A4%85%E5%8D%B7"
+ },
+ "fried-tofu": {
+  "text": "日本有揚出豆腐，薄薄裹粉炸過再淋醬汁；台灣的麵攤和火鍋店則常見切塊直接炸的版本，外皮酥、裡面嫩，沾蒜蓉醬油或甜辣醬。",
+  "source": "維基百科「炸豆腐」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%82%B8%E8%B1%86%E8%85%90"
+ },
+ "garlic-broccoli": {
+  "text": "青花菜最早在義大利一帶栽種，紀錄可以追到古羅馬時期。它和高麗菜、花椰菜其實是同一種植物的不同變種，只是長得很不一樣。",
+  "source": "維基百科「青花菜」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%A5%BF%E8%98%AD%E8%8A%B1"
+ },
+ "stir-fried-cabbage": {
+  "text": "高麗菜這個叫法主要用在台灣和閩南，北京叫圓白菜，上海叫捲心菜，香港叫椰菜，都是同一種菜。大火快炒加蒜頭，是熱炒店點菜率最高的青菜之一。",
+  "source": "維基百科「高麗菜」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%B5%90%E7%90%83%E7%94%98%E8%97%8D"
+ },
+ "cabbage-roll": {
+  "text": "用燙軟的高麗菜葉包住肉餡，再蒸或煮。高麗菜在各地名字很多，北京叫圓白菜，香港叫椰菜，台灣和閩南習慣叫高麗菜。",
+  "source": "維基百科「高麗菜」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%B5%90%E7%90%83%E7%94%98%E8%97%8D"
+ },
+ "stir-fried-water-spinach": {
+  "text": "原產東南亞，正式名稱是蕹菜，因為莖是中空的，所以大家叫它空心菜。快炒時火要大、時間要短，才不會變黑。",
+  "source": "維基百科「蕹菜」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%95%B9%E8%8F%9C"
+ },
+ "stir-fried-bean-sprouts": {
+  "text": "豆子泡水就能發芽，不需要土地也不需要農具，是最容易生產的蔬菜之一。最常見的是綠豆芽，另外也有黃豆芽和豌豆芽。",
+  "source": "維基百科「豆芽」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%B1%86%E8%8A%BD"
+ },
+ "garlic-clams": {
+  "text": "台灣人說的文蛤，後來發現是本地特有的「台灣文蛤」，喜歡住在有淡水流入的河口和潮間帶。鮮味足，用蒜頭簡單蒸過就很好吃。",
+  "source": "維基百科「文蛤」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%99%AE%E9%80%9A%E6%96%87%E8%9B%A4"
+ },
+ "clam-soup": {
+  "text": "台灣說的「文蛤」其實是一個獨立的物種，叫台灣文蛤，生長在河口和潮間帶。本身就很鮮，煮湯只要加薑絲和一點鹽。",
+  "source": "維基百科「文蛤」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%99%AE%E9%80%9A%E6%96%87%E8%9B%A4"
+ },
+ "loofah-clams": {
+  "text": "絲瓜原產印度，台灣又叫菜瓜。煮的時候會自己出水，配上蛤蜊的鮮味，幾乎不必加水。",
+  "source": "維基百科「絲瓜」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E4%B8%9D%E7%93%9C"
+ },
+ "general-tso-chicken": {
+  "text": "名字用的是晚清將領左宗棠，但菜是名廚彭長貴 1952 年在台灣創的。它在美國和加拿大的中餐館特別紅，幾乎成了美式中餐的代名詞。",
+  "source": "維基百科「左宗棠雞」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E5%B7%A6%E5%AE%97%E6%A3%A0%E9%9B%9E"
+ },
+ "gong-wan-soup": {
+  "text": "正式的寫法是「摃丸」，「貢丸」是後來通行的俗寫。用豬肉打成，咬起來有彈性，福建、廣東和香港也吃得到；台灣以新竹出產的最有名，煮湯只要加芹菜末和白胡椒。",
+  "source": "維基百科「貢丸」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%B2%A2%E4%B8%B8"
+ },
+ "goose-meat": {
+  "text": "鵝肉攤是台灣街頭很常見的小吃店，多半賣白切或煙燻兩種口味，切盤沾醬，再配一碗鵝油拌麵或鵝肉湯。",
+  "source": "維基百科「鵝肉」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%B5%9D%E8%82%89"
+ },
+ "gua-bao": {
+  "text": "原型是福建福州的「荷葉包」：蒸好的麵餅對折，夾進滷五花肉、酸菜和花生粉。台灣也叫它「虎咬豬」，日本長崎的中華街則稱為「角煮饅頭」。",
+  "source": "維基百科「刈包」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E5%88%88%E5%8C%85"
+ },
+ "hakka-mochi": {
+  "text": "用糯米做成的軟黏點心，是東亞各地都有的傳統小吃，外觀通常是白色的扁圓形。客家麻糬多半趁軟沾花生粉和糖吃。",
+  "source": "維基百科「麻糬」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%BA%BB%E7%B3%AC"
+ },
+ "peanut-mochi": {
+  "text": "麻糬是糯米做的，在東亞各地都是傳統小吃。包花生餡或在外面滾一層花生粉，是台灣最常見的口味。",
+  "source": "維基百科「麻糬」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%BA%BB%E7%B3%AC"
+ },
+ "hakka-rice-noodles": {
+  "text": "流行於華南的客家米食，也叫粿條，用米漿蒸成薄片再切成寬條。傳統煮法會加不少豬油增香，煮湯或乾炒都可以。",
+  "source": "維基百科「粄條」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%B2%84%E6%A2%9D"
+ },
+ "hakka-stir-fry": {
+  "text": "客家菜「四炆四炒」裡的一道，傳統叫「炒肉」。早期用鹹豬肉、魷魚乾、芹菜、蔥和醬油炒成，現在常再加豆干和辣椒，每家都有自己的配方。",
+  "source": "維基百科「客家小炒」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E5%AE%A2%E5%AE%B6%E5%B0%8F%E7%82%92"
+ },
+ "pork-intestine-stir": {
+  "text": "客家菜「四炆四炒」之一。大腸配上大量薑絲和醋，酸味明顯，既去腥又開胃，在台灣的客家餐廳幾乎都有。",
+  "source": "維基百科「薑絲炒大腸」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%96%91%E7%B5%B2%E5%A4%A7%E8%85%B8"
+ },
+ "hot-and-spicy-wonton": {
+  "text": "四川人把餛飩叫「抄手」，紅油抄手就是淋上辣油的餛飩。在台灣的川味館子和麵店很常見，通常再撒上蔥花。",
+  "source": "維基百科「紅油抄手」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%B4%85%E6%B2%B9%E6%8A%84%E6%89%8B"
+ },
+ "hot-pot-taiwan": {
+  "text": "一邊煮一邊吃的火鍋，廣東話叫「打邊爐」。台灣幾乎一年四季都有人吃，從一人一鍋的小火鍋到大圓桌都有，沾醬的調法每個人不同。",
+  "source": "維基百科「火鍋」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%81%AB%E9%8D%8B"
+ },
+ "spicy-hot-pot": {
+  "text": "起源於重慶和四川一帶，用花椒、辣椒、八角等香料熬成湯底，吃了舌頭會微微發麻。在台灣特別受歡迎的配料是鴨血和豆腐，煮越久越入味。",
+  "source": "維基百科「麻辣鍋」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%BA%BB%E8%BE%A3%E7%81%AB%E9%8D%8B"
+ },
+ "stinky-tofu-hotpot": {
+  "text": "台灣發展出來的火鍋，主角是臭豆腐，通常由店家煮好整鍋再端上桌。因為有發酵的酸臭味，大家就直接叫它臭臭鍋。",
+  "source": "維基百科「臭臭鍋」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%87%AD%E8%87%AD%E9%8D%8B"
+ },
+ "hot-sour-soup": {
+  "text": "用太白粉勾芡，再以黑醋和胡椒調出酸辣味，裡面有豆腐、木耳、筍絲和蛋花。在台灣是鍋貼店和水餃店的標準配湯，常會加豬血或鴨血。",
+  "source": "維基百科「酸辣湯」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%85%B8%E8%BE%A3%E6%B9%AF"
+ },
+ "iron-egg": {
+  "text": "新北淡水的名產。把蛋放進醬油和五香的滷汁裡滷，再用電扇吹乾，反覆做上一個星期，蛋就縮得又小又黑又有嚼勁，像鐵一樣。",
+  "source": "維基百科「鐵蛋」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%90%B5%E8%9B%8B"
+ },
+ "tea-egg": {
+  "text": "用茶葉、醬油和香料煮的蛋，也叫五香蛋。煮之前先把殼敲裂，味道才會滲進去，剝開後會有大理石般的花紋。台灣的便利商店幾乎都有一鍋。",
+  "source": "維基百科「茶葉蛋」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%8C%B6%E8%91%89%E8%9B%8B"
+ },
+ "kung-pao-chicken": {
+  "text": "源頭在貴州，傳到山東，最後在四川定型成現在的樣子。同一道菜，貴州叫糊辣子雞丁，山東叫醬爆雞丁，四川才叫宮保雞丁。",
+  "source": "維基百科「宮保雞丁」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E5%AE%AB%E4%BF%9D%E9%B8%A1%E4%B8%81"
+ },
+ "lei-cha": {
+  "text": "客家人的食物，介於茶和粥之間：把茶葉、穀物和芝麻、花生等一起磨碎，再沖熱水喝。「擂」就是研磨的意思。",
+  "source": "維基百科「擂茶」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%93%82%E8%8C%B6"
+ },
+ "lion-head": {
+  "text": "江蘇揚州的名菜，也叫葵花肉丸。傳說和隋煬帝遊揚州有關，廚師以當地的葵花崗為題做出這道菜。拳頭大的肉丸用小火慢慢燉，講究入口即化。",
+  "source": "維基百科「紅燒獅子頭」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%8B%AE%E5%AD%90%E5%A4%B4%20%28%E8%8F%9C%E8%82%B4%29"
+ },
+ "mango-shaved-ice": {
+  "text": "台灣夏天的代表冰品。和傳統加粉圓、仙草的剉冰不同，它在剉冰或綿綿冰上直接鋪滿新鮮芒果，再淋煉乳，有的還加一球芒果冰淇淋。",
+  "source": "維基百科「芒果冰」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%8A%92%E6%9E%9C%E5%86%B0"
+ },
+ "shaved-ice": {
+  "text": "「剉」是台語刨、刮的意思。冰塊刨細後，隨自己喜歡加紅豆、芋頭、粉圓等配料，再淋糖水。冰刨得越細，口感就越綿。",
+  "source": "維基百科「剉冰」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E5%88%A8%E5%86%B0"
+ },
+ "snow-ice": {
+  "text": "刨冰依照冰的粗細和做法，分成好幾種。雪花冰是先把牛奶等材料凍成冰磚再刨，冰片又薄又軟，一碰到舌頭就化開。",
+  "source": "維基百科「雪花冰」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E5%88%A8%E5%86%B0"
+ },
+ "mantou": {
+  "text": "麵粉加水發酵後蒸成，沒有包餡，是中國北方許多人的主食。在台灣是傳統早餐，常見的吃法是夾一顆煎蛋，配熱豆漿。",
+  "source": "維基百科「饅頭」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%A6%92%E5%A4%B4"
+ },
+ "scallion-bun": {
+  "text": "和饅頭是親戚，把麵團擀開、抹油撒料再捲起來蒸。最常見的是撒蔥花的鹹口味，另外也有抹芝麻醬的和椒鹽的。",
+  "source": "維基百科「花捲」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%8A%B1%E5%8D%B7"
+ },
+ "mapo-tofu": {
+  "text": "川菜的代表，「麻」來自花椒，「辣」來自辣椒和豆瓣醬。傳到各地後口味都有調整，台灣的版本通常沒那麼麻，很適合配飯。",
+  "source": "維基百科「麻婆豆腐」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%BA%BB%E5%A9%86%E8%B1%86%E8%85%90"
+ },
+ "mi-tai-mu": {
+  "text": "米做的短粗麵條，一般認為起源於廣東梅州。1920 到 1930 年代的台灣農村，收割稻子時主人家會準備點心給幫忙的人，米苔目就是當時常見的一種。甜的加糖水，鹹的煮湯。",
+  "source": "維基百科「米苔目」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%B1%B3%E7%AF%A9%E7%9B%AE"
+ },
+ "oyster-omelette": {
+  "text": "用新鮮蚵仔、地瓜粉漿和蛋一起煎，再淋上醬汁。中國東南沿海和東南亞都有類似的做法，但有的偏酥、有的加辣；台灣的特色是粉漿軟 Q，醬汁甜中帶鹹。",
+  "source": "維基百科「蚵仔煎」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%9A%B5%E4%BB%94%E7%85%8E"
+ },
+ "milkfish-belly-congee": {
+  "text": "台南人的傳統早餐。虱目魚是南台灣養殖的主要魚種，怕冷，寒流一來常會大量凍死。",
+  "source": "維基百科「虱目魚粥」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%99%B1%E7%9B%AE%E9%AD%9A%E8%82%9A%E7%B2%A5"
+ },
+ "milkfish-soup": {
+  "text": "虱目魚怕冷，主要養在台灣南部，又叫安平魚、國姓魚。牠的刺很多，所以台灣的店家發展出去刺取肚的功夫，湯只要薑絲和鹽就夠鮮。",
+  "source": "維基百科「虱目魚」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%99%B1%E7%9B%AE%E9%AD%9A"
+ },
+ "mongolian-bbq": {
+  "text": "名字有蒙古，其實是在台灣誕生的。客人像吃自助餐一樣自己夾肉和菜，再交給師傅在大圓鐵板上快炒，後來也紅到美國。",
+  "source": "維基百科「蒙古烤肉」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%92%99%E5%8F%A4%E7%83%A4%E8%82%89"
+ },
+ "moon-cake": {
+  "text": "因為圓得像滿月而得名，是中秋節的應景點心。最普遍的是廣式和蘇式；台灣另外有綠豆椪、蛋黃酥和芋頭酥，都用層層酥皮做成。",
+  "source": "維基百科「月餅」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%9C%88%E9%A5%BC"
+ },
+ "mung-bean-cake": {
+  "text": "用綠豆粉放進木模壓成型的點心。中國北方的京式不加油，吃起來比較鬆；江南的蘇式和揚式加了油，比較細軟。",
+  "source": "維基百科「綠豆糕」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%B6%A0%E8%B1%86%E7%B3%95"
+ },
+ "green-bean-soup": {
+  "text": "華人地區很常見的甜湯。豆子還一粒粒分明的叫綠豆湯，煮到化開、有沙沙口感的叫綠豆沙。在台灣，夏天常冰過再喝。",
+  "source": "維基百科「綠豆湯」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%BB%BF%E8%B1%86%E6%B1%A4"
+ },
+ "red-bean-soup": {
+  "text": "華人地區常見的甜湯。豆子保持顆粒的叫紅豆湯，煮到軟爛的叫紅豆沙。冬天加湯圓或年糕，是台灣很熟悉的組合。",
+  "source": "維基百科「紅豆湯」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%B4%85%E8%B1%86%E6%B9%AF"
+ },
+ "mutton-hot-pot": {
+  "text": "1970 年代開始在台灣流行的羊肉火鍋，高雄岡山和彰化溪湖最有名。是冬天進補的代表，常配麻油麵線，沾豆瓣醬或豆腐乳。",
+  "source": "維基百科「羊肉爐」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%BE%8A%E8%82%89%E7%88%90"
+ },
+ "nian-gao": {
+  "text": "「年糕」和「年高」同音，有一年比一年好的意思。早期是除夕夜祭神和拜祖先用的，後來變成過年的點心。台語叫甜粿，客家話叫甜粄。",
+  "source": "維基百科「年糕」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E5%B9%B4%E7%B3%95"
+ },
+ "noodle-soup-meat": {
+  "text": "「陽春」的說法來自農曆十月，古人稱十月為小陽春，市井便用陽春代表「十」，相傳當年一碗賣十文錢。湯裡只有豬油、醬油和蔥花，便宜又簡單。",
+  "source": "維基百科「陽春麵」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%99%BD%E6%98%A5%E9%BA%B5"
+ },
+ "nougat": {
+  "text": "名字是法文 nougat 的音譯。中世紀的中東食譜就有類似的甜點，19 世紀法國蒙特利馬的牛軋糖讓它出名。台灣的版本加了奶粉和花生，成了過年和伴手禮的常客。",
+  "source": "維基百科「牛軋糖」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%89%9B%E8%BD%A7%E7%B3%96"
+ },
+ "oil-tofu-vermicelli": {
+  "text": "上海人的傳統早餐常是一客焦底的生煎包，配一碗油豆腐粉絲湯。油豆腐是整塊豆腐下鍋油炸而成，放進湯裡會慢慢吸飽湯汁。",
+  "source": "維基百科「生煎包」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%94%9F%E7%85%8E%E9%A6%92%E5%A4%B4"
+ },
+ "oyster-sauce-lettuce": {
+  "text": "蠔油是把煮牡蠣的汁液濃縮成的醬料，一般認為是李錦記的創辦人李錦裳意外煮出來的，最早在廣東流行。淋在燙好的生菜上，是港式餐廳最常見的青菜。",
+  "source": "維基百科「蚝油」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%A0%94%E6%B2%B9"
+ },
+ "papaya-milk": {
+  "text": "在台灣的夜市、冰果室和便利商店都買得到。台灣培育的「台農一號」木瓜果大肉厚，本來就適合加工做果汁，也讓這杯飲料更普及。",
+  "source": "維基百科「木瓜牛奶」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%9C%A8%E7%93%9C%E7%89%9B%E4%B9%B3"
+ },
+ "pepper-bun": {
+  "text": "源自福州的蔥肉餅，日治時期曾在全台流行。二戰後只剩台北萬華、大稻埕等地較多，1980 年代又重新紅起來。因為加了大量胡椒，才有了現在的名字；餅是貼在桶狀爐子的內壁上烤的。",
+  "source": "維基百科「胡椒餅」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%83%A1%E6%A4%92%E9%A4%85"
+ },
+ "pepper-steak": {
+  "text": "牛排原本是西餐，到了台灣夜市變成另一種樣子：滋滋作響的鐵板上放牛排、麵和一顆蛋，淋黑胡椒醬或蘑菇醬，還附玉米濃湯。",
+  "source": "維基百科「牛排」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%89%9B%E6%8E%92"
+ },
+ "pineapple-cake": {
+  "text": "來自訂婚用的龍鳳大餅裡甜的「鳳餅」，後來縮小並改用西式的奶油酥皮。傳統內餡會加冬瓜醬，口感比較綿；全用土鳳梨的則比較酸，纖維也明顯。",
+  "source": "維基百科「鳳梨酥」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%B3%B3%E6%A2%A8%E9%85%A5"
+ },
+ "plum-juice": {
+  "text": "傳統的消暑飲料，用烏梅、桂花和冰糖熬成，夏天冰過再喝。酸酸甜甜，在台灣常拿來配火鍋和熱炒。",
+  "source": "維基百科「酸梅湯」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%85%B8%E6%A2%85%E6%B1%A4"
+ },
+ "pork-jerky": {
+  "text": "把肉醃過再烘乾，本來是為了保存。在台灣、新加坡和馬來西亞，它都是過年送禮和待客的常見食品。",
+  "source": "維基百科「豬肉乾」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%82%89%E4%B9%BE"
+ },
+ "pork-knuckle-noodles": {
+  "text": "細長的麵線代表長壽，豬腳則有去除霉運的意思。台灣人過生日祝壽、閏月孝敬長輩，或是遇到不順想轉運時，都會吃上一碗。",
+  "source": "維基百科「豬腳麵線」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%B1%AC%E8%85%B3%E9%BA%B5%E7%B7%9A"
+ },
+ "stewed-pig-trotters": {
+  "text": "豬腳在廣東又叫元蹄，台語叫豬跤，中國北方還會細分成豬肘和豬蹄。各地做法很多，台灣常見的是用醬油滷透，放涼切片再沾蒜蓉醬油。",
+  "source": "維基百科「豬腳」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%B1%AC%E8%B9%84"
+ },
+ "pork-liver-soup": {
+  "text": "豬肝在廣東話叫「豬潤」，因為「肝」和「乾」同音，不吉利，所以改用相反意思的「潤」。台灣的豬肝湯只燙到剛熟，配薑絲和一點米酒。",
+  "source": "維基百科「豬肝」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%B1%AC%E8%82%9D"
+ },
+ "pork-ribs-herbal-soup": {
+  "text": "台灣冬天的進補小吃，用中藥材燉豬肋排，和南洋的肉骨茶用的香料不同。台北士林和饒河街夜市的最有名。",
+  "source": "維基百科「藥燉排骨」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%97%A5%E7%87%89%E6%8E%92%E9%AA%A8"
+ },
+ "pork-thick-soup": {
+  "text": "台灣和福建羹類的代表。「羹」在台灣的招牌上常寫成「焿」。肉條裹漿或裹粉煮熟，湯勾芡後加黑醋和香菜，可以配麵、米粉或飯。",
+  "source": "維基百科「肉羹湯」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%82%89%E7%BE%B9"
+ },
+ "squid-thick-soup": {
+  "text": "台灣的羹類小吃很多，招牌上常寫成「焿」字，做法都是湯勾芡再加黑醋。魷魚羹把發泡過的魷魚裹上魚漿，常拌沙茶醬吃。",
+  "source": "維基百科「肉羹湯」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%82%89%E7%BE%B9"
+ },
+ "potstickers": {
+  "text": "長條形、兩端開口，用少量的油和水煎熟，底部酥脆，上面柔軟。中國北方農村說的鍋貼，則是貼在大鐵鍋裡烤的雜糧餅，和這個不同。",
+  "source": "維基百科「鍋貼」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%94%85%E8%B4%B4"
+ },
+ "shuijiao": {
+  "text": "中國北方最重要的麵食之一，過年和冬至都要吃，形狀像元寶，有招財的意思。台灣的水餃店常見高麗菜和韭菜兩種口味，配一碗酸辣湯。",
+  "source": "維基百科「水餃」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%A5%BA%E5%AD%90"
+ },
+ "leek-box": {
+  "text": "韭菜盒和水餃是同一類食物，都是用麵皮包餡，只是做得更大，壓成半圓形下鍋煎。裡面多半有韭菜、蛋和冬粉，是台灣麵攤和早餐店常見的點心。",
+  "source": "維基百科「水餃」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%A5%BA%E5%AD%90"
+ },
+ "radish-cake-steamed": {
+  "text": "台語叫菜頭粿，客家話叫蘿蔔粄或菜頭粄，是過年常見的應景食物。剛蒸好的吃起來軟嫩，放涼後切片煎也很好。",
+  "source": "維基百科「蘿蔔糕」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%98%BF%E8%94%94%E7%B3%95"
+ },
+ "rice-cake-turnip": {
+  "text": "廣東和香港的茶樓當點心賣，也是過年食品，「糕」和「高」同音，有步步高升的意思。台灣的早餐店則習慣切片煎到兩面焦香，淋醬油膏。",
+  "source": "維基百科「蘿蔔糕」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%98%BF%E8%94%94%E7%B3%95"
+ },
+ "taro-cake": {
+  "text": "廣東和香港茶樓的點心，做法和蘿蔔糕類似，只是換成芋頭，再加蝦米和臘腸。可以蒸好直接吃，也可以煎過或炸過再沾辣椒醬。",
+  "source": "維基百科「芋頭糕」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%8A%8B%E9%A0%AD%E7%B3%95"
+ },
+ "radish-pork-soup": {
+  "text": "蘿蔔在台語叫「菜頭」。常吃的是根部，其實整株都能吃，種子也是常用的中藥。冬天的蘿蔔最甜，和排骨一起燉湯剛剛好。",
+  "source": "維基百科「蘿蔔」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%90%9D%E5%8D%9C"
+ },
+ "red-tortoise-cake": {
+  "text": "用糯米做成紅色的龜形，烏龜代表長壽，是拜神、滿月和祝壽常用的供品。福建、台灣和新馬都有，新加坡和馬來西亞直接用閩南語叫它 ang ku kueh。",
+  "source": "維基百科「紅龜粿」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%B4%85%E9%BE%9C%E7%B2%BF"
+ },
+ "rice-ball-fantuan": {
+  "text": "台灣的飯糰用糯米包油條、菜脯、肉鬆和酸菜，捏成長條形，是配豆漿的早餐。日本的飯糰多半是三角形，用的是一般米飯。",
+  "source": "維基百科「飯糰」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%A3%AF%E7%B3%B0"
+ },
+ "rice-pudding-wagui": {
+  "text": "把米漿倒進碗裡蒸熟，所以叫碗粿。各地長得不一樣：有的在米漿裡加醬料，蒸出來是深褐色，有的則是白色，配料鋪在上面，吃的時候淋醬油膏。",
+  "source": "維基百科「碗粿」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%A2%97%E7%B2%BF"
+ },
+ "roast-duck": {
+  "text": "烤之前會在鴨皮上塗麥芽糖水，風乾後再烤，皮才會脆亮。台灣常見的「一鴨三吃」是片皮夾餅、鴨架煮湯，剩下的肉再炒一盤。",
+  "source": "維基百科「烤鴨」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%83%A4%E9%B4%A8"
+ },
+ "salted-chicken": {
+  "text": "用鹽水把雞煮熟，再冰鎮讓皮收緊。來源有幾種說法：有人說是農村為了保存老母雞的肉，也有人說名字來自台南鹽水。夜市攤可以自己挑雞肉和蔬菜，再拌蒜和蔥油。",
+  "source": "維基百科「鹹水雞」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%B9%BD%E6%B0%B4%E9%9B%9E"
+ },
+ "salty-soy-milk": {
+  "text": "來自上海、蘇州一帶的早餐，後來傳到台灣。熱豆漿沖進加了醋和醬油的碗裡，蛋白質遇到酸就微微凝固，變得像豆花。台灣常加菜脯和櫻花蝦。",
+  "source": "維基百科「鹹豆漿」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%B9%B9%E8%B1%86%E6%BC%BF"
+ },
+ "sandwich-taiwan": {
+  "text": "用麵包夾住餡料的簡單料理，方便帶著走。台灣早餐店的版本會去邊、切成三角形，抹上微甜的美乃滋，夾火腿、蛋和小黃瓜絲。",
+  "source": "維基百科「三明治」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E4%B8%89%E6%98%8E%E6%B2%BB"
+ },
+ "sausage-sticky-rice": {
+  "text": "外層「大腸」是糯米腸，裡面夾一根台式香腸。據說源於花蓮客家人外出工作時帶的點心，1990 年代開始在夜市流行，現在全台都有。",
+  "source": "維基百科「大腸包小腸」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E5%A4%A7%E8%85%B8%E5%8C%85%E5%B0%8F%E8%85%B8"
+ },
+ "scallion-pancake": {
+  "text": "麵團擀開後抹油撒蔥花，捲起來再壓扁去煎，所以才有一層一層的口感。在台灣是早餐也是下午的點心，路邊攤常會再加一顆蛋。",
+  "source": "維基百科「蔥油餅」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%94%A5%E6%B2%B9%E9%A4%85"
+ },
+ "seafood-congee": {
+  "text": "粥又叫糜或稀飯，隨人加料，變化很多。台灣的海鮮粥多半是把白飯放進高湯裡滾一下，米粒還分明，和廣東煮到化開的粥不一樣。",
+  "source": "維基百科「粥」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%B2%A5"
+ },
+ "seaweed-salad": {
+  "text": "海帶原產東北亞的寒冷海域，現在中國是最大的產地。切絲拌蒜泥、醋和麻油，冰涼爽口，是台灣麵攤小菜櫃裡一定有的一盤。",
+  "source": "維基百科「海帶」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%B5%B7%E5%B8%B6"
+ },
+ "sesame-oil-chicken": {
+  "text": "用麻油、老薑和米酒煮的雞，在台灣是產後坐月子的代表食物，後來也成了一年四季都吃得到的特色料理。天冷時加一把麵線，吃完整個人都會暖起來。",
+  "source": "維基百科「麻油雞」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%BA%BB%E6%B2%B9%E9%9B%9E"
+ },
+ "sticky-rice": {
+  "text": "糯米蒸熟後，拌進炒香的豬肉絲、香菇、魷魚和紅蔥頭。台灣人在孩子滿月時會準備油飯、紅蛋和麻油雞，祭祖後分送親友報喜。",
+  "source": "維基百科「油飯」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%B2%B9%E9%A3%AF"
+ },
+ "shaobing-youtiao": {
+  "text": "燒餅是抹了油酥、撒上芝麻烤成的層層麵餅；油條則是華人地區的傳統早點。把油條夾進燒餅，配一碗豆漿，是台灣中式早餐店的經典組合。",
+  "source": "維基百科「燒餅」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%87%92%E9%A4%85"
+ },
+ "youtiao": {
+  "text": "長條、中空的油炸麵食，是華人地區的傳統早點。在台灣除了配豆漿、夾燒餅和包飯糰，也會切段放進杏仁茶或廣東粥裡。",
+  "source": "維基百科「油條」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%B2%B9%E6%9D%A1"
+ },
+ "smoked-duck": {
+  "text": "宜蘭名產，被列為當地「四寶」之首。把鴨子剖開攤平，醃過再燻乾，切絲後拌蒜苗、麻油和醋，就是一盤下酒菜。",
+  "source": "維基百科「鴨賞」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%B8%AD%E8%B5%8F"
+ },
+ "steamed-egg": {
+  "text": "蛋液加水攪勻，用小火蒸成。火太大或蒸太久，會出現蜂窩狀的氣泡，口感就不滑了。台灣常加香菇、蝦仁，類似日本的茶碗蒸。",
+  "source": "維基百科「蒸蛋」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%92%B8%E6%B0%B4%E8%9B%8B"
+ },
+ "steamed-fish": {
+  "text": "廣東沿海和香港最看重的海鮮做法，重點是保持原味，所以魚一定要新鮮。通常蒸好後鋪上蔥絲，淋熱油和豉油就上桌。",
+  "source": "維基百科「蒸魚」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%92%B8%E9%AD%9A"
+ },
+ "stinky-tofu": {
+  "text": "把豆腐發酵後做成的小吃，香港、長沙、南京、紹興和台灣都有，做法差別很大。台灣最常見的是炸得酥脆，配上酸甜的泡菜，另外也有清蒸和麻辣的。",
+  "source": "維基百科「臭豆腐」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%87%AD%E8%B1%86%E8%85%90"
+ },
+ "sugarcane-juice": {
+  "text": "把甘蔗直接壓榨成汁，不想啃硬甘蔗的人也能喝。盛產甘蔗的台灣中南部、東南亞和印度，路邊都看得到榨汁的攤子。",
+  "source": "維基百科「甘蔗汁」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%94%98%E8%94%97%E6%B1%81"
+ },
+ "sun-cake": {
+  "text": "發源於台中的圓形甜餅，皮酥、一碰就碎，裡面包麥芽糖。早期做得比較大，要切塊吃，近年才有方便吃的小尺寸，適合配濃茶。",
+  "source": "維基百科「太陽餅」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E5%A4%AA%E9%99%BD%E9%A4%85"
+ },
+ "sushi-taiwan": {
+  "text": "最早是為了保存食物：醋飯的酸可以抑制細菌。傳到台灣後，除了日本料理店，菜市場和便當攤也有花壽司和豆皮壽司，當早餐或郊遊點心。",
+  "source": "維基百科「壽司」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E5%AF%BF%E5%8F%B8"
+ },
+ "sweet-sour-pork": {
+  "text": "起源於江蘇蘇州，屬於淮揚菜，後來傳遍各地，冷熱都能吃。台灣的家常版常加番茄醬和鳳梨，顏色更紅，味道更甜。",
+  "source": "維基百科「糖醋排骨」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%B3%96%E9%86%8B%E6%8E%92%E9%AA%A8"
+ },
+ "taiwanese-oden": {
+  "text": "日本的湯煮料理，相傳和江戶時代關東流行用醬油煮食物有關。日治時期傳進台灣，早期多照日文發音叫「黑輪」，現在便利商店整年都有賣。",
+  "source": "維基百科「關東煮」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%97%9C%E6%9D%B1%E7%85%AE"
+ },
+ "tempura-tianbula": {
+  "text": "名字聽起來像天婦羅，其實是另一種東西：源自日本鹿兒島的炸魚漿「薩摩揚」，日本關西人也叫它天婦羅，傳到台灣就成了「甜不辣」。",
+  "source": "維基百科「甜不辣」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%96%A9%E6%91%A9%E6%8F%9A"
+ },
+ "tang-yuan": {
+  "text": "元宵和冬至吃的糯米小圓子，象徵團圓。各地叫法不同，台語叫圓仔，客家話叫粄圓。有包餡的，也有小小一顆不包餡的，甜鹹都有。",
+  "source": "維基百科「湯圓」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%B9%AF%E5%9C%93"
+ },
+ "tanghulu": {
+  "text": "中國北京、天津一帶的傳統小吃，把山楂串起來裹上糖漿。台語叫「鳥梨仔糖」，因為早期用的是一種小而酸的醃漬梨；現在夜市多半串小番茄或草莓。",
+  "source": "維基百科「糖葫蘆」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%B3%96%E8%91%AB%E8%8A%A6"
+ },
+ "taro-balls": {
+  "text": "台灣的傳統甜點，把蒸熟的芋頭壓成泥，加地瓜粉揉成條再切小塊，煮熟後又軟又 Q。冰的、熱的都可以吃。",
+  "source": "維基百科「芋圓」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%8A%8B%E5%9C%93"
+ },
+ "three-cup-chicken": {
+  "text": "「三杯」是一種做法，流行在江西和台灣，一般說是麻油、醬油和米酒各一杯。台灣的特色是最後放一大把九層塔，用砂鍋端上桌。",
+  "source": "維基百科「三杯雞」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E4%B8%89%E6%9D%AF"
+ },
+ "three-cup-squid": {
+  "text": "「三杯」最早可能用在雞肉上，後來推廣到中卷、田雞、豆腐和杏鮑菇。中卷熟得快，下鍋時間要短，肉質才會脆彈。",
+  "source": "維基百科「三杯」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E4%B8%89%E6%9D%AF"
+ },
+ "tomato-egg": {
+  "text": "材料好買、步驟簡單，常是很多人學會的第一道菜。各家口味不同：有的偏甜，有的偏鹹；台灣的版本常加番茄醬，再勾一點芡。",
+  "source": "維基百科「番茄炒蛋」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%95%AA%E8%8C%84%E7%82%92%E8%9B%8B"
+ },
+ "tremella-soup": {
+  "text": "銀耳又叫白木耳，是一種真菌，曬乾後像一朵白花。古代是很貴重的補品，現在人工栽培普及，和紅棗、枸杞、冰糖慢慢燉到出膠，就是平價的甜湯。",
+  "source": "維基百科「銀耳」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%8A%80%E8%80%B3"
+ },
+ "twice-cooked-pork": {
+  "text": "四川名菜，因為肉要下鍋兩次：先整塊煮熟，再切片回鍋炒，所以叫回鍋肉。傳到台灣後常加高麗菜和豆干，口味也沒那麼辣。",
+  "source": "維基百科「回鍋肉」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E5%9B%9E%E9%94%85%E8%82%89"
+ },
+ "waffle-taiwan": {
+  "text": "中文的「鬆餅」包含好幾種東西：平底鍋煎的美式鬆餅、有格紋的比利時鬆餅，甚至英式司康。台灣街頭小攤賣的多半是格紋的那種，對折夾奶油或果醬。",
+  "source": "維基百科「鬆餅」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%AC%86%E9%A4%85"
+ },
+ "wheel-cake": {
+  "text": "原型是日本的今川燒，江戶時代在神田今川橋附近出現，因此得名。傳到台灣後叫車輪餅或紅豆餅，內餡除了紅豆和奶油，還多了芋頭和菜脯等口味。",
+  "source": "維基百科「車輪餅」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E4%BB%8A%E5%B7%9D%E7%87%92"
+ },
+ "white-cut-chicken": {
+  "text": "粵菜的傳統做法，雞用熱水浸熟，過程不加香料，讓雞肉的鮮味自己出來，再沾醬吃。台灣拜拜常用整隻白煮的雞，拜完切盤，就是一道菜。",
+  "source": "維基百科「白斬雞」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%99%BD%E5%88%87%E9%9B%9E"
+ },
+ "winter-melon-tea": {
+  "text": "把冬瓜和糖長時間熬煮而成，在台灣喝了超過一百年，和甘蔗汁、青草茶並稱古早味飲料。老店會先熬成一塊塊冬瓜糖磚，再加水煮開。",
+  "source": "維基百科「冬瓜茶」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E5%86%AC%E7%93%9C%E8%8C%B6"
+ },
+ "wonton-noodles": {
+  "text": "起源於廣州，後來成為香港的代表麵食，用鮮蝦豬肉餛飩配細蛋麵。在福建和台灣，餛飩常叫「扁食」，所以也有人叫它扁食麵。",
+  "source": "維基百科「雲吞麵」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%A4%9B%E9%A3%A9%E9%BA%B5"
+ },
+ "wonton-soup": {
+  "text": "餛飩在各地名字不同：廣東叫雲吞，四川叫抄手，福建和台灣叫扁食。皮薄餡小，湯裡撒芹菜或蔥花。",
+  "source": "維基百科「雲吞麵」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%A4%9B%E9%A3%A9%E9%BA%B5"
+ },
+ "shrimp-wonton": {
+  "text": "包整隻蝦的鮮蝦餛飩是廣州和香港的路線，咬下去很有彈性，也是雲吞麵的靈魂。台灣常見的則是肉餡為主的扁食，個頭比較小。",
+  "source": "維基百科「雲吞麵」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E9%A4%9B%E9%A3%A9%E9%BA%B5"
+ },
+ "xiaolongbao": {
+  "text": "誕生在上海一帶，江南各城市都有自己的版本，特色是皮薄、餡多、湯汁滿。除了中國大陸，香港和台灣也很盛行。",
+  "source": "維基百科「小籠包」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E5%B0%8F%E7%B1%A0%E5%8C%85"
+ },
+ "zhajiang-noodles": {
+  "text": "起源於山東，也是北京的代表麵食，用黃醬或甜麵醬炒肉末，拌進麵條。「炸」要唸ㄓㄚˊ，因為炒醬時油很多，像是把醬丟進油裡炸。台灣的版本常加豆干和毛豆。",
+  "source": "維基百科「炸醬麵」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%82%B8%E9%86%AC%E9%BA%B5"
+ },
+ "zongzi": {
+  "text": "端午節的應景食物，最早的文字紀錄在西元三世紀的《風土記》，原本和祭祀無關，紀念屈原的說法是後來加上的。台灣分北部粽和南部粽：一個先炒後蒸，一個生米包好水煮。",
+  "source": "維基百科「粽子」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%B2%BD"
+ },
+ "cotton-candy": {
+  "text": "把砂糖加熱融成糖漿，再用旋轉的機器甩成細絲，繞在棒子上就成了蓬鬆的棉絮。同名的還有烤肉時吃的棉花軟糖，但材料和做法完全不同。",
+  "source": "維基百科「棉花糖」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%A3%89%E8%8A%B1%E7%B3%96"
+ },
+ "fruit-tea": {
+  "text": "用花、果或草葉沖泡的飲料，很多其實沒有茶葉。台灣的水果茶多半以紅茶或綠茶打底，加入新鮮的柳橙、鳳梨和百香果，是手搖飲店和茶館的招牌。",
+  "source": "維基百科「水果茶」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E8%8D%89%E6%9C%AC%E8%8C%B6"
+ },
+ "salt-pepper-shrimp": {
+  "text": "椒鹽是用胡椒、花椒或辣椒和鹽調成的調味料，各地配方不同：華南拿來做烤餅，東南亞用來炒海鮮。蝦子炸過後快速拌炒，連殼都香。",
+  "source": "維基百科「椒鹽」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E6%A4%92%E9%B9%BD"
+ },
+ "shrimp-roll": {
+  "text": "同樣叫蝦捲，各地不一樣：新加坡和馬來西亞的蝦捲又叫五香滷肉，是當地華人社區的小吃。台灣的蝦捲則以蝦仁為主，炸得酥脆，沾芥末和醬油膏吃。",
+  "source": "維基百科「蝦卷」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E4%BA%94%E9%A6%99%E6%BB%B7%E8%82%89"
+ },
+ "grilled-squid": {
+  "text": "中國和台灣各地都有的街頭燒烤，把魷魚穿成串，刷上醬料烤，或放在鐵板上煎。拿著竹籤就能邊走邊吃，所以特別適合逛夜市。",
+  "source": "維基百科「烤魷魚」",
+  "url": "https://zh.wikipedia.org/zh-tw/%E7%83%A4%E9%B1%BF%E9%B1%BC"
+ }
+}

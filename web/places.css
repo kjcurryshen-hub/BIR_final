@@ -1,0 +1,76 @@
+/* 找店家 page. The list scrolls beside the map, which keeps the rest of the window. */
+.places { display: grid; grid-template-columns: minmax(360px, 460px) minmax(0, 1fr); height: calc(100dvh - var(--nav-height)); padding: 0; }
+.places-side { overflow-y: auto; padding: 26px 26px 32px; }
+.places-form { display: grid; gap: 14px; }
+.places h1 { display: flex; align-items: baseline; gap: 10px; font-size: 1.9rem; font-weight: 900; }
+.dish-field { flex: 1; min-width: 0; }
+.dish-field input {
+  width: 100%; border: 0; border-bottom: 3px solid var(--accent); border-radius: 0; background: none; color: var(--accent);
+  font: inherit; padding: 0 0 2px;
+}
+.where { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; font-size: .94rem; }
+.where label { display: inline-flex; align-items: center; gap: 7px; }
+.where select { font: inherit; color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; }
+.where select:disabled, .where input:disabled { opacity: .5; }
+.where .action-outline { padding: 6px 12px; }
+.where .action-outline[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--white); }
+.places-note { color: var(--muted); font-size: .85rem; line-height: 1.6; }
+.places-status { margin: 22px 0 6px; font-weight: 800; }
+.shop-list { list-style: none; margin: 0; padding: 0; }
+.shop-list li { padding: 14px 0 14px 40px; border-top: 1px solid var(--line); font-size: .93rem; }
+.shop-list p { color: var(--muted); }
+.shop-list a { color: var(--accent); font-weight: 700; text-underline-offset: .2em; }
+.shop-name { position: relative; border: 0; background: none; padding: 0; font-size: 1.08rem; font-weight: 800; text-align: left; }
+.shop-name:hover { color: var(--accent); }
+.shop-name i { display: grid; place-items: center; border-radius: 50%; background: var(--green); color: var(--white); font-style: normal; font-weight: 800; }
+.shop-name i { position: absolute; left: -40px; top: 0; width: 28px; height: 28px; font-size: .85rem; }
+.shop-list li.is-selected { background: var(--accent-soft); }
+.shop-list li.is-selected i { background: var(--accent); }
+.shop-facts span { display: inline-block; width: 1px; height: .9em; margin: 0 9px; background: var(--line); vertical-align: -1px; }
+.shop-rating { color: var(--ink); }
+.shop-hours { white-space: pre-line; }
+.more-maps { display: inline-block; margin: 14px 0 12px; }
+.area-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.area-tabs button { border: 0; border-radius: 4px; padding: 8px 14px; background: var(--chip); font-weight: 800; }
+.area-tabs button[aria-pressed="true"] { background: var(--green); color: var(--white); }
+.area-tabs small { font-weight: 500; opacity: .8; }
+
+.shop-badges { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0; }
+.shop-badges span { padding: 2px 8px; border-radius: 3px; background: var(--chip); color: var(--ink); font-size: .8rem; font-weight: 700; }
+.shop-badges .is-award { background: #ffd569; color: #15201b; }
+#amount { margin: 10px 0 14px; }
+
+/* The drawn map (canvas, see places.js): these are its colours. */
+.places-map {
+  --sea: #eef4f3; --shore: #1d7a67; --around: #dbe5e1; --around-line: #fff; --side: #163e34; --off: #a9c3ba;
+  --land-0: #3f8a72; --land-1: #2f7460; --land-2: #265d4d; --dot: #fff6df; --award: #ffc93c; --dot-line: #163e34;
+  position: relative; overflow: hidden; background: var(--sea);
+}
+#map-drawing { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+#map-drawing.is-shop { cursor: pointer; }
+#map-drawing.is-moving { cursor: grabbing; }
+#map-drawing:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+.shop-card {
+  position: absolute; left: 0; top: 0; width: min(290px, calc(100% - 28px)); padding: 14px 16px 15px; border-radius: 6px;
+  background: var(--white); color: var(--ink); box-shadow: 0 6px 24px rgb(0 0 0 / .28); font-size: .92rem; line-height: 1.55;
+}
+.shop-card[hidden] { display: none; }
+.shop-card::after {
+  content: ""; position: absolute; left: 50%; bottom: -8px; width: 16px; height: 16px; background: var(--white);
+  transform: translateX(-50%) rotate(45deg);
+}
+.shop-card h2 { padding-right: 26px; font-size: 1.12rem; font-weight: 900; line-height: 1.35; }
+.shop-card p { color: var(--muted); }
+.shop-card .shop-hours { max-height: 6.4em; overflow-y: auto; }
+.shop-card a { position: relative; z-index: 1; color: var(--accent); font-weight: 700; text-underline-offset: .2em; }
+.card-close { position: absolute; right: 6px; top: 6px; width: 34px; height: 34px; border: 0; background: none; color: var(--muted); font-size: 1.4rem; line-height: 1; }
+.card-close:hover { color: var(--accent); }
+.map-buttons { position: absolute; right: 18px; bottom: 18px; display: flex; gap: 6px; }
+.map-buttons button { min-width: 42px; height: 42px; padding: 0 12px; border: 1px solid var(--ink); border-radius: 4px; background: var(--white); font-weight: 800; }
+.map-buttons button:hover { border-color: var(--accent); color: var(--accent); }
+[data-theme="night"] .places-map { --sea: #0c1916; --shore: #4fb89b; --around: #1b2a25; --around-line: #0c1916; --side: #06110e; --off: #27443b; }
+@media (max-width: 860px) {
+  .places { display: flex; flex-direction: column; height: auto; }
+  .places-side { order: 1; padding: 20px 16px 28px; }
+  .places-map { height: 56vh; min-height: 340px; }
+}

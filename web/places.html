@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="選一道台灣小吃，看嘉義、台南、高雄有哪些店在賣。">
+  <title>找店家｜台灣小吃圖鑑</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="places.css">
+</head>
+<body class="places-body">
+  <!-- nav.html -->
+  <main class="places">
+    <section class="places-side" aria-label="店家">
+      <form class="places-form" id="places-form">
+        <h1>想吃<label class="dish-field"><span class="sr-only">料理名稱</span><input id="dish" list="dish-names" autocomplete="off" placeholder="哪一道？"></label></h1>
+        <datalist id="dish-names"></datalist>
+        <div class="area-tabs" id="area-tabs" role="group" aria-label="地區"></div>
+        <div class="where" role="group" aria-label="附近">
+          <button type="button" class="action-outline" id="near" aria-pressed="false">用目前位置</button>
+          <label id="radius-field" hidden>範圍 <select id="radius">
+            <option value="1">1 公里</option><option value="3" selected>3 公里</option><option value="5">5 公里</option><option value="10">10 公里</option>
+          </select></label>
+        </div>
+        <div class="where" role="group" aria-label="篩選">
+          <label>Google 評分 <select id="rating">
+            <option value="0">不限</option><option value="3.5">3.5 以上</option><option value="4">4.0 以上</option><option value="4.5">4.5 以上</option>
+          </select></label>
+          <label class="check"><input type="checkbox" id="open-now"> 現在營業中</label>
+        </div>
+        <p class="places-note" id="rating-note" hidden></p>
+      </form>
+      <p class="places-status" id="places-status" role="status"></p>
+      <p class="places-note" id="order-note" hidden></p>
+      <button type="button" class="action-outline" id="amount" hidden></button>
+      <ol class="shop-list" id="shop-list"></ol>
+      <a class="action-primary more-maps" id="more-maps" target="_blank" rel="noopener noreferrer" hidden></a>
+      <p class="places-note" id="places-source"></p>
+    </section>
+    <div class="places-map" id="map" role="region" aria-label="嘉義、台南、高雄的店家地圖">
+      <canvas id="map-drawing" tabindex="0" aria-label="滾輪或加減鍵縮放，拖曳或方向鍵移動；店家也列在清單裡"></canvas>
+      <div class="shop-card" id="shop-card" role="status" hidden></div>
+      <div class="map-buttons">
+        <button type="button" id="map-in" aria-label="放大地圖">＋</button>
+        <button type="button" id="map-out" aria-label="縮小地圖">−</button>
+        <button type="button" id="map-all">全區</button>
+      </div>
+    </div>
+  </main>
+
+  <script id="places-data" type="application/json"></script>
+  <script src="nav.js" defer></script>
+  <script src="places.js" defer></script>
+</body>
+</html>

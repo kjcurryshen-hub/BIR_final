@@ -136,7 +136,7 @@ class MultiPhotoIndexTest(unittest.TestCase):
                 photos.append(dataset_photo(image))
             cls.recipes.append(recipe(recipe_id, recipe_id, photos=photos))
         cls.root = root
-        cls.index = retrieval.ClipIndex(cls.recipes)
+        cls.index = retrieval.ClipIndex(cls.recipes, name_weight=0)  # the fake text vectors do not match the fake photo vectors
 
     @classmethod
     def tearDownClass(cls):
@@ -178,7 +178,7 @@ class MultiPhotoIndexTest(unittest.TestCase):
         self.assertEqual(mixed["image"], "w.webp")
 
     def test_cache_is_reused(self):
-        again = retrieval.ClipIndex(self.recipes)
+        again = retrieval.ClipIndex(self.recipes, name_weight=0)
         self.assertTrue(np.array_equal(again.photo_vectors, self.index.photo_vectors))
         self.assertEqual(len(list((self.root / "cache").glob("*.npz"))), 1)
 
@@ -202,6 +202,25 @@ class ServeDatasetPhotoTest(unittest.TestCase):
             finally:
                 server.shutdown()
                 server.server_close()
+
+
+class MissingPhotoTest(unittest.TestCase):
+    def test_only_dishes_shown_without_a_photo(self):
+        # Switched-off photos do not count, so such a dish still gets one more photo.
+        from tools import fetch_photos
+        asked = {}
+
+        def fill(recipe, manifest, excluded, used, per_dish, *rest):
+            asked[recipe["id"]] = per_dish - len(fetch_photos.wikimedia_photos(recipe))
+            return 0
+
+        shown = {recipe["id"] for recipe in catalog.load_catalog()["recipes"] if recipe["image"]}
+        with mock.patch.object(fetch_photos, "fill_recipe", fill), mock.patch.object(fetch_photos, "write_catalog_json"), \
+                mock.patch.object(fetch_photos, "drop_excluded", return_value=0), mock.patch("sys.stdout"):
+            fetch_photos.main(["--missing", "--no-review"])
+        self.assertFalse(shown & set(asked))
+        self.assertEqual(len(shown) + len(asked), len(catalog.load_catalog()["recipes"]))
+        self.assertEqual(set(asked.values()), {1})
 
 
 class CoverageTest(unittest.TestCase):

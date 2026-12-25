@@ -207,11 +207,11 @@ dataset/tw-dataset-2024/麻辣鍋/麻辣鍋-44.jpg	看圖不正確：資料集�
 dataset/tw-dataset-2024/麻辣鍋/麻辣鍋-46.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理
 dataset/tw-dataset-2024/麻辣鍋/麻辣鍋-48.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理；菜名排名第 64（最像花生麻糬）；和菜名的相似度低（0.370）
 dataset/tw-dataset-2024/麻辣鍋/麻辣鍋-6.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理；菜名排名第 26（最像花枝丸）；和菜名的相似度低（0.370）
-wikimedia/aiyu-jelly/Aiyu jelly by abon in Taiwan.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 151（最像冬瓜茶）；和菜名的相似度低（0.351）
-wikimedia/aiyu-jelly/Aiyu jelly by abon.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 88（最像酸辣湯）；和菜名的相似度低（0.360）
+# 加回：wikimedia/aiyu-jelly/Aiyu jelly by abon in Taiwan.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 151（最像冬瓜茶）；和菜名的相似度低（0.351）
+# 加回：wikimedia/aiyu-jelly/Aiyu jelly by abon.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 88（最像酸辣湯）；和菜名的相似度低（0.360）
 wikimedia/aiyu-jelly/Awkeotsang Makino Corner.JPG	看圖不正確：植物、生鮮或原料，不是做好的料理；菜名排名第 17（最像檸檬愛玉）；和菜名的相似度低（0.365）
 wikimedia/aiyu-jelly/F pumila.jpg	看圖不正確：植物、生鮮或原料，不是做好的料理；菜名排名第 148（最像胡椒餅）；和菜名的相似度低（0.381）
-wikimedia/aiyu-jelly/Food AiyuLemonJelly.JPG	建議加回：看圖是這道菜，只是分數低；菜名排名第 116（最像檸檬愛玉）；和菜名的相似度低（0.381）
+# 加回：wikimedia/aiyu-jelly/Food AiyuLemonJelly.JPG	建議加回：看圖是這道菜，只是分數低；菜名排名第 116（最像檸檬愛玉）；和菜名的相似度低（0.381）
 wikimedia/almond-tofu/Almond jelly by rhosoi in Yokohama Chinatown.jpg	看圖不正確：外國料理或外國做法
 wikimedia/baozi/Binzhou-Baozi.jpg	看圖不正確：包裝或還沒煮的半成品
 wikimedia/baozi/Chinese-Dumplings-BoaZi-4914.jpg	看圖不正確：其他料理，或看不出是這道菜
@@ -234,7 +234,6 @@ wikimedia/beef-stir-fry-satay/Chaoshan Beef Hot Pot at Baheli Haiji, ZGC1 (20221
 wikimedia/beef-stir-fry-satay/Shacha Beef Fried Rice (Taichung).jpg	看圖不正確：其他料理，或看不出是這道菜；菜名排名第 129（最像飯糰）；和菜名的相似度低（0.370）
 wikimedia/bitter-melon-egg/HK SW Sheung Wan Wing Lok Street 1150am August 2026 N13P 104.jpg	看圖不正確：其他料理，或看不出是這道菜；菜名排名第 76（最像生煎包）；和菜名的相似度低（0.373）；和同一道菜的其他照片不像（0.608）
 wikimedia/bitter-melon-egg/Plain rice with egg curry dal bhorta & bitter melon fry.jpg	看圖不正確：其他料理，或看不出是這道菜；菜名排名第 44（最像油飯）
-wikimedia/bitter-melon-soup/Food 魯肉飯, 筒仔米糕, 排骨酥湯, 苦瓜排骨湯, 魯白菜, 油豆腐, 魯蛋, 五分埔食堂, 五分埔魯肉飯館, 台北 (24018219410).jpg	看圖不正確：其他料理，或看不出是這道菜；菜名排名第 43（最像滷肉飯）
 wikimedia/braised-chicken/Coxa de Frango 01.jpg	看圖不正確：外國料理或外國做法；菜名排名第 15（最像夜市牛排）
 wikimedia/braised-chicken/Coxa de Frango 02.jpg	看圖不正確：外國料理或外國做法
 wikimedia/braised-chicken/Memoirs and recollections of C. W. Goodlander of the early days of Fort Scott, from April 29, 1858, to January 1, 1870, covering the time prior to the advent of the railroad and during the days of the (14574443057).jpg	看圖不正確：書上的插圖；菜名排名第 150（最像三杯中卷）；和菜名的相似度低（0.304）；和同一道菜的其他照片不像（0.511）
@@ -266,11 +265,11 @@ wikimedia/chicken-rice-hainan/Hainanese Chicken Rice, with asparagus.jpg	看圖�
 wikimedia/chicken-rice-hainan/Hainanese Chicken Rice, with fried egg and buttermilk fried chicken skin.jpg	看圖不正確：外國料理或外國做法
 wikimedia/clam-soup/Korean clam soup with spinach.jpg	看圖不正確：外國料理或外國做法
 wikimedia/clam-soup/Korean cuisine-Jeju Island-Obunjagi ttukbaegi-01.jpg	看圖不正確：外國料理或外國做法
-wikimedia/coffin-bread/2010-02-18 Coffin Sandwich.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 90（最像米粉湯）
-wikimedia/coffin-bread/Coffin bread - Tainan, Taiwan (2017).jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 19（最像蝦捲）
+# 加回：wikimedia/coffin-bread/2010-02-18 Coffin Sandwich.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 90（最像米粉湯）
+# 加回：wikimedia/coffin-bread/Coffin bread - Tainan, Taiwan (2017).jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 19（最像蝦捲）
 wikimedia/coffin-bread/Coffin bread model at Black Bridge Sausage Museum 20131103.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 31（最像饅頭）
-wikimedia/coffin-bread/Coffin sandwich 2, Dec 06.JPG	建議加回：看圖是這道菜，只是分數低；菜名排名第 77（最像臭豆腐）
-wikimedia/coffin-bread/Kuangtsaibang.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 12（最像炸鮮奶）
+# 加回：wikimedia/coffin-bread/Coffin sandwich 2, Dec 06.JPG	建議加回：看圖是這道菜，只是分數低；菜名排名第 77（最像臭豆腐）
+# 加回：wikimedia/coffin-bread/Kuangtsaibang.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 12（最像炸鮮奶）
 wikimedia/cold-noodles/Hiyashi chuka 001.jpg	看圖不正確：外國料理或外國做法
 wikimedia/cold-noodles/Hiyashi chuka 002.jpg	看圖不正確：外國料理或外國做法
 wikimedia/cold-noodles/Hiyashi chuka 02.jpg	看圖不正確：外國料理或外國做法
@@ -392,7 +391,7 @@ wikimedia/hakka-rice-noodles/113年貓裏客家粄條節 苗栗農工.jpg	看圖
 wikimedia/hakka-rice-noodles/113年貓裏客家粄條節-苗栗農工.jpg	看圖不正確：店面、招牌、街景或人，看不到這道菜；菜名排名第 39（最像鴨賞）；和菜名的相似度低（0.296）；和同一道菜的其他照片不像（0.543）
 wikimedia/hakka-rice-noodles/Flat noodles.jpg	看圖不正確：其他料理，或看不出是這道菜；和同一道菜的其他照片不像（0.529）
 wikimedia/hakka-rice-noodles/HofanUpClose.jpg	看圖不正確：其他料理，或看不出是這道菜；和同一道菜的其他照片不像（0.572）
-wikimedia/hakka-rice-noodles/美濃客家飲食 粄條.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 8（最像炒豆芽菜）；和同一道菜的其他照片不像（0.619）
+# 加回：wikimedia/hakka-rice-noodles/美濃客家飲食 粄條.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 8（最像炒豆芽菜）；和同一道菜的其他照片不像（0.619）
 wikimedia/hakka-stir-fry/Fried Rice and Hakka Noodles.jpg	看圖不正確：外國料理或外國做法；菜名排名第 22（最像炒麵）
 wikimedia/hakka-stir-fry/Hakka Mee, Ipoh, Malaysia.JPG	看圖不正確：外國料理或外國做法；菜名排名第 12（最像炒米粉）
 wikimedia/hakka-stir-fry/Hakka noodles.JPG	看圖不正確：外國料理或外國做法；菜名排名第 9（最像炒豆芽菜）
@@ -401,7 +400,7 @@ wikimedia/hot-and-spicy-wonton/Food (42944030462).jpg	建議加回：看圖是�
 wikimedia/hot-pot-taiwan/Hot pot restaurant.jpg	看圖不正確：其他料理，或看不出是這道菜
 wikimedia/hot-pot-taiwan/Pork with Pickled Cabbage Hot Pot (Taiwan).jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 14（最像炒米粉）
 wikimedia/hot-pot-taiwan/Taiwanese hot-pot.jpg	看圖不正確：其他料理，或看不出是這道菜
-wikimedia/iron-egg/Iron Eggs clone compared to a 5 minutes coocked and peeled chicken egg IMG 0263.jpg	建議加回：看圖是這道菜，只是分數低；和同一道菜的其他照片不像（0.469）
+# 加回：wikimedia/iron-egg/Iron Eggs clone compared to a 5 minutes coocked and peeled chicken egg IMG 0263.jpg	建議加回：看圖是這道菜，只是分數低；和同一道菜的其他照片不像（0.469）
 wikimedia/iron-egg/Shop selling the "iron eggs" at Tamsui 2007-07-09.jpg	看圖不正確：店面、招牌、街景或人，看不到這道菜；菜名排名第 194（最像蚵仔麵線）；和菜名的相似度低（0.334）
 wikimedia/iron-egg/Tamsui 淡水老街 - panoramio (15).jpg	看圖不正確：店面、招牌、街景或人，看不到這道菜；菜名排名第 135（最像花生麻糬）；和菜名的相似度低（0.357）
 wikimedia/iron-egg/Tamsui 淡水老街 - panoramio (2).jpg	看圖不正確：店面、招牌、街景或人，看不到這道菜；菜名排名第 181（最像蚵仔煎）；和菜名的相似度低（0.353）
@@ -411,9 +410,9 @@ wikimedia/lei-cha/Thunder tea.jpg	看圖不正確：其他料理，或看不出�
 wikimedia/lemon-aiyu/Climbing Fig Tofu.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 21（最像紅油抄手）
 wikimedia/lemon-aiyu/Food 檸檬愛玉, 黑豆花, 城中市場, 台北 (15553248504).jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 10（最像芋圓）
 wikimedia/lemon-aiyu/Making home made aiyu jelly.jpg	看圖不正確：製作過程，不是成品；菜名排名第 9（最像剉冰）
-wikimedia/lion-head/Gusu Impressions - Food 2nd - Red-fried meat-balls.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 104（最像肉圓）；和菜名的相似度低（0.339）
-wikimedia/lion-head/Lions head meatballs in brown sauce.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 102（最像大腸包小腸）；和菜名的相似度低（0.367）
-wikimedia/lion-head/Lions-head-MCB.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 101（最像肉圓）；和菜名的相似度低（0.375）
+# 加回：wikimedia/lion-head/Gusu Impressions - Food 2nd - Red-fried meat-balls.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 104（最像肉圓）；和菜名的相似度低（0.339）
+# 加回：wikimedia/lion-head/Lions head meatballs in brown sauce.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 102（最像大腸包小腸）；和菜名的相似度低（0.367）
+# 加回：wikimedia/lion-head/Lions-head-MCB.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 101（最像肉圓）；和菜名的相似度低（0.375）
 wikimedia/lion-head/Shizi District Administration Center Pingtung County.jpg	看圖不正確：店面、招牌、街景或人，看不到這道菜；菜名排名第 8（最像左宗棠雞）；和菜名的相似度低（0.380）；和同一道菜的其他照片不像（0.486）
 wikimedia/lion-head/V31-20170701-072 (35492858753).jpg	看圖不正確：其他料理，或看不出是這道菜；菜名排名第 25（最像仙草）；和菜名的相似度低（0.316）；和同一道菜的其他照片不像（0.478）
 wikimedia/lu-wei/HK STT 石塘咀 Shek Tong Tsui 皇后大道西 Queen's Road West shop 唐順興 Tang Shun Hing siu mei January 2022 Px3.jpg	看圖不正確：其他料理，或看不出是這道菜
@@ -442,7 +441,7 @@ wikimedia/mongolian-bbq/Mongolian Barbeque 05.JPG	看圖不正確：店家的鐵
 wikimedia/mongolian-bbq/Mongolian Barbeque 06.JPG	看圖不正確：店家的鐵板和廚師，看不清楚料理
 wikimedia/mung-bean-cake/Bánh đậu xanh.jpg	看圖不正確：外國料理或外國做法
 wikimedia/mung-bean-cake/Mung bean cake at Bac Ha Sunday Market in Vietnam.jpg	看圖不正確：外國料理或外國做法；菜名排名第 12（最像饅頭）
-wikimedia/mutton-hot-pot/乾麵線, 當歸燉肉湯, 蔡記岡山羊肉, 台北 (16278998197).jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 20（最像陽春麵）
+# 加回：wikimedia/mutton-hot-pot/乾麵線, 當歸燉肉湯, 蔡記岡山羊肉, 台北 (16278998197).jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 20（最像陽春麵）
 wikimedia/nian-gao/Goreng kue keranjang.JPG	建議加回：看圖是這道菜，只是分數低；菜名排名第 22（最像鍋貼）
 wikimedia/noodle-soup-meat/Flickr - cyclonebill - Nudelsuppe (1).jpg	看圖不正確：外國料理或外國做法
 wikimedia/nougat/Breton Nougat Salon Du Chocolat (55775652).jpeg	看圖不正確：外國料理或外國做法
@@ -557,3 +556,4 @@ wikimedia/winter-melon-tea/Winter Melon Tea (Taiwan).jpg	看圖不正確：其�
 wikimedia/wonton-soup/Kuai Tiau Pak Mo.jpg	看圖不正確：外國料理或外國做法
 wikimedia/wonton-soup/Salmon Ravioli - tall - Green Tangerine VND169k set lunch (4730428704).jpg	看圖不正確：外國料理或外國做法；菜名排名第 28（最像紅油抄手）；和菜名的相似度低（0.382）
 wikimedia/wonton-soup/Wonton pork-crab.JPG	看圖不正確：外國料理或外國做法；菜名排名第 8（最像水餃）
+# 加回：wikimedia/bitter-melon-soup/Food 魯肉飯, 筒仔米糕, 排骨酥湯, 苦瓜排骨湯, 魯白菜, 油豆腐, 魯蛋, 五分埔食堂, 五分埔魯肉飯館, 台北 (24018219410).jpg

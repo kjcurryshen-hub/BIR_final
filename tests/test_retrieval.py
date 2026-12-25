@@ -40,7 +40,7 @@ class RetrievalTests(unittest.TestCase):
     def setUpClass(cls):
         cls.cache = tempfile.TemporaryDirectory()
         retrieval.CACHE_DIR = Path(cls.cache.name)
-        cls.index = retrieval.ClipIndex(CATALOG["recipes"])
+        cls.index = retrieval.ClipIndex(CATALOG["recipes"], name_weight=0)  # the fake text vectors do not match the fake photo vectors
 
     @classmethod
     def tearDownClass(cls):

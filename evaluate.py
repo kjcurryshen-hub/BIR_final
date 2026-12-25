@@ -49,9 +49,9 @@ MAX_MISSES = 40
 # Food-101 classes with no dish in the database and no entry in data/unknown_labels.json (role=skip in
 # data/dataset_mapping.csv), the first HOLDOUT_PER_CLASS photos by file name of each.
 RAW_FOOD101 = DATA / "external" / "raw" / "food101"
-HOLDOUT_CLASSES = ("apple_pie", "caesar_salad", "cheesecake", "chocolate_cake", "eggs_benedict", "falafel",
-                   "fish_and_chips", "guacamole", "hamburger", "hummus", "lasagna", "macarons", "nachos", "paella",
-                   "pizza", "poutine", "risotto", "spaghetti_bolognese", "tacos", "tiramisu")
+HOLDOUT_CLASSES = ("baklava", "beef_carpaccio", "beet_salad", "bread_pudding", "bruschetta", "cannoli", "ceviche",
+                   "cheese_plate", "crab_cakes", "croque_madame", "deviled_eggs", "falafel", "foie_gras", "gnocchi",
+                   "huevos_rancheros", "lobster_bisque", "ravioli", "scallops", "shrimp_and_grits", "tuna_tartare")
 HOLDOUT_PER_CLASS = 3
 EXCLUDE = DATA / "photo_exclude.txt"
 SUMMARY_RE = re.compile(r"<!-- eval-summary (\{.*\}) -->")
@@ -173,7 +173,7 @@ def run_images(index, queries):
         ranked = ids(response)
         unknown = response.get("unknown") or {}
         row = {"label": query["label"], "own": query.get("own", False), "ranked": ranked[:5], "seconds": seconds,
-               "top": response["results"][0]["score"] if response["results"] else 0.0,
+               "top": response["best_photo"],
                "unknown": unknown.get("name"), "unknown_class": unknown.get("class")}
         if query.get("relevant"):
             row["relevant"] = query["relevant"]
@@ -446,7 +446,7 @@ def unknown_labels_section(result):
             counts[item["unknown"]] = counts.get(item["unknown"], 0) + 1
         lines.append("  最常誤認成：" + "、".join(f"{name} {count} 張" for name, count in
                                            sorted(counts.items(), key=lambda pair: -pair[1])[:10])
-                     + "。可以在 data/unknown_labels.json 改名稱、加 prompts，或調高 margin。")
+                     + "。可以在 data/unknown_labels.json 改名稱、加 prompts，或調高 min_share。")
         lines += ["", f"已知料理被誤認的照片（最多列 {MAX_MISSES} 張）：", ""]
         lines += [f"- {item['label']} → 看起來像 {item['unknown']}（照片比對第一名 {item['ranked'][0]}，相似度 {item['top']:.3f}）"
                   for item in wrong_known[:MAX_MISSES]]

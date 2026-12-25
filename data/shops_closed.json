@@ -1,0 +1,13 @@
+{
+"source": "停業公告、新聞、Foursquare 開放地點資料",
+"updated": "2026-12-26",
+"note": "已經停業的店，找店家和菜色頁都不列出。發現新的就照格式加一行，店名和地址要和頁面上的一樣。",
+"shops": [
+{"name": "江川肉燥飯", "address": "台南市中西區民族路三段19號", "city": "台南", "why": "國華街舊址 2026-12 中旬結束，預計 2027-01 在成功路、海安路口重新開幕", "url": "https://travel.udn.com/travel/story/7208/9883471"},
+{"name": "康樂街牛肉湯", "address": "台南市中西區康樂街325號", "city": "台南", "why": "2024-04-11 店家公告永久停業", "url": "https://supertaste.tvbs.com.tw/hot/348710"},
+{"name": "員林肉圓", "address": "台南市中西區國華街二段188號", "city": "台南", "why": "2026-05-24 最後營業", "url": "https://udn.com/news/story/7270/9512517"},
+{"name": "中將火鍋小吃", "address": "高雄市小港區宏平路287號", "city": "高雄", "why": "Foursquare 開放資料記錄 2021-03-23 停業", "url": "https://huggingface.co/datasets/alihmaou/FOURSQUARE_POIS_20241119_V2"},
+{"name": "荷包蛋捲餅鍋貼點心舖", "address": "高雄市左營區至聖路237號 1樓", "city": "高雄", "why": "Foursquare 開放資料記錄 2020-02-13 停業", "url": "https://huggingface.co/datasets/alihmaou/FOURSQUARE_POIS_20241119_V2"},
+{"name": "日初小火鍋", "address": "高雄市鼓山區臨海二路65號", "city": "高雄", "why": "Foursquare 開放資料記錄 2018-05-03 停業", "url": "https://huggingface.co/datasets/alihmaou/FOURSQUARE_POIS_20241119_V2"},
+{"name": "三媽臭臭鍋北門店", "address": "台南市北區北門路二段152號", "city": "台南", "why": "Foursquare 開放資料記錄 2022-02-05 停業", "url": "https://huggingface.co/datasets/alihmaou/FOURSQUARE_POIS_20241119_V2"}
+]}

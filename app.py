@@ -8,12 +8,13 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote, urlsplit
 
+import places
 from catalog import (PAGE_ASSETS, WEB, load_catalog, photo_file, photo_paths, render_chat_page, render_page,
-                     set_main_photo)
+                     render_places_page, set_main_photo)
 from encoders import MODELS
 
 MAX_REQUEST = 3 * 1024 * 1024
-# t
+
 
 def search_inputs(data):
     if not isinstance(data, dict):
@@ -83,6 +84,8 @@ class RecipeHandler(BaseHTTPRequestHandler):
             self.respond(HTTPStatus.OK, self.server.page, "text/html; charset=utf-8")
         elif path in ("/chat", "/chat.html"):
             self.respond(HTTPStatus.OK, self.server.chat_page, "text/html; charset=utf-8")
+        elif path in ("/places", "/places.html"):
+            self.respond(HTTPStatus.OK, self.server.places_page, "text/html; charset=utf-8")
         elif path in self.server.assets:
             file = self.server.assets[path]
             content_type = mimetypes.guess_type(file.name)[0] or "application/octet-stream"
@@ -94,7 +97,8 @@ class RecipeHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         route = urlsplit(self.path).path
-        if route not in ("/api/search", "/api/chat") or self.server.index is None:
+        # Looking for shops needs no model, so it also works with --preview.
+        if route not in ("/api/search", "/api/chat", "/api/places") or (route != "/api/places" and self.server.index is None):
             self.respond_json(HTTPStatus.NOT_FOUND, {"error": "目前使用互動預覽模式。"})
             return
         if self.headers.get_content_type() != "application/json":
@@ -113,6 +117,8 @@ class RecipeHandler(BaseHTTPRequestHandler):
         try:
             if route == "/api/chat":
                 result = chat_answer(self.server.index, self.server.recipes, *chat_inputs(data))
+            elif route == "/api/places":
+                result = places.search(data, self.server.recipes, places.api_key())
             else:
                 result = self.server.index.search(*search_inputs(data))
         except ValueError as error:
@@ -162,9 +168,11 @@ def main():
         server.index = index
         server.page = render_page(catalog, engine).encode("utf-8")
         server.chat_page = render_chat_page(catalog, engine).encode("utf-8")
+        google = bool(places.api_key())
+        server.places_page = render_places_page(catalog, engine, google).encode("utf-8")
         server.recipes = catalog["recipes"]
-        print(f"台灣小吃圖鑑已啟動，請開啟 http://127.0.0.1:{server.server_port}"
-              f"（聊天問答：http://127.0.0.1:{server.server_port}/chat.html）", flush=True)
+        print(f"台灣小吃圖鑑已啟動，請開啟 http://127.0.0.1:{server.server_port}", flush=True)
+        print("找店家頁：" + ("使用 Google 地圖評分" if google else f"沒有設定 {places.KEY_NAME}，使用觀光署開放資料"), flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

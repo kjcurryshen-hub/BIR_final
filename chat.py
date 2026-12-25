@@ -12,6 +12,11 @@
 # Intents, checked in this order:
 #   photo       a photo is attached: the Top-5 dishes, 「無法確定」 below the similarity threshold, or 「這看起來像…，
 #               不是資料庫裡的台灣小吃」 when it looks more like a food of data/unknown_labels.json than any dish
+#   meal_add    我吃了滷肉飯和兩碗貢丸湯／加到這一餐 (adds dishes to the meal kept in the context)
+#   meal_remove 拿掉貢丸湯 (a dish of the meal)
+#   meal_clear  清空這一餐
+#   meal        這一餐總共多少 (sum of the meal, share of the daily reference values, what is missing)
+#   correct     不是貢丸湯，是魚丸湯 (the photo was recognised wrongly)
 #   portion     改成大份／小份／中份 (the current dish)
 #   why         為什麼是這道 (score breakdown of the current dish)
 #   nearby      附近哪裡吃 (Google Maps search link)
@@ -43,8 +48,25 @@ LOWER_KCAL = 0.8        # 「熱量再低一點」: the calorie limit times this
 RESULT_CARDS = 3
 REFERENCE_CARDS = 3     # closest dishes shown for a photo of food the database does not have
 REMEMBER = 5            # results kept in the context for 「第二個呢」
+DAILY = {"kcal": 2000, "protein": 60, "fat": 65, "carbs": 300}   # as in web/app.js
+MEAL_ITEMS = 12         # different dishes in one meal
+MEAL_COUNT = 20         # servings of one dish
+MEAL_PROTEIN = 20       # a meal below this many grams of protein gets a suggestion
+MEAL_KCAL = 800         # a meal above this gets a lighter suggestion
 NAME_BONUS, INGREDIENT_BONUS = 0.22, 0.09   # as in retrieval.py, for the score breakdown
 
+MEAL_ADD_RE = re.compile(r"吃了|喝了|點了|再加|再來|還有|還吃|還喝|加入|加到|加進|加上|記錄|加(?=[半一二兩三四五六七八九十\d])")
+MEAL_THIS_RE = re.compile(r"(?:加入|加到|加進|記錄)(?:這|到|進|我)?.*餐|加進去|加入餐點")
+MEAL_REMOVE_RE = re.compile(r"移除|刪掉|刪除|拿掉|取消|去掉|不要|沒有?吃|沒有?喝")
+MEAL_CLEAR_RE = re.compile(r"清空|重新算|重算|從頭算")
+MEAL_SHOW_RE = re.compile(r"[這整]一?餐|總共|一共|加起來|總熱量|合計")
+CORRECT_RE = re.compile(r"(?:其實是|應該是|不是.*?(?:而是|是))(.+)$")
+COUNT = r"([半一二兩三四五六七八九十]|\d{1,2})\s*(?:份|碗|個|盤|杯|串|支|籠)"
+# Pieces are not servings (「水餃五顆」): counted as one serving, and the reply says so.
+PIECE_RE = re.compile(r"([一二兩三四五六七八九十]|\d{1,3})\s*(?:顆|粒|片|塊|隻|條)")
+PIECE_NOTE = "以顆、片計的先當成店家一份，不對的話可以改小份或說「半份」。"
+COUNT_BEFORE_RE = re.compile(COUNT + r"(?:大份|大碗|小份|小碗|中份|的|\s)*$")
+COUNT_AFTER_RE = re.compile(r"^\s*" + COUNT + r"(?=$|[，,、。.!！?？和跟與加\s])")
 PORTION_RE = re.compile("|".join(PORTION_WORDS))
 WHY_RE = re.compile(r"為什麼|為何|怎麼會是|理由|依據|根據什麼")
 NEARBY_RE = re.compile(r"附近|哪裡(?:可以)?(?:吃|買)|哪裡有|哪邊(?:吃|買|有)|店家|餐廳|吃得到")
@@ -89,6 +111,50 @@ def find_dish(text, recipes):
             if len(name) >= 2 and len(name) > len(best_name) and has_name(text, name):
                 best, best_name = recipe, name
     return best
+
+
+def find_dishes(text, recipes):
+    # Every dish named in the text, in order: [(start, end, recipe)]. Longer names win where names overlap.
+    spans = []
+    for recipe in recipes:
+        for name in recipe_names(recipe):
+            if len(name) >= 2 and has_name(text, name):
+                spans += [(match.start(), match.end(), recipe) for match in re.finditer(re.escape(name), text)]
+    chosen = []
+    for span in sorted(spans, key=lambda item: (item[0] - item[1], item[0])):
+        if all(span[1] <= start or span[0] >= end for start, end, _ in chosen):
+            chosen.append(span)
+    return sorted(chosen, key=lambda item: item[0])
+
+
+def count_value(word):
+    return 0.5 if word == "半" else float(parse_number(word) or 1)
+
+
+def meal_items(text, recipes):
+    # Dishes to add with their portion and count: 「兩碗大份滷肉飯、貢丸湯一碗」.
+    dishes = find_dishes(text, recipes)
+    items = []
+    for number, (start, end, recipe) in enumerate(dishes):
+        before = text[dishes[number - 1][1] if number else 0:start]
+        after = text[end:dishes[number + 1][0] if number + 1 < len(dishes) else len(text)]
+        count = COUNT_BEFORE_RE.search(before) or COUNT_AFTER_RE.search(after)
+        size = PORTION_RE.search(re.split(r"[，,、。和跟與]", before)[-1]) or PORTION_RE.match(after.strip())
+        items.append({"id": recipe["id"], "portion": PORTION_WORDS[size.group(0)] if size else "medium",
+                      "count": count_value(count.group(1)) if count else 1.0})
+    return items
+
+
+def merge_meal(meal, items):
+    # The meal with more servings; the same dish in the same portion is counted up.
+    meal = [dict(item) for item in meal]
+    for item in items:
+        same = next((old for old in meal if (old["id"], old["portion"]) == (item["id"], item["portion"])), None)
+        if same:
+            same["count"] = min(MEAL_COUNT, same["count"] + item["count"])
+        elif len(meal) < MEAL_ITEMS:
+            meal.append(dict(item))
+    return meal
 
 
 def ingredient_words(text, recipes):
@@ -218,6 +284,41 @@ def interpret(message, has_photo, context, recipes):
     if has_photo:
         plan.update(intent="photo", dish=None)
         return plan
+    meal = context.get("meal", [])
+    if MEAL_CLEAR_RE.search(text):
+        plan.update(intent="meal_clear", labels=["清空這一餐"])
+        return plan
+    correct = CORRECT_RE.search(text)
+    right = find_dish(correct.group(1), recipes) if correct else None
+    if right:
+        plan.update(intent="correct", dish=right["id"], labels=[f"更正：{right['title']}"])
+        return plan
+    if not found["pantry"] and not PANTRY_PATTERN.search(text):
+        removed = [recipe["id"] for _, _, recipe in find_dishes(text, recipes)
+                   if any(item["id"] == recipe["id"] for item in meal)] if MEAL_REMOVE_RE.search(text) else []
+        if removed:
+            plan.update(intent="meal_remove", items=removed, labels=["拿掉：" + "、".join(by_id[item]["title"] for item in removed)])
+            return plan
+        items = meal_items(text, recipes)
+        # 「滷肉飯和貢丸湯熱量多少」 asks for the sum of several dishes.
+        several = len(items) > 1 and (TOPICS[0][1].search(text) or MEAL_SHOW_RE.search(text))
+        asks = NEARBY_RE.search(text) or WHY_RE.search(text) or TOPICS[1][1].search(text) or TOPICS[2][1].search(text)
+        if items and not asks and (MEAL_ADD_RE.search(text) or several):
+            plan.update(intent="meal_add", items=items, dish=items[-1]["id"],
+                        labels=["加入：" + "、".join(by_id[item["id"]]["title"] for item in items)])
+            return plan
+        if MEAL_THIS_RE.search(text):
+            number = ORDINAL_RE.search(text)
+            results = context.get("results", [])
+            number = parse_number(number.group(1)) if number else None
+            chosen = results[number - 1] if number and number <= len(results) else context.get("selected")
+            if chosen in by_id:
+                item = {"id": chosen, "portion": context.get("portion", "medium"), "count": 1.0}
+                plan.update(intent="meal_add", items=[item], dish=chosen, labels=[f"加入：{by_id[chosen]['title']}"])
+                return plan
+        if MEAL_SHOW_RE.search(text) and not dish:
+            plan.update(intent="meal", labels=["這一餐的總和"])
+            return plan
     portion = PORTION_RE.search(text)
     if portion:
         key = PORTION_WORDS[portion.group(0)]
@@ -324,9 +425,50 @@ def recipe_card(recipe, people=None, portion="medium", steps=True):
             "steps": recipe["steps"] if steps else None}
 
 
+def meal_card(meal, by_id):
+    # The dishes of the meal and their sum. Every number is the recipe's nutrition × portion × count.
+    items, total = [], dict.fromkeys(DAILY, 0.0)
+    for item in meal:
+        recipe = by_id[item["id"]]
+        label, factor = PORTIONS[item["portion"]]
+        values = {key: recipe["nutrition"][key] * factor * item["count"] for key in DAILY}
+        for key in DAILY:
+            total[key] += values[key]
+        items.append({"id": recipe["id"], "title": recipe["title"], "image": recipe.get("image"),
+                      "portion": item["portion"], "portion_label": label, "count": item["count"], "kcal": round(values["kcal"]),
+                      **{key: round(values[key], 1) for key in ("protein", "fat", "carbs")}})
+    return {"type": "meal", "items": items,
+            "total": {"kcal": round(total["kcal"]), **{key: round(total[key], 1) for key in ("protein", "fat", "carbs")}},
+            "daily": {key: round(100 * total[key] / DAILY[key]) for key in DAILY}}
+
+
+def protein_side(meal, recipes):
+    # The dish with the most protein per kcal that can be added as a side (at least 8 g protein, at most 250 kcal).
+    eaten = {item["id"] for item in meal}
+    sides = [recipe for recipe in recipes if recipe["id"] not in eaten and recipe["nutrition"]["protein"] >= 8
+             and 0 < recipe["nutrition"]["kcal"] <= 250]
+    return max(sides, key=lambda recipe: recipe["nutrition"]["protein"] / recipe["nutrition"]["kcal"], default=None)
+
+
+def meal_advice(card, meal, recipes):
+    # One or two sentences about the sum, and the dish it suggests to add (or None).
+    total, daily = card["total"], card["daily"]
+    text = f"約是每日參考值的 {daily['kcal']}% 熱量、{daily['protein']}% 蛋白質。"
+    side = None
+    if total["protein"] < MEAL_PROTEIN:
+        side = protein_side(meal, recipes)
+        if side:
+            text += (f"蛋白質偏少，可以加一份{side['title']}"
+                     f"（{round(side['nutrition']['kcal'])} kcal、蛋白質 {round(side['nutrition']['protein'], 1):g} g）。")
+    elif total["kcal"] > MEAL_KCAL:
+        most = max(card["items"], key=lambda item: item["kcal"])
+        text += f"熱量偏高，最多的是{most['title']}（{most['kcal']} kcal），可以改小份或和朋友分。"
+    return text, side
+
+
 def map_card(recipe, city):
     query = f"{city} {recipe['title']}"
-    return {"type": "map", "url": "https://www.google.com/maps/search/?api=1&query=" + quote(query),
+    return {"type": "map", "dish": recipe["id"], "city": city, "url": "https://www.google.com/maps/search/?api=1&query=" + quote(query),
             "label": f"在 Google 地圖搜尋「{query}」"}
 
 
@@ -403,12 +545,12 @@ def why_sentence(recipe, entry, by_id):
             and all(isinstance(unknown.get(key), (int, float)) for key in ("score", "dish_score", "candidates"))):
         dish = by_id.get(unknown.get("dish"), recipe)["title"]
         return (f"我把照片和 {unknown['candidates']} 句「一張某某的照片」比對（資料庫的每道菜，加上資料庫沒有的食物）："
-                f"最像的是「{unknown['name']}」{unknown['score']:.2f}，最像的台灣菜「{dish}」只有 {unknown['dish_score']:.2f}，"
-                f"所以判斷這不是資料庫裡的菜。直接比對資料庫照片時，{title}最接近（相似度 {entry['score']:.2f}，"
+                f"最像的是「{unknown['name']}」{unknown['score']:.2f}，最像的台灣菜「{dish}」是 {unknown['dish_score']:.2f}，"
+                f"所以判斷這不是資料庫裡的菜。資料庫裡{title}最接近（綜合照片和菜名的分數 {entry['score']:.2f}，"
                 f"排第 {entry.get('rank', 1)} 名），只當參考。")
     if entry["kind"] == "photo":
         rank = entry.get("rank", 1)
-        parts = [f"我比對了資料庫裡每道菜的照片：{title}最像的一張相似度 {entry['score']:.2f}"
+        parts = [f"我比對了資料庫裡每道菜的照片和菜名：{title}的分數 {entry['score']:.2f}"
                  + (f"（{entry['source']}）" if entry.get("source") else "")
                  + (f"，排第 {rank} 名" if rank > 1 else "")]
         if entry.get("second") in by_id:
@@ -417,9 +559,11 @@ def why_sentence(recipe, entry, by_id):
                 parts.append(f"第二名{other} {entry['second_score']:.2f}，相差 {entry['score'] - entry['second_score']:.2f}")
             else:
                 parts.append(f"第一名{other} {entry['second_score']:.2f}，比它低 {entry['second_score'] - entry['score']:.2f}")
-        verdict = "高於" if entry["score"] >= entry["threshold"] else "低於"
+        best_photo = entry.get("best_photo")
+        best_photo = best_photo if isinstance(best_photo, (int, float)) else entry["score"]
+        verdict = "高於" if best_photo >= entry["threshold"] else "低於"
         action = "所以直接回答" if verdict == "高於" else "所以只列出候選"
-        parts.append(f"「無法確定」的門檻是 {entry['threshold']:.2f}，第一名{verdict}門檻，{action}。")
+        parts.append(f"「無法確定」的門檻是 {entry['threshold']:.2f}，最像的照片相似度 {best_photo:.2f} {verdict}門檻，{action}。")
         return "，".join(parts[:-1]) + "。" + parts[-1]
     if entry["kind"] == "fridge" and entry.get("pantry"):
         pantry = entry["pantry"]
@@ -481,11 +625,33 @@ def clean_context(context, recipes):
         clean["selected"] = context["selected"]
     if context.get("portion") in PORTIONS:
         clean["portion"] = context["portion"]
+    if isinstance(context.get("meal"), list):
+        meal = [{"id": item["id"], "portion": item["portion"], "count": float(item["count"])} for item in context["meal"]
+                if isinstance(item, dict) and item.get("id") in ids and item.get("portion") in PORTIONS
+                and isinstance(item.get("count"), (int, float)) and 0 < item["count"] <= MEAL_COUNT]
+        clean["meal"] = merge_meal([], meal)
     if context.get("city") in CITIES:
         clean["city"] = context["city"]
     if isinstance(context.get("explain"), dict):
         clean["explain"] = {key: value for key, value in context["explain"].items() if key in ids and isinstance(value, dict)}
     return clean
+
+
+def answer_meal(answer, meal, by_id, recipes, lead):
+    # Fill in an answer that shows the meal.
+    answer["context"]["meal"] = meal
+    if not meal:
+        answer["reply"] = lead + "這一餐還沒有東西，可以上傳照片，或輸入「我吃了滷肉飯和貢丸湯」。"
+        answer["suggestions"] = ["我吃了滷肉飯和貢丸湯"]
+        return answer
+    card = meal_card(meal, by_id)
+    advice, side = meal_advice(card, meal, recipes)
+    total = card["total"]
+    answer["reply"] = (f"{lead}這一餐共 {bold(str(total['kcal']) + ' kcal')}，蛋白質 {total['protein']:g} g、脂肪 {total['fat']:g} g、"
+                       f"碳水 {total['carbs']:g} g，{advice}")
+    answer["cards"] = [card]
+    answer["suggestions"] = ([f"再加一份{side['title']}"] if side else []) + [f"拿掉{card['items'][-1]['title']}", "清空這一餐"]
+    return answer
 
 
 def respond(message, photo, context, recipes, search, recognize):
@@ -513,6 +679,7 @@ def respond(message, photo, context, recipes, search, recognize):
         explain = {}
         for rank, item in enumerate(results[:REMEMBER], start=1):
             entry = {"kind": "photo", "rank": rank, "score": round(item["score"], 4), "threshold": recognition["threshold"],
+                     "best_photo": round(recognition.get("best_photo", results[0]["score"]), 4),
                      "source": photo_source_label(by_id[item["id"]], item.get("photo"))}
             other = results[1] if rank == 1 else results[0]
             if len(results) > 1:
@@ -528,17 +695,22 @@ def respond(message, photo, context, recipes, search, recognize):
                    explain=explain)
         new.pop("query", None)
         new.pop("extra", None)
+        # Not sure enough to add it: offer the closest dishes instead.
+        adding = ([f"把{by_id[item['id']]['title']}加到這一餐" for item in results[:REFERENCE_CARDS]]
+                  if MEAL_ADD_RE.search(normalize(message)) else None)
         if unknown:
             answer["reply"] = (f"這看起來像{bold(unknown['name'])}，不是資料庫裡的台灣小吃。"
                                f"以下是照片最接近的 {len(results)} 道台灣菜，只當參考：")
             answer["cards"] = [dict(small_card(by_id[item["id"]]), similarity=round(item["score"], 3)) for item in results]
             answer["suggestions"] = ["為什麼這樣判斷？", "第一個的熱量", "第二個呢"]
+            answer["suggestions"] = adding or answer["suggestions"]
             answer["interpreted"] = [f"資料庫沒有：{unknown['name']}"]
             return answer
         if recognition["uncertain"]:
             answer["reply"] = "我不太確定這是哪道菜，以下是最接近的候選："
             answer["cards"] = [dict(small_card(by_id[item["id"]]), similarity=round(item["score"], 3)) for item in results]
             answer["suggestions"] = ["為什麼不確定？", "第一個的熱量", "第二個呢"]
+            answer["suggestions"] = adding or answer["suggestions"]
             answer["interpreted"] = ["無法確定"]
             return answer
         card = dish_card(top)
@@ -546,11 +718,50 @@ def respond(message, photo, context, recipes, search, recognize):
         if len(results) > 1:
             second = by_id[results[1]["id"]]["title"]
             gap = results[0]["score"] - results[1]["score"]
-            sentence += (f"第二可能是{second}，但照片相似度差距明顯。" if gap >= CLEAR_GAP
-                         else f"第二可能是{second}，兩者照片相似度很接近（{results[0]['score']:.2f}／{results[1]['score']:.2f}）。")
-        answer["reply"] = sentence
-        answer["cards"] = [card]
-        answer["suggestions"] = ["改成大份", "為什麼是這道？", "附近哪裡吃", "怎麼做？"]
+            sentence += (f"第二可能是{second}，但分數差距明顯。" if gap >= CLEAR_GAP
+                         else f"第二可能是{second}，兩者分數很接近（{results[0]['score']:.2f}／{results[1]['score']:.2f}）。")
+        if MEAL_ADD_RE.search(normalize(message)):
+            meal = merge_meal(context.get("meal", []), [{"id": top["id"], "portion": "medium", "count": 1.0}])
+            answer_meal(answer, meal, by_id, recipes, sentence + f"已加入{bold(top['title'])}。")
+        else:
+            answer["reply"] = sentence + nutrition_sentence(top)
+            answer["cards"] = [card]
+            answer["suggestions"] = ["加到這一餐", "改成大份", "附近哪裡吃"]
+        if len(results) > 1:
+            answer["suggestions"] = [*answer["suggestions"][:3], f"不是{top['title']}，是{by_id[results[1]['id']]['title']}"]
+        return answer
+
+    if intent == "meal_clear":
+        answer["context"]["meal"] = []
+        answer["reply"] = "已清空這一餐。"
+        answer["suggestions"] = ["我吃了滷肉飯和貢丸湯"]
+        return answer
+
+    if intent == "meal_add":
+        items = plan["items"]
+        new.update(selected=items[-1]["id"], portion=items[-1]["portion"])
+        names = "、".join(bold(by_id[item["id"]]["title"]) for item in items)
+        return answer_meal(answer, merge_meal(context.get("meal", []), items), by_id, recipes,
+                           f"已加入{names}。" + (PIECE_NOTE if PIECE_RE.search(normalize(message)) else ""))
+
+    if intent == "meal_remove":
+        names = "、".join(bold(by_id[item]["title"]) for item in plan["items"])
+        meal = [item for item in context.get("meal", []) if item["id"] not in plan["items"]]
+        return answer_meal(answer, meal, by_id, recipes, f"已拿掉{names}。")
+
+    if intent == "meal":
+        return answer_meal(answer, context.get("meal", []), by_id, recipes, "")
+
+    if intent == "correct":
+        old = context.get("selected")
+        meal = context.get("meal", [])
+        new.update(selected=selected["id"], portion="medium")
+        if any(item["id"] == old for item in meal) and old != selected["id"]:
+            changed = [dict(item, id=selected["id"]) if item["id"] == old else item for item in meal]
+            return answer_meal(answer, merge_meal([], changed), by_id, recipes, f"已把{by_id[old]['title']}改成{bold(selected['title'])}。")
+        answer["reply"] = f"好，這是{bold(selected['title'])}。" + nutrition_sentence(selected)
+        answer["cards"] = [dish_card(selected)]
+        answer["suggestions"] = ["加到這一餐", "改成大份", "附近哪裡吃"]
         return answer
 
     if intent in ("portion", "why", "nearby", "people") and selected is None:

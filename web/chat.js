@@ -1,5 +1,7 @@
 // 聊天問答 page. With the full version (py app.py) every message goes to POST /api/chat; in the preview mode
 // (py app.py --preview, BIR_Final_Chat.html) ChatEngine (chat-engine.js) answers in the browser.
+// 找店家 lists only these cities (places.PAGE_REGION).
+const SHOP_CITIES = ["雲林", "嘉義", "台南"];
 const $ = (id) => document.getElementById(id);
 const DATA = JSON.parse($("chat-data").textContent);
 const { recipes, engine } = DATA;
@@ -9,8 +11,8 @@ const MAX_CONVERSATIONS = 20;
 const MAX_TURNS = 60;
 const MAX_PHOTO_BYTES = 15 * 1024 * 1024;
 const EXAMPLES = [
-  { text: "上傳一張照片問這是什麼", note: "照片辨識：Top-5 候選與熱量", photo: true },
-  { text: "雞肉、白飯、醬油", note: "用食材找料理" },
+  { text: "上傳這一餐的照片", note: "認出是哪道菜，算出營養", photo: true },
+  { text: "我吃了滷肉飯和兩碗貢丸湯", note: "一次算好幾道" },
   { text: "兩人、海鮮、30 分鐘內", note: "用條件找料理" },
   { text: "冰箱有雞肉和高麗菜，熱量不要太高", note: "冰箱推薦" },
 ];
@@ -19,6 +21,7 @@ const thread = $("chat-thread");
 const input = $("chat-input");
 const form = $("chat-form");
 const photoInput = $("chat-photo");
+const recipeById = new Map(recipes.map((recipe) => [recipe.id, recipe]));
 const state = { store: { conversations: [], current: null }, photo: null, busy: false };
 
 function escapeHtml(value) {
@@ -72,7 +75,7 @@ function replyHtml(answer) {
 }
 
 function photoHtml(card) {
-  if (!card.image) return `<span class="no-photo" aria-hidden="true">${escapeHtml(card.title.slice(0, 1))}</span>`;
+  if (!card.image) return `<span class="no-photo">${DishArt.svg(card)}<small>示意圖</small></span>`;
   const credit = card.photo && card.photo.source_type === "dataset"
     ? `<span class="photo-credit">照片來源：${escapeHtml(card.photo.dataset)}（學術使用）</span>` : "";
   return `<img src="${escapeHtml(card.image)}" alt="" loading="lazy">${credit}`;
@@ -98,7 +101,7 @@ function dishCardHtml(card) {
       <div class="card-actions">
         <a class="action-primary" href="${escapeHtml(recipeLink(card.id))}" target="_blank" rel="noopener">看食譜</a>
         <button type="button" class="action-outline" data-send="${next}">${next}</button>
-        <button type="button" class="action-outline" data-send="為什麼是這道？">為什麼是這道？</button>
+        <button type="button" class="action-outline" data-send="加到這一餐">加到這一餐</button>
       </div>
     </div>
   </article>`;
@@ -110,7 +113,7 @@ function smallCardsHtml(cards) {
       <span class="card-image">${photoHtml(card)}</span>
       <span class="small-body">
         <span class="small-title">${escapeHtml(card.title)}</span>
-        <span class="kcal">${card.kcal} kcal · ${card.minutes} 分鐘${typeof card.similarity === "number" ? ` · 照片相似度 ${card.similarity.toFixed(2)}` : ""}</span>
+        <span class="kcal">${card.kcal} kcal · ${card.minutes} 分鐘${typeof card.similarity === "number" ? ` · 相符分數 ${card.similarity.toFixed(2)}` : ""}</span>
         ${card.have ? `<span class="have"><b>已有：</b>${escapeHtml(card.have.join("、") || "—")}</span>` : ""}
         ${card.have ? `<span class="missing"><b>還缺：</b>${escapeHtml(card.missing.join("、") || "都有了")}</span>` : ""}
         ${card.matched ? `<span class="have"><b>命中食材：</b>${escapeHtml(card.matched.join("、"))}</span>` : ""}
@@ -131,7 +134,13 @@ function recipeCardHtml(card) {
 
 function mapCardHtml(card) {
   if (!String(card.url).startsWith("https://www.google.com/maps/")) return "";
-  return `<a class="map-card" href="${escapeHtml(card.url)}" target="_blank" rel="noopener noreferrer"><span class="map-pin" aria-hidden="true"></span>${escapeHtml(card.label)}</a>`;
+  const shops = card.dish && SHOP_CITIES.includes(card.city) ? `<a class="action-primary" href="${escapeHtml(links.places || "places.html")}#dish=${encodeURIComponent(card.dish)}&city=${encodeURIComponent(card.city)}">看${escapeHtml(card.city)}的店家清單</a>` : "";
+  return `${shops ? `<div class="card-actions">${shops}</div>` : ""}<a class="map-card" href="${escapeHtml(card.url)}" target="_blank" rel="noopener noreferrer"><span class="map-pin" aria-hidden="true"></span>${escapeHtml(card.label)}</a>`;
+}
+
+function mealCardHtml(card) {
+  return `<section class="meal-card"><table><tbody>${card.items.map((item) => `<tr><th scope="row">${escapeHtml(item.title)}</th>
+    <td>${escapeHtml(item.portion_label)} × ${item.count}</td><td>${item.kcal} kcal</td></tr>`).join("")}</tbody></table></section>`;
 }
 
 function cardsHtml(cards = []) {
@@ -140,6 +149,7 @@ function cardsHtml(cards = []) {
     if (card.type === "dish") return dishCardHtml(card);
     if (card.type === "recipe") return recipeCardHtml(card);
     if (card.type === "map") return mapCardHtml(card);
+    if (card.type === "meal") return mealCardHtml(card);
     return "";
   }).join("") + (small.length ? smallCardsHtml(small) : "");
 }
@@ -161,8 +171,8 @@ function turnHtml(turn) {
 
 function welcomeHtml() {
   return `<div class="msg-bot">${avatar()}<div class="bot-content welcome">
-    <h2>想吃什麼？問我就好</h2>
-    <p>可以上傳一張料理照片問這是什麼，也可以列出食材、人數、時間或熱量條件。回答只根據資料庫裡的 ${recipes.length} 道食譜和食藥署營養資料。</p>
+    <h2>這一餐吃了什麼？</h2>
+    <p>拍一張照片，或直接打菜名，我會把每一道的熱量、蛋白質、脂肪和碳水加起來。數字是店家一份的估算，根據圖鑑裡 ${recipes.length} 道食譜和食藥署營養資料。</p>
     <div class="examples">${EXAMPLES.map((example, index) => `<button type="button" data-example="${index}">${escapeHtml(example.text)}<small>${escapeHtml(example.note)}</small></button>`).join("")}</div>
   </div></div>`;
 }
@@ -172,7 +182,7 @@ function renderThread(typing = false) {
   const turns = conversation ? conversation.turns : [];
   thread.innerHTML = (turns.length ? turns.map(turnHtml).join("") : welcomeHtml())
     + (typing ? `<div class="msg-bot">${avatar()}<div class="bot-content"><span class="typing" aria-label="回覆中"><i></i><i></i><i></i></span></div></div>` : "");
-  $("chat-title").textContent = conversation && conversation.turns.length ? conversation.title : "聊天問答";
+  $("chat-title").textContent = conversation && conversation.turns.length ? conversation.title : "算這一餐";
   const last = [...turns].reverse().find(({ role }) => role === "bot");
   $("suggestions").innerHTML = (last && !typing ? last.answer.suggestions || [] : []).slice(0, 4)
     .map((text) => `<button type="button" data-send="${escapeHtml(text)}">${escapeHtml(text)}</button>`).join("");
@@ -185,7 +195,61 @@ function renderSidebar() {
     aria-current="${id === state.store.current}">${escapeHtml(title)}</button></li>`).join("");
 }
 
+// ---------- the order slip: the meal of the open conversation ----------
+
+const mealOf = () => currentConversation()?.context?.meal || [];
+
+function renderSlip() {
+  const meal = mealOf().filter(({ id }) => recipeById.has(id));
+  $("slip-button").textContent = meal.length ? `這一餐 ${meal.length} 道` : "這一餐";
+  if (!meal.length) {
+    $("slip-body").innerHTML = '<p class="slip-empty">還沒有東西。說「我吃了滷肉飯」，或上傳照片後按「加到這一餐」。</p>';
+    return;
+  }
+  const { items, total, daily } = ChatEngine.mealCard(meal, recipeById);
+  const rows = [["熱量", "kcal", "kcal"], ["蛋白質", "protein", "g"], ["脂肪", "fat", "g"], ["碳水", "carbs", "g"]];
+  $("slip-body").innerHTML = `<ol class="slip-items">${items.map((item, index) => `<li>
+      <a href="${escapeHtml(recipeLink(item.id))}" target="_blank" rel="noopener">${escapeHtml(item.title)}</a><b>${item.kcal}</b>
+      <div class="slip-edit">
+        <select data-portion="${index}" aria-label="${escapeHtml(item.title)}的份量">${Object.entries(ChatEngine.PORTIONS).map(([key, [label]]) =>
+          `<option value="${key}"${key === item.portion ? " selected" : ""}>${label}</option>`).join("")}</select>
+        <button type="button" data-count="${index}" data-step="-0.5" aria-label="少半份">−</button><span>${item.count} 份</span>
+        <button type="button" data-count="${index}" data-step="0.5" aria-label="多半份">+</button>
+        <button type="button" class="slip-remove" data-remove="${index}">刪除</button>
+      </div></li>`).join("")}</ol>
+    <p class="slip-total"><span>合計</span><strong>${total.kcal}</strong> kcal</p>
+    <dl class="slip-bars">${rows.map(([label, key, unit]) => `<div class="${key}"><dt>${label}</dt><dd>${total[key]} ${unit}</dd>
+      <dd class="slip-share">${daily[key]}%</dd><span class="slip-bar"><i style="width:${Math.min(100, daily[key])}%"></i></span></div>`).join("")}</dl>
+    <p class="slip-note">百分比是和成人一天 2000 kcal 的參考值比。份量是店家一份的估算，實際會因店家不同。</p>
+    <button type="button" class="action-outline" data-send="清空這一餐">清空</button>`;
+}
+
+function editMeal(change) {
+  const conversation = currentConversation();
+  if (!conversation || state.busy) return;
+  const meal = mealOf().map((item) => ({ ...item }));
+  change(meal);
+  conversation.context = { ...conversation.context, meal: meal.filter(({ count }) => count > 0) };
+  saveStore();
+  renderSlip();
+}
+
+$("slip-body").addEventListener("change", (event) => {
+  const index = event.target.dataset.portion;
+  if (index !== undefined) editMeal((meal) => { meal[Number(index)].portion = event.target.value; });
+});
+$("slip-body").addEventListener("click", (event) => {
+  const { count, step, remove } = event.target.dataset;
+  if (count !== undefined) editMeal((meal) => { meal[Number(count)].count = Math.min(20, meal[Number(count)].count + Number(step)); });
+  if (remove !== undefined) editMeal((meal) => { meal.splice(Number(remove), 1); });
+});
+$("slip-button").addEventListener("click", () => {
+  const open = $("slip").classList.toggle("is-open");
+  $("slip-button").setAttribute("aria-expanded", String(open));
+});
+
 function render(typing = false) {
+  renderSlip();
   renderSidebar();
   renderThread(typing);
 }
@@ -201,15 +265,18 @@ function loadImage(source) {
   });
 }
 
-function toDataUrl(image, side, quality) {
+// box: the part of the photo to keep, in fractions of its size.
+function toDataUrl(image, side, quality, box = { x: 0, y: 0, w: 1, h: 1 }) {
   const canvas = document.createElement("canvas");
-  const factor = Math.min(1, side / Math.max(image.naturalWidth, image.naturalHeight));
-  canvas.width = Math.max(1, Math.round(image.naturalWidth * factor));
-  canvas.height = Math.max(1, Math.round(image.naturalHeight * factor));
+  const width = image.naturalWidth * box.w;
+  const height = image.naturalHeight * box.h;
+  const factor = Math.min(1, side / Math.max(width, height));
+  canvas.width = Math.max(1, Math.round(width * factor));
+  canvas.height = Math.max(1, Math.round(height * factor));
   const context = canvas.getContext("2d", { alpha: false });
   context.fillStyle = "#fff";
   context.fillRect(0, 0, canvas.width, canvas.height);
-  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+  context.drawImage(image, image.naturalWidth * box.x, image.naturalHeight * box.y, width, height, 0, 0, canvas.width, canvas.height);
   return canvas.toDataURL("image/jpeg", quality);
 }
 
@@ -227,6 +294,7 @@ async function pickPhoto(file) {
   const url = URL.createObjectURL(file);
   try {
     const image = await loadImage(url);
+    state.image = image;
     state.photo = { data: toDataUrl(image, 900, 0.9), thumb: toDataUrl(image, 260, 0.72), name: file.name || "貼上的照片" };
     $("photo-chip-img").src = state.photo.thumb;
     $("photo-chip-name").textContent = state.photo.name;
@@ -245,6 +313,58 @@ function clearPhoto() {
   $("photo-chip-img").removeAttribute("src");
   photoInput.value = "";
 }
+
+// ---------- several dishes in one photo: every box is recognised by itself ----------
+
+const MAX_BOXES = 6;
+const split = { boxes: [], start: null };
+
+function stagePoint(event) {
+  const area = $("split-image").getBoundingClientRect();
+  const clamp = (value) => Math.min(1, Math.max(0, value));
+  return { x: clamp((event.clientX - area.left) / area.width), y: clamp((event.clientY - area.top) / area.height) };
+}
+
+function drawBoxes(extra) {
+  $("split-boxes").innerHTML = [...split.boxes, ...(extra ? [extra] : [])].map((box, index) =>
+    `<span style="left:${box.x * 100}%;top:${box.y * 100}%;width:${box.w * 100}%;height:${box.h * 100}%"><b>${index + 1}</b></span>`).join("");
+  $("split-done").disabled = !split.boxes.length;
+  $("split-done").textContent = split.boxes.length ? `辨識這 ${split.boxes.length} 道` : "辨識";
+}
+
+function boxBetween(a, b) {
+  return { x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), w: Math.abs(a.x - b.x), h: Math.abs(a.y - b.y) };
+}
+
+$("photo-split").addEventListener("click", () => {
+  split.boxes = [];
+  $("split-image").src = state.photo.data;
+  drawBoxes();
+  $("split-dialog").showModal();
+});
+$("split-stage").addEventListener("pointerdown", (event) => {
+  if (split.boxes.length >= MAX_BOXES) return;
+  $("split-stage").setPointerCapture(event.pointerId);
+  split.start = stagePoint(event);
+});
+$("split-stage").addEventListener("pointermove", (event) => { if (split.start) drawBoxes(boxBetween(split.start, stagePoint(event))); });
+$("split-stage").addEventListener("pointerup", (event) => {
+  if (!split.start) return;
+  const box = boxBetween(split.start, stagePoint(event));
+  split.start = null;
+  if (box.w > 0.06 && box.h > 0.06) split.boxes.push(box);
+  drawBoxes();
+});
+$("split-undo").addEventListener("click", () => { split.boxes.pop(); drawBoxes(); });
+$("split-cancel").addEventListener("click", () => $("split-dialog").close());
+$("split-done").addEventListener("click", async () => {
+  const { image } = state;
+  $("split-dialog").close();
+  for (const [index, box] of split.boxes.entries()) {
+    state.photo = { data: toDataUrl(image, 900, 0.9, box), thumb: toDataUrl(image, 260, 0.72, box), name: `第 ${index + 1} 道` };
+    await send("加到這一餐");
+  }
+});
 
 // ---------- sending ----------
 
@@ -386,10 +506,20 @@ $("menu-button").addEventListener("click", () => {
   $("menu-button").setAttribute("aria-expanded", String(open));
 });
 
-$("engine-note").textContent = engine === "clip" ? "完整版：可辨識照片" : "預覽模式：照片辨識需要完整版";
+// 「加到這一餐」 on the other pages links here with #meal=<id>.
+function addFromHash() {
+  const match = location.hash.match(/^#meal=([\w-]+)$/);
+  if (!match) return;
+  history.replaceState(null, "", location.pathname + location.search);
+  if (recipeById.has(match[1])) void send(`${recipeById.get(match[1]).title}加到這一餐`);
+}
+window.addEventListener("hashchange", addFromHash);
+
+$("engine-note").textContent = engine === "clip" ? "" : "預覽模式：照片辨識需要完整版";
 state.store = loadStore();
 if (!currentConversation()) {
   const empty = state.store.conversations.find(({ turns }) => !turns.length);
   state.store.current = empty ? empty.id : null;
 }
 render();
+addFromHash();

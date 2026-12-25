@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="用對話問台灣小吃：上傳照片辨識、列出條件找料理、問熱量和做法。">
-  <title>聊天問答｜台灣小吃圖鑑</title>
+  <meta name="description" content="上傳餐點照片或打菜名，算出一餐的熱量、蛋白質、脂肪和碳水。">
+  <title>算這一餐｜台灣小吃圖鑑</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="chat.css">
 </head>
@@ -21,8 +21,9 @@
     <main class="chat-main">
       <header class="chat-header">
         <button type="button" class="menu-button" id="menu-button" aria-controls="chat-sidebar" aria-expanded="false">對話</button>
-        <span class="chat-title" id="chat-title">聊天問答</span>
+        <span class="chat-title" id="chat-title">算這一餐</span>
         <span class="engine-note" id="engine-note"></span>
+        <button type="button" class="menu-button" id="slip-button" aria-controls="slip" aria-expanded="false">這一餐</button>
       </header>
 
       <div class="chat-scroll" id="chat-scroll">
@@ -35,6 +36,7 @@
           <div class="photo-chip" id="photo-chip" hidden>
             <img id="photo-chip-img" alt="">
             <span id="photo-chip-name"></span>
+            <button type="button" class="action-outline" id="photo-split">有好幾道菜，框出來</button>
             <button type="button" class="photo-chip-remove" id="photo-remove" aria-label="移除照片">×</button>
           </div>
           <div class="composer-row">
@@ -43,14 +45,29 @@
               <span class="attach-icon" aria-hidden="true"></span>
             </button>
             <label class="sr-only" for="chat-input">輸入問題</label>
-            <textarea id="chat-input" rows="1" maxlength="400" placeholder="問一道菜、列出條件，或附上一張照片" title="Enter 送出，Shift+Enter 換行"></textarea>
+            <textarea id="chat-input" rows="1" maxlength="400" placeholder="例如：我吃了滷肉飯和兩碗貢丸湯，或附上一張照片" title="Enter 送出，Shift+Enter 換行"></textarea>
             <button type="submit" class="send-button" id="send-button">送出</button>
           </div>
         </div>
         <p class="chat-error" id="chat-error" role="alert" hidden></p>
       </form>
     </main>
+
+    <aside class="slip" id="slip" aria-label="這一餐">
+      <h2>這一餐</h2>
+      <div id="slip-body"></div>
+    </aside>
   </div>
+  <dialog class="split-dialog" id="split-dialog" aria-labelledby="split-title">
+    <h2 id="split-title">把每一道菜框起來</h2>
+    <p>在照片上拖曳，一道菜畫一個框，最多 6 個。</p>
+    <div class="split-stage" id="split-stage"><img id="split-image" alt="要分開辨識的照片" draggable="false"><div id="split-boxes"></div></div>
+    <div class="card-actions">
+      <button type="button" class="action-primary" id="split-done" disabled>辨識</button>
+      <button type="button" class="action-outline" id="split-undo">刪掉上一個框</button>
+      <button type="button" class="action-outline" id="split-cancel">取消</button>
+    </div>
+  </dialog>
   <div class="drop-overlay" id="drop-overlay" hidden><span>放開就附上這張照片</span></div>
 
   <script id="chat-data" type="application/json"></script>
@@ -58,6 +75,7 @@
   <script src="conditions.js" defer></script>
   <script src="preview-search.js" defer></script>
   <script src="chat-engine.js" defer></script>
+  <script src="dish-art.js" defer></script>
   <script src="chat.js" defer></script>
 </body>
 </html>

@@ -58,7 +58,7 @@ class KeyEncoder:
         return rows / np.linalg.norm(rows, axis=1, keepdims=True)
 
 
-LABELS = {"template": "一張{name}的照片", "margin": 0.0,
+LABELS = {"template": "一張{name}的照片", "min_share": 0.7,
           "labels": [{"name": "熱狗堡", "class": "hot_dog", "dataset": "food101", "prompts": ["一張熱狗堡的照片"]}]}
 
 
@@ -105,12 +105,35 @@ class UnknownMatchTest(TempIndex):
         self.assertEqual(len(result["results"]), 3)
         self.assertIsNone(index.recognize(Image.new("RGB", (40, 30), "orange"))["unknown"])
 
-    def test_margin_and_empty_labels(self):
+    def test_min_share_and_empty_labels(self):
         photo = Image.new("RGB", (40, 30), "red")
-        self.assertIsNone(self.index(dict(LABELS, margin=2.0)).recognize(photo)["unknown"])
+        self.assertIsNone(self.index(dict(LABELS, min_share=1.0)).recognize(photo)["unknown"])
         index = self.index({"labels": []})
         self.assertIsNone(index.recognize(photo)["unknown"])
         self.assertEqual(index.dish_prompt_vectors.shape[0], 0)
+
+    def test_many_foreign_foods_that_fit_a_little_reject_together(self):
+        # A food nobody listed: the closest listed food is only just ahead of the closest dish, but several fit.
+        names = ["熱狗堡", "漢堡", "披薩", "薯條"]
+        index = self.index(dict(LABELS, labels=[{"name": name, "class": "", "dataset": "", "prompts": [name]} for name in names]))
+        index.photo_vectors, index.photo_owner = np.zeros((0, 2), dtype=np.float32), np.array([], dtype=int)
+        index.dish_prompt_vectors = np.array([[0.400, 0], [0.30, 0], [0.30, 0]], dtype=np.float32)
+        vector = np.array([1.0, 0.0], dtype=np.float32)
+        index.unknown_prompt_vectors = np.array([[0.402, 0], [0.30, 0], [0.30, 0], [0.30, 0]], dtype=np.float32)
+        self.assertIsNone(index.unknown_match(vector))
+        index.unknown_prompt_vectors = np.array([[0.402, 0], [0.400, 0], [0.399, 0], [0.398, 0]], dtype=np.float32)
+        self.assertEqual(index.unknown_match(vector)["name"], "熱狗堡")
+        # The closest name must be a listed food, however large the share is.
+        index.dish_prompt_vectors = np.array([[0.403, 0], [0.30, 0], [0.30, 0]], dtype=np.float32)
+        self.assertIsNone(index.unknown_match(vector))
+
+    def test_a_photo_of_the_index_is_never_rejected(self):
+        index = self.index()
+        vector = index.encoder.encode_images([Image.new("RGB", (40, 30), "red")])[0]
+        self.assertIsNotNone(index.unknown_match(vector))
+        index.photo_vectors = np.vstack([index.photo_vectors, vector])
+        index.photo_owner = np.append(index.photo_owner, 0)
+        self.assertIsNone(index.unknown_match(vector))
 
     def test_labels_are_never_search_results(self):
         index = self.index()
@@ -148,12 +171,58 @@ class UnknownMatchTest(TempIndex):
             retrieval.load_unknown_labels(path)
 
 
+class PhotoNameTest(TempIndex):
+    # Photo search with the dish name (name_weight > 0).
+    def named(self, labels=None, weight=3.0):
+        return retrieval.ClipIndex(self.recipes, encoder=KeyEncoder(), threshold=0.5,
+                                   unknown_labels=labels or {"labels": []}, name_weight=weight)
+
+    def test_a_similar_photo_of_another_dish_no_longer_wins(self):
+        # The photo is 0.90 similar to a photo of 牛肉麵 and 0.85 to a photo of 奶茶, but it looks like 「奶茶」.
+        index = self.named()
+        photos = np.zeros((3, 5), dtype=np.float32)
+        photos[0, 1] = photos[1, 2] = photos[2, 3] = 1.0
+        index.photo_vectors, index.photo_owner = photos, np.array([0, 1, 2])
+        vector = np.array([0, 0, 0.90, 0.85, 0], dtype=np.float32)
+        index.dish_prompt_vectors = np.eye(5, dtype=np.float32)[[1, 0, 3]] * 0.4
+        scores, similarity = index.photo_ranking(vector)
+        self.assertEqual((int(np.argmax(similarity)), int(np.argmax(scores))), (1, 2))
+        self.assertAlmostEqual(float(scores[2]), 0.85, places=5)
+        # The same picture as a photo in the index keeps its dish.
+        index.photo_vectors[1, 2] = 1.1
+        self.assertEqual(int(np.argmax(index.photo_ranking(vector)[0])), 1)
+
+    def test_a_dish_without_photos_is_found_by_its_name(self):
+        self.recipes[0].update(image=None, photos=[])
+        photo = Image.new("RGB", (40, 30), "orange")
+        self.assertNotIn("oyster", [item["id"] for item in self.named(weight=0).recognize(photo)["results"]])
+        first = self.named().recognize(photo)["results"][0]
+        self.assertEqual((first["id"], first["photo"], first["photo_similarity"]), ("oyster", None, None))
+
+    def test_photo_prompt_replaces_a_misleading_name(self):
+        self.recipes[0].update(title="獅子頭", photo_prompt="蚵仔煎", image=None, photos=[])
+        first = self.named().recognize(Image.new("RGB", (40, 30), "orange"))["results"][0]
+        self.assertEqual(first["id"], "oyster")
+
+    def test_unknown_food_is_still_rejected(self):
+        index = self.named(LABELS)
+        self.assertEqual(index.recognize(Image.new("RGB", (40, 30), "red"))["unknown"]["name"], "熱狗堡")
+        self.assertIsNone(index.recognize(Image.new("RGB", (40, 30), "orange"))["unknown"])
+
+
 class ProjectLabelsTest(unittest.TestCase):
     def test_every_unknown_class_of_the_mapping_has_a_label(self):
         labels = retrieval.load_unknown_labels(ROOT / "data" / "unknown_labels.json")["labels"]
         with open(ROOT / "data" / "dataset_mapping.csv", encoding="utf-8-sig", newline="") as file:
             unknown = {(row["dataset"], row["dataset_class"]) for row in csv.DictReader(file) if row["role"] == "unknown"}
-        self.assertEqual({(label["dataset"], label["class"]) for label in labels}, unknown)
+        raw = json.loads((ROOT / "data" / "unknown_labels.json").read_text(encoding="utf-8"))["labels"]
+        listed = {(label["dataset"], label["class"]) for label in raw if "dataset" in label and "similar_to" not in label}
+        self.assertEqual(listed, unknown)
+        # The other labels are foreign food that looks like one dish of the database, or only a name (common food of other
+        # countries that belongs to no dataset).
+        ids = {recipe["id"] for recipe in json.loads((ROOT / "data" / "catalog.json").read_text(encoding="utf-8"))["recipes"]}
+        self.assertTrue({label["similar_to"] for label in raw if "similar_to" in label} <= ids)
+        self.assertIn("墨西哥捲餅", {label["name"] for label in labels})
         self.assertEqual(len({label["name"] for label in labels}), len(labels))
 
     def test_label_names_are_not_dishes_of_the_database(self):
@@ -230,12 +299,12 @@ class EvaluateUnknownTest(unittest.TestCase):
         self.assertFalse(set(evaluate.HOLDOUT_CLASSES) & labels)
         with tempfile.TemporaryDirectory() as folder:
             raw = Path(folder)
-            for name in ("pizza", "tacos"):
+            for name in ("scallops", "falafel"):
                 for number in range(5):
                     write_photo(raw / name / f"{number:05d}.jpg", "red")
             photos = evaluate.holdout_photos(raw, per_class=3)
             self.assertEqual(len(photos), 6)
-            self.assertEqual(photos[0]["label"], "food101-pizza-00000.jpg")
+            self.assertEqual(photos[0]["label"], "food101-falafel-00000.jpg")
             self.assertEqual(evaluate.holdout_photos(raw / "missing"), [])
 
 

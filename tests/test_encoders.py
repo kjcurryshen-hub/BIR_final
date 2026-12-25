@@ -161,7 +161,7 @@ class IndexCacheTest(TempProject):
         self.assertNotEqual(first, second)
 
     def test_recognize_reports_top_five_and_uncertainty(self):
-        index = retrieval.ClipIndex(self.recipes, model="chinese-clip", threshold=0.5)
+        index = retrieval.ClipIndex(self.recipes, model="chinese-clip", threshold=0.5, name_weight=0)
         photo = Image.new("RGB", (80, 60), "orange")
         sure = index.recognize(photo)
         self.assertEqual(sure["results"][0]["id"], "oyster")
@@ -244,7 +244,7 @@ class EvaluateTest(TempProject):
         self.assertIn("ms", text)
 
     def test_report_compares_the_runs_before_and_after_the_exclusions(self):
-        write_photo(self.root / "raw" / "pizza" / "00001.jpg", "purple")
+        write_photo(self.root / "raw" / "falafel" / "00001.jpg", "purple")
         (self.root / "data").mkdir(exist_ok=True)
         (self.root / "data" / "unknown_labels.json").write_text(
             json.dumps({"labels": [{"name": "熱狗堡", "class": "hot_dog", "dataset": "food101"}]}, ensure_ascii=False),

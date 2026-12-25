@@ -161,7 +161,7 @@ class ReplyTest(unittest.TestCase):
         answer = ask("這是什麼？", photo="data:image/jpeg;base64,xx", recognize=certain)
         self.assertEqual(answer["intent"], "photo")
         self.assertTrue(answer["reply"].startswith("這看起來是<b>蚵仔煎</b>（"))
-        self.assertIn("第二可能是酥炸蚵仔，但照片相似度差距明顯。", answer["reply"])
+        self.assertIn("第二可能是酥炸蚵仔，但分數差距明顯。", answer["reply"])
         card = answer["cards"][0]
         self.assertEqual((card["type"], card["id"]), ("dish", "oyster-omelette"))
         for key in ("image", "portion_label", "kcal", "protein", "fat", "carbs", "minutes"):
@@ -256,15 +256,88 @@ class ChatApiTest(unittest.TestCase):
             chat_inputs({"message": "  ", "photo": None})
 
 
+class MealTest(unittest.TestCase):
+    TALK = ["我吃了滷肉飯和兩碗貢丸湯", "再加一杯大份珍珠奶茶", "這一餐總共多少", "拿掉珍珠奶茶", "滷肉飯熱量多少？", "加到這一餐",
+            "半份臭豆腐、水餃五顆加到這一餐", "其實是小籠包", "附近哪裡還有滷肉飯", "清空這一餐", "一共多少", "我喝了奶茶"]
+
+    def talk(self, messages, context=None):
+        answers = []
+        for message in messages:
+            answers.append(ask(message, context))
+            context = answers[-1]["context"]
+        return answers
+
+    def test_sum_is_the_recipes_nutrition(self):
+        answer = self.talk(self.TALK[:2])[-1]
+        card = answer["cards"][0]
+        self.assertEqual([(item["id"], item["portion"], item["count"]) for item in card["items"]],
+                         [("braised-pork-rice", "medium", 1), ("gong-wan-soup", "medium", 2), ("bubble-tea", "large", 1)])
+        for key in ("kcal", "protein", "fat", "carbs"):
+            want = (BY_ID["braised-pork-rice"]["nutrition"][key] + 2 * BY_ID["gong-wan-soup"]["nutrition"][key]
+                    + 1.3 * BY_ID["bubble-tea"]["nutrition"][key])
+            self.assertAlmostEqual(card["total"][key], want, delta=0.51)
+
+    def test_remove_and_correct(self):
+        answers = self.talk(["我吃了滷肉飯和貢丸湯", "不是貢丸湯，是魚丸湯", "拿掉滷肉飯", "清空這一餐"])
+        self.assertEqual([[item["id"] for item in answer["context"]["meal"]] for answer in answers],
+                         [["braised-pork-rice", "gong-wan-soup"], ["braised-pork-rice", "fish-ball-soup"], ["fish-ball-soup"], []])
+
+    def test_pieces_are_not_servings(self):
+        answer = ask("我吃了水餃五顆")
+        self.assertEqual(answer["context"]["meal"][0]["count"], 1)
+        self.assertIn(chat.PIECE_NOTE, answer["reply"])
+
+    def test_photo_goes_into_the_meal(self):
+        recognition = {"results": [{"id": "gong-wan-soup", "score": 0.9, "similarity": 0.9},
+                                   {"id": "fish-ball-soup", "score": 0.8, "similarity": 0.8}], "unknown": None, "uncertain": False, "threshold": 0.7}
+        answer = ask("加到這一餐", {"meal": [{"id": "braised-pork-rice", "portion": "medium", "count": 1}]}, "photo",
+                     recognize=lambda photo: recognition)
+        self.assertEqual([item["id"] for item in answer["context"]["meal"]], ["braised-pork-rice", "gong-wan-soup"])
+        self.assertIn("不是貢丸湯，是魚丸湯", answer["suggestions"])
+
+        # A photo that is not recognised is not added; the closest dishes are offered.
+        recognition["uncertain"] = True
+        answer = ask("加到這一餐", {}, "photo", recognize=lambda photo: recognition)
+        self.assertNotIn("meal", answer["context"])
+        self.assertEqual(answer["suggestions"], ["把貢丸湯加到這一餐", "把魚丸湯加到這一餐"])
+
+    def test_bad_meal_in_the_context(self):
+        meal = [{"id": "nothing", "portion": "medium", "count": 1}, {"id": "gong-wan-soup", "portion": "huge", "count": 1},
+                {"id": "gong-wan-soup", "portion": "small", "count": -1}, "x", {"id": "gong-wan-soup", "portion": "small", "count": 1}]
+        self.assertEqual(chat.clean_context({"meal": meal}, RECIPES)["meal"], [{"id": "gong-wan-soup", "portion": "small", "count": 1.0}])
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is not installed")
+    def test_javascript_gives_the_same_answers(self):
+        script = f"""
+        global.PreviewSearch = null;
+        const engine = require({json.dumps(str(ROOT / "web" / "chat-engine.js"))});
+        const recipes = JSON.parse(require("fs").readFileSync(0, "utf8"));
+        (async () => {{
+          let context = {{}};
+          const answers = [];
+          for (const message of {json.dumps(self.TALK, ensure_ascii=False)}) {{
+            answers.push(await engine.respond(message, null, context, recipes));
+            context = answers[answers.length - 1].context;
+          }}
+          console.log(JSON.stringify(answers));
+        }})();
+        """
+        result = subprocess.run(["node", "-e", script], input=json.dumps(RECIPES, ensure_ascii=False),
+                                capture_output=True, text=True, check=True, encoding="utf-8")
+        for message, want, got in zip(self.TALK, self.talk(self.TALK), json.loads(result.stdout)):
+            with self.subTest(message=message):
+                self.assertEqual(got, want)
+
+
 class ChatPageTest(unittest.TestCase):
     def test_pages_link_to_each_other(self):
         loaded = catalog.load_catalog()
         index = catalog.render_page(loaded, "clip")
         page = catalog.render_chat_page(loaded, "clip")
         # Both pages have the same navigation bar; only the marked tab differs.
-        self.assertIn('<a class="nav-tab" href="./" data-nav-home aria-current="page">CLIP 搜尋</a>', index)
-        self.assertIn('<a class="nav-tab" href="chat.html">聊天問答</a>', index)
-        self.assertIn('<a class="nav-tab" href="chat.html" aria-current="page">聊天問答</a>', page)
+        self.assertIn('<a class="nav-tab" href="./" data-nav-home aria-current="page">小吃圖鑑</a>', index)
+        self.assertIn('<a class="nav-tab" href="chat.html">算這一餐</a>', index)
+        self.assertIn('<a class="nav-tab" href="chat.html" aria-current="page">算這一餐</a>', page)
         bars = [text[text.index("<header"):text.index("</header>")].replace(' aria-current="page"', "") for text in (index, page)]
         self.assertEqual(*bars)
         for text in (index, page):
@@ -280,8 +353,8 @@ class ChatPageTest(unittest.TestCase):
         with mock.patch.object(catalog, "embedded_photo", return_value="data:image/webp;base64,AA=="):
             index = catalog.render_page(loaded, "preview", standalone=True)
             page = catalog.render_chat_page(loaded, "preview", standalone=True)
-        self.assertIn('href="BIR_Final_Chat.html">聊天問答', index)
-        self.assertIn('href="BIR_Final_Preview.html" data-nav-home>CLIP 搜尋', page)
+        self.assertIn('href="BIR_Final_Chat.html">算這一餐', index)
+        self.assertIn('href="BIR_Final_Preview.html" data-nav-home>小吃圖鑑', page)
         for text in (index, page):
             self.assertNotIn('<script src="nav.js"', text)
             self.assertIn('getElementById("theme-toggle")', text)

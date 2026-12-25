@@ -7,6 +7,8 @@ import json
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+import places
+
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "web"
 DATA = ROOT / "data"
@@ -18,6 +20,10 @@ MACROS = ("kcal", "protein", "fat", "carbs")
 # A photo's "image" is the path the page loads; dataset photos are served from data/external/.
 OWN_PHOTOS = WEB / "images" / "own"
 PHOTO_SUFFIXES = (".webp", ".jpg", ".jpeg", ".png")
+# The plates on the round table of the homepage, in this order. tools/make_wheel_plates.py cuts them out of the main photos.
+WHEEL = ("beef-noodles", "douhua", "mian-xian-pig-intestine", "stinky-tofu", "mango-shaved-ice", "chiayi-turkey-rice",
+         "beef-soup-tainan", "sweet-potato-balls", "drunken-chicken", "milkfish-belly-congee", "shuijiao", "tomato-egg",
+         "mixed-noodles-oil", "mi-tai-mu", "hakka-stir-fry", "century-egg-tofu")
 SOURCE_TYPES = ("wikimedia", "own", "dataset")
 MAIN_PHOTO_ORDER = {"wikimedia": 0, "own": 0, "dataset": 1}
 
@@ -31,6 +37,17 @@ def write_catalog_json(path, catalog):
     temporary = path.with_name(path.name + ".tmp")
     temporary.write_text(json.dumps(catalog, ensure_ascii=False, indent=1) + ending, encoding="utf-8", newline=newline)
     temporary.replace(path)
+
+
+def wheel_plates(catalog):
+    ids = {recipe["id"] for recipe in catalog["recipes"]}
+    plates = [{"id": recipe_id, "image": f"images/wheel/{recipe_id}.webp"} for recipe_id in WHEEL if recipe_id in ids]
+    return [plate for plate in plates if photo_file(plate["image"]).is_file()]
+
+
+def load_stories(path=DATA / "stories.json"):
+    # {recipe id: {"text": background of the dish, "source": title, "url": page it was checked against}}
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
 
 
 def photo_file(image):
@@ -177,6 +194,7 @@ def photo_paths(catalog):
     # Every photo the page may load: hero, sample, the main photos and all other photos of each recipe.
     paths = {item["image"] for item in [catalog["hero"], catalog["sample"], *catalog["recipes"]] if item.get("image")}
     paths.update(photo["image"] for recipe in catalog["recipes"] for photo in recipe.get("photos", []))
+    paths.update(plate["image"] for plate in wheel_plates(catalog))
     return paths
 
 
@@ -224,6 +242,8 @@ def standalone_payload(payload, with_dataset_photos=False):
     for recipe in payload["recipes"]:
         for photo in recipe["photos"]:
             photo["image"] = embedded[photo["image"]]
+    for plate in payload.get("wheel", []):
+        plate["image"] = embedded_photo(plate["image"], resize=False)
     return payload
 
 
@@ -244,41 +264,50 @@ def with_data(template, payload):
 
 # The scripts and styles of each page, in load order. app.py serves them, the single-file previews embed them.
 PAGE_ASSETS = {
-    "index.html": (["styles.css"], ["nav.js", "conditions.js", "preview-search.js", "app.js"]),
-    "chat.html": (["styles.css", "chat.css"], ["nav.js", "conditions.js", "preview-search.js", "chat-engine.js", "chat.js"]),
+    "index.html": (["styles.css"], ["nav.js", "conditions.js", "preview-search.js", "dish-art.js", "app.js"]),
+    "chat.html": (["styles.css", "chat.css"], ["nav.js", "conditions.js", "preview-search.js", "chat-engine.js", "dish-art.js", "chat.js"]),
+    "places.html": (["styles.css", "places.css"], ["nav.js", "places.js"]),
 }
+# Addresses of the pages on the server, and the file names of the single-file previews (keep them in one folder).
+SERVER_LINKS = {"home": "./", "chat": "chat.html", "places": "places.html"}
+PREVIEW_LINKS = {"home": "BIR_Final_Preview.html", "chat": "BIR_Final_Chat.html", "places": "BIR_Final_Places.html"}
+PAGE_KEYS = {"index.html": "home", "chat.html": "chat", "places.html": "places"}
 
 
-def page_template(name, engine, home_href="./", chat_href="chat.html"):
-    # A page of web/ with the navigation bar both pages share (web/nav.html), the current page marked.
+def page_template(name, engine, links=SERVER_LINKS):
+    # A page of web/ with the navigation bar all pages share (web/nav.html), the current page marked.
     live = engine == "clip"
-    current = ' aria-current="page"'
+    marks = {key + "_current": ' aria-current="page"' if PAGE_KEYS[name] == key else "" for key in links}
     nav = (WEB / "nav.html").read_text(encoding="utf-8").format(
-        home=home_href, chat=chat_href, search_current=current if name == "index.html" else "",
-        chat_current=current if name == "chat.html" else "", engine_class=" is-live" if live else "",
-        engine_text="CLIP 已啟動" if live else "互動預覽",
-        engine_title="使用多語 CLIP 向量搜尋" if live else "以文字比對和照片外觀特徵試用介面")
+        **links, **marks, engine_class=" is-live" if live else "", engine_text="CLIP 已啟動" if live else "互動預覽",
+        engine_title="使用 Chinese-CLIP 向量搜尋" if live else "以文字比對和照片外觀特徵試用介面")
     return (WEB / name).read_text(encoding="utf-8").replace("  <!-- nav.html -->\n", nav)
 
 
-def render_page(catalog, engine, *, standalone=False, with_dataset_photos=False, home_href="BIR_Final_Preview.html",
-                chat_href="BIR_Final_Chat.html"):
-    # home_href, chat_href: the file names of the two single-file previews, for the links of the navigation bar.
-    payload = copy.deepcopy(catalog)
-    payload["engine"] = engine
+def render_site_page(name, catalog, engine, extra=None, *, standalone=False, with_dataset_photos=False, links=None):
+    # links: other file names for the single-file previews, e.g. {"home": "Preview.html"}.
+    links = {**(PREVIEW_LINKS if standalone else SERVER_LINKS), **(links or {})}
+    payload = {**copy.deepcopy(catalog), "engine": engine, "links": links, **(extra or {})}
+    template = page_template(name, engine, links)
     if not standalone:
-        return with_data(page_template("index.html", engine), payload)
-    template = inline_assets(page_template("index.html", engine, home_href, chat_href), *PAGE_ASSETS["index.html"])
-    return with_data(template, standalone_payload(payload, with_dataset_photos))
+        return with_data(template, payload)
+    return with_data(inline_assets(template, *PAGE_ASSETS[name]), standalone_payload(payload, with_dataset_photos))
 
 
-def render_chat_page(catalog, engine, *, standalone=False, with_dataset_photos=False, home_href="BIR_Final_Preview.html",
-                     chat_href="BIR_Final_Chat.html"):
-    # The 「聊天問答」 page. home_href is also where 「看食譜」 of the single-file preview points.
-    payload = copy.deepcopy(catalog)
-    payload["engine"] = engine
-    payload["links"] = {"home": home_href if standalone else "./"}
-    if not standalone:
-        return with_data(page_template("chat.html", engine), payload)
-    template = inline_assets(page_template("chat.html", engine, home_href, chat_href), *PAGE_ASSETS["chat.html"])
-    return with_data(template, standalone_payload(payload, with_dataset_photos))
+def render_page(catalog, engine, **options):
+    return render_site_page("index.html", catalog, engine, {"wheel": wheel_plates(catalog), "stories": load_stories(),
+                                                             "eat": places.dish_shops()}, **options)
+
+
+def render_chat_page(catalog, engine, **options):
+    # The 「算這一餐」 page (chat and the meal).
+    return render_site_page("chat.html", catalog, engine, **options)
+
+
+def render_places_page(catalog, engine, google=False, **options):
+    # The 「找店家」 page needs only the names and the main photo of the dishes. google: ratings are available.
+    keys = ("id", "title", "aliases", "image", "photo_position", "nutrition", "photos", "photo_source")
+    light = {**catalog, "recipes": [{key: recipe.get(key) for key in keys} for recipe in catalog["recipes"]]}
+    cities = places.REGIONS[places.PAGE_REGION]
+    extra = {"open_data": places.region_shops(), "google": google, "area": places.PAGE_REGION, "area_cities": cities, "map": places.load_map()}
+    return render_site_page("places.html", light, engine, extra, **options)

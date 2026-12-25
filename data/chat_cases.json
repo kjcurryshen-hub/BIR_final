@@ -40,6 +40,14 @@
   {"message": "第三個的熱量", "intent": "ordinal", "ordinal": 3, "topic": "nutrition",
    "context": {"results": ["oyster-omelette", "fried-oyster", "oyster-vermicelli"], "selected": "oyster-omelette"}},
   {"message": "怎麼做？", "intent": "dish", "dish": "oyster-omelette", "topic": "steps", "context": {"selected": "oyster-omelette"}},
-  {"message": "熱量多少？", "intent": "dish", "dish": "beef-noodles", "topic": "nutrition", "context": {"selected": "beef-noodles"}}
+  {"message": "熱量多少？", "intent": "dish", "dish": "beef-noodles", "topic": "nutrition", "context": {"selected": "beef-noodles"}},
+  {"message": "我吃了滷肉飯和兩碗貢丸湯", "intent": "meal_add", "labels": ["加入：滷肉飯、貢丸湯"]},
+  {"message": "蚵仔煎跟四神湯熱量多少", "intent": "meal_add", "labels": ["加入：蚵仔煎、四神湯"]},
+  {"message": "加到這一餐", "intent": "meal_add", "labels": ["加入：臭豆腐"], "context": {"selected": "stinky-tofu"}},
+  {"message": "這一餐總共多少", "intent": "meal", "labels": ["這一餐的總和"]},
+  {"message": "拿掉貢丸湯", "intent": "meal_remove", "labels": ["拿掉：貢丸湯"], "context": {"meal": [{"id": "gong-wan-soup", "portion": "medium", "count": 1}]}},
+  {"message": "清空這一餐", "intent": "meal_clear"},
+  {"message": "不是貢丸湯，是魚丸湯", "intent": "correct", "dish": "fish-ball-soup", "context": {"selected": "gong-wan-soup"}},
+  {"message": "附近哪裡還有滷肉飯", "intent": "nearby", "dish": "braised-pork-rice"}
  ]
 }

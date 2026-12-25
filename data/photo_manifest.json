@@ -541,21 +541,28 @@
   "english": "Taiwanese egg crepe",
   "candidates": [
    {
+    "file": "Dan Bing (Taiwanese egg crepe).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Dan_Bing_(Taiwanese_egg_crepe).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "Joy",
+    "from": "wikidata"
+   },
+   {
+    "file": "Danbing with tuna.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Danbing_with_tuna.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Wolfch",
+    "from": "wikidata"
+   },
+   {
     "file": "Dànbǐng.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:D%C3%A0nb%C7%90ng.jpg",
     "license": "CC BY-SA 4.0",
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "credit": "Đậu tương",
     "from": "wikidata"
-   },
-   {
-    "file": "Dan Bing (Taiwanese egg crepe).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Dan_Bing_(Taiwanese_egg_crepe).jpg",
-    "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0",
-    "credit": "Joy",
-    "from": "commons-search",
-    "desc": "the-cooking-of-joy.blogspot.com/2014/03/dan-bing-taiwanes..."
    },
    {
     "file": "Food 雙蛋蛋餅, 三重蛋餅大王, 正義北路, 新北市 (16446568306).jpg",
@@ -596,6 +603,14 @@
     "license": "CC BY 4.0",
     "license_url": "https://creativecommons.org/licenses/by/4.0",
     "credit": "Wpcpey",
+    "from": "wikidata"
+   },
+   {
+    "file": "Danzi noodle, Tainan, Taiwan.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Danzi_noodle,_Tainan,_Taiwan.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "User: (WT-shared) Shoestring at wts wikivoyage",
     "from": "wikidata"
    },
    {
@@ -866,6 +881,14 @@
   "english": "four tonics pork intestine soup",
   "candidates": [
    {
+    "file": "ShiShenTang.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:ShiShenTang.JPG",
+    "license": "Copyrighted free use",
+    "license_url": "",
+    "credit": "竹筍弟弟",
+    "from": "wikidata"
+   },
+   {
     "file": "四神綜合湯, 冷麵麻醬, 古早肉包, 惠安四神湯, 惠安當歸四神湯, 台北, 台灣, Taipei, Taiwan.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:%E5%9B%9B%E7%A5%9E%E7%B6%9C%E5%90%88%E6%B9%AF,_%E5%86%B7%E9%BA%B5%E9%BA%BB%E9%86%AC,_%E5%8F%A4%E6%97%A9%E8%82%89%E5%8C%85,_%E6%83%A0%E5%AE%89%E5%9B%9B%E7%A5%9E%E6%B9%AF,_%E6%83%A0%E5%AE%89%E7%95%B6%E6%AD%B8%E5%9B%9B%E7%A5%9E%E6%B9%AF,_%E5%8F%B0%E5%8C%97,_%E5%8F%B0%E7%81%A3,_Taipei,_Taiwan.jpg",
     "license": "CC BY-SA 2.0",
@@ -907,6 +930,22 @@
   "title": "雞排",
   "english": "Taiwanese fried chicken cutlet",
   "candidates": [
+   {
+    "file": "香雞排.JPG",
+    "page": "https://commons.wikimedia.org/wiki/File:%E9%A6%99%E9%9B%9E%E6%8E%92.JPG",
+    "license": "CC BY-SA 3.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "credit": "The original uploader was 未命名 at Chinese Wikipedia.",
+    "from": "wikidata"
+   },
+   {
+    "file": "香雞排 (4247707943).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:%E9%A6%99%E9%9B%9E%E6%8E%92_(4247707943).jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "oldwaters from Japan, Tokyo",
+    "from": "wikidata"
+   },
    {
     "file": "Simple Chicken Fillet with Rice and a bowl of soup.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Simple_Chicken_Fillet_with_Rice_and_a_bowl_of_soup.jpg",
@@ -1120,6 +1159,14 @@
   "english": "fried spring rolls",
   "candidates": [
    {
+    "file": "Deep Fried Spring Roll.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Deep_Fried_Spring_Roll.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Hiroooooo",
+    "from": "wikidata"
+   },
+   {
     "file": "Cha gio.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Cha_gio.jpg",
     "license": "CC BY 2.0",
@@ -1196,20 +1243,6 @@
     "license": "CC BY 2.0",
     "license_url": "https://creativecommons.org/licenses/by/2.0",
     "credit": "HungryHuy",
-    "from": "wikidata"
-   }
-  ]
- },
- "fruit-tea": {
-  "title": "水果茶",
-  "english": "fruit tea",
-  "candidates": [
-   {
-    "file": "Pomegranate and Berries Tea.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Pomegranate_and_Berries_Tea.jpg",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "credit": "Mervat Salman",
     "from": "wikidata"
    }
   ]
@@ -1359,6 +1392,22 @@
   "english": "mung bean soup",
   "candidates": [
    {
+    "file": "Taiwanese mung bean soup.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Taiwanese_mung_bean_soup.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Lysimachi",
+    "from": "wikidata"
+   },
+   {
+    "file": "Green bean soup.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Green_bean_soup.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "Nickice",
+    "from": "wikidata"
+   },
+   {
     "file": "Bubur Kacang Hijau (Sorba).jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Bubur_Kacang_Hijau_(Sorba).jpg",
     "license": "CC BY-SA 4.0",
@@ -1451,19 +1500,19 @@
   "english": "hot and sour soup",
   "candidates": [
    {
-    "file": "Hot & Sour Soup in Clovis Ca.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Hot_%26_Sour_Soup_in_Clovis_Ca.jpg",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "credit": "NeoBatfreak",
-    "from": "wikidata"
-   },
-   {
     "file": "Hot-and-Sour-Soup-Bowl.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Hot-and-Sour-Soup-Bowl.jpg",
     "license": "Public domain",
     "license_url": "",
     "credit": "Evan-Amos",
+    "from": "wikidata"
+   },
+   {
+    "file": "Hot & Sour Soup in Clovis Ca.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hot_%26_Sour_Soup_in_Clovis_Ca.jpg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "credit": "NeoBatfreak",
     "from": "wikidata"
    }
   ]
@@ -1617,14 +1666,6 @@
   "title": "奶茶",
   "english": "Taiwanese milk tea",
   "candidates": [
-   {
-    "file": "Tea and Milk.jpeg",
-    "page": "https://commons.wikimedia.org/wiki/File:Tea_and_Milk.jpeg",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "credit": "User:MarkBTomlinson",
-    "from": "wikidata"
-   },
    {
     "file": "Nice Cup of Tea.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Nice_Cup_of_Tea.jpg",
@@ -1808,20 +1849,6 @@
     "credit": "NeoBatfreak",
     "from": "commons-search",
     "desc": "A bowl of spring soup noodles"
-   }
-  ]
- },
- "nougat": {
-  "title": "牛軋糖",
-  "english": "Taiwanese nougat",
-  "candidates": [
-   {
-    "file": "Nougat.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Nougat.jpg",
-    "license": "CC BY 2.5",
-    "license_url": "https://creativecommons.org/licenses/by/2.5",
-    "credit": "The original uploader was Gregory at Finnish Wikipedia.",
-    "from": "wikidata"
    }
   ]
  },
@@ -2218,6 +2245,14 @@
   "english": "roast duck",
   "candidates": [
    {
+    "file": "Peking duck by Mr Wabu in Beijing.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Peking_duck_by_Mr_Wabu_in_Beijing.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "credit": "Mr Wabu",
+    "from": "wikidata"
+   },
+   {
     "file": "Roast duck fs.JPG",
     "page": "https://commons.wikimedia.org/wiki/File:Roast_duck_fs.JPG",
     "license": "CC BY-SA 3.0",
@@ -2295,6 +2330,14 @@
   "title": "蔥花捲",
   "english": "scallion roll bun",
   "candidates": [
+   {
+    "file": "Mandarinrolls.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Mandarinrolls.jpg",
+    "license": "Public domain",
+    "license_url": "",
+    "credit": "Benjwong",
+    "from": "wikidata"
+   },
    {
     "file": "Lobster Roll at the Lobster Claw, Bar Harbor.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Lobster_Roll_at_the_Lobster_Claw,_Bar_Harbor.jpg",
@@ -2917,19 +2960,19 @@
   "english": "Taiwanese fish cake tianbula",
   "candidates": [
    {
-    "file": "Tempura by GinkgoTelegraph.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Tempura_by_GinkgoTelegraph.jpg",
-    "license": "CC BY-SA 2.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-    "credit": "Lisa Pinehill from Osaka, Japan",
-    "from": "wikidata"
-   },
-   {
     "file": "Satsumaage.jpg",
     "page": "https://commons.wikimedia.org/wiki/File:Satsumaage.jpg",
     "license": "CC BY-SA 3.0",
     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
     "credit": "Original uploader; Hykw-a4 at ja.Wikipedia",
+    "from": "wikidata"
+   },
+   {
+    "file": "Tempura by GinkgoTelegraph.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Tempura_by_GinkgoTelegraph.jpg",
+    "license": "CC BY-SA 2.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+    "credit": "Lisa Pinehill from Osaka, Japan",
     "from": "wikidata"
    },
    {
@@ -3011,7 +3054,7 @@
     "page": "https://commons.wikimedia.org/wiki/File:Gaufre_molle.jpg",
     "license": "Public domain",
     "license_url": "",
-    "credit": "No machine-readable author provided. Jrenier assumed (based on copyright claims)",
+    "credit": "No machine-readable author provided. Jrenier assumed (based on copyright claims).",
     "from": "wikidata"
    }
   ]
@@ -3096,6 +3139,34 @@
     "license": "CC0",
     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "credit": "Popo le Chien",
+    "from": "wikidata"
+   }
+  ]
+ },
+ "fried-noodles": {
+  "title": "炒麵",
+  "english": "Taiwanese stir-fried noodles",
+  "candidates": [
+   {
+    "file": "Cantonese chow mein by IAN in Taiwan.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cantonese_chow_mein_by_IAN_in_Taiwan.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "*˙ IAN . from Taiwan",
+    "from": "wikidata"
+   }
+  ]
+ },
+ "pepper-steak": {
+  "title": "夜市牛排",
+  "english": "night market steak",
+  "candidates": [
+   {
+    "file": "Taiwanese-Style Steak.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Taiwanese-Style_Steak.jpg",
+    "license": "CC BY 2.0",
+    "license_url": "https://creativecommons.org/licenses/by/2.0",
+    "credit": "midnightbreakfastcafe",
     "from": "wikidata"
    }
   ]

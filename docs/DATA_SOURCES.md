@@ -46,7 +46,7 @@
 | 5 | 仙草 | 140 | 食藥署成品「仙草蜜」× 400 g（食材加總 97 kcal） | [下廚房食譜語料庫：「仙草」（author_42488）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 依一碗約 400 g 分成 4 份 |
 | 6 | 佛跳牆 | 372 | 食材加總，一份約 200 g | [下廚房食譜語料庫：「佛跳牆（家宴）」（author_206247）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×1.03，換算成店家份量（一份約 200 g，不含湯水）的 11 份 |
 | 7 | 冬瓜茶 | 231 | 食藥署成品「冬瓜茶」× 700 g（食材加總 195 kcal） | [下廚房食譜語料庫：「冬瓜茶」（author_3005）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×0.91，換算成店家份量（一份約 250 g，不含湯水）的 2 份 |
-| 8 | 剉冰 | 198 | 食材加總，一份約 450 g | [下廚房食譜語料庫：「草莓煉乳剉冰」（author_8088）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×1.31，換算成店家份量（一份約 450 g，不含湯水）的 1 份 |
+| 8 | 剉冰 | 357 | 食材加總，一份約 450 g | [下廚房食譜語料庫：「草莓煉乳剉冰」（author_8088）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×1.31，換算成店家份量（一份約 450 g，不含湯水）的 1 份 |
 | 9 | 台式刈包 | 647 | 食材加總，一份約 220 g | [下廚房食譜語料庫：「荷葉餅夾酸菜花生粉五花肉（刈包配方的餡）」（author_39606）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×0.95，換算成店家份量（一份約 220 g，不含湯水）的 3 份 |
 | 10 | 咖哩飯 | 1048 | 食材加總，一份約 625 g | [下廚房食譜語料庫：「快手兒童臘腸咖哩飯」（author_24478）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜的主食不足一份或沒有寫，依店家一份約 150 g 肉料換算為 1 份，並補上主食（每份約 200 g 白飯） |
 | 11 | 嘉義火雞肉飯 | 493 | 食材加總，一份約 326 g | [下廚房食譜語料庫：「嘉義雞肉飯」（author_1968）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜寫「適量」的 熟白飯 各以 50 g 計；原食譜的主食不足一份或沒有寫，依店家一份約 112 g 肉料換算為 2 份，並補上主食（每份約 150 g 白飯） |
@@ -62,14 +62,14 @@
 | 21 | 大腸包小腸 | 782 | 食材加總，一份約 400 g | [下廚房食譜語料庫：「【大腸包小腸】大腸包小腸，饞得兩眼淚汪汪！」（author_126）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×0.96，換算成店家份量（一份約 400 g，不含湯水）的 9 份 |
 | 22 | 大腸麵線 | 438 | 食材加總，一份約 301 g | [下廚房食譜語料庫：「大腸面線」（author_195322）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜沒有寫麵線用量，依店家一碗補紅麵線 72 g（乾重）；原食譜寫「適量」的 高麗菜 以 50 g 計；500 g 大腸分成 5 碗 |
 | 23 | 太陽餅 | 276 | 食藥署成品「太陽餅」× 60 g（食材加總 269 kcal） | [下廚房食譜語料庫：「太陽餅」（author_30462）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜寫「適量」的 豆皮 各以 50 g 計；依店家一份約 60 g（熟重）換算為 12 份 |
-| 24 | 奶茶 | 254 | 食材加總，一份約 700 g | [下廚房食譜語料庫：「廣東口味的港式奶茶」（author_90853）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×1.31，換算成店家份量（一份約 700 g，不含湯水）的 2 份 |
+| 24 | 奶茶 | 351 | 食材加總，一份約 700 g | [下廚房食譜語料庫：「廣東口味的港式奶茶」（author_90853）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×1.31，換算成店家份量（一份約 700 g，不含湯水）的 2 份 |
 | 25 | 客家小炒 | 308 | 食材加總，一份約 250 g | [下廚房食譜語料庫：「客家小炒」（author_1957）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | — |
 | 26 | 客家粄條 | 436 | 食材加總，一份約 642 g | [愛料理 icook：素食版的粄條😋 蔬炒粄條🤤](https://icook.tw/recipes/453014)（經 [AWeirdDev/zh-tw-recipes-sm](https://huggingface.co/datasets/AWeirdDev/zh-tw-recipes-sm)） | 依店家一碗（份）的飯或麵量換算為 2 份；步驟寫「熱油」但原食譜沒有寫油量，另計沙拉油每份 10 g（共 20 g） |
 | 27 | 宮保雞丁 | 588 | 食材加總，一份約 250 g | [下廚房食譜語料庫：「宮保雞丁【大師的菜】」（author_9330）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×1.05，換算成店家份量（一份約 250 g，不含湯水）的 2 份；步驟寫「熱油」但原食譜沒有寫油量，另計沙拉油每份 10 g（共 20 g） |
 | 28 | 小籠包 | 581 | 食藥署成品「小籠包」× 240 g（食材加總 729 kcal） | [下廚房食譜語料庫：「小籠包」（author_217744）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×0.94，換算成店家份量（一份約 220 g，不含湯水）的 6 份 |
 | 29 | 左宗棠雞 | 619 | 食材加總，一份約 250 g | [下廚房食譜語料庫：「左宗棠雞」（author_14445）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜未寫炸油用量，另計吸油 92 g（約為食材重量 12%）；原食譜份量 ×0.87，換算成店家份量（一份約 250 g，不含湯水）的 3 份 |
 | 30 | 年糕 | 242 | 食藥署成品「冷藏甜年糕」× 100 g（食材加總 273 kcal） | [下廚房食譜語料庫：「紅糖年糕」（author_147763）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×1.04，換算成店家份量（一份約 90 g，不含湯水）的 11 份；步驟寫「抹油」但原食譜沒有寫油量，另計沙拉油每份 2 g（共 22 g） |
-| 31 | 愛玉 | 88 | 食材加總，一份約 400 g | [下廚房食譜語料庫：「愛玉」（author_9316）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜寫「適量」的 檸檬汁 各以 50 g 計；原食譜份量 ×1.02，換算成店家份量（一份約 400 g，不含湯水）的 7 份 |
+| 31 | 愛玉 | 138 | 食材加總，一份約 400 g | [下廚房食譜語料庫：「愛玉」（author_9316）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜寫「適量」的 檸檬汁 各以 50 g 計；原食譜份量 ×1.02，換算成店家份量（一份約 400 g，不含湯水）的 7 份 |
 | 32 | 擂茶 | 179 | 食材加總，一份約 250 g | [下廚房食譜語料庫：「Vitamix版-擂茶」（author_15182）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 擂茶泥分成 8 杯，每杯沖成約 250 mL |
 | 33 | 擔仔麵 | 372 | 食藥署成品「擔仔麵」× 300 g（食材加總 315 kcal） | [下廚房食譜語料庫：「【食戟之靈】隨性擔仔麵」（author_198902）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜的主食不足一份或沒有寫，依店家一份約 90 g 肉料換算為 1 份，並補上主食（每份約 54 g 乾麵）；依店家一份約 300 g（熟重）換算為 3 份 |
 | 34 | 擔擔麵 | 777 | 食材加總，一份約 362 g | [下廚房食譜語料庫：「擔擔麵（重慶小面幹拌）」（author_84401）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 依店家一碗（份）的飯或麵量換算為 1 份 |
@@ -81,7 +81,7 @@
 | 40 | 棺材板 | 528 | 食藥署成品「棺材板」× 200 g（食材加總 583 kcal） | [下廚房食譜語料庫：「棺材板」（author_8920）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜未寫炸油用量，另計吸油 87 g（約為食材重量 12%）；原食譜份量 ×1.08，換算成店家份量（一份約 220 g，不含湯水）的 4 份 |
 | 41 | 椒鹽蝦 | 442 | 食材加總，一份約 250 g | [下廚房食譜語料庫：「椒鹽蝦」（author_290）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜未寫炸油用量，另計吸油 40 g（約為食材重量 12%）；原食譜份量 ×0.67，換算成店家份量（一份約 250 g，不含湯水）的 1 份 |
 | 42 | 檸檬愛玉 | 371 | 食藥署成品「檸檬愛玉凍」× 700 g（食材加總 152 kcal） | [下廚房食譜語料庫：「檸檬愛玉」（author_436）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×1.03，換算成店家份量（一份約 700 g，不含湯水）的 4 份 |
-| 43 | 水果茶 | 124 | 食材加總，一份約 250 g | [下廚房食譜語料庫：「水果茶」（author_185972）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×1.04，換算成店家份量（一份約 250 g，不含湯水）的 10 份 |
+| 43 | 水果茶 | 260 | 食材加總，一份約 700 g | [下廚房食譜語料庫：「水果茶」（author_185972）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×1.04，換算成店家份量（一份約 250 g，不含湯水）的 10 份 |
 | 44 | 水煎包 | 365 | 食藥署成品「水煎包」× 220 g（食材加總 468 kcal） | [下廚房食譜語料庫：「煎包」（author_12729）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×1.13，依店家一份 2 顆（約 220 g，含麵團的水）分成 7 份 |
 | 45 | 水餃 | 588 | 食藥署成品「冷凍豬肉熟水餃」× 250 g（食材加總 389 kcal） | [愛料理 icook：高麗菜水餃](https://icook.tw/recipes/401629)（經 [kevin20694569/icook-llama3](https://huggingface.co/datasets/kevin20694569/icook-llama3)） | 原食譜份量 ×1.02，換算成店家份量（一份約 220 g，不含湯水）的 9 份 |
 | 46 | 沙茶牛肉 | 550 | 食材加總，一份約 250 g | [愛料理 icook：沙茶牛肉](https://icook.tw/recipes/342290)（經 [kevin20694569/icook-llama3](https://huggingface.co/datasets/kevin20694569/icook-llama3)） | 原食譜份量 ×0.83，換算成店家份量（一份約 250 g，不含湯水）的 2 份；步驟寫「熱油」但原食譜沒有寫油量，另計沙拉油每份 10 g（共 20 g） |
@@ -123,7 +123,7 @@
 | 82 | 烤肉串 | 515 | 食材加總，一份約 220 g | [下廚房食譜語料庫：「烤肉」（author_74868）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×1.05，換算成店家份量（一份約 220 g，不含湯水）的 4 份 |
 | 83 | 烤魷魚 | 217 | 食材加總，一份約 220 g | [下廚房食譜語料庫：「烤魷魚」（author_158647）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | — |
 | 84 | 烤鴨 | 571 | 食材加總，一份約 250 g | [下廚房食譜語料庫：「北京烤鴨」（author_1527）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 塞在鴨肚裡的蘋果和麵包不吃，未計入；依店家一份約 250 g 分成 7 份；時間不含風乾 |
-| 85 | 燒仙草 | 310 | 食材加總，一份約 350 g | [下廚房食譜語料庫：「超好吃的燒仙草」（author_22287）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜說約 2 碗；可加可不加的冰淇淋雪球未計入 |
+| 85 | 燒仙草 | 426 | 食材加總，一份約 350 g | [下廚房食譜語料庫：「超好吃的燒仙草」（author_22287）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜說約 2 碗；可加可不加的冰淇淋雪球未計入 |
 | 86 | 燒餅油條 | 905 | 食材加總，一份約 220 g | [下廚房食譜語料庫：「小美版蔥香燒餅」（author_220398）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜寫「適量」的 雞蛋 各以 50 g 計；原食譜份量 ×0.97，換算成店家份量（一份約 220 g，不含湯水）的 2 份 |
 | 87 | 牛肉捲餅 | 643 | 食材加總，一份約 250 g | [下廚房食譜語料庫：「嫩炒牛肉捲餅」（author_11167）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×1.1，換算成店家份量（一份約 250 g，不含湯水）的 2 份；步驟寫「熱油」但原食譜沒有寫油量，另計沙拉油每份 10 g（共 20 g） |
 | 88 | 牛肉湯 | 147 | 食材加總，一份約 200 g | [下廚房食譜語料庫：「牛肉湯」（author_70080）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜寫「適量」的 牛里肌肉 各以 50 g 計；原食譜份量 ×1.18，換算成店家份量（一份約 200 g，不含湯水）的 1 份 |
@@ -150,11 +150,11 @@
 | 109 | 紅燒牛筋 | 372 | 食材加總，一份約 250 g | [下廚房食譜語料庫：「紅燒牛筋」（author_105135）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×1.23，換算成店家份量（一份約 250 g，不含湯水）的 2 份；步驟寫「熱油」但原食譜沒有寫油量，另計沙拉油每份 10 g（共 20 g） |
 | 110 | 紅燒牛肉麵 | 682 | 食材加總，一份約 486 g | [下廚房食譜語料庫：「紅燒牛肉麵」（author_404458）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜的主食不足一份或沒有寫，依店家一份約 150 g 肉料換算為 2 份，並補上主食（每份約 90 g 乾麵）；步驟寫「鍋中放油」但原食譜沒有寫油量，另計沙拉油每份 10 g（共 20 g） |
 | 111 | 紅燒魚 | 316 | 食材加總，一份約 250 g | [下廚房食譜語料庫：「紅燒魚」（author_252168）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×1.12，換算成店家份量（一份約 250 g，不含湯水）的 3 份；步驟寫「熱油」但原食譜沒有寫油量，另計沙拉油每份 10 g（共 30 g） |
-| 112 | 紅豆湯 | 244 | 食材加總，一份約 400 g | [下廚房食譜語料庫：「紅豆湯」（author_196030）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | — |
+| 112 | 紅豆湯 | 301 | 食材加總，一份約 400 g | [下廚房食譜語料庫：「紅豆湯」（author_196030）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | — |
 | 113 | 紅龜粿 | 259 | 食材加總，一份約 90 g | [愛料理 icook：紅龜粿](https://icook.tw/recipes/453683)（經 [AWeirdDev/zh-tw-recipes-sm](https://huggingface.co/datasets/AWeirdDev/zh-tw-recipes-sm)） | 原食譜份量 ×0.94，換算成店家份量（一份約 90 g，不含湯水）的 6 份 |
 | 114 | 紫菜蛋花湯 | 322 | 食材加總，一份約 200 g | [下廚房食譜語料庫：「紫菜蛋花湯（正確的做法）」（author_3606）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×0.87，換算成店家份量（一份約 200 g，不含湯水）的 1 份 |
 | 115 | 絲瓜蛤蜊 | 159 | 食材加總，一份約 250 g | [下廚房食譜語料庫：「絲瓜蛤蜊」（author_60830）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×0.94，換算成店家份量（一份約 250 g，不含湯水）的 5 份；步驟寫「爆香」但原食譜沒有寫油量，另計沙拉油每份 10 g（共 50 g） |
-| 116 | 綠豆湯 | 137 | 食材加總，一份約 400 g | [下廚房食譜語料庫：「綠豆湯」（author_52051）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | — |
+| 116 | 綠豆湯 | 244 | 食材加總，一份約 400 g | [下廚房食譜語料庫：「綠豆湯」（author_52051）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | — |
 | 117 | 綠豆糕 | 202 | 食材加總，一份約 90 g | [下廚房食譜語料庫：「綠豆糕」（author_196492）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | — |
 | 118 | 羊肉爐 | 288 | 食材加總，一份約 200 g | [愛料理 icook：私膳羊肉爐](https://icook.tw/recipes/100348)（經 [kevin20694569/icook-llama3](https://huggingface.co/datasets/kevin20694569/icook-llama3)） | 原食譜寫「適量」的 豆皮 各以 50 g 計；原食譜份量 ×0.97，換算成店家份量（一份約 200 g，不含湯水）的 13 份 |
 | 119 | 肉包 | 346 | 食藥署成品「冷凍豬肉包子」× 130 g（食材加總 256 kcal） | [愛料理 icook：菠蘿酥肉包](https://icook.tw/recipes/452903)（經 [AWeirdDev/zh-tw-recipes-sm](https://huggingface.co/datasets/AWeirdDev/zh-tw-recipes-sm)） | 原食譜份量 ×0.91；依店家一份約 130 g（熟重）換算為 6 份 |
@@ -163,9 +163,9 @@
 | 122 | 胡椒餅 | 690 | 食材加總，一份約 220 g | [下廚房食譜語料庫：「【食戟之靈】胡椒餅」（author_198902）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×0.67，換算成店家份量（一份約 220 g，不含湯水）的 1 份 |
 | 123 | 臭臭鍋 | 310 | 食材加總，一份約 200 g | [下廚房食譜語料庫：「聞著臭吃著香的臺灣臭臭鍋」（author_206016）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜寫「適量」的 金針菇 各以 50 g 計；原食譜份量 ×0.95，換算成店家份量（一份約 200 g，不含湯水）的 9 份 |
 | 124 | 臭豆腐 | 424 | 食材加總，一份約 220 g | [下廚房食譜語料庫：「炸臭豆腐」（author_234898）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜未寫炸油用量，另計吸油 84 g（約為食材重量 12%）；原食譜份量 ×1.13，換算成店家份量（一份約 220 g，不含湯水）的 4 份 |
-| 125 | 芋圓 | 331 | 食材加總，一份約 180 g | [下廚房食譜語料庫：「芋圓」（author_371896）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×1.02，換算成店家份量（一份約 180 g，不含湯水）的 6 份 |
+| 125 | 芋圓 | 428 | 食材加總，一份約 180 g | [下廚房食譜語料庫：「芋圓」（author_371896）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×1.02，換算成店家份量（一份約 180 g，不含湯水）的 6 份 |
 | 126 | 芋頭糕 | 574 | 食材加總，一份約 220 g | [下廚房食譜語料庫：「芋頭糕（富糕）」（author_73423）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×0.98，換算成店家份量（一份約 220 g，不含湯水）的 7 份 |
-| 127 | 芒果冰 | 212 | 食材加總，一份約 450 g | [下廚房食譜語料庫：「芒果雪花冰」（author_9007）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜寫「適量」的 芒果 各以 50 g 計；原食譜份量 ×1.73，換算成店家份量（一份約 450 g，不含湯水）的 1 份 |
+| 127 | 芒果冰 | 467 | 食材加總，一份約 450 g | [下廚房食譜語料庫：「芒果雪花冰」（author_9007）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜寫「適量」的 芒果 各以 50 g 計；原食譜份量 ×1.73，換算成店家份量（一份約 450 g，不含湯水）的 1 份 |
 | 128 | 花枝丸 | 297 | 食材加總，一份約 220 g | [愛料理 icook：花枝丸青花菜 / 家常菜](https://icook.tw/recipes/453453)（經 [AWeirdDev/zh-tw-recipes-sm](https://huggingface.co/datasets/AWeirdDev/zh-tw-recipes-sm)） | 花枝丸以每顆 25 g 計；原食譜未寫炸油用量，另計吸油 30 g（約為花枝丸重量 12%）；依店家一份約 250 g 分成 3 份 |
 | 129 | 花生湯 | 668 | 食材加總，一份約 180 g | [下廚房食譜語料庫：「花生湯」（author_165860）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×0.9，換算成店家份量（一份約 180 g，不含湯水）的 3 份 |
 | 130 | 花生麻糬 | 279 | 食材加總，一份約 100 g | [愛料理 icook：手工牛奶麻糬｜抹茶｜原味｜](https://icook.tw/recipes/455223)（經 [AWeirdDev/zh-tw-recipes-sm](https://huggingface.co/datasets/AWeirdDev/zh-tw-recipes-sm)） | 依一份約 100 g 分成 3 份 |
@@ -200,7 +200,7 @@
 | 159 | 蝦捲 | 397 | 食材加總，一份約 220 g | [愛料理 icook：酥炸花枝蝦捲](https://icook.tw/recipes/452635)（經 [AWeirdDev/zh-tw-recipes-sm](https://huggingface.co/datasets/AWeirdDev/zh-tw-recipes-sm)） | 原食譜未寫炸油用量，另計吸油 95 g（約為食材重量 12%） |
 | 160 | 蠔油生菜 | 185 | 食材加總，一份約 250 g | [下廚房食譜語料庫：「蠔油生菜」（author_7577）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×0.72，換算成店家份量（一份約 250 g，不含湯水）的 1 份；步驟寫「爆香」但原食譜沒有寫油量，另計沙拉油每份 10 g（共 10 g） |
 | 161 | 豆皮壽司 | 485 | 食藥署成品「壽司(豆皮壽司)」× 250 g（食材加總 383 kcal） | [下廚房食譜語料庫：「稻荷壽司」（author_1330）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×0.86；依店家一份約 250 g（熟重）換算為 2 份 |
-| 162 | 豆花 | 240 | 食藥署成品「豆花(花生)」× 400 g（食材加總 390 kcal） | [下廚房食譜語料庫：「花生豆花」（author_8920）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 黃豆磨漿後會濾掉豆渣，所以食材加總會比實際高；依一碗約 400 g 分成 8 份 |
+| 162 | 豆花 | 352 | 食藥署成品「豆花(花生)」× 400 g＋花生 20 g（食材加總 486 kcal） | [下廚房食譜語料庫：「花生豆花」（author_8920）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 黃豆磨漿後會濾掉豆渣，所以食材加總會比實際高；依一碗約 400 g 分成 8 份 |
 | 163 | 豬肉乾 | 402 | 食材加總，一份約 220 g | [下廚房食譜語料庫：「豬肉乾」（author_381247）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×1.02，換算成店家份量（一份約 220 g，不含湯水）的 3 份 |
 | 164 | 豬肝湯 | 255 | 食材加總，一份約 200 g | [下廚房食譜語料庫：「豬肝湯」（author_83879）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×0.72，換算成店家份量（一份約 200 g，不含湯水）的 1 份 |
 | 165 | 豬腳 | 592 | 食藥署成品「滷豬腳」× 250 g（食材加總 569 kcal） | [下廚房食譜語料庫：「滷豬腳」（author_209）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜份量 ×1.07，換算成店家份量（一份約 250 g，不含湯水）的 5 份 |

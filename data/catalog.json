@@ -62,7 +62,8 @@
    },
    "adjustments": [
     "原食譜寫「適量」的 檸檬汁 各以 50 g 計",
-    "原食譜份量 ×1.02，換算成店家份量（一份約 400 g，不含湯水）的 7 份"
+    "原食譜份量 ×1.02，換算成店家份量（一份約 400 g，不含湯水）的 7 份",
+    "原食譜糖量偏少，改以每碗 35 g 計（400 g 約 9% 甜，和食藥署「仙草蜜」樣本每 100 g 含糖 8.8 g 相近）"
    ],
    "ingredients": [
     {
@@ -76,7 +77,7 @@
     },
     {
      "name": "砂糖",
-     "grams": 153.0,
+     "grams": 245.0,
      "nutrient_id": "N0100201",
      "source_text": "150克白砂糖"
     },
@@ -101,16 +102,6 @@
    ],
    "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
    "photos": [
-    {
-     "image": "images/dishes/aiyu-jelly/ff44bdb2dc40.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Awkeotsang_Makino_Corner.JPG",
-     "credit": "Vincent Cheng",
-     "license": "CC BY-SA 3.0",
-     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-     "file": "Awkeotsang Makino Corner.JPG"
-    },
     {
      "image": "images/dishes/aiyu-jelly/4e39366e1ca1.webp",
      "source_type": "wikimedia",
@@ -140,16 +131,6 @@
      "license": "CC BY-SA 2.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
      "file": "Aiyu jelly by abon in Taiwan.jpg"
-    },
-    {
-     "image": "images/dishes/aiyu-jelly/93ff0d4230f0.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:F_pumila.jpg",
-     "credit": "user:takoradee",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "file": "F pumila.jpg"
     }
    ]
   },
@@ -469,16 +450,6 @@
      "file": "Big Soup Bao.jpg"
     },
     {
-     "image": "images/dishes/baozi/05cf233ba201.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Chinese-Dumplings-BoaZi-4914.jpg",
-     "credit": "Loadmaster (David R. Tribble) This image was made by Loadmaster (David R. Tribble). Email the author: David R. Tribble A",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "file": "Chinese-Dumplings-BoaZi-4914.jpg"
-    },
-    {
      "image": "images/dishes/baozi/e19234a9c733.webp",
      "source_type": "wikimedia",
      "dataset": null,
@@ -497,16 +468,6 @@
      "license": "CC BY 2.5",
      "license_url": "https://creativecommons.org/licenses/by/2.5",
      "file": "Binzhou-Baozi.jpg"
-    },
-    {
-     "image": "images/dishes/baozi/bd03f4977e23.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Cuisine_of_China_0050.JPG",
-     "credit": "Brücke-Osteuropa",
-     "license": "Public domain",
-     "license_url": "",
-     "file": "Cuisine of China 0050.JPG"
     }
    ]
   },
@@ -625,36 +586,6 @@
      "license": "CC BY-SA 4.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
      "file": "Chenjeh.jpg"
-    },
-    {
-     "image": "images/dishes/barbecue-skewers/f9e809df8d62.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Cooked_shashlik_0376.jpg",
-     "credit": "Well-Informed Optimist",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Cooked shashlik 0376.jpg"
-    },
-    {
-     "image": "images/dishes/barbecue-skewers/8307f33897a9.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Bamboo_Skewers.jpg",
-     "credit": "Stilfehler",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "file": "Bamboo Skewers.jpg"
-    },
-    {
-     "image": "images/dishes/barbecue-skewers/e2edb5b9723e.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Wooden_skewers.jpg",
-     "credit": "Hans Braxmeier",
-     "license": "CC0",
-     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-     "file": "Wooden skewers.jpg"
     }
    ]
   },
@@ -1400,26 +1331,6 @@
    "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
    "photos": [
     {
-     "image": "images/dishes/beef-roll/a01505ef201f.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Smoked_chicken_and_avocado_wrap.jpg",
-     "credit": "Takeaway",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "file": "Smoked chicken and avocado wrap.jpg"
-    },
-    {
-     "image": "images/dishes/beef-roll/093c8b4ed3e8.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Mmm..._Italian_beef_with_giardiniera_on_a_fresh_baked_roll._(6689875427).jpg",
-     "credit": "jeffreyw",
-     "license": "CC BY 2.0",
-     "license_url": "https://creativecommons.org/licenses/by/2.0",
-     "file": "Mmm... Italian beef with giardiniera on a fresh baked roll. (6689875427).jpg"
-    },
-    {
      "image": "images/dishes/beef-roll/24219114ec49.webp",
      "source_type": "wikimedia",
      "dataset": null,
@@ -1438,16 +1349,6 @@
      "license": "CC BY 2.0",
      "license_url": "https://creativecommons.org/licenses/by/2.0",
      "file": "Beef roll (26322784354).jpg"
-    },
-    {
-     "image": "images/dishes/beef-roll/7d7e2849c6a3.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Beef_maki_sushi_roll.jpg",
-     "credit": "Jameswasswa",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Beef maki sushi roll.jpg"
     }
    ]
   },
@@ -1619,16 +1520,6 @@
      "file": "Sharp Z2 實拍 (29336520330).jpg"
     },
     {
-     "image": "images/dishes/beef-soup-tainan/204e505ee49f.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Soup_and_bread.jpg",
-     "credit": "Brynn",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "file": "Soup and bread.jpg"
-    },
-    {
      "image": "images/dishes/beef-soup-tainan/c86ff679c53d.webp",
      "source_type": "wikimedia",
      "dataset": null,
@@ -1777,36 +1668,6 @@
      "license": "CC BY 2.0",
      "license_url": "https://creativecommons.org/licenses/by/2.0",
      "file": "5月4日 芹菜炒香乾，沙茶青椒牛肉.jpg"
-    },
-    {
-     "image": "images/dishes/beef-stir-fry-satay/87997ff84acf.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Chaoshan_Beef_Hot_Pot_at_Baheli_Haiji,_ZGC1_(20221003132726).jpg",
-     "credit": "N509FZ",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Chaoshan Beef Hot Pot at Baheli Haiji, ZGC1 (20221003132726).jpg"
-    },
-    {
-     "image": "images/dishes/beef-stir-fry-satay/54a1a9a75b94.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Beef_Ball_Soup_and_Shacha_Noodle_-_20170301.jpg",
-     "credit": "DragonSamYU",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Beef Ball Soup and Shacha Noodle - 20170301.jpg"
-    },
-    {
-     "image": "images/dishes/beef-stir-fry-satay/6d1034708cd2.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Shacha_Beef_Fried_Rice_(Taichung).jpg",
-     "credit": "Ralff Nestor Nacor",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Shacha Beef Fried Rice (Taichung).jpg"
     }
    ]
   },
@@ -1937,26 +1798,6 @@
      "license": "CC BY 2.0",
      "license_url": "https://creativecommons.org/licenses/by/2.0",
      "file": "Stir fried bitter melon, tofu, pork, and egg with pumpkin miso soup and marinated cucumbers accompanied by rice ゴーヤーチャンプルー、カボチャと麩の味噌汁、キュウリの昆布漬け、白飯.jpg"
-    },
-    {
-     "image": "images/dishes/bitter-melon-egg/bf1107e442a1.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Plain_rice_with_egg_curry_dal_bhorta_%26_bitter_melon_fry.jpg",
-     "credit": "Sm faysal",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Plain rice with egg curry dal bhorta & bitter melon fry.jpg"
-    },
-    {
-     "image": "images/dishes/bitter-melon-egg/e87f69fa8fbd.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:HK_SW_Sheung_Wan_Wing_Lok_Street_1150am_August_2026_N13P_104.jpg",
-     "credit": "LIEMN PorkwE MAO",
-     "license": "CC0",
-     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-     "file": "HK SW Sheung Wan Wing Lok Street 1150am August 2026 N13P 104.jpg"
     }
    ]
   },
@@ -2069,7 +1910,7 @@
      "source_type": "wikimedia",
      "dataset": null,
      "url": "https://commons.wikimedia.org/wiki/File:Food_%E9%AD%AF%E8%82%89%E9%A3%AF,_%E7%AD%92%E4%BB%94%E7%B1%B3%E7%B3%95,_%E6%8E%92%E9%AA%A8%E9%85%A5%E6%B9%AF,_%E8%8B%A6%E7%93%9C%E6%8E%92%E9%AA%A8%E6%B9%AF,_%E9%AD%AF%E7%99%BD%E8%8F%9C,_%E6%B2%B9%E8%B1%86%E8%85%90,_%E9%AD%AF%E8%9B%8B,_%E4%BA%94%E5%88%86%E5%9F%94%E9%A3%9F%E5%A0%82,_%E4%BA%94%E5%88%86%E5%9F%94%E9%AD%AF%E8%82%89%E9%A3%AF%E9%A4%A8,_%E5%8F%B0%E5%8C%97_(24018219410).jpg",
-     "credit": "bryan... from Taipei, Taiwan",
+     "credit": "bryan... from Taipei, Taiwan（裁切）",
      "license": "CC BY-SA 2.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
      "file": "Food 魯肉飯, 筒仔米糕, 排骨酥湯, 苦瓜排骨湯, 魯白菜, 油豆腐, 魯蛋, 五分埔食堂, 五分埔魯肉飯館, 台北 (24018219410).jpg"
@@ -2179,7 +2020,19 @@
     "放入牛筋和一碗燉牛筋的湯，小火燒 15 分鐘，加鹽調味。",
     "放入紅椒大火收汁。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "images/dishes/braised-beef-tendon/c2c245db6334.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:%E5%96%AE%E9%BB%9E%E7%89%B9%E8%A3%BD%E7%89%9B%E7%AD%8B,_Braised_Beef_Tendon,_%E4%B8%80%E8%86%B3%E9%A3%9F%E5%A0%82,_%E5%8F%B0%E5%8C%97_(23345752366).jpg",
+     "credit": "bryan... from Taipei, Taiwan",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "file": "單點特製牛筋, Braised Beef Tendon, 一膳食堂, 台北 (23345752366).jpg"
+    }
+   ]
   },
   {
    "id": "braised-chicken",
@@ -2306,44 +2159,24 @@
      "file": "Poulet braisé 25122024.jpg"
     },
     {
-     "image": "images/dishes/braised-chicken/834cbc5b5def.webp",
+     "image": "images/dishes/braised-chicken/641584d385bf.webp",
      "source_type": "wikimedia",
      "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Coxa_de_Frango_02.jpg",
-     "credit": "Maryleine",
+     "url": "https://commons.wikimedia.org/wiki/File:%E6%82%9F%E9%A5%95%E6%B1%A0%E4%B8%8A%E9%A3%AF%E5%8C%85_%E9%9B%9E%E8%85%BF%E9%A3%AF%E5%8C%85_20170414.jpg",
+     "credit": "王新漢",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "file": "悟饕池上飯包 雞腿飯包 20170414.jpg"
+    },
+    {
+     "image": "images/dishes/braised-chicken/09d4ebda9baf.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E5%BC%8F%E9%B9%B5%E9%9B%9E%E8%85%BF%E4%BE%BF%E7%95%B6.jpg",
+     "credit": "Andy Li",
      "license": "CC0",
      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-     "file": "Coxa de Frango 02.jpg"
-    },
-    {
-     "image": "images/dishes/braised-chicken/674035b85a97.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Miss_Parloa%27s_young_housekeeper_-_designed_especially_to_aid_beginners._(1894)_(14781384654).jpg",
-     "credit": "Internet Archive Book Images",
-     "license": "No restrictions",
-     "license_url": "https://www.flickr.com/commons/usage/",
-     "file": "Miss Parloa's young housekeeper - designed especially to aid beginners. (1894) (14781384654).jpg"
-    },
-    {
-     "image": "images/dishes/braised-chicken/c9b4cc0af718.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Coxa_de_Frango_01.jpg",
-     "credit": "Maryleine",
-     "license": "CC0",
-     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-     "file": "Coxa de Frango 01.jpg"
-    },
-    {
-     "image": "images/dishes/braised-chicken/af0cd9304e7f.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Memoirs_and_recollections_of_C._W._Goodlander_of_the_early_days_of_Fort_Scott,_from_April_29,_1858,_to_January_1,_1870,_covering_the_time_prior_to_the_advent_of_the_railroad_and_during_the_days_of_the_(14574443057).jpg",
-     "credit": "Internet Archive Book Images",
-     "license": "No restrictions",
-     "license_url": "https://www.flickr.com/commons/usage/",
-     "file": "Memoirs and recollections of C. W. Goodlander of the early days of Fort Scott, from April 29, 1858, to January 1, 1870, covering the time prior to the advent of the railroad and during the days of the (14574443057).jpg"
+     "file": "台式鹵雞腿便當.jpg"
     }
    ]
   },
@@ -2498,16 +2331,6 @@
      "license": "CC BY-SA 4.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
      "file": "202403 Braised Rice-Fish from Qingtian.jpg"
-    },
-    {
-     "image": "images/dishes/braised-fish/2008f9d56ddd.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Sinaing_na_Tulingan_(braised_fish).jpg",
-     "credit": "Micluna",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Sinaing na Tulingan (braised fish).jpg"
     },
     {
      "image": "images/dishes/braised-fish/58badb1383ef.webp",
@@ -3089,34 +2912,14 @@
    "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
    "photos": [
     {
-     "image": "images/dishes/braised-tofu/a9577e546335.webp",
+     "image": "images/dishes/braised-tofu/94d031b45807.webp",
      "source_type": "wikimedia",
      "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Food_%E9%AD%9A%E7%9A%AE%E6%B9%AF,_%E7%85%8E%E9%AD%9A%E8%85%B8,_%E6%BB%B7%E8%B1%86%E8%85%90,_%E7%85%8E%E9%AD%9A%E8%82%9A,_%E9%AD%9A%E9%AC%86%E9%A3%AF,_%E5%8F%A4%E6%97%A9%E5%91%B3%E4%B9%BE%E9%BA%B5%E7%B7%9A,_%E6%99%AF%E5%BA%AD,_%E6%99%AF%E5%BA%AD%E8%99%B1%E7%9B%AE%E9%AD%9A%E5%B0%88%E8%B3%A3%E5%BA%97,_%E6%99%AF%E5%BA%AD%E5%8F%B0%E5%8D%97%E5%8F%A4%E6%97%A9%E5%91%B3,_%E5%8F%B0%E5%8C%97_(14286554643).jpg",
-     "credit": "bryan... from Taipei, Taiwan",
+     "url": "https://commons.wikimedia.org/wiki/File:%E3%80%90%E6%96%B0%E7%AB%B9%E7%BE%8E%E9%A3%9F%E3%80%91%E7%AC%AC%E4%B8%80%E7%A2%97%E6%BB%B7%E8%82%89%E9%A3%AF_(33472765471).jpg",
+     "credit": "fullfen666",
      "license": "CC BY-SA 2.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-     "file": "Food 魚皮湯, 煎魚腸, 滷豆腐, 煎魚肚, 魚鬆飯, 古早味乾麵線, 景庭, 景庭虱目魚專賣店, 景庭台南古早味, 台北 (14286554643).jpg"
-    },
-    {
-     "image": "images/dishes/braised-tofu/4fcfff44f000.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Skyline_view_from_Dadaocheng_Wharf_20130827.jpg",
-     "credit": "THaeuSalRang",
-     "license": "CC BY-SA 2.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-     "file": "Skyline view from Dadaocheng Wharf 20130827.jpg"
-    },
-    {
-     "image": "images/dishes/braised-tofu/0e520effda74.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Food_%E6%BB%B7%E8%82%89%E9%A3%AF,_%E6%B5%B7%E9%AE%AE%E7%B2%A5,_%E6%B5%B7%E7%94%A2%E7%B2%A5,_%E7%85%8E%E9%AD%9A%E8%82%9A,_%E7%85%8E%E9%AD%9A%E8%85%B8,_%E8%82%89%E7%87%A5%E6%B2%B9%E6%A2%9D,_%E6%BB%B7%E6%B2%B9%E8%B1%86%E8%85%90,_%E6%BB%B7%E4%B8%B8,_%E9%A6%99%E8%85%B8,_%E8%8D%B7%E5%8C%85%E8%9B%8B,_%E5%8D%97%E6%98%8E%E8%82%89%E7%87%A5%E9%A3%AF,_%E8%87%AA%E5%BC%B7%E5%A4%9C%E5%B8%82,_%E9%AB%98%E9%9B%84_(15749506952).jpg",
-     "credit": "bryan... from Taipei, Taiwan",
-     "license": "CC BY-SA 2.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-     "file": "Food 滷肉飯, 海鮮粥, 海產粥, 煎魚肚, 煎魚腸, 肉燥油條, 滷油豆腐, 滷丸, 香腸, 荷包蛋, 南明肉燥飯, 自強夜市, 高雄 (15749506952).jpg"
+     "file": "【新竹美食】第一碗滷肉飯 (33472765471).jpg"
     }
    ]
   },
@@ -3338,6 +3141,26 @@
      "dataset_class": "珍珠奶茶",
      "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
      "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "images/dishes/milk-tea/b046d17dd186.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Classic_bubble_tea.jpg",
+     "credit": "Oqmilteashop",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "file": "Classic bubble tea.jpg"
+    },
+    {
+     "image": "images/dishes/milk-tea/f4f1639e340d.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:%D7%9E%D7%A9%D7%A7%D7%94_%D7%A2%D7%9D_%D7%9B%D7%93%D7%95%D7%A8%D7%99_%D7%98%D7%A4%D7%99%D7%95%D7%A7%D7%94_(cropped).jpg",
+     "credit": "אריאלה מאיר",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "file": "משקה עם כדורי טפיוקה (cropped).jpg"
     }
    ]
   },
@@ -3604,7 +3427,8 @@
     "grams": 350
    },
    "adjustments": [
-    "原食譜說約 2 碗；可加可不加的冰淇淋雪球未計入"
+    "原食譜說約 2 碗；可加可不加的冰淇淋雪球未計入",
+    "原食譜沒有寫糖水，另計砂糖每碗 30 g"
    ],
    "ingredients": [
     {
@@ -3647,6 +3471,12 @@
      "source_text": "15克煉乳"
     },
     {
+     "name": "砂糖",
+     "grams": 60.0,
+     "nutrient_id": "N0100201",
+     "source_text": "（原食譜未寫，依店家做法補上）"
+    },
+    {
      "name": "水",
      "grams": 490.0,
      "nutrient_id": "water",
@@ -3654,7 +3484,7 @@
     }
    ],
    "steps": [
-    "仙草粉用涼開水調勻，邊攪拌邊倒入熱開水。",
+    "仙草粉用涼開水調勻，邊攪拌邊倒入熱開水，加入砂糖。",
     "小火煮滾，攪拌到沒有顆粒，倒入碗中放涼凝固。",
     "芋圓煮到浮起，紅豆煮軟。",
     "仙草切塊，加熟花生、葡萄乾、芋圓和紅豆，淋煉乳。"
@@ -4057,16 +3887,6 @@
      "file": "草仔粿.JPG"
     },
     {
-     "image": "images/dishes/caozai-guo/f705c5c69709.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:%E4%BB%81%E5%88%A9%E8%8F%9C%E5%8C%85%E5%BA%97%E9%A0%AD%E7%85%A7%E7%89%87.jpg",
-     "credit": "Yokw7597",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "仁利菜包店頭照片.jpg"
-    },
-    {
      "image": "images/dishes/caozai-guo/8841b97f9e84.webp",
      "source_type": "wikimedia",
      "dataset": null,
@@ -4075,16 +3895,6 @@
      "license": "CC BY 3.0 tw",
      "license_url": "https://creativecommons.org/licenses/by/3.0/tw/deed.en",
      "file": "鹹花豆.jpg"
-    },
-    {
-     "image": "images/dishes/caozai-guo/23e63d9c4a33.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Distributing_auspicious_offerings_at_the_Yuanjiao_Festival_of_Nanliao_Fumei_Temple.jpg",
-     "credit": "Tbatb",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Distributing auspicious offerings at the Yuanjiao Festival of Nanliao Fumei Temple.jpg"
     }
    ]
   },
@@ -5357,16 +5167,6 @@
      "license": "CC BY-SA 3.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
      "file": "Clam soup.JPG"
-    },
-    {
-     "image": "images/dishes/clam-soup/067f7037f2b4.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Jeju_Island-Obunjagi_ttukbaegi-01.jpg",
-     "credit": "by Tong-Seob Kim at Flickr from Incheon, South Korea",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "file": "Korean cuisine-Jeju Island-Obunjagi ttukbaegi-01.jpg"
     }
    ]
   },
@@ -5600,7 +5400,8 @@
      "license_url": "https://creativecommons.org/licenses/by/2.0",
      "file": "Coffin bread model at Black Bridge Sausage Museum 20131103.jpg"
     }
-   ]
+   ],
+   "photo_prompt": "棺材板炸吐司"
   },
   {
    "id": "cold-noodles",
@@ -5902,14 +5703,24 @@
    "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
    "photos": [
     {
-     "image": "images/dishes/cold-tofu/9c2ece119e11.webp",
+     "image": "images/dishes/cold-tofu/7e78ada9cf40.webp",
      "source_type": "wikimedia",
      "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Dinner_at_Terre_%C3%A0_Terre_2023-07-30.jpg",
-     "credit": "Andy Li",
-     "license": "CC0",
-     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-     "file": "Dinner at Terre à Terre 2023-07-30.jpg"
+     "url": "https://commons.wikimedia.org/wiki/File:Hiyayakko_by_a.koto.jpg",
+     "credit": "a.koto",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "file": "Hiyayakko by a.koto.jpg"
+    },
+    {
+     "image": "images/dishes/cold-tofu/69b901217ee5.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Hiya-yakko_by_rhosoi.jpg",
+     "credit": "rhosoi",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "file": "Hiya-yakko by rhosoi.jpg"
     }
    ]
   },
@@ -5996,48 +5807,7 @@
     "加入地瓜再煮 15 分鐘至軟。"
    ],
    "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
-   "photos": [
-    {
-     "image": "images/dishes/congee-sweet-potato/b3b3bda858e2.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Make_corn_porridge_2021-02-05.jpg",
-     "credit": "Ngguls",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Make corn porridge 2021-02-05.jpg"
-    },
-    {
-     "image": "images/dishes/congee-sweet-potato/529dfd2d5c43.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Make_corn_porridge_2021-02-05_1.jpg",
-     "credit": "Ngguls",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Make corn porridge 2021-02-05 1.jpg"
-    },
-    {
-     "image": "images/dishes/congee-sweet-potato/72dc72b1169d.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Purple_sweet_potato_and_black_rice_porridge.jpg",
-     "credit": "Fumikas Sagisavas",
-     "license": "CC0",
-     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-     "file": "Purple sweet potato and black rice porridge.jpg"
-    },
-    {
-     "image": "images/dishes/congee-sweet-potato/a0c851c3dbfa.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Yonghui_purple_sweet_potato_and_black_rice_porridge.jpg",
-     "credit": "Fumikas Sagisavas",
-     "license": "CC0",
-     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-     "file": "Yonghui purple sweet potato and black rice porridge.jpg"
-    }
-   ]
+   "photos": []
   },
   {
    "id": "corn-soup",
@@ -6172,16 +5942,6 @@
    ],
    "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
    "photos": [
-    {
-     "image": "images/dishes/corn-soup/382647094b04.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Corn_soup.jpg",
-     "credit": "Laurier",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "file": "Corn soup.jpg"
-    },
     {
      "image": "images/dishes/corn-soup/c1c1e88dac4d.webp",
      "source_type": "wikimedia",
@@ -6662,6 +6422,16 @@
      "dataset_class": "蛋餅",
      "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
      "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "images/dishes/dan-bing/accb72b41441.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Dan_Bing_(Taiwanese_egg_crepe).jpg",
+     "credit": "Joy",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "file": "Dan Bing (Taiwanese egg crepe).jpg"
     }
    ]
   },
@@ -7130,6 +6900,26 @@
      "dataset_class": "擔仔麵",
      "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
      "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "images/dishes/danzai-noodles/b14bbf3ffca9.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Tan_Tsai_Noodle_of_Tu_Hsiao_Yue_2015.jpg",
+     "credit": "Wpcpey",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "file": "Tan Tsai Noodle of Tu Hsiao Yue 2015.jpg"
+    },
+    {
+     "image": "images/dishes/danzai-noodles/4a097ec74830.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Danzi_noodle,_Tainan,_Taiwan.jpg",
+     "credit": "User: (WT-shared) Shoestring at wts wikivoyage",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "file": "Danzi noodle, Tainan, Taiwan.jpg"
     }
    ]
   },
@@ -7281,16 +7071,6 @@
      "license": "CC BY-SA 3.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
      "file": "DongPoRou.jpg"
-    },
-    {
-     "image": "images/dishes/dongpo-pork/8fdd421b5f1a.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E5%9D%A1%E8%82%89.jpg",
-     "credit": "Samuel Wong",
-     "license": "CC BY-SA 2.5",
-     "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
-     "file": "東坡肉.jpg"
     }
    ]
   },
@@ -7344,7 +7124,8 @@
    },
    "adjustments": [
     "黃豆磨漿後會濾掉豆渣，所以食材加總會比實際高",
-    "依一碗約 400 g 分成 8 份"
+    "依一碗約 400 g 分成 8 份",
+    "食材表補上煮糖水的砂糖，每碗 25 g；食藥署「豆花(花生)」成品樣本已含糖水，但花生很少，另加花生 20 g"
    ],
    "ingredients": [
     {
@@ -7369,6 +7150,12 @@
      "source_text": "1包，約80克豆花粉"
     },
     {
+     "name": "砂糖",
+     "grams": 200.0,
+     "nutrient_id": "N0100201",
+     "source_text": "適量糖水（原食譜未寫糖量，每碗以 25 g 計）"
+    },
+    {
      "name": "水",
      "grams": 2800.0,
      "nutrient_id": "water",
@@ -7388,10 +7175,15 @@
      {
       "nutrient_id": "Q2104101",
       "grams": 400
+     },
+     {
+      "nutrient_id": "C1705201",
+      "grams": 20,
+      "note": "成品樣本每碗只有約 8 g 花生（由脂肪量推算），店家一份花生約 28 g，另加 20 g；要改花生份量就改這裡的 grams"
      }
     ],
-    "grams": 400,
-    "portion": "一碗"
+    "grams": 420,
+    "portion": "一碗 400 g（含糖水）加花生 20 g"
    },
    "photos": [
     {
@@ -7545,16 +7337,6 @@
      "license": "CC BY-SA 4.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
      "file": "Preserved radish omelet-omelette.jpg"
-    },
-    {
-     "image": "images/dishes/dried-radish-omelette/0355a25e7f8f.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Vermicelles,_%C5%93ufs_au_radis_sal%C3%A9_et_marmite_de_mouton.jpg",
-     "credit": "bryansjs",
-     "license": "CC BY-SA 2.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-     "file": "Vermicelles, œufs au radis salé et marmite de mouton.jpg"
     }
    ]
   },
@@ -7843,26 +7625,6 @@
    "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
    "photos": [
     {
-     "image": "images/dishes/duck-blood/63c5107b76fe.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Ti%E1%BA%BFt_canh_v%E1%BB%8Bt_(92161).jpg",
-     "credit": "Lê Huỳnh Bộ",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Tiết canh vịt (92161).jpg"
-    },
-    {
-     "image": "images/dishes/duck-blood/4adc1ee66b70.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Ti%E1%BA%BFt_canh_v%E1%BB%8Bt_(46800).jpg",
-     "credit": "Lê Huỳnh Bộ",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Tiết canh vịt (46800).jpg"
-    },
-    {
      "image": "images/dishes/duck-blood/3b3d798ede68.webp",
      "source_type": "wikimedia",
      "dataset": null,
@@ -7871,16 +7633,6 @@
      "license": "CC0",
      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
      "file": "Duck blood brick.jpg"
-    },
-    {
-     "image": "images/dishes/duck-blood/1812c039f49f.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Ti%E1%BA%BFt_canh_v%E1%BB%8Bt.jpg",
-     "credit": "Lê Huỳnh Bộ",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Tiết canh vịt.jpg"
     }
    ]
   },
@@ -8200,46 +7952,6 @@
      "license": "CC BY-SA 2.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
      "file": "Thick Soup Noodles with Eel - 鱔魚意麵 (4596353688).jpg"
-    },
-    {
-     "image": "images/dishes/eel-noodles/5ceb1a2eade7.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E5%8D%97%E5%9C%9F%E9%AD%A0%E9%AD%9A%E7%BE%B9_(14370940821).jpg",
-     "credit": "中岑 范姜 from 台北, 台灣",
-     "license": "CC BY-SA 2.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-     "file": "台南土魠魚羹 (14370940821).jpg"
-    },
-    {
-     "image": "images/dishes/eel-noodles/9db8899f2eda.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:%E8%9A%B5%E4%BB%94%E7%85%8E_(2171257403).jpg",
-     "credit": "kawai shiao",
-     "license": "CC BY-SA 2.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-     "file": "蚵仔煎 (2171257403).jpg"
-    },
-    {
-     "image": "images/dishes/eel-noodles/a82f560c2e6b.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:15-%E5%8F%B0%E5%8D%97%E6%97%A9%E9%A4%90%E5%AF%8C%E7%9B%9B%E8%99%9F%E7%A2%97%E7%B2%BF_(29484620896).jpg",
-     "credit": "Sinchen.Lin",
-     "license": "CC BY 2.0",
-     "license_url": "https://creativecommons.org/licenses/by/2.0",
-     "file": "15-台南早餐富盛號碗粿 (29484620896).jpg"
-    },
-    {
-     "image": "images/dishes/eel-noodles/a51dbe180c9f.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:%E4%B8%B9%E4%B8%B9%E6%BC%A2%E5%A0%A1_Dain_Dain_Burger_(30957912775).jpg",
-     "credit": "Chi-Hung Lin from Chiayi County, Taiwan",
-     "license": "CC BY-SA 2.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-     "file": "丹丹漢堡 Dain Dain Burger (30957912775).jpg"
     }
    ]
   },
@@ -8331,16 +8043,6 @@
    "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
    "photos": [
     {
-     "image": "images/dishes/egg-cake/0edf2ab6dee5.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:In_suite_breakfast_experience_(3119861609).jpg",
-     "credit": "Matt @ PEK from Taipei, Taiwan",
-     "license": "CC BY-SA 2.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-     "file": "In suite breakfast experience (3119861609).jpg"
-    },
-    {
      "image": "images/dishes/egg-cake/ebb84ddea318.webp",
      "source_type": "wikimedia",
      "dataset": null,
@@ -8359,26 +8061,6 @@
      "license": "CC BY-SA 2.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
      "file": "Food 雞蛋糕, 原味雞蛋糕, 韓國雞蛋糕, 韓味不二, 台北 (13918186339).jpg"
-    },
-    {
-     "image": "images/dishes/egg-cake/79e123ed8ccb.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:HK_Food_Egg-Cake_%E9%9B%9E%E8%9B%8B%E7%B3%95.jpg",
-     "credit": "HesaK",
-     "license": "CC BY-SA 3.0",
-     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-     "file": "HK Food Egg-Cake 雞蛋糕.jpg"
-    },
-    {
-     "image": "images/dishes/egg-cake/a7b012ea6e13.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:20250806_202503_Daqing_night_market_eggcake_booth.jpg",
-     "credit": "Saimmx",
-     "license": "CC0",
-     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-     "file": "20250806 202503 Daqing night market eggcake booth.jpg"
     }
    ]
   },
@@ -8676,16 +8358,6 @@
      "license": "CC0",
      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
      "file": "Tart telur Portugis (Pastéis de nata) 20230409 194900.jpg"
-    },
-    {
-     "image": "images/dishes/egg-tart/8d041d03db6b.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Porto_-i---i-_(40992589741).jpg",
-     "credit": "Scott Dexter from Brooklyn, US",
-     "license": "CC BY-SA 2.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-     "file": "Porto -i---i- (40992589741).jpg"
     },
     {
      "image": "images/dishes/egg-tart/4cda75a2af04.webp",
@@ -9022,16 +8694,6 @@
      "file": "Fried egg plant with Japanese basil (9291002707).jpg"
     },
     {
-     "image": "images/dishes/eggplant-basil/5f3c665907ca.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Penne_with_eggplant_and_basil_in_yogurt-tomato_sauce.jpg",
-     "credit": "Petar Milošević",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Penne with eggplant and basil in yogurt-tomato sauce.jpg"
-    },
-    {
      "image": "images/dishes/eggplant-basil/c19a9846cb68.webp",
      "source_type": "wikimedia",
      "dataset": null,
@@ -9040,26 +8702,6 @@
      "license": "CC BY 2.0",
      "license_url": "https://creativecommons.org/licenses/by/2.0",
      "file": "Vegan Thai Basil Eggplant (14271347306).jpg"
-    },
-    {
-     "image": "images/dishes/eggplant-basil/e1d6e771b843.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Pizza_with_roasted_eggplant,_marinara,_spicy_breadcrumbs,_parmigiana,_basil_-_San_Francisco,_CA.jpg",
-     "credit": "Daderot",
-     "license": "CC0",
-     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-     "file": "Pizza with roasted eggplant, marinara, spicy breadcrumbs, parmigiana, basil - San Francisco, CA.jpg"
-    },
-    {
-     "image": "images/dishes/eggplant-basil/ba5ad49e9718.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:The_Food_at_Davids_Kitchen_029.jpg",
-     "credit": "David Reber from Kansas City, USA",
-     "license": "CC BY-SA 2.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-     "file": "The Food at Davids Kitchen 029.jpg"
     }
    ]
   },
@@ -9237,6 +8879,16 @@
      "license": "CC BY-SA 3.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
      "file": "Fish ball soup noodle.jpg"
+    },
+    {
+     "image": "images/dishes/fish-ball-soup/d1f1547b9d77.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:09.13_%E7%B8%BD%E7%B5%B1%E5%93%81%E5%9A%90%E6%B7%A1%E6%B0%B4%E5%9C%A8%E5%9C%B0%E5%B0%8F%E5%90%83_(48725356398).jpg",
+     "credit": "總統府",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "file": "09.13 總統品嚐淡水在地小吃 (48725356398).jpg"
     }
    ]
   },
@@ -9452,6 +9104,16 @@
      "license": "CC BY-SA 4.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
      "file": "Fish Dumplings and Beef brisket and Octopus Ball Rice Noodle Soup from Fu Hing Noodle Shop in Yuen Long.jpg"
+    },
+    {
+     "image": "images/dishes/fish-soup-rice-noodles/efb254495466.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Food_%E7%99%BD%E5%B8%B6%E9%AD%9A%E8%8A%8B%E9%A0%AD%E7%B1%B3%E7%B2%89,_%E8%BD%9F%E5%8B%95,_%E9%87%91%E7%93%9C%E7%9F%B3,_%E6%96%B0%E5%8C%97%E5%B8%82_(14832515085).jpg",
+     "credit": "bryan... from Taipei, Taiwan",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "file": "Food 白帶魚芋頭米粉, 轟動, 金瓜石, 新北市 (14832515085).jpg"
     }
    ]
   },
@@ -9652,6 +9314,16 @@
      "dataset_class": "四神湯",
      "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
      "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "images/dishes/four-herb-soup/5db260d4cb8b.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:ShiShenTang.JPG",
+     "credit": "竹筍弟弟",
+     "license": "Copyrighted free use",
+     "license_url": "",
+     "file": "ShiShenTang.JPG"
     }
    ]
   },
@@ -9798,26 +9470,6 @@
    },
    "photos": [
     {
-     "image": "images/dishes/fried-bun/db6b89ac237b.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Sheng_jian_bao_-_Cheung_Hing_Kee,_Hong_Kong_(2024).jpg",
-     "credit": "Riblet15",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Sheng jian bao - Cheung Hing Kee, Hong Kong (2024).jpg"
-    },
-    {
-     "image": "images/dishes/fried-bun/6709480be60d.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Shengjian_mantou.jpg",
-     "credit": "Pauloleong2002",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Shengjian mantou.jpg"
-    },
-    {
      "image": "images/dishes/fried-bun/31a051b7030f.webp",
      "source_type": "wikimedia",
      "dataset": null,
@@ -9836,16 +9488,6 @@
      "license": "CC BY-SA 4.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
      "file": "A clerk is readying shui jian bao in Taipei.jpg"
-    },
-    {
-     "image": "images/dishes/fried-bun/5974b5a917bb.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Sunjingbao_shop_by_Jim_Epler_in_Taipei.jpg",
-     "credit": "Jim Epler from Taipei, Taiwan",
-     "license": "CC BY 2.0",
-     "license_url": "https://creativecommons.org/licenses/by/2.0",
-     "file": "Sunjingbao shop by Jim Epler in Taipei.jpg"
     }
    ]
   },
@@ -10078,6 +9720,16 @@
      "dataset_class": "雞排",
      "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
      "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "images/dishes/fried-chicken-cutlet/780904d30a50.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:%E9%A6%99%E9%9B%9E%E6%8E%92_(4247707943).jpg",
+     "credit": "oldwaters from Japan, Tokyo",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "file": "香雞排 (4247707943).jpg"
     }
    ]
   },
@@ -10223,26 +9875,6 @@
      "license": "CC0",
      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
      "file": "Fish skin.jpg"
-    },
-    {
-     "image": "images/dishes/fried-fish-skin/9f654fd42f8b.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Triodon_macropterus_JNC2989_Spot.JPG",
-     "credit": "Jean-Lou Justine",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "file": "Triodon macropterus JNC2989 Spot.JPG"
-    },
-    {
-     "image": "images/dishes/fried-fish-skin/d3e6f131047c.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:%E3%83%9E%E3%83%AB%E3%83%8F%E3%82%B2%E3%81%AE%E7%9A%AE%E3%82%92%E5%89%A5%E3%81%84%E3%81%9F%E5%A7%BFPB112236.jpg",
-     "credit": "Akiyoshi's Room",
-     "license": "Public domain",
-     "license_url": "",
-     "file": "マルハゲの皮を剥いた姿PB112236.jpg"
     }
    ]
   },
@@ -10408,16 +10040,6 @@
      "license": "CC0",
      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
      "file": "GD 廣東 Guangdong 佛山 Foshan 順德 Shunde 四季炖湯 Siji Duntang Chinese Restaurant food 炸鮮奶 fried milk January 2024 R12S 01.jpg"
-    },
-    {
-     "image": "images/dishes/fried-milk/afab7e5ebeca.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:French_fries_and_halo-halo.jpg",
-     "credit": "Aerous",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "French fries and halo-halo.jpg"
     }
    ]
   },
@@ -10539,16 +10161,6 @@
      "file": "Beer Food (2615195757).jpg"
     },
     {
-     "image": "images/dishes/fried-mushroom/1b0ad042631e.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Easy_vegan_pho_(48839662497).jpg",
-     "credit": "Ella Olsson from Stockholm, Sweden",
-     "license": "CC BY 2.0",
-     "license_url": "https://creativecommons.org/licenses/by/2.0",
-     "file": "Easy vegan pho (48839662497).jpg"
-    },
-    {
      "image": "images/dishes/fried-mushroom/f79c916125c4.webp",
      "source_type": "wikimedia",
      "dataset": null,
@@ -10557,26 +10169,6 @@
      "license": "CC0",
      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
      "file": "Calamares (mushroom) - BRUHA 2024-05-23.jpg"
-    },
-    {
-     "image": "images/dishes/fried-mushroom/bd22d9e15ccd.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Beef_and_Pea_Pod_Stir_Fry_(4423896316).jpg",
-     "credit": "jeffreyw",
-     "license": "CC BY 2.0",
-     "license_url": "https://creativecommons.org/licenses/by/2.0",
-     "file": "Beef and Pea Pod Stir Fry (4423896316).jpg"
-    },
-    {
-     "image": "images/dishes/fried-mushroom/1b34c4f8a4cd.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Vegan_BBQ_Boss_Loaded_Waffle_Fries_-_Brewhouse_%26_Kitchen,_Worthing_2026-06-08.jpg",
-     "credit": "Andy Li",
-     "license": "CC0",
-     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-     "file": "Vegan BBQ Boss Loaded Waffle Fries - Brewhouse & Kitchen, Worthing 2026-06-08.jpg"
     }
    ]
   },
@@ -10743,24 +10335,14 @@
      "file": "Pancit bihon - seafood stir fried rice noodles.jpg"
     },
     {
-     "image": "images/dishes/fried-noodles/980715b80f94.webp",
+     "image": "images/dishes/fried-noodles/667ad15b001a.webp",
      "source_type": "wikimedia",
      "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:TPE_Cathay_Pacific_Business_Class_Lounge_(4875285976).jpg",
-     "credit": "Matt @ PEK from Taipei, Taiwan",
-     "license": "CC BY-SA 2.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-     "file": "TPE Cathay Pacific Business Class Lounge (4875285976).jpg"
-    },
-    {
-     "image": "images/dishes/fried-noodles/4906d4cddb0b.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Kung_Pao_Chicken_(in_Fresno,_California)_-_%E5%AE%AE%E4%BF%9D%E9%9B%9E%E4%B8%81%EF%BC%88%E5%9C%A8%E5%8A%A0%E5%88%A9%E7%A6%8F%E5%B0%BC%E4%BA%9E%E5%B7%9E%E7%9A%84%E5%BC%97%E9%9B%B7%E6%96%AF%E8%AB%BE%EF%BC%89.jpg",
-     "credit": "NeoBatfreak",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Kung Pao Chicken (in Fresno, California) - 宮保雞丁（在加利福尼亞州的弗雷斯諾）.jpg"
+     "url": "https://commons.wikimedia.org/wiki/File:Cantonese_chow_mein_by_IAN_in_Taiwan.jpg",
+     "credit": "*˙ IAN . from Taiwan",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "file": "Cantonese chow mein by IAN in Taiwan.jpg"
     }
    ]
   },
@@ -10884,16 +10466,6 @@
      "file": "DFC 0810 Crispy pan-fried oyster omelette topped with fresh bean sprouts and chopped scallions served sizzling on a hot cast-iron plate.jpg"
     },
     {
-     "image": "images/dishes/fried-oyster/3cd578f05e7e.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Jamur_crispy.jpg",
-     "credit": "RXerself (talk · contribs)",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Jamur crispy.jpg"
-    },
-    {
      "image": "images/dishes/fried-oyster/ffb19016693a.webp",
      "source_type": "wikimedia",
      "dataset": null,
@@ -10904,24 +10476,14 @@
      "file": "DZ3 0635 Crispy Thai-style oyster omelette topped with fresh scallions - a savory street-food favorite from Sattahip.jpg"
     },
     {
-     "image": "images/dishes/fried-oyster/cbf30bf8b50e.webp",
+     "image": "images/dishes/fried-oyster/37b4051d019d.webp",
      "source_type": "wikimedia",
      "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Green_Curry_with_Crispy_Pulled_Pork_-_Eem_(cropped).jpg",
-     "credit": "TurquoiseGoose",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Green Curry with Crispy Pulled Pork - Eem (cropped).jpg"
-    },
-    {
-     "image": "images/dishes/fried-oyster/d689771ef69f.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Green_Curry_with_Crispy_Pulled_Pork_-_Eem.jpg",
-     "credit": "TurquoiseGoose",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Green Curry with Crispy Pulled Pork - Eem.jpg"
+     "url": "https://commons.wikimedia.org/wiki/File:Food_%E7%B1%B3%E7%B2%89%E6%B9%AF,_%E7%82%B8%E8%9D%A6%E4%BB%81,_%E7%82%B8%E8%9A%B5%E4%BB%94,_%E7%82%B8%E9%AD%9A%E7%89%87,_%E7%82%B8%E8%B1%86%E8%85%90,_%E8%98%BF%E8%94%94%E7%B3%95,_%E7%B3%AF%E7%B1%B3%E8%85%B8,_%E8%80%81%E5%BA%97%E7%B1%B3%E7%B2%89%E6%B9%AF,_%E5%8F%B0%E5%8C%97_(21626330268).jpg",
+     "credit": "bryan... from Taipei, Taiwan（裁切）",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "file": "Food 米粉湯, 炸蝦仁, 炸蚵仔, 炸魚片, 炸豆腐, 蘿蔔糕, 糯米腸, 老店米粉湯, 台北 (21626330268).jpg"
     }
    ]
   },
@@ -11090,26 +10652,6 @@
      "license": "CC BY 2.0",
      "license_url": "https://creativecommons.org/licenses/by/2.0",
      "file": "Fried pork chop by misocrazy at Din Tai Fung, Arcadia.jpg"
-    },
-    {
-     "image": "images/dishes/fried-pork-chop/ef6c220472b0.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Noodle_soup_with_fried_pork_chop_of_DinTaiFung_Xinyi_Restaurant.jpg",
-     "credit": "玄史生",
-     "license": "Public domain",
-     "license_url": "",
-     "file": "Noodle soup with fried pork chop of DinTaiFung Xinyi Restaurant.jpg"
-    },
-    {
-     "image": "images/dishes/fried-pork-chop/a469870c7145.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:2581Foods_Fruits_Vegetables_Cuisine_Bulacan_15.jpg",
-     "credit": "Judgefloro",
-     "license": "CC0",
-     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-     "file": "2581Foods Fruits Vegetables Cuisine Bulacan 15.jpg"
     }
    ]
   },
@@ -11313,6 +10855,16 @@
      "dataset_class": "fried_rice",
      "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
      "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "images/dishes/fried-rice/2c9aa247138d.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Fried_rice_by_Adonis_Chen_in_Keelung,_Taiwan.jpg",
+     "credit": "Adonis Chen from Keelung, Taiwan",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "file": "Fried rice by Adonis Chen in Keelung, Taiwan.jpg"
     }
    ]
   },
@@ -11895,6 +11447,16 @@
      "dataset_class": "spring_rolls",
      "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
      "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "images/dishes/fried-spring-roll/420b52392e34.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Deep_Fried_Spring_Roll.jpg",
+     "credit": "Hiroooooo",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "file": "Deep Fried Spring Roll.jpg"
     }
    ]
   },
@@ -12193,16 +11755,6 @@
      "file": "Basi potato.jpeg"
     },
     {
-     "image": "images/dishes/fried-sweet-potato/8e24c4fe6c1a.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Recette_pal%C3%A9o_steak_hach%C3%A9_%2B_patates_douces_(15852910182).jpg",
-     "credit": "cédric Icower from Paris, France",
-     "license": "CC BY 2.0",
-     "license_url": "https://creativecommons.org/licenses/by/2.0",
-     "file": "Recette paléo steak haché + patates douces (15852910182).jpg"
-    },
-    {
      "image": "images/dishes/fried-sweet-potato/276aa43853f3.webp",
      "source_type": "wikimedia",
      "dataset": null,
@@ -12221,6 +11773,16 @@
      "license": "CC BY-SA 3.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
      "file": "Sweet.potato.2018.jpg"
+    },
+    {
+     "image": "images/dishes/fried-sweet-potato/6cec1cc4a9fa.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Moniato_de_guarnici%C3%B3,_restaurant_a_la_pla%C3%A7a_de_l%27Arquebisbe,_Val%C3%A8ncia.jpg",
+     "credit": "Joanbanjo",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "file": "Moniato de guarnició, restaurant a la plaça de l'Arquebisbe, València.jpg"
     }
    ]
   },
@@ -12442,10 +12004,11 @@
    },
    "portion_rule": {
     "category": "drink",
-    "grams": 250
+    "grams": 700
    },
    "adjustments": [
-    "原食譜份量 ×1.04，換算成店家份量（一份約 250 g，不含湯水）的 10 份"
+    "原食譜份量 ×1.04，每杯用水果約 250 g，加水沖成店家一杯約 700 mL，共 10 杯",
+    "原食譜沒有寫糖，另計砂糖每杯 35 g（店家全糖；營養師公布的 700 mL 全糖水果茶為 260 kcal）"
    ],
    "ingredients": [
     {
@@ -12474,26 +12037,28 @@
      "aliases": [
       "檸檬汁"
      ]
+    },
+    {
+     "name": "砂糖",
+     "grams": 350.0,
+     "nutrient_id": "N0100201",
+     "source_text": "（原食譜未寫，依店家做法補上）"
+    },
+    {
+     "name": "水",
+     "grams": 4150.0,
+     "nutrient_id": "water",
+     "source_text": "加水"
     }
    ],
    "steps": [
     "菠蘿切小塊，橙子去皮切丁。",
-    "一半水果放入鍋中加水煮滾，小火煮 10 分鐘出味。",
+    "一半水果放入鍋中加水和砂糖煮滾，小火煮 10 分鐘出味。",
     "放涼後加入剩下的水果。",
     "擠入檸檬汁，冷藏或加冰塊飲用。"
    ],
    "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
    "photos": [
-    {
-     "image": "images/dishes/fruit-tea/fd0fde0b20e6.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Mixture_for_herbal_tea_01.jpg",
-     "credit": "Miomir Magdevski",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Mixture for herbal tea 01.jpg"
-    },
     {
      "image": "images/dishes/fruit-tea/4f62d9fa5e5a.webp",
      "source_type": "wikimedia",
@@ -12648,26 +12213,6 @@
      "license": "CC BY 2.0",
      "license_url": "https://creativecommons.org/licenses/by/2.0",
      "file": "Beef and broccoli stir fry.jpg"
-    },
-    {
-     "image": "images/dishes/garlic-broccoli/d6d2f1ca3b84.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Black_pan_with_stir-fried_vegetables_(broccoli,_onion,_red_pepper).jpg",
-     "credit": "Wikimedia Commons contributor",
-     "license": "Public domain",
-     "license_url": "",
-     "file": "Black pan with stir-fried vegetables (broccoli, onion, red pepper).jpg"
-    },
-    {
-     "image": "images/dishes/garlic-broccoli/398524713c92.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Noodle_stir_fry_with_chicken,_shrimp,_and_broccoli_(18471621051).jpg",
-     "credit": "jeffreyw",
-     "license": "CC BY 2.0",
-     "license_url": "https://creativecommons.org/licenses/by/2.0",
-     "file": "Noodle stir fry with chicken, shrimp, and broccoli (18471621051).jpg"
     },
     {
      "image": "images/dishes/garlic-broccoli/eef4da18e636.webp",
@@ -13475,26 +13020,6 @@
      "license": "CC BY-SA 4.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
      "file": "Master Stock Braised Sliced Goose.jpg"
-    },
-    {
-     "image": "images/dishes/goose-meat/6f66025fd613.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Roast_pork_Sunday_roast_at_The_Stag,_Little_Easton,_Essex,_England.jpg",
-     "credit": "Acabashi",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Roast pork Sunday roast at The Stag, Little Easton, Essex, England.jpg"
-    },
-    {
-     "image": "images/dishes/goose-meat/7a5070148d2a.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Roast_beef_Sunday_roast_at_The_Stag,_Little_Easton,_Essex,_England.jpg",
-     "credit": "Acabashi",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Roast beef Sunday roast at The Stag, Little Easton, Essex, England.jpg"
     }
    ]
   },
@@ -13634,7 +13159,8 @@
      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
      "file": "Food 仙草, 米苔目, 呷二嘴, 台北 (18285267406).jpg"
     }
-   ]
+   ],
+   "photo_prompt": "仙草凍"
   },
   {
    "id": "green-bean-soup",
@@ -13682,7 +13208,9 @@
     "category": "sweet-soup",
     "grams": 400
    },
-   "adjustments": [],
+   "adjustments": [
+    "原食譜糖量偏少，改以每碗 35 g 計（400 g 約 9% 甜，和食藥署「仙草蜜」樣本每 100 g 含糖 8.8 g 相近）"
+   ],
    "ingredients": [
     {
      "name": "綠豆",
@@ -13692,7 +13220,7 @@
     },
     {
      "name": "砂糖",
-     "grams": 60.0,
+     "grams": 280.0,
      "nutrient_id": "N0100201",
      "source_text": "4大勺（15ml）白砂糖"
     },
@@ -13729,6 +13257,26 @@
      "license": "CC BY-SA 4.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
      "file": "Bubur Kacang Hijau (Sorba).jpg"
+    },
+    {
+     "image": "images/dishes/green-bean-soup/514d333e2275.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Taiwanese_mung_bean_soup.jpg",
+     "credit": "Lysimachi",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "file": "Taiwanese mung bean soup.jpg"
+    },
+    {
+     "image": "images/dishes/green-bean-soup/12ffabd16667.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Green_bean_soup.jpg",
+     "credit": "Nickice",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "file": "Green bean soup.jpg"
     }
    ]
   },
@@ -13946,7 +13494,19 @@
     "杏鮑菇刷上醬汁，200°C 烤 15 分鐘，中途翻面再刷一次。",
     "撒白芝麻和香菜。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "images/dishes/grilled-king-oyster/1a2c6267ef8d.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Grilled_mushrooms_Liouhe_Night_Market_Kaohsiung_May_2026.jpg",
+     "credit": "Heidi Meudt",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "file": "Grilled mushrooms Liouhe Night Market Kaohsiung May 2026.jpg"
+    }
+   ]
   },
   {
    "id": "grilled-squid",
@@ -14499,16 +14059,6 @@
    "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
    "photos": [
     {
-     "image": "images/dishes/hakka-mochi/9740ab90d11a.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_gi%E1%BA%A7y_gi%C3%B2.JPG",
-     "credit": "Nguyễn Thanh Quang",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "file": "Bánh giầy giò.JPG"
-    },
-    {
      "image": "images/dishes/hakka-mochi/549c2829e374.webp",
      "source_type": "wikimedia",
      "dataset": null,
@@ -14517,36 +14067,6 @@
      "license": "CC BY-SA 3.0",
      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
      "file": "Rice Cake.jpg"
-    },
-    {
-     "image": "images/dishes/hakka-mochi/ceb9aaaa9874.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Kirimochi.kakumochi.jpg",
-     "credit": "Mochimochi",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "file": "Kirimochi.kakumochi.jpg"
-    },
-    {
-     "image": "images/dishes/hakka-mochi/2521a815da39.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Noshimochi.kirimochi.kakumochi.jpg",
-     "credit": "Mochimochi",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "file": "Noshimochi.kirimochi.kakumochi.jpg"
-    },
-    {
-     "image": "images/dishes/hakka-mochi/445fd1f630d4.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Zoni_by_atmo_in_Nagoya,_with_rice_cake.jpg",
-     "credit": "atmo",
-     "license": "CC BY 2.0",
-     "license_url": "https://creativecommons.org/licenses/by/2.0",
-     "file": "Zoni by atmo in Nagoya, with rice cake.jpg"
     }
    ]
   },
@@ -14694,26 +14214,6 @@
      "license": "CC BY-SA 4.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
      "file": "美濃客家飲食 粄條.jpg"
-    },
-    {
-     "image": "images/dishes/hakka-rice-noodles/137a960d2add.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:113%E5%B9%B4%E8%B2%93%E8%A3%8F%E5%AE%A2%E5%AE%B6%E7%B2%84%E6%A2%9D%E7%AF%80-%E8%8B%97%E6%A0%97%E8%BE%B2%E5%B7%A5.jpg",
-     "credit": "苗栗縣政府",
-     "license": "Attribution",
-     "license_url": "",
-     "file": "113年貓裏客家粄條節-苗栗農工.jpg"
-    },
-    {
-     "image": "images/dishes/hakka-rice-noodles/d487702f8e6a.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:113%E5%B9%B4%E8%B2%93%E8%A3%8F%E5%AE%A2%E5%AE%B6%E7%B2%84%E6%A2%9D%E7%AF%80_%E8%8B%97%E6%A0%97%E8%BE%B2%E5%B7%A5.jpg",
-     "credit": "苗栗縣政府",
-     "license": "Attribution",
-     "license_url": "",
-     "file": "113年貓裏客家粄條節 苗栗農工.jpg"
     },
     {
      "image": "images/dishes/hakka-rice-noodles/d3d16093e3d1.webp",
@@ -14900,46 +14400,6 @@
      "license": "CC BY-SA 4.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
      "file": "客家小炒01.jpg"
-    },
-    {
-     "image": "images/dishes/hakka-stir-fry/4d14879e2988.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Hakka_Mee,_Ipoh,_Malaysia.JPG",
-     "credit": "User: (WT-shared) Shoestring at wts wikivoyage",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Hakka Mee, Ipoh, Malaysia.JPG"
-    },
-    {
-     "image": "images/dishes/hakka-stir-fry/7956f8f8fbf8.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Hakka_noodles.JPG",
-     "credit": "Kajalbangera",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Hakka noodles.JPG"
-    },
-    {
-     "image": "images/dishes/hakka-stir-fry/8c3366349c17.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Fried_Rice_and_Hakka_Noodles.jpg",
-     "credit": "Sannidhishetty",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Fried Rice and Hakka Noodles.jpg"
-    },
-    {
-     "image": "images/dishes/hakka-stir-fry/e663e3ddf710.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Hakka_yong_tau_foo.jpg",
-     "credit": "Banej",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "file": "Hakka yong tau foo.jpg"
     }
    ]
   },
@@ -15537,6 +14997,16 @@
      "dataset_class": "hot_and_sour_soup",
      "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
      "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "images/dishes/hot-sour-soup/d56cf81e818c.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Hot-and-Sour-Soup-Bowl.jpg",
+     "credit": "Evan-Amos",
+     "license": "Public domain",
+     "license_url": "",
+     "file": "Hot-and-Sour-Soup-Bowl.jpg"
     }
    ]
   },
@@ -15672,46 +15142,6 @@
      "license": "CC BY-SA 4.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
      "file": "Iron Eggs clone compared to a 5 minutes coocked and peeled chicken egg IMG 0263.jpg"
-    },
-    {
-     "image": "images/dishes/iron-egg/dda8f832c0d4.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Tamsui_%E6%B7%A1%E6%B0%B4%E8%80%81%E8%A1%97_-_panoramio_(15).jpg",
-     "credit": "susan curry",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "file": "Tamsui 淡水老街 - panoramio (15).jpg"
-    },
-    {
-     "image": "images/dishes/iron-egg/f441a16e8b19.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:%E6%B7%A1%E6%B0%B4%E8%80%81%E8%A1%97%E7%9A%84%E5%B0%8F%E5%B7%B7_-_panoramio.jpg",
-     "credit": "中豪",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "file": "淡水老街的小巷 - panoramio.jpg"
-    },
-    {
-     "image": "images/dishes/iron-egg/7d210ccab956.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Tamsui_%E6%B7%A1%E6%B0%B4%E8%80%81%E8%A1%97_-_panoramio_(2).jpg",
-     "credit": "susan curry",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "file": "Tamsui 淡水老街 - panoramio (2).jpg"
-    },
-    {
-     "image": "images/dishes/iron-egg/804e39019ec0.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Shop_selling_the_%22iron_eggs%22_at_Tamsui_2007-07-09.jpg",
-     "credit": "Cheng-en Cheng",
-     "license": "CC BY-SA 2.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-     "file": "Shop selling the \"iron eggs\" at Tamsui 2007-07-09.jpg"
     }
    ]
   },
@@ -15900,16 +15330,6 @@
      "license": "CC BY 2.0",
      "license_url": "https://creativecommons.org/licenses/by/2.0",
      "file": "Gongbaojiding MichaelDziedzic.jpg"
-    },
-    {
-     "image": "images/dishes/kung-pao-chicken/56b7076bdd9c.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Kai_phat_met_mamuang_himaphan_2.jpg",
-     "credit": "Takeaway",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "file": "Kai phat met mamuang himaphan 2.jpg"
     },
     {
      "image": "images/dishes/kung-pao-chicken/44f09a2d88e7.webp",
@@ -16547,16 +15967,6 @@
      "file": "Lions head meatballs in brown sauce.jpg"
     },
     {
-     "image": "images/dishes/lion-head/8f7529254008.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Shizi_District_Administration_Center_Pingtung_County.jpg",
-     "credit": "玄史生",
-     "license": "Public domain",
-     "license_url": "",
-     "file": "Shizi District Administration Center Pingtung County.jpg"
-    },
-    {
      "image": "images/dishes/lion-head/9b8249eaa11e.webp",
      "source_type": "wikimedia",
      "dataset": null,
@@ -16575,18 +15985,9 @@
      "license": "CC BY-SA 4.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
      "file": "Gusu Impressions - Food 2nd - Red-fried meat-balls.jpg"
-    },
-    {
-     "image": "images/dishes/lion-head/71461a53b069.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:V31-20170701-072_(35492858753).jpg",
-     "credit": "Hsu Hong Lin from 南投縣集集鎮, 中華民國",
-     "license": "CC BY 2.0",
-     "license_url": "https://creativecommons.org/licenses/by/2.0",
-     "file": "V31-20170701-072 (35492858753).jpg"
     }
-   ]
+   ],
+   "photo_prompt": "紅燒獅子頭肉丸"
   },
   {
    "id": "loofah-clams",
@@ -16705,7 +16106,19 @@
     "加入文蛤和黃酒，加蓋燜到開口。",
     "加醬油和白胡椒調味。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "images/dishes/loofah-clams/f042ecd34f25.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Food_%E8%9B%A4%E8%9C%8A%E9%AE%AE%E8%8F%87%E7%B5%B2%E7%93%9C%E7%9B%A4,_%E5%8F%81%E5%92%8C%E9%99%A2,_%E5%8F%83%E5%92%8C%E9%99%A2,_%E5%8F%B0%E7%81%A3%E9%A2%A8%E6%A0%BC%E9%A3%B2%E9%A3%9F,_%E5%8F%B0%E5%8C%97_(23357779673).jpg",
+     "credit": "bryan... from Taipei, Taiwan",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "file": "Food 蛤蜊鮮菇絲瓜盤, 叁和院, 參和院, 台灣風格飲食, 台北 (23357779673).jpg"
+    }
+   ]
   },
   {
    "id": "lu-wei",
@@ -16884,36 +16297,6 @@
    "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
    "photos": [
     {
-     "image": "images/dishes/lu-wei/a14ab508e411.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:PigsearJellyfish.jpg",
-     "credit": "Kent Wang from (optional)",
-     "license": "CC BY-SA 2.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-     "file": "PigsearJellyfish.jpg"
-    },
-    {
-     "image": "images/dishes/lu-wei/c10a223a5afe.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:HK_STT_%E7%9F%B3%E5%A1%98%E5%92%80_Shek_Tong_Tsui_%E7%9A%87%E5%90%8E%E5%A4%A7%E9%81%93%E8%A5%BF_Queen%27s_Road_West_shop_%E5%94%90%E9%A0%86%E8%88%88_Tang_Shun_Hing_siu_mei_January_2022_Px3.jpg",
-     "credit": "Doung PINMAIrypa Lungingae",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "HK STT 石塘咀 Shek Tong Tsui 皇后大道西 Queen's Road West shop 唐順興 Tang Shun Hing siu mei January 2022 Px3.jpg"
-    },
-    {
-     "image": "images/dishes/lu-wei/9690c6202ba5.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Vegetarian_mock_meat_(braised_mock_meat).JPG",
-     "credit": "Mk2010",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "file": "Vegetarian mock meat (braised mock meat).JPG"
-    },
-    {
      "image": "images/dishes/lu-wei/22c271643d5b.webp",
      "source_type": "wikimedia",
      "dataset": null,
@@ -16990,8 +16373,8 @@
     "grams": 450
    },
    "adjustments": [
-    "原食譜寫「適量」的 芒果 各以 50 g 計",
-    "原食譜份量 ×1.73，換算成店家份量（一份約 450 g，不含湯水）的 1 份"
+    "原食譜份量 ×1.73，換算成店家份量（一份約 450 g，不含湯水）的 1 份",
+    "原食譜只寫「適量芒果」，也沒有寫冰磚的糖；改以店家一碗估：芒果 200 g、冰磚加砂糖 25 g、另淋煉乳 30 g（冰底約 260 kcal，營養師公布的牛奶雪花冰底為 250 kcal）"
    ],
    "ingredients": [
     {
@@ -17005,15 +16388,21 @@
     },
     {
      "name": "芒果",
-     "grams": 86.5,
+     "grams": 200.0,
      "nutrient_id": "D2100101",
      "source_text": "適量芒果"
     },
     {
      "name": "煉乳",
-     "grams": 17.3,
+     "grams": 47.3,
      "nutrient_id": "L0400201",
      "source_text": "10g煉乳"
+    },
+    {
+     "name": "砂糖",
+     "grams": 25.0,
+     "nutrient_id": "N0100201",
+     "source_text": "（原食譜未寫，依店家做法補上）"
     },
     {
      "name": "水",
@@ -17023,10 +16412,10 @@
     }
    ],
    "steps": [
-    "鮮奶、煉乳和水拌勻，冷凍成牛奶冰磚。",
+    "鮮奶、砂糖、少許煉乳和水拌勻，冷凍成牛奶冰磚。",
     "芒果去皮切丁。",
     "冰磚用刨冰機刨成雪花狀，堆入碗中。",
-    "鋪上芒果丁，再淋少許煉乳。"
+    "鋪上芒果丁，再淋上煉乳。"
    ],
    "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
    "photos": [
@@ -17542,24 +16931,14 @@
    "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
    "photos": [
     {
-     "image": "images/dishes/meatball-soup-fish/b2a90aebbe13.webp",
+     "image": "images/dishes/meatball-soup-fish/6e7a6431efa8.webp",
      "source_type": "wikimedia",
      "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Homemade_bento.jpg",
-     "credit": "Maria from McLean, Virginia, USA",
-     "license": "CC BY 2.0",
-     "license_url": "https://creativecommons.org/licenses/by/2.0",
-     "file": "Homemade bento.jpg"
-    },
-    {
-     "image": "images/dishes/meatball-soup-fish/e95709e69d4f.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Udon-_Cuttlefish_Bento_(2786018434).jpg",
-     "credit": "Maria from McLean, Virginia, USA",
-     "license": "CC BY 2.0",
-     "license_url": "https://creativecommons.org/licenses/by/2.0",
-     "file": "Udon- Cuttlefish Bento (2786018434).jpg"
+     "url": "https://commons.wikimedia.org/wiki/File:Food_%E6%BE%8E%E6%B9%96%E8%8A%B1%E6%9E%9D%E4%B8%B8,_%E6%9B%89%E7%90%B3%E9%A3%9F%E5%A0%82,_%E5%8F%B0%E5%8C%97_(19814409766).jpg",
+     "credit": "bryan... from Taipei, Taiwan",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "file": "Food 澎湖花枝丸, 曉琳食堂, 台北 (19814409766).jpg"
     }
    ]
   },
@@ -17900,16 +17279,6 @@
      "license": "CC BY-SA 2.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
      "file": "Food 万家紅麵線, 台北, 台灣, Taipei, Taiwan (30062885427).jpg"
-    },
-    {
-     "image": "images/dishes/mian-xian-pig-intestine/1d92c81318cc.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Oystervermicelli_lugang.jpg",
-     "credit": "小海",
-     "license": "CC BY-SA 2.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-     "file": "Oystervermicelli lugang.jpg"
     }
    ]
   },
@@ -17959,7 +17328,8 @@
     "grams": 700
    },
    "adjustments": [
-    "原食譜份量 ×1.31，換算成店家份量（一份約 700 g，不含湯水）的 2 份"
+    "原食譜份量 ×1.31，換算成店家份量（一份約 700 g，不含湯水）的 2 份",
+    "原食譜糖量偏少，改以店家全糖計：每杯冰糖 48 g（加上鮮奶的乳糖，和食藥署「烏龍奶茶(去冰,全糖)」樣本每 100 g 含糖 8.6 g 相近）"
    ],
    "ingredients": [
     {
@@ -17973,7 +17343,7 @@
     },
     {
      "name": "冰糖",
-     "grams": 45.9,
+     "grams": 96.0,
      "nutrient_id": "N0100201",
      "source_text": "35克冰糖"
     },
@@ -18022,34 +17392,14 @@
      "file": "Tea and Milk.jpeg"
     },
     {
-     "image": "images/dishes/milk-tea/b046d17dd186.webp",
+     "image": "images/dishes/milk-tea/90cd43bda617.webp",
      "source_type": "wikimedia",
      "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Classic_bubble_tea.jpg",
-     "credit": "Oqmilteashop",
+     "url": "https://commons.wikimedia.org/wiki/File:HK_Sai_Ying_Pun_105_First_Street_glass_cup_Milk_Tea_break_restaurant_May-2011.JPG",
+     "credit": "Wangeechuek",
      "license": "CC BY-SA 3.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "file": "Classic bubble tea.jpg"
-    },
-    {
-     "image": "images/dishes/milk-tea/f4f1639e340d.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:%D7%9E%D7%A9%D7%A7%D7%94_%D7%A2%D7%9D_%D7%9B%D7%93%D7%95%D7%A8%D7%99_%D7%98%D7%A4%D7%99%D7%95%D7%A7%D7%94_(cropped).jpg",
-     "credit": "אריאלה מאיר",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "משקה עם כדורי טפיוקה (cropped).jpg"
-    },
-    {
-     "image": "images/dishes/milk-tea/6f28a3481a32.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Home-Brewed_Thai_Tea_with_Tapioca_-_Rosa%27s_Thai_2025-07-22.jpg",
-     "credit": "Andy Li",
-     "license": "CC0",
-     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-     "file": "Home-Brewed Thai Tea with Tapioca - Rosa's Thai 2025-07-22.jpg"
+     "file": "HK Sai Ying Pun 105 First Street glass cup Milk Tea break restaurant May-2011.JPG"
     }
    ]
   },
@@ -18218,16 +17568,6 @@
      "file": "Milkfish Congee 虱目魚粥.jpg"
     },
     {
-     "image": "images/dishes/milkfish-belly-congee/0f7f6684d3e1.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:%E8%87%BA%E5%8D%97%E9%A3%B2%E9%A3%9F_%E8%99%B1%E7%9B%AE%E9%AD%9A%E8%82%9A.jpg",
-     "credit": "Sin-siōng",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "臺南飲食 虱目魚肚.jpg"
-    },
-    {
      "image": "images/dishes/milkfish-belly-congee/63ab0efe41ba.webp",
      "source_type": "wikimedia",
      "dataset": null,
@@ -18236,16 +17576,6 @@
      "license": "Public domain",
      "license_url": "",
      "file": "MilkFish003.jpg"
-    },
-    {
-     "image": "images/dishes/milkfish-belly-congee/d0fa11d6c211.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Food_%E8%9A%B5%E4%BB%94%E7%85%8E,_%E7%85%8E%E8%99%B1%E7%9B%AE%E9%AD%9A%E8%82%9A,_%E6%9D%B1%E7%9F%B3%E5%90%B3%E8%9A%B5%E4%BB%94%E7%85%8E%E5%B0%8F%E5%90%83%E5%BA%97,_%E5%8D%97%E6%A9%9F%E5%A0%B4%E5%A4%9C%E5%B8%82,_%E5%8F%B0%E5%8C%97_(21489256048).jpg",
-     "credit": "bryan... from Taipei, Taiwan",
-     "license": "CC BY-SA 2.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-     "file": "Food 蚵仔煎, 煎虱目魚肚, 東石吳蚵仔煎小吃店, 南機場夜市, 台北 (21489256048).jpg"
     }
    ]
   },
@@ -18357,24 +17687,14 @@
    "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
    "photos": [
     {
-     "image": "images/dishes/milkfish-soup/94f654753375.webp",
+     "image": "images/dishes/milkfish-soup/b4f0f67a08e1.webp",
      "source_type": "wikimedia",
      "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Susu_at_Giant_Hypermarket_Kota_Damansara_20230203_105744.jpg",
-     "credit": "Wiki Farazi",
-     "license": "CC0",
-     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-     "file": "Susu at Giant Hypermarket Kota Damansara 20230203 105744.jpg"
-    },
-    {
-     "image": "images/dishes/milkfish-soup/fd4611329f31.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Food_%E9%9B%9E%E8%82%89%E9%A3%AF,_%E9%AD%AF%E8%82%89%E9%A3%AF,_%E9%87%91%E9%87%9D%E8%B5%A4%E8%82%89%E6%B9%AF,_%E8%99%B1%E7%9B%AE%E9%AD%9A%E6%B9%AF,_%E6%A2%81%E8%A8%98%E5%98%89%E7%BE%A9%E9%9B%9E%E8%82%89%E9%A3%AF,_%E5%8F%B0%E5%8C%97_(24266650095).jpg",
-     "credit": "bryan... from Taipei, Taiwan",
+     "url": "https://commons.wikimedia.org/wiki/File:Food_%E9%AD%9A%E9%AC%86%E9%A3%AF,_%E5%8F%B0%E5%8D%97%E8%82%89%E7%87%A5%E9%A3%AF,_%E7%85%8E%E8%99%B1%E7%9B%AE%E9%AD%9A%E8%85%B8,_%E7%85%8E%E9%AD%9A%E8%82%9A,_%E8%99%B1%E7%9B%AE%E9%AD%9A%E7%9A%AE%E6%B9%AF,_%E5%8F%B0%E5%8D%97%E5%8F%A4%E6%97%A9%E5%91%B3,_%E6%B0%B8%E6%A8%82%E5%B8%82%E5%A0%B4,_%E5%8F%B0%E5%8C%97_(21543476030).jpg",
+     "credit": "bryan... from Taipei, Taiwan（裁切）",
      "license": "CC BY-SA 2.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-     "file": "Food 雞肉飯, 魯肉飯, 金針赤肉湯, 虱目魚湯, 梁記嘉義雞肉飯, 台北 (24266650095).jpg"
+     "file": "Food 魚鬆飯, 台南肉燥飯, 煎虱目魚腸, 煎魚肚, 虱目魚皮湯, 台南古早味, 永樂市場, 台北 (21543476030).jpg"
     }
    ]
   },
@@ -18579,16 +17899,6 @@
      "license": "CC BY-SA 2.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
      "file": "Food 天才乾麵, 綜合湯, 黃德記天才乾麵, 黃德記, 台北 (19997522082).jpg"
-    },
-    {
-     "image": "images/dishes/mixed-noodles-oil/0e29a2286441.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:%E6%9B%BE%E5%AE%B6%E5%85%AC%E5%9C%92%E4%B9%BE%E9%BA%B5.jpg",
-     "credit": "Yuriy kosygin",
-     "license": "CC BY 4.0",
-     "license_url": "https://creativecommons.org/licenses/by/4.0",
-     "file": "曾家公園乾麵.jpg"
     }
    ]
   },
@@ -18766,46 +18076,6 @@
    ],
    "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
    "photos": [
-    {
-     "image": "images/dishes/mongolian-bbq/aaf55284e455.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Mongolianbbq.jpg",
-     "credit": "Matthew Levine from San Francisco, CA, USA",
-     "license": "CC BY 2.0",
-     "license_url": "https://creativecommons.org/licenses/by/2.0",
-     "file": "Mongolianbbq.jpg"
-    },
-    {
-     "image": "images/dishes/mongolian-bbq/6a98f6fa19d9.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Mongolian_Barbeque_05.JPG",
-     "credit": "Brücke-Osteuropa",
-     "license": "Public domain",
-     "license_url": "",
-     "file": "Mongolian Barbeque 05.JPG"
-    },
-    {
-     "image": "images/dishes/mongolian-bbq/b227773dcae6.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Mongolian_Barbeque_04.JPG",
-     "credit": "Brücke-Osteuropa",
-     "license": "Public domain",
-     "license_url": "",
-     "file": "Mongolian Barbeque 04.JPG"
-    },
-    {
-     "image": "images/dishes/mongolian-bbq/64acebb9635d.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Mongolian_Barbeque_06.JPG",
-     "credit": "Brücke-Osteuropa",
-     "license": "Public domain",
-     "license_url": "",
-     "file": "Mongolian Barbeque 06.JPG"
-    },
     {
      "image": "images/dishes/mongolian-bbq/305362491270.webp",
      "source_type": "wikimedia",
@@ -19729,26 +18999,6 @@
      "file": "Nougat.jpg"
     },
     {
-     "image": "images/dishes/nougat/f58e7e235f48.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Breton_Nougat_Salon_Du_Chocolat_(55775652).jpeg",
-     "credit": "Jack Oughton",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "file": "Breton Nougat Salon Du Chocolat (55775652).jpeg"
-    },
-    {
-     "image": "images/dishes/nougat/a458598ab07d.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Bruges_Belgium_Belgian-Nougat-01.jpg",
-     "credit": "CEphoto, Uwe Aranas",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "file": "Bruges Belgium Belgian-Nougat-01.jpg"
-    },
-    {
      "image": "images/dishes/nougat/9db9348b40e4.webp",
      "source_type": "wikimedia",
      "dataset": null,
@@ -19759,14 +19009,14 @@
      "file": "Nougats-Prague.jpg"
     },
     {
-     "image": "images/dishes/nougat/4fec6549c1ca.webp",
+     "image": "images/dishes/nougat/a7a9f61157e0.webp",
      "source_type": "wikimedia",
      "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Nougat_de_Mont%C3%A9limar.JPG",
-     "credit": "Palaisdes Bonbons et du Nougat",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "file": "Nougat de Montélimar.JPG"
+     "url": "https://commons.wikimedia.org/wiki/File:TW_%E5%8F%B0%E7%81%A3_Taiwan_%E5%8F%B0%E4%B8%AD_Tai_Chung_%E6%89%8B%E4%BF%A1_gift_%E6%B3%95%E5%BC%8F%E7%89%9B%E8%BB%8B%E7%B3%96_Sugar_June_2019_SSG_01.jpg",
+     "credit": "Lusfmwni",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "file": "TW 台灣 Taiwan 台中 Tai Chung 手信 gift 法式牛軋糖 Sugar June 2019 SSG 01.jpg"
     }
    ]
   },
@@ -19956,16 +19206,6 @@
      "license": "CC BY-SA 3.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
      "file": "Xiaolongbao & Duck blood and vermicelli soup.JPG"
-    },
-    {
-     "image": "images/dishes/oil-tofu-vermicelli/023949fcd509.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Dinner_at_Pho_Brighton_2023-09-04.jpg",
-     "credit": "Andy Li",
-     "license": "CC0",
-     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-     "file": "Dinner at Pho Brighton 2023-09-04.jpg"
     }
    ]
   },
@@ -20096,6 +19336,16 @@
      "license": "CC BY-SA 3.0",
      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
      "file": "BZC Oolong tea leaf.jpg"
+    },
+    {
+     "image": "images/dishes/oolong-tea/0edd94ba6f1c.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Oolong_tea_being_poured,_Holiday_Restaurant,_Semarang,_2014-06-19.jpg",
+     "credit": "Crisco 1492",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "file": "Oolong tea being poured, Holiday Restaurant, Semarang, 2014-06-19.jpg"
     }
    ]
   },
@@ -20463,58 +19713,7 @@
     "淋在生菜上。"
    ],
    "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
-   "photos": [
-    {
-     "image": "images/dishes/oyster-sauce-lettuce/e71406fb87e7.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Lactuca_sativa_1_2018-06-17.JPG",
-     "credit": "FASTILY",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Lactuca sativa 1 2018-06-17.JPG"
-    },
-    {
-     "image": "images/dishes/oyster-sauce-lettuce/e904d5cfae7f.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Lactuca_sativa%E7%BB%93%E7%90%83%E8%8E%B4%E8%8B%A3_%E5%8C%85%E5%BF%83%E7%94%9F%E8%8F%9C_Iceberg_lettuce1.jpg",
-     "credit": "无情介壳虫",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Lactuca sativa结球莴苣 包心生菜 Iceberg lettuce1.jpg"
-    },
-    {
-     "image": "images/dishes/oyster-sauce-lettuce/4daaab8ec5cd.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Romaine_lettuce.jpg",
-     "credit": "Rainer Zenz",
-     "license": "CC BY-SA 3.0",
-     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-     "file": "Romaine lettuce.jpg"
-    },
-    {
-     "image": "images/dishes/oyster-sauce-lettuce/04d1a7a3b27a.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:AlfaceDSC7235.jpg",
-     "credit": "CostaPPPR",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "AlfaceDSC7235.jpg"
-    },
-    {
-     "image": "images/dishes/oyster-sauce-lettuce/ed3f7038afba.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:HK_YTM_Jordan_Road_n_Canton_Road_%E9%9D%92%E8%91%89%E6%B5%B7%E9%AE%AE%E9%85%92%E5%AE%B6_Holly_Seafood_Restaurant_diner_sauce_oyster_n_salt_prawn_n_vegetable_June_2025_R12S.jpg",
-     "credit": "TsdgTion Orrm",
-     "license": "CC0",
-     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-     "file": "HK YTM Jordan Road n Canton Road 青葉海鮮酒家 Holly Seafood Restaurant diner sauce oyster n salt prawn n vegetable June 2025 R12S.jpg"
-    }
-   ]
+   "photos": []
   },
   {
    "id": "oyster-vermicelli",
@@ -20751,6 +19950,16 @@
      "dataset_class": "蚵仔麵線",
      "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
      "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "images/dishes/mian-xian-pig-intestine/1d92c81318cc.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Oystervermicelli_lugang.jpg",
+     "credit": "小海",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "file": "Oystervermicelli lugang.jpg"
     }
    ]
   },
@@ -20931,6 +20140,26 @@
      "dataset_class": "木瓜牛奶",
      "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
      "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "images/dishes/papaya-milk/81ed3a60fcf9.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Papaya_Milk_and_Watermelon_Milk_at_Beigang,_Yunlin,_Taiwan.jpg",
+     "credit": "bryan...",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "file": "Papaya Milk and Watermelon Milk at Beigang, Yunlin, Taiwan.jpg"
+    },
+    {
+     "image": "images/dishes/papaya-milk/585de8da529c.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Food_%E6%9C%A8%E7%93%9C%E7%89%9B%E5%A5%B6,_%E5%93%88%E5%AF%86%E7%93%9C%E7%89%9B%E5%A5%B6,_%E5%85%89%E8%8F%AF%E6%9C%A8%E7%93%9C%E7%89%9B%E5%A5%B6%E5%A4%A7%E7%8E%8B,_%E5%85%89%E8%8F%AF%E5%A4%9C%E5%B8%82,_%E9%AB%98%E9%9B%84_(15747947605).jpg",
+     "credit": "bryan... from Taipei, Taiwan",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "file": "Food 木瓜牛奶, 哈密瓜牛奶, 光華木瓜牛奶大王, 光華夜市, 高雄 (15747947605).jpg"
     }
    ]
   },
@@ -21070,16 +20299,6 @@
      "file": "Peanuts Mochi - 1.jpg"
     },
     {
-     "image": "images/dishes/peanut-mochi/5c87db9732e3.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Various_mochi_icecream.jpg",
-     "credit": "stu_spivack",
-     "license": "CC BY-SA 2.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-     "file": "Various mochi icecream.jpg"
-    },
-    {
      "image": "images/dishes/peanut-mochi/93c159d0e44d.webp",
      "source_type": "wikimedia",
      "dataset": null,
@@ -21172,7 +20391,19 @@
     "西米另外煮到透明，沖冷水瀝乾。",
     "花生湯加砂糖調味，拌入西米。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "images/dishes/peanut-soup/450af99a4f3c.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Peanut_soup.jpg",
+     "credit": "ddio",
+     "license": "CC BY-SA 2.5",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+     "file": "Peanut soup.jpg"
+    }
+   ]
   },
   {
    "id": "pepper-bun",
@@ -21453,7 +20684,19 @@
     "放入奶油，融化後淋在牛排上，靜置 5 分鐘。",
     "馬鈴薯泥和玉米粒加熱，擺在牛排旁邊。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "images/dishes/pepper-steak/9b6e2796420e.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Taiwanese-Style_Steak.jpg",
+     "credit": "midnightbreakfastcafe",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "file": "Taiwanese-Style Steak.jpg"
+    }
+   ]
   },
   {
    "id": "pickled-cucumber",
@@ -22274,26 +21517,6 @@
      "license": "CC BY-SA 4.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
      "file": "HK SW 上環 Sheung Wan 文咸街 Bonham Strand shop CNY Chinese New Year food January 2021 SS2 08.jpg"
-    },
-    {
-     "image": "images/dishes/pork-jerky/2cf8773a4f59.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Super_G_Dong_booth_and_Hou_Li_Shu_booth_20250810.jpg",
-     "credit": "Solomon203",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Super G Dong booth and Hou Li Shu booth 20250810.jpg"
-    },
-    {
-     "image": "images/dishes/pork-jerky/31d883ae1f40.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Hou_Li_Shu_booth,_Super_G_Dong_booth_and_baby_carriage_20251017.jpg",
-     "credit": "Solomon203",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Hou Li Shu booth, Super G Dong booth and baby carriage 20251017.jpg"
     }
    ]
   },
@@ -22423,7 +21646,19 @@
     "加醬油、米酒、蘋果汽水和水，小火滷 100 分鐘。",
     "麵線煮熟瀝乾，淋滷汁，放上豬蹄。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "images/dishes/pork-knuckle-noodles/7182cb008283.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Food_%E8%85%BF%E8%82%89%E9%BA%B5%E7%B7%9A,_%E7%B6%9C%E5%90%88%E8%B1%AC%E8%85%B3,_%E9%97%9C%E6%9D%B1%E7%85%AE,_%E9%AD%AF%E8%82%89%E9%A3%AF,_%E7%95%B6%E6%AD%B8%E8%B1%AC%E8%85%B3,_%E6%AD%B8%E7%B6%8F%E8%A1%97,_%E5%8F%B0%E5%8C%97_(23093931743).jpg",
+     "credit": "bryan... from Taipei, Taiwan（裁切）",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "file": "Food 腿肉麵線, 綜合豬腳, 關東煮, 魯肉飯, 當歸豬腳, 歸綏街, 台北 (23093931743).jpg"
+    }
+   ]
   },
   {
    "id": "pork-liver-soup",
@@ -22516,16 +21751,6 @@
      "file": "Kaolao.jpg"
     },
     {
-     "image": "images/dishes/pork-liver-soup/b7204ccb4bb5.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:%E9%87%91%E8%BE%B9%E7%B2%89_Cambodian_Rice_Noodle_Soup_-_Thanh_Ha_AUD7.50_(3438081634).jpg",
-     "credit": "Alpha from Melbourne, Australia",
-     "license": "CC BY-SA 2.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-     "file": "金边粉 Cambodian Rice Noodle Soup - Thanh Ha AUD7.50 (3438081634).jpg"
-    },
-    {
      "image": "images/dishes/pork-liver-soup/dee03b8390e8.webp",
      "source_type": "wikimedia",
      "dataset": null,
@@ -22534,16 +21759,6 @@
      "license": "CC BY-SA 3.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
      "file": "Mykyrokka.jpg"
-    },
-    {
-     "image": "images/dishes/pork-liver-soup/b5d9a4733744.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Vegetable_pork_barley_soup_with_chicken_livers_and_sour_cream,_by_Silar_2010_I.JPG",
-     "credit": "Silar",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "file": "Vegetable pork barley soup with chicken livers and sour cream, by Silar 2010 I.JPG"
     },
     {
      "image": "images/dishes/pork-liver-soup/da8cf003355d.webp",
@@ -22692,26 +21907,6 @@
      "license": "CC BY-SA 2.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
      "file": "十全藥燉排骨.jpg"
-    },
-    {
-     "image": "images/dishes/pork-ribs-herbal-soup/4bc3a4068145.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:%E8%97%A5%E7%87%89%E6%8E%92%E9%AA%A8_(37606124825).jpg",
-     "credit": "迷惘的人生",
-     "license": "CC BY-SA 2.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-     "file": "藥燉排骨 (37606124825).jpg"
-    },
-    {
-     "image": "images/dishes/pork-ribs-herbal-soup/34af82a9aae9.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:%E8%97%A5%E7%87%89%E6%8E%92%E9%AA%A8%E6%94%A4%E8%B2%A9_(52445026978).jpg",
-     "credit": "迷惘的人生",
-     "license": "CC BY-SA 2.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-     "file": "藥燉排骨攤販 (52445026978).jpg"
     }
    ]
   },
@@ -22920,26 +22115,6 @@
      "license": "CC BY 2.0",
      "license_url": "https://creativecommons.org/licenses/by/2.0",
      "file": "Chinese-style geng with meat, fish cakes, and squid.jpg"
-    },
-    {
-     "image": "images/dishes/pork-thick-soup/b8a85965c0a4.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:FarmSoup.jpg",
-     "credit": "惡鬼 (Ambrose)",
-     "license": "Copyrighted free use",
-     "license_url": "",
-     "file": "FarmSoup.jpg"
-    },
-    {
-     "image": "images/dishes/pork-thick-soup/ba7ba612d9cc.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:HK_Food_Snake_Soup_%E5%A4%AA%E5%8F%B2%E4%BA%94%E8%9B%87%E7%BE%B9_a.jpg",
-     "credit": "SNEXS",
-     "license": "CC BY-SA 3.0",
-     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-     "file": "HK Food Snake Soup 太史五蛇羹 a.jpg"
     },
     {
      "image": "images/dishes/pork-thick-soup/6923e06a75ba.webp",
@@ -23162,8 +22337,19 @@
      "dataset_class": "煎餃",
      "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
      "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "images/dishes/potstickers/f08290f818af.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Food_%E9%AE%AE%E8%82%89%E9%8D%8B%E8%B2%BC,_%E8%89%AF%E5%93%81%E7%89%9B%E8%82%89%E9%BA%B5,_%E5%8F%B0%E5%8C%97_(13511535434).jpg",
+     "credit": "bryan...",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "file": "Food 鮮肉鍋貼, 良品牛肉麵, 台北 (13511535434).jpg"
     }
-   ]
+   ],
+   "photo_prompt": "鍋貼煎餃"
   },
   {
    "id": "pumpkin-rice-noodles",
@@ -23321,26 +22507,6 @@
      "file": "Taiwanese Pumpkin Rice Noodles.jpg"
     },
     {
-     "image": "images/dishes/pumpkin-rice-noodles/dec3f5288d7c.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:%E8%B2%A2%E4%B8%B8%E7%B1%B3%E7%B2%89%E6%B9%AF.jpg",
-     "credit": "Mingwangx at Chinese Wikipedia",
-     "license": "CC BY-SA 3.0",
-     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-     "file": "貢丸米粉湯.jpg"
-    },
-    {
-     "image": "images/dishes/pumpkin-rice-noodles/b084108ef250.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Food_%E6%B6%BC%E9%BA%B5,_%E7%82%92%E7%B1%B3%E7%B2%89,_%E8%B2%A2%E4%B8%B8%E6%B9%AF,_%E4%B8%89%E5%A5%BD%E4%B8%80%E5%85%AC%E9%81%93%E6%B6%BC%E9%BA%B5%E6%94%A4,_%E5%8F%B0%E5%8C%97_(23477768174).jpg",
-     "credit": "bryan... from Taipei, Taiwan",
-     "license": "CC BY-SA 2.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-     "file": "Food 涼麵, 炒米粉, 貢丸湯, 三好一公道涼麵攤, 台北 (23477768174).jpg"
-    },
-    {
      "image": "images/dishes/pumpkin-rice-noodles/5e88e87e9900.webp",
      "source_type": "wikimedia",
      "dataset": null,
@@ -23460,7 +22626,29 @@
     "小火攪成濃糊，倒入模中。",
     "大火蒸 60 分鐘，放涼切片。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "images/dishes/radish-cake-steamed/7aa0acd38f97.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Homestyle_Turnip_Cake_in_Hong_Kong.jpg",
+     "credit": "Peachyeung316",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "file": "Homestyle Turnip Cake in Hong Kong.jpg"
+    },
+    {
+     "image": "images/dishes/radish-cake-steamed/0baa339764ab.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Carrot_new_year_pudding_in_new_year.jpg",
+     "credit": "Geoffreyrabbit",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "file": "Carrot new year pudding in new year.jpg"
+    }
+   ]
   },
   {
    "id": "radish-pork-soup",
@@ -23564,7 +22752,19 @@
     "排骨加水、薑和幾滴白醋燉 30 分鐘。",
     "放入蘿蔔和玉米再燉 25 分鐘，加鹽調味。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "images/dishes/radish-pork-soup/ae790b69d238.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Food_%E9%AD%AF%E8%82%89%E9%A3%AF,_%E6%8E%92%E9%AA%A8%E6%B9%AF,_%E5%8E%9F%E6%B1%81%E6%8E%92%E9%AA%A8%E6%B9%AF,_%E5%8F%B0%E5%8C%97_(22888868425).jpg",
+     "credit": "bryan... from Taipei, Taiwan（裁切）",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "file": "Food 魯肉飯, 排骨湯, 原汁排骨湯, 台北 (22888868425).jpg"
+    }
+   ]
   },
   {
    "id": "red-bean-soup",
@@ -23610,7 +22810,9 @@
     "category": "sweet-soup",
     "grams": 400
    },
-   "adjustments": [],
+   "adjustments": [
+    "原食譜糖量偏少，改以每碗 35 g 計（400 g 約 9% 甜，和食藥署「仙草蜜」樣本每 100 g 含糖 8.8 g 相近）"
+   ],
    "ingredients": [
     {
      "name": "紅豆",
@@ -23620,7 +22822,7 @@
     },
     {
      "name": "冰糖",
-     "grams": 60.6,
+     "grams": 105.0,
      "nutrient_id": "N0100201",
      "source_text": "60克冰糖"
     },
@@ -23650,16 +22852,6 @@
      "file": "CantoneseHybridRedbeansoup.jpg"
     },
     {
-     "image": "images/dishes/red-bean-soup/c23d567625b2.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Black_bean_soup.jpg",
-     "credit": "newton64",
-     "license": "CC BY-SA 2.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-     "file": "Black bean soup.jpg"
-    },
-    {
      "image": "images/dishes/red-bean-soup/3414c211dcd2.webp",
      "source_type": "wikimedia",
      "dataset": null,
@@ -23668,26 +22860,6 @@
      "license": "CC BY-SA 2.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
      "file": "Redbeansoupdessert.jpg"
-    },
-    {
-     "image": "images/dishes/red-bean-soup/cbb510e532fa.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Black_Bean_Soup_Cup_Ruby_Slipper_NOLA.JPG",
-     "credit": "Infrogmation of New Orleans",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "file": "Black Bean Soup Cup Ruby Slipper NOLA.JPG"
-    },
-    {
-     "image": "images/dishes/red-bean-soup/7fd4dad08e5a.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Habitas_con_Jam%C3%B3n-Granada.jpg",
-     "credit": "Tamorlan",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "file": "Habitas con Jamón-Granada.jpg"
     }
    ]
   },
@@ -23930,16 +23102,6 @@
    },
    "photos": [
     {
-     "image": "images/dishes/rice-ball-fantuan/e348d396aecb.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Onigiri_combo_meal_from_Minneapolis,_Minnesota.jpg",
-     "credit": "Funknendai",
-     "license": "CC0",
-     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-     "file": "Onigiri combo meal from Minneapolis, Minnesota.jpg"
-    },
-    {
      "image": "images/dishes/rice-ball-fantuan/04c7688dae80.webp",
      "source_type": "wikimedia",
      "dataset": null,
@@ -23950,16 +23112,6 @@
      "file": "Spam rice ball from convenience store in Ishigaki.jpg"
     },
     {
-     "image": "images/dishes/rice-ball-fantuan/e8251f4bfe9f.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Poha_Cutlet.jpg",
-     "credit": "Sushant savla",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Poha Cutlet.jpg"
-    },
-    {
      "image": "images/dishes/rice-ball-fantuan/0fb0162632dc.webp",
      "source_type": "wikimedia",
      "dataset": null,
@@ -23968,16 +23120,6 @@
      "license": "CC BY-SA 3.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
      "file": "CiFanTuan2.jpg"
-    },
-    {
-     "image": "images/dishes/rice-ball-fantuan/73ae568b1b33.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Taiwanese_rice_balls.jpg",
-     "credit": "François Nguyen",
-     "license": "CC BY 2.0",
-     "license_url": "https://creativecommons.org/licenses/by/2.0",
-     "file": "Taiwanese rice balls.jpg"
     }
    ]
   },
@@ -24194,6 +23336,16 @@
      "dataset_class": "蘿蔔糕",
      "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
      "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "images/dishes/rice-cake-turnip/be4b74b51f26.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Turnip_cake_at_Chua_Lam%27s_Dim_Sum_(20201120174336).jpg",
+     "credit": "N509FZ",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "file": "Turnip cake at Chua Lam's Dim Sum (20201120174336).jpg"
     }
    ]
   },
@@ -24429,6 +23581,16 @@
      "dataset_class": "米粉湯",
      "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
      "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "images/dishes/rice-noodle-soup/dec3f5288d7c.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:%E8%B2%A2%E4%B8%B8%E7%B1%B3%E7%B2%89%E6%B9%AF.jpg",
+     "credit": "Mingwangx at Chinese Wikipedia",
+     "license": "CC BY-SA 3.0",
+     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+     "file": "貢丸米粉湯.jpg"
     }
    ]
   },
@@ -24689,6 +23851,26 @@
      "dataset_class": "碗粿",
      "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
      "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "images/dishes/rice-pudding-wagui/b7d0b87455bc.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E7%81%A3%E7%9C%81%E9%9B%B2%E6%9E%97%E7%B8%A3%E8%A5%BF%E8%9E%BA%E9%8E%AE%E7%90%B4%E9%80%A3%E7%A2%97%E7%B2%BF%E5%9F%8E%E7%A2%97%E7%B2%BF.jpg",
+     "credit": "Shangkuanlc",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "file": "台灣省雲林縣西螺鎮琴連碗粿城碗粿.jpg"
+    },
+    {
+     "image": "images/dishes/rice-pudding-wagui/14157fe9e19a.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:%E3%80%90%E5%8F%B0%E4%B8%AD%E7%BE%8E%E9%A3%9F%E3%80%91%E6%AD%A3%E5%AE%97%E9%BA%BB%E8%B1%86%E7%A2%97%E7%B2%BF_(30612343182).jpg",
+     "credit": "fullfen666",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "file": "【台中美食】正宗麻豆碗粿 (30612343182).jpg"
     }
    ]
   },
@@ -24892,6 +24074,16 @@
      "dataset_class": "peking_duck",
      "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
      "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "images/dishes/roast-duck/b86fdce05ddd.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Peking_duck_by_Mr_Wabu_in_Beijing.jpg",
+     "credit": "Mr Wabu",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "file": "Peking duck by Mr Wabu in Beijing.jpg"
     }
    ]
   },
@@ -25155,6 +24347,16 @@
      "dataset_class": "肉圓",
      "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
      "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "images/dishes/rou-yuan/ccb12c5a5252.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Bawan_umiao.jpg",
+     "credit": "Takoradee",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "file": "Bawan umiao.jpg"
     }
    ]
   },
@@ -25301,7 +24503,19 @@
     "蒜瓣切末，和辣椒碎、青蔥炒香。",
     "放入蝦子，撒鹽、花椒粉和胡椒翻炒。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "images/dishes/salt-pepper-shrimp/f4f9d51ba739.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Deep_fried_prawns_with_shells,_garlic_sauce,_ground_black_pepper.jpg",
+     "credit": "T.Tseng",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "file": "Deep fried prawns with shells, garlic sauce, ground black pepper.jpg"
+    }
+   ]
   },
   {
    "id": "salted-chicken",
@@ -25471,6 +24685,16 @@
      "dataset_class": "鹽水雞",
      "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
      "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "images/dishes/salted-chicken/8019bd14818e.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:%E9%B9%B9%E6%B0%B4%E9%9B%9E_Ki%C3%A2m-tsu%C3%AD-ke.jpg",
+     "credit": "Catherine Liao",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "file": "鹹水雞 Kiâm-tsuí-ke.jpg"
     }
    ]
   },
@@ -25705,6 +24929,16 @@
      "dataset_class": "鹽酥雞",
      "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
      "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "images/dishes/salty-crispy-chicken/695028629c0f.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:TWBC_Taiwanese_fried_chicken_20070303.jpg",
+     "credit": "JeanHavoc",
+     "license": "CC BY-SA 3.0",
+     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+     "file": "TWBC Taiwanese fried chicken 20070303.jpg"
     }
    ]
   },
@@ -26203,6 +25437,16 @@
      "dataset_class": "大腸包小腸",
      "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
      "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "images/dishes/sausage-sticky-rice/2f7904047ee5.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Small_sausage_in_large_sausage_2004-09-05.jpg",
+     "credit": "Kaihsu Tai",
+     "license": "CC BY-SA 3.0",
+     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+     "file": "Small sausage in large sausage 2004-09-05.jpg"
     }
    ]
   },
@@ -26318,44 +25562,14 @@
    "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
    "photos": [
     {
-     "image": "images/dishes/scallion-bun/573b44a207da.webp",
+     "image": "images/dishes/scallion-bun/e3d1c1c3d0c4.webp",
      "source_type": "wikimedia",
      "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Sam%27s_Anchor_Cafe_-_April_2019_-_Stierch_05.jpg",
-     "credit": "Missvain",
-     "license": "CC BY 4.0",
-     "license_url": "https://creativecommons.org/licenses/by/4.0",
-     "file": "Sam's Anchor Cafe - April 2019 - Stierch 05.jpg"
-    },
-    {
-     "image": "images/dishes/scallion-bun/3c7df6abefc7.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Sam%27s_Anchor_Cafe_-_April_2019_-_Stierch_08.jpg",
-     "credit": "Missvain",
-     "license": "CC BY 4.0",
-     "license_url": "https://creativecommons.org/licenses/by/4.0",
-     "file": "Sam's Anchor Cafe - April 2019 - Stierch 08.jpg"
-    },
-    {
-     "image": "images/dishes/scallion-bun/ca1f38617051.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Lobster_Roll_at_the_Lobster_Claw,_Bar_Harbor.jpg",
-     "credit": "Lee Coursey",
-     "license": "CC BY 2.0",
-     "license_url": "https://creativecommons.org/licenses/by/2.0",
-     "file": "Lobster Roll at the Lobster Claw, Bar Harbor.jpg"
-    },
-    {
-     "image": "images/dishes/scallion-bun/8ea4c8fda0c8.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Cousins_Maine_Lobster_-_SF_Bay_Area_-_June_2023_-_Sarah_Stierch_03.jpg",
-     "credit": "Missvain",
-     "license": "CC BY 4.0",
-     "license_url": "https://creativecommons.org/licenses/by/4.0",
-     "file": "Cousins Maine Lobster - SF Bay Area - June 2023 - Sarah Stierch 03.jpg"
+     "url": "https://commons.wikimedia.org/wiki/File:Mandarinrolls.jpg",
+     "credit": "Benjwong",
+     "license": "Public domain",
+     "license_url": "",
+     "file": "Mandarinrolls.jpg"
     }
    ]
   },
@@ -26565,6 +25779,16 @@
      "dataset_class": "蔥油餅",
      "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
      "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "images/dishes/scallion-pancake/56bbdf77a249.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Spring_onion_pancake_2013.JPG",
+     "credit": "Howard61313",
+     "license": "GFDL",
+     "license_url": "http://www.gnu.org/copyleft/fdl.html",
+     "file": "Spring onion pancake 2013.JPG"
     }
    ]
   },
@@ -26763,26 +25987,6 @@
      "license": "CC BY-SA 2.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
      "file": "Food 鮑魚海鮮粥, 嘉義鮑魚海產粥, 台北 (24735921143).jpg"
-    },
-    {
-     "image": "images/dishes/seafood-congee/1f4dafbc92b9.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Food_%E7%82%B8%E5%9B%9B%E7%A0%B4%E9%AD%9A,_%E7%82%B8%E8%99%B1%E7%9B%AE%E9%AD%9A,_%E9%AE%91%E9%AD%9A%E6%B5%B7%E9%AE%AE%E7%B2%A5,_%E5%98%89%E7%BE%A9%E9%AE%91%E9%AD%9A%E6%B5%B7%E7%94%A2%E7%B2%A5,_%E5%8F%B0%E5%8C%97_(25362628825).jpg",
-     "credit": "bryan... from Taipei, Taiwan",
-     "license": "CC BY-SA 2.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-     "file": "Food 炸四破魚, 炸虱目魚, 鮑魚海鮮粥, 嘉義鮑魚海產粥, 台北 (25362628825).jpg"
-    },
-    {
-     "image": "images/dishes/seafood-congee/64ac970d7edb.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Food_%E7%82%B8%E8%9D%A6%E4%BB%81%E9%85%A5,_%E7%82%B8%E5%9B%9B%E7%A0%B4%E9%AD%9A,_%E7%82%B8%E8%99%B1%E7%9B%AE%E9%AD%9A,_%E9%AE%91%E9%AD%9A%E6%B5%B7%E9%AE%AE%E7%B2%A5,_%E5%98%89%E7%BE%A9%E9%AE%91%E9%AD%9A%E6%B5%B7%E7%94%A2%E7%B2%A5,_%E5%8F%B0%E5%8C%97_(25244376422).jpg",
-     "credit": "bryan... from Taipei, Taiwan",
-     "license": "CC BY-SA 2.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-     "file": "Food 炸蝦仁酥, 炸四破魚, 炸虱目魚, 鮑魚海鮮粥, 嘉義鮑魚海產粥, 台北 (25244376422).jpg"
     }
    ]
   },
@@ -26926,16 +26130,6 @@
      "license": "CC0",
      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
      "file": "Clear Soup 2018-04-02 (2).jpg"
-    },
-    {
-     "image": "images/dishes/seaweed-egg-soup/e03a5697157a.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Chicken_and_egg_domburi_over_brown_rice_with_seaweed_and_scallion_miso_soup_%E7%8E%84%E7%B1%B3%E3%81%AE%E8%A6%AA%E5%AD%90%E4%B8%BC%E3%81%A8%E3%83%AF%E3%82%AB%E3%83%A1%E3%81%A8%E3%83%8D%E3%82%AE%E3%81%AE%E5%91%B3%E5%99%8C%E6%B1%81.jpg",
-     "credit": "naotakem",
-     "license": "CC BY 2.0",
-     "license_url": "https://creativecommons.org/licenses/by/2.0",
-     "file": "Chicken and egg domburi over brown rice with seaweed and scallion miso soup 玄米の親子丼とワカメとネギの味噌汁.jpg"
     }
    ]
   },
@@ -27066,24 +26260,14 @@
      "file": "Dasima-salad.jpg"
     },
     {
-     "image": "images/dishes/seaweed-salad/c76adc67211b.webp",
+     "image": "images/dishes/seaweed-salad/102bab0df89c.webp",
      "source_type": "wikimedia",
      "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:SARP_Flikr_23_(36065403843).jpg",
-     "credit": "NASA Earth RIght Now",
-     "license": "Public domain",
-     "license_url": "",
-     "file": "SARP Flikr 23 (36065403843).jpg"
-    },
-    {
-     "image": "images/dishes/seaweed-salad/38aa544b4149.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Tendon_set_by_avlxyz.jpg",
-     "credit": "avlxyz",
-     "license": "CC BY-SA 2.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-     "file": "Tendon set by avlxyz.jpg"
+     "url": "https://commons.wikimedia.org/wiki/File:Miyeokmuchim.jpg",
+     "credit": "Hyeon-Jeong Suk",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "file": "Miyeokmuchim.jpg"
     }
    ]
   },
@@ -27388,26 +26572,6 @@
      "license": "CC BY-SA 2.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
      "file": "雞胇 (6191596572).jpg"
-    },
-    {
-     "image": "images/dishes/sesame-oil-chicken/5a0658e4c315.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Sesame_oil_chicken_(4849352485).jpg",
-     "credit": "jeffreyw",
-     "license": "CC BY 2.0",
-     "license_url": "https://creativecommons.org/licenses/by/2.0",
-     "file": "Sesame oil chicken (4849352485).jpg"
-    },
-    {
-     "image": "images/dishes/sesame-oil-chicken/75db9cc8c053.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:%E7%92%B0%E8%A8%98%E9%BA%BB%E6%B2%B9%E9%9B%9E_20080415.jpg",
-     "credit": "臺北市大同區公所",
-     "license": "CC BY 3.0",
-     "license_url": "https://creativecommons.org/licenses/by/3.0",
-     "file": "環記麻油雞 20080415.jpg"
     }
    ]
   },
@@ -27646,6 +26810,16 @@
      "dataset_class": "燒餅油條",
      "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
      "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "images/dishes/shaobing-youtiao/c0f14a46be5f.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Taipei_breakfast_with_fresh_soymilk_20071023.jpg",
+     "credit": "Yun Huang Yong",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "file": "Taipei breakfast with fresh soymilk 20071023.jpg"
     }
    ]
   },
@@ -27653,7 +26827,7 @@
    "id": "shaved-ice",
    "title": "剉冰",
    "english": "Taiwanese shaved ice with toppings",
-   "description": "清冰刨成細冰，鋪上新鮮草莓和草莓醬，淋煉乳。",
+   "description": "清冰刨成細冰，淋糖水，鋪上新鮮草莓和草莓醬，再淋煉乳。",
    "aliases": [
     "剉冰",
     "八寶冰",
@@ -27697,7 +26871,8 @@
     "grams": 450
    },
    "adjustments": [
-    "原食譜份量 ×1.31，換算成店家份量（一份約 450 g，不含湯水）的 1 份"
+    "原食譜份量 ×1.31，換算成店家份量（一份約 450 g，不含湯水）的 1 份",
+    "原食譜沒有寫糖水；清冰另計煮糖水的砂糖 28 g（約 110 kcal，營養師公布的糖水清冰底數字），煉乳改以一份 45 g 計"
    ],
    "ingredients": [
     {
@@ -27717,14 +26892,20 @@
     },
     {
      "name": "煉乳",
-     "grams": 29.5,
+     "grams": 45.0,
      "nutrient_id": "L0400201",
      "source_text": "1.5大匙小磨坊煉乳"
+    },
+    {
+     "name": "砂糖",
+     "grams": 28.0,
+     "nutrient_id": "N0100201",
+     "source_text": "（原食譜未寫，依店家做法補上）"
     }
    ],
    "steps": [
     "草莓洗淨去蒂，一半切丁，一半壓成草莓醬。",
-    "清冰用刨冰機刨成細冰，堆入碗中。",
+    "砂糖加少許水煮成糖水放涼；清冰用刨冰機刨成細冰，堆入碗中，淋上糖水。",
     "鋪上草莓丁，淋草莓醬。",
     "淋上煉乳。"
    ],
@@ -27749,36 +26930,6 @@
      "license": "CC BY-SA 4.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
      "file": "Baobing in Taipei 2023-09-01.jpg"
-    },
-    {
-     "image": "images/dishes/shaved-ice/9348ed36c381.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:%E9%9B%AA%E8%8A%B1%E5%86%B0_(11942430544).jpg",
-     "credit": "LeonardKong",
-     "license": "CC BY 2.0",
-     "license_url": "https://creativecommons.org/licenses/by/2.0",
-     "file": "雪花冰 (11942430544).jpg"
-    },
-    {
-     "image": "images/dishes/shaved-ice/dcac450b78a3.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:%E9%9B%AA%E8%8A%B1%E5%86%B0_(11942654434).jpg",
-     "credit": "LeonardKong",
-     "license": "CC BY 2.0",
-     "license_url": "https://creativecommons.org/licenses/by/2.0",
-     "file": "雪花冰 (11942654434).jpg"
-    },
-    {
-     "image": "images/dishes/shaved-ice/4bc1cb83b03e.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:%E9%9B%AA%E8%8A%B1%E5%86%B0_(11942969266).jpg",
-     "credit": "LeonardKong",
-     "license": "CC BY 2.0",
-     "license_url": "https://creativecommons.org/licenses/by/2.0",
-     "file": "雪花冰 (11942969266).jpg"
     }
    ]
   },
@@ -28002,6 +27153,26 @@
      "dataset_class": "生煎包",
      "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
      "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "images/dishes/fried-bun/db6b89ac237b.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Sheng_jian_bao_-_Cheung_Hing_Kee,_Hong_Kong_(2024).jpg",
+     "credit": "Riblet15",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "file": "Sheng jian bao - Cheung Hing Kee, Hong Kong (2024).jpg"
+    },
+    {
+     "image": "images/dishes/fried-bun/6709480be60d.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Shengjian_mantou.jpg",
+     "credit": "Pauloleong2002",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "file": "Shengjian mantou.jpg"
     }
    ]
   },
@@ -28138,16 +27309,6 @@
      "file": "Fried Rice in Pineapple.jpg"
     },
     {
-     "image": "images/dishes/shrimp-fried-rice/212f299e9a13.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Fried_shrimp_sandwich_with_rice_and_beans.jpg",
-     "credit": "FranHogan",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Fried shrimp sandwich with rice and beans.jpg"
-    },
-    {
      "image": "images/dishes/shrimp-fried-rice/aa6d6a44df1c.webp",
      "source_type": "wikimedia",
      "dataset": null,
@@ -28279,18 +27440,7 @@
     "170°C 炸 5 分鐘至金黃。"
    ],
    "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
-   "photos": [
-    {
-     "image": "images/dishes/shrimp-roll/8e25c7288b62.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:ChousShrimpRoll1.jpg",
-     "credit": "knack",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "ChousShrimpRoll1.jpg"
-    }
-   ]
+   "photos": []
   },
   {
    "id": "shrimp-wonton",
@@ -28423,26 +27573,6 @@
      "license": "CC0",
      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
      "file": "Shrimp wonton noodle of Mister Donut in Japan.jpg"
-    },
-    {
-     "image": "images/dishes/shrimp-wonton/ed9948ec8381.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Lotus_of_siam_shrimp_wontons.jpg",
-     "credit": "Krista",
-     "license": "CC BY 2.0",
-     "license_url": "https://creativecommons.org/licenses/by/2.0",
-     "file": "Lotus of siam shrimp wontons.jpg"
-    },
-    {
-     "image": "images/dishes/shrimp-wonton/ed9abd84a88e.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Soi_Sathon_12,_cart-style_shrimp_wonton_noodles_stall.jpg",
-     "credit": "Phoebus 28",
-     "license": "CC BY 4.0",
-     "license_url": "https://creativecommons.org/licenses/by/4.0",
-     "file": "Soi Sathon 12, cart-style shrimp wonton noodles stall.jpg"
     }
    ]
   },
@@ -28808,16 +27938,6 @@
      "license": "CC BY 2.5",
      "license_url": "https://creativecommons.org/licenses/by/2.5",
      "file": "Sichuan smoked duck.JPG"
-    },
-    {
-     "image": "images/dishes/smoked-duck/c44121b0168a.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Smoked_Duck_Breast_Pizza.jpg",
-     "credit": "Robertodan",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "file": "Smoked Duck Breast Pizza.jpg"
     }
    ]
   },
@@ -28925,54 +28045,34 @@
    "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
    "photos": [
     {
-     "image": "images/dishes/snow-ice/c185005d80a0.webp",
+     "image": "images/dishes/shaved-ice/9348ed36c381.webp",
      "source_type": "wikimedia",
      "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Snowflake_-_Flickr_-_Alexey_Kljatov.jpg",
-     "credit": "Alexey Kljatov",
+     "url": "https://commons.wikimedia.org/wiki/File:%E9%9B%AA%E8%8A%B1%E5%86%B0_(11942430544).jpg",
+     "credit": "LeonardKong",
      "license": "CC BY 2.0",
      "license_url": "https://creativecommons.org/licenses/by/2.0",
-     "file": "Snowflake - Flickr - Alexey Kljatov.jpg"
+     "file": "雪花冰 (11942430544).jpg"
     },
     {
-     "image": "images/dishes/snow-ice/1cce8aa3fe21.webp",
+     "image": "images/dishes/shaved-ice/dcac450b78a3.webp",
      "source_type": "wikimedia",
      "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Snowflake_macro_photography_1.jpg",
-     "credit": "Alexey Kljatov",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Snowflake macro photography 1.jpg"
+     "url": "https://commons.wikimedia.org/wiki/File:%E9%9B%AA%E8%8A%B1%E5%86%B0_(11942654434).jpg",
+     "credit": "LeonardKong",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "file": "雪花冰 (11942654434).jpg"
     },
     {
-     "image": "images/dishes/snow-ice/02bfcb916736.webp",
+     "image": "images/dishes/shaved-ice/4bc1cb83b03e.webp",
      "source_type": "wikimedia",
      "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Snowflake_(lumehelves).jpg",
-     "credit": "Janek Lass",
-     "license": "CC BY 4.0",
-     "license_url": "https://creativecommons.org/licenses/by/4.0",
-     "file": "Snowflake (lumehelves).jpg"
-    },
-    {
-     "image": "images/dishes/snow-ice/496ed2778d7f.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Flacher_Eiskristall.jpg",
-     "credit": "ThoBel-0043",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Flacher Eiskristall.jpg"
-    },
-    {
-     "image": "images/dishes/snow-ice/812e0c5f0067.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Fernlike_stellar_dendrite_snowflake,_brightfield,_focus_stack.jpg",
-     "credit": "Janeklass",
-     "license": "CC BY 4.0",
-     "license_url": "https://creativecommons.org/licenses/by/4.0",
-     "file": "Fernlike stellar dendrite snowflake, brightfield, focus stack.jpg"
+     "url": "https://commons.wikimedia.org/wiki/File:%E9%9B%AA%E8%8A%B1%E5%86%B0_(11942969266).jpg",
+     "credit": "LeonardKong",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "file": "雪花冰 (11942969266).jpg"
     }
    ]
   },
@@ -29456,6 +28556,26 @@
      "dataset_class": "潤餅",
      "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
      "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "images/dishes/spring-roll/2857665f3f94.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Popiah_cu.JPG",
+     "credit": "No machine-readable author provided. Chensiyuan assumed (based on copyright claims).",
+     "license": "CC BY-SA 3.0",
+     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+     "file": "Popiah cu.JPG"
+    },
+    {
+     "image": "images/dishes/spring-roll/0c956a08bdda.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Popiah_2.jpg",
+     "credit": "ProjectManhattan",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "file": "Popiah 2.jpg"
     }
    ]
   },
@@ -29698,6 +28818,26 @@
      "dataset_class": "魷魚羹",
      "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
      "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "images/dishes/squid-thick-soup/6923e06a75ba.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E7%81%A3%E7%9C%81%E9%9B%B2%E6%9E%97%E7%B8%A3%E8%A5%BF%E8%9E%BA%E9%8E%AE%E7%90%B4%E9%80%A3%E7%A2%97%E7%B2%BF%E5%9F%8E%E9%AD%B7%E9%AD%9A%E7%BE%B9.jpg",
+     "credit": "Shangkuanlc",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "file": "台灣省雲林縣西螺鎮琴連碗粿城魷魚羹.jpg"
+    },
+    {
+     "image": "images/dishes/squid-thick-soup/1451f4ae871d.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Cuttlefish_geng_(28056785755).jpg",
+     "credit": "bryan... from Taipei, Taiwan",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "file": "Cuttlefish geng (28056785755).jpg"
     }
    ]
   },
@@ -30144,44 +29284,14 @@
    },
    "photos": [
     {
-     "image": "images/dishes/stewed-pig-trotters/6c417d5ae133.webp",
+     "image": "images/dishes/stewed-pig-trotters/e229bc37cafa.webp",
      "source_type": "wikimedia",
      "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Machilus_thunbergii.jpg",
-     "credit": "Blackabies",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Machilus thunbergii.jpg"
-    },
-    {
-     "image": "images/dishes/stewed-pig-trotters/b6825a0651dd.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Machilus_thunbergii3.jpg",
-     "credit": "KENPEI",
-     "license": "CC BY-SA 3.0",
-     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-     "file": "Machilus thunbergii3.jpg"
-    },
-    {
-     "image": "images/dishes/stewed-pig-trotters/213b250747cb.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:%ED%9B%84%EB%B0%95%EB%82%98%EB%AC%B4_(1).jpg",
-     "credit": "Korea Heritage Service",
-     "license": "KOGL Type 1",
-     "license_url": "http://www.kogl.or.kr/info/licenseType1.do",
-     "file": "후박나무 (1).jpg"
-    },
-    {
-     "image": "images/dishes/stewed-pig-trotters/8b058412b66f.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Machilus_thunbergii2.jpg",
-     "credit": "KENPEI",
-     "license": "CC BY-SA 3.0",
-     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
-     "file": "Machilus thunbergii2.jpg"
+     "url": "https://commons.wikimedia.org/wiki/File:%E8%90%AC%E5%B7%92%E8%B1%AC%E8%85%B3_(4434285909).jpg",
+     "credit": "Johnson Wang from 台北市, 台灣",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "file": "萬巒豬腳 (4434285909).jpg"
     }
    ]
   },
@@ -30322,16 +29432,6 @@
      "license": "CC BY-SA 4.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
      "file": "Mushroom & Glutinous Oil Rice.jpg"
-    },
-    {
-     "image": "images/dishes/sticky-rice/fdcc7940bc25.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:202503_%E7%94%A8%E5%A0%B1%E7%B4%99%E5%8C%85%E8%A6%86%E4%B8%80%E4%BB%BD%E7%94%A8%E5%A1%91%E8%86%A0%E8%A2%8B%E5%8C%85%E8%A3%9D%E7%9A%84%E6%B2%B9%E9%A3%AF(Photo_by_Junyu-K).jpg",
-     "credit": "Junyu-K",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "202503 用報紙包覆一份用塑膠袋包裝的油飯(Photo by Junyu-K).jpg"
     }
    ]
   },
@@ -30686,16 +29786,6 @@
      "license": "CC BY 3.0",
      "license_url": "https://creativecommons.org/licenses/by/3.0",
      "file": "麻辣火鍋‐士林夜市 - panoramio.jpg"
-    },
-    {
-     "image": "images/dishes/stinky-tofu-hotpot/c11ad244b2af.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:%E6%96%97%E5%8D%97_%E6%96%87%E5%85%83%E8%A1%97_-_panoramio.jpg",
-     "credit": "Foxy Who \\(^∀^)/",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "file": "斗南 文元街 - panoramio.jpg"
     }
    ]
   },
@@ -30815,16 +29905,6 @@
      "license": "CC0",
      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
      "file": "SZ 深圳 Shenzhen 福田 Futian 味琪蒸飯 Wei Qi Restaurant food 炒豆芽菜 fried mung bean sprouts June 2024 R12S.jpg"
-    },
-    {
-     "image": "images/dishes/stir-fried-bean-sprouts/086baf4491f3.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Teppanyaki_Pepper_Pork_with_Vegetables,_Rice_and_Miso_Soup_20180404.jpg",
-     "credit": "玄史生",
-     "license": "CC0",
-     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-     "file": "Teppanyaki Pepper Pork with Vegetables, Rice and Miso Soup 20180404.jpg"
     }
    ]
   },
@@ -30968,26 +30048,6 @@
      "license": "CC BY-SA 2.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
      "file": "Food 雲醬炒高麗菜, 泰鄉雲餐廳, 台北 (17328715576).jpg"
-    },
-    {
-     "image": "images/dishes/stir-fried-cabbage/c39935c8d156.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Plates_of_stir-fried_vegetables_in_Din_Tai_Fung.jpg",
-     "credit": "Dquai",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Plates of stir-fried vegetables in Din Tai Fung.jpg"
-    },
-    {
-     "image": "images/dishes/stir-fried-cabbage/4e00f2adca82.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Kangkungblacan.jpg",
-     "credit": "Indradi Soemardjan http://www.indrani.net",
-     "license": "CC BY 2.5",
-     "license_url": "https://creativecommons.org/licenses/by/2.5",
-     "file": "Kangkungblacan.jpg"
     }
    ]
   },
@@ -31133,6 +30193,16 @@
      "license": "CC BY-SA 2.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
      "file": "Food (28568952092).jpg"
+    },
+    {
+     "image": "images/dishes/stir-fried-cabbage/4e00f2adca82.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Kangkungblacan.jpg",
+     "credit": "Indradi Soemardjan http://www.indrani.net",
+     "license": "CC BY 2.5",
+     "license_url": "https://creativecommons.org/licenses/by/2.5",
+     "file": "Kangkungblacan.jpg"
     }
    ]
   },
@@ -31464,26 +30534,6 @@
      "license": "CC BY 2.0",
      "license_url": "https://creativecommons.org/licenses/by/2.0",
      "file": "Baking suncake at the culinary class in Baozhong Junior High School 20130301.jpg"
-    },
-    {
-     "image": "images/dishes/sun-cake/6d75c90ccb93.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Recipe_of_suncake_at_the_culinary_class_in_Baozhong_Junior_High_School_20130301.jpg",
-     "credit": "褒忠國中 雲端網",
-     "license": "CC BY 2.0",
-     "license_url": "https://creativecommons.org/licenses/by/2.0",
-     "file": "Recipe of suncake at the culinary class in Baozhong Junior High School 20130301.jpg"
-    },
-    {
-     "image": "images/dishes/sun-cake/aad3ac18f2cb.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Suncakes_in_taichung.jpg",
-     "credit": "Derek T's Photos",
-     "license": "CC BY 2.0",
-     "license_url": "https://creativecommons.org/licenses/by/2.0",
-     "file": "Suncakes in taichung.jpg"
     }
    ]
   },
@@ -31868,44 +30918,14 @@
    "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
    "photos": [
     {
-     "image": "images/dishes/sweet-potato-leaves/a982cee20b07.webp",
+     "image": "images/dishes/sweet-potato-leaves/d92d0e09a64e.webp",
      "source_type": "wikimedia",
      "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Sweet_potato_leaves_insect_damage.jpg",
-     "credit": "Jidanni",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Sweet potato leaves insect damage.jpg"
-    },
-    {
-     "image": "images/dishes/sweet-potato-leaves/2466cf5e55b4.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_(Sweet_Potato)_Flower.jpg",
-     "credit": "Earth100",
-     "license": "CC BY-SA 3.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-     "file": "Ipomoea batatas (Sweet Potato) Flower.jpg"
-    },
-    {
-     "image": "images/dishes/sweet-potato-leaves/92773eb63c30.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Framed_by_Sweet_Potato_Leaves,_A_Cat_in_Nature%E2%80%99s_Circle.jpg",
-     "credit": "Sato619A",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Framed by Sweet Potato Leaves, A Cat in Nature’s Circle.jpg"
-    },
-    {
-     "image": "images/dishes/sweet-potato-leaves/54042500cdab.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Framed_by_Sweet_Potato_Leaves_%E2%80%93_A_Cat_in_Nature%E2%80%99s_Circle.jpg",
-     "credit": "Sato619A",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "Framed by Sweet Potato Leaves – A Cat in Nature’s Circle.jpg"
+     "url": "https://commons.wikimedia.org/wiki/File:Food_%E9%87%91%E9%8A%80%E8%9B%8B%E5%9C%B0%E7%93%9C%E8%91%89,_%E5%8F%81%E5%92%8C%E9%99%A2,_%E5%8F%83%E5%92%8C%E9%99%A2,_%E5%8F%B0%E7%81%A3%E9%A2%A8%E6%A0%BC%E9%A3%B2%E9%A3%9F,_%E5%8F%B0%E5%8C%97_(14832497785).jpg",
+     "credit": "bryan... from Taipei, Taiwan",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "file": "Food 金銀蛋地瓜葉, 叁和院, 參和院, 台灣風格飲食, 台北 (14832497785).jpg"
     }
    ]
   },
@@ -32655,7 +31675,8 @@
     "grams": 180
    },
    "adjustments": [
-    "原食譜份量 ×1.02，換算成店家份量（一份約 180 g，不含湯水）的 6 份"
+    "原食譜份量 ×1.02，換算成店家份量（一份約 180 g，不含湯水）的 6 份",
+    "步驟寫放入糖水但原食譜沒有寫糖量，另計砂糖每碗 25 g（約 100 kcal，營養師公布的一碗糖水數字）"
    ],
    "ingredients": [
     {
@@ -32684,6 +31705,12 @@
      "grams": 5.1,
      "nutrient_id": "N0100201",
      "source_text": "適量糖"
+    },
+    {
+     "name": "砂糖（糖水）",
+     "grams": 150.0,
+     "nutrient_id": "N0100201",
+     "source_text": "（原食譜未寫，依店家做法補上）"
     }
    ],
    "steps": [
@@ -32901,16 +31928,6 @@
      "license": "CC BY-SA 4.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
      "file": "HK 上環 Sheung Wan Tao Heung Restaurant Lunch 點心 Dim Sum 煎蘿白糕 Pan fried Carrot cake n TaroCakes Feb 2017 IX1.jpg"
-    },
-    {
-     "image": "images/dishes/taro-cake/e11fec58aa7c.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:A_Taro_cake.jpg",
-     "credit": "Peachyeung316",
-     "license": "CC BY-SA 4.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-     "file": "A Taro cake.jpg"
     },
     {
      "image": "images/dishes/taro-cake/feee1d53caf6.webp",
@@ -33316,6 +32333,16 @@
      "dataset_class": "甜不辣",
      "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
      "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "images/dishes/tempura-tianbula/ea7fae323bc1.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Satsumaage.jpg",
+     "credit": "Original uploader; Hykw-a4 at ja.Wikipedia",
+     "license": "CC BY-SA 3.0",
+     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+     "file": "Satsumaage.jpg"
     }
    ]
   },
@@ -33964,7 +32991,19 @@
     "放入馬蹄和桂圓再煮 10 分鐘。",
     "加冰糖煮到溶化。"
    ],
-   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。"
+   "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "images/dishes/tremella-soup/c7dc9c20bde0.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Food_%E7%B6%A0%E8%B1%86%E6%B9%AF,_%E5%86%B0%E7%B3%96%E9%8A%80%E8%80%B3,_%E9%98%BF%E7%8C%9C%E5%AC%A4,_%E7%94%9C%E6%B9%AF%E9%B9%B9%E5%9C%93,_%E5%8F%B0%E5%8C%97_(17296663148).jpg",
+     "credit": "bryan... from Taipei, Taiwan（裁切）",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "file": "Food 綠豆湯, 冰糖銀耳, 阿猜嬤, 甜湯鹹圓, 台北 (17296663148).jpg"
+    }
+   ]
   },
   {
    "id": "twice-cooked-pork",
@@ -34374,6 +33413,16 @@
      "dataset_class": "waffles",
      "license": "學術研究使用（Food-101，照片來自 foodspotting.com）",
      "url": "https://huggingface.co/datasets/ethz/food101"
+    },
+    {
+     "image": "images/dishes/waffle-taiwan/6553d434e8db.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Gaufre_molle.jpg",
+     "credit": "No machine-readable author provided. Jrenier assumed (based on copyright claims).",
+     "license": "Public domain",
+     "license_url": "",
+     "file": "Gaufre molle.jpg"
     }
    ]
   },
@@ -34580,6 +33629,16 @@
      "dataset_class": "紅豆餅",
      "license": "學術研究、非商業使用（照片來自 Flickr，著作權屬原作者）",
      "url": "https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024"
+    },
+    {
+     "image": "images/dishes/wheel-cake/d01c80c124b6.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Imagawayaki_001.jpg",
+     "credit": "Ocdp",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "file": "Imagawayaki 001.jpg"
     }
    ]
   },
@@ -34803,16 +33862,6 @@
      "license": "CC BY-SA 4.0",
      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
      "file": "White Gourd Tea (Taiwan).jpg"
-    },
-    {
-     "image": "images/dishes/winter-melon-tea/0d86c1a673fd.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Popcorn_iced_latte_-_Iydea_2025-06-21.jpg",
-     "credit": "Andy Li",
-     "license": "CC0",
-     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-     "file": "Popcorn iced latte - Iydea 2025-06-21.jpg"
     },
     {
      "image": "images/dishes/winter-melon-tea/100682a1e6da.webp",
@@ -35178,16 +34227,6 @@
    ],
    "steps_note": "步驟為本專案依來源食譜的食材自行撰寫，未轉載原文。",
    "photos": [
-    {
-     "image": "images/dishes/wonton-soup/582eda5ff3da.webp",
-     "source_type": "wikimedia",
-     "dataset": null,
-     "url": "https://commons.wikimedia.org/wiki/File:Salmon_Ravioli_-_tall_-_Green_Tangerine_VND169k_set_lunch_(4730428704).jpg",
-     "credit": "Alpha from Melbourne, Australia",
-     "license": "CC BY-SA 2.0",
-     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
-     "file": "Salmon Ravioli - tall - Green Tangerine VND169k set lunch (4730428704).jpg"
-    },
     {
      "image": "images/dishes/wonton-soup/19e5e1d4cc65.webp",
      "source_type": "wikimedia",
