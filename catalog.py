@@ -5,6 +5,7 @@ import copy
 import io
 import json
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "web"
@@ -37,6 +38,48 @@ def photo_file(image):
     return DATA / image if image.startswith("external/") else WEB / image
 
 
+# Photos that are switched off: one per line, 「<photo><Tab><reason>」, with the photo written as in
+# data/photo_exclude.txt. The files stay on disk and in data/catalog.json, but the site, the previews and the CLIP
+# index skip them. Deleting a line (or unticking 「停用」 in the review page) brings the photo back.
+QUARANTINE = "photo_quarantine.txt"
+RESTORED = "# 加回："
+
+
+def commons_file(url):
+    # Commons file name from a https://commons.wikimedia.org/wiki/File:... page address.
+    name = unquote(urlsplit(url or "").path.rsplit("/", 1)[-1])
+    return name.removeprefix("File:").replace("_", " ") if name.startswith("File:") else ""
+
+
+def read_quarantine(path=None):
+    # {photo line: reason} of the photos that are switched off.
+    path = path or DATA / QUARANTINE
+    if not path.is_file():
+        return {}
+    lines = [line.partition("\t") for line in path.read_text(encoding="utf-8").splitlines()
+             if line.strip() and not line.startswith("#")]
+    return {line.strip(): reason.strip() for line, _, reason in lines}
+
+
+def dataset_photo_lines(path=None):
+    # {photo path in the catalog: its line in the photo lists}, from the record the dataset import writes.
+    path = path or DATA / "external" / "imported.json"
+    if not path.is_file():
+        return {}
+    sources = json.loads(path.read_text(encoding="utf-8")).get("sources", {})
+    return {"external/" + key.removeprefix("index/"): line for key, line in sources.items() if key.startswith("index/")}
+
+
+def photo_line(recipe_id, photo, dataset_lines):
+    # How a photo is written in data/photo_quarantine.txt (None for the team's own photos).
+    if photo["source_type"] == "dataset":
+        return dataset_lines.get(photo["image"])
+    if photo["source_type"] == "wikimedia":
+        name = photo.get("file") or commons_file(photo.get("url"))
+        return f"wikimedia/{recipe_id}/{name}" if name else None
+    return None
+
+
 def recipe_photos(recipe, own_root=None):
     # Photo records of a recipe whose files exist, main-photo candidates first (Wikimedia or own before dataset).
     own_root = OWN_PHOTOS if own_root is None else own_root
@@ -61,13 +104,16 @@ def recipe_photos(recipe, own_root=None):
     return records
 
 
-def load_catalog():
+def load_catalog(with_quarantined=False):
+    # with_quarantined: keep the photos of data/photo_quarantine.txt (only for tools/photo_quality.py).
     catalog = json.loads((DATA / "catalog.json").read_text(encoding="utf-8"))
     nutrients = json.loads((DATA / "nutrients.json").read_text(encoding="utf-8"))
     # Photos downloaded with tools/fetch_photos.py keep their credits in photo_state.json,
     # so they still show up after catalog.json is replaced by a newer version.
     state = DATA / "photo_state.json"
     credits = json.loads(state.read_text(encoding="utf-8")).get("credits", {}) if state.is_file() else {}
+    quarantined = {} if with_quarantined else read_quarantine()
+    dataset_lines = dataset_photo_lines() if quarantined else {}
     ids = set()
     for recipe in catalog["recipes"]:
         if recipe["id"] in ids:
@@ -96,7 +142,8 @@ def load_catalog():
             recipe["image"] = downloaded
             recipe["photo_source"] = {key: credits[recipe["id"]][key] for key in ("url", "credit", "license", "license_url")}
         # The main photo prefers Wikimedia or own photos; a dataset photo is used only when there is no other.
-        recipe["photos"] = recipe_photos(recipe)
+        recipe["photos"] = [photo for photo in recipe_photos(recipe)
+                            if photo_line(recipe["id"], photo, dataset_lines) not in quarantined]
         set_main_photo(recipe, 0)
     if not ids or catalog["hero"]["id"] not in ids:
         raise ValueError("請在食譜資料中設定有效的首頁料理。")
@@ -195,26 +242,43 @@ def with_data(template, payload):
     return template.replace('type="application/json"></script>', f'type="application/json">{data}</script>')
 
 
-def render_page(catalog, engine, *, standalone=False, with_dataset_photos=False, chat_href="BIR_Final_Chat.html"):
-    # chat_href: where the 「聊天問答」 link of the single-file preview points (the chat page is a second file).
+# The scripts and styles of each page, in load order. app.py serves them, the single-file previews embed them.
+PAGE_ASSETS = {
+    "index.html": (["styles.css"], ["nav.js", "conditions.js", "preview-search.js", "app.js"]),
+    "chat.html": (["styles.css", "chat.css"], ["nav.js", "conditions.js", "preview-search.js", "chat-engine.js", "chat.js"]),
+}
+
+
+def page_template(name, engine, home_href="./", chat_href="chat.html"):
+    # A page of web/ with the navigation bar both pages share (web/nav.html), the current page marked.
+    live = engine == "clip"
+    current = ' aria-current="page"'
+    nav = (WEB / "nav.html").read_text(encoding="utf-8").format(
+        home=home_href, chat=chat_href, search_current=current if name == "index.html" else "",
+        chat_current=current if name == "chat.html" else "", engine_class=" is-live" if live else "",
+        engine_text="CLIP 已啟動" if live else "互動預覽",
+        engine_title="使用多語 CLIP 向量搜尋" if live else "以文字比對和照片外觀特徵試用介面")
+    return (WEB / name).read_text(encoding="utf-8").replace("  <!-- nav.html -->\n", nav)
+
+
+def render_page(catalog, engine, *, standalone=False, with_dataset_photos=False, home_href="BIR_Final_Preview.html",
+                chat_href="BIR_Final_Chat.html"):
+    # home_href, chat_href: the file names of the two single-file previews, for the links of the navigation bar.
     payload = copy.deepcopy(catalog)
     payload["engine"] = engine
-    template = (WEB / "index.html").read_text(encoding="utf-8")
-    if standalone:
-        payload = standalone_payload(payload, with_dataset_photos)
-        template = inline_assets(template, ["styles.css"], ["conditions.js", "preview-search.js", "app.js"])
-        template = template.replace('href="chat.html"', f'href="{chat_href}"')
-    return with_data(template, payload)
+    if not standalone:
+        return with_data(page_template("index.html", engine), payload)
+    template = inline_assets(page_template("index.html", engine, home_href, chat_href), *PAGE_ASSETS["index.html"])
+    return with_data(template, standalone_payload(payload, with_dataset_photos))
 
 
-def render_chat_page(catalog, engine, *, standalone=False, with_dataset_photos=False, home_href="BIR_Final_Preview.html"):
-    # The 「聊天問答」 page. home_href: the main page of the single-file preview, for 「看食譜」 and the brand link.
+def render_chat_page(catalog, engine, *, standalone=False, with_dataset_photos=False, home_href="BIR_Final_Preview.html",
+                     chat_href="BIR_Final_Chat.html"):
+    # The 「聊天問答」 page. home_href is also where 「看食譜」 of the single-file preview points.
     payload = copy.deepcopy(catalog)
     payload["engine"] = engine
     payload["links"] = {"home": home_href if standalone else "./"}
-    template = (WEB / "chat.html").read_text(encoding="utf-8")
-    if standalone:
-        payload = standalone_payload(payload, with_dataset_photos)
-        template = inline_assets(template, ["styles.css", "chat.css"],
-                                 ["conditions.js", "preview-search.js", "chat-engine.js", "chat.js"])
-    return with_data(template, payload)
+    if not standalone:
+        return with_data(page_template("chat.html", engine), payload)
+    template = inline_assets(page_template("chat.html", engine, home_href, chat_href), *PAGE_ASSETS["chat.html"])
+    return with_data(template, standalone_payload(payload, with_dataset_photos))

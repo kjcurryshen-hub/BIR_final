@@ -1,16 +1,15 @@
 /* 聊天問答 page. Colours and fonts come from the variables in styles.css. */
 
-.chat-body { height: 100vh; overflow: hidden; }
-.chat-app { display: grid; grid-template-columns: 264px minmax(0, 1fr); height: 100vh; }
+/* The page itself never scrolls: the navigation bar keeps its height, the chat fills the rest of the window and only
+   the messages (and a long list of conversations) scroll. */
+.chat-body { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; }
+.chat-body .site-header { flex: 0 0 auto; }
+.chat-app { display: grid; grid-template-columns: 264px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); flex: 1 1 auto; min-height: 0; }
 
 /* ---------- sidebar ---------- */
 .chat-sidebar {
   display: flex; flex-direction: column; gap: 14px;
   padding: 22px 16px 18px; background: var(--green); color: #f4f1e8; min-height: 0;
-}
-.chat-brand {
-  display: inline-flex; align-items: center; gap: 11px; color: #fffefa; text-decoration: none;
-  font-size: 1.08rem; font-weight: 800; letter-spacing: .04em; padding: 0 4px 6px;
 }
 .new-chat {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -184,7 +183,7 @@
 /* ---------- small screens ---------- */
 @media (max-width: 760px) {
   .chat-app { grid-template-columns: 1fr; }
-  .chat-sidebar { position: fixed; inset: 0 auto 0 0; width: min(280px, 86vw); z-index: 10; transform: translateX(-102%); transition: transform .2s; }
+  .chat-sidebar { position: fixed; inset: var(--nav-height) auto 0 0; width: min(280px, 86vw); z-index: 10; transform: translateX(-102%); transition: transform .2s; }
   .chat-sidebar.is-open { transform: none; box-shadow: 0 0 0 100vmax #0006; }
   .menu-button { display: inline-flex; }
   .chat-header { padding: 10px 14px; }

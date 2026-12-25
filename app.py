@@ -8,7 +8,8 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote, urlsplit
 
-from catalog import WEB, load_catalog, photo_file, photo_paths, render_chat_page, render_page, set_main_photo
+from catalog import (PAGE_ASSETS, WEB, load_catalog, photo_file, photo_paths, render_chat_page, render_page,
+                     set_main_photo)
 from encoders import MODELS
 
 MAX_REQUEST = 3 * 1024 * 1024
@@ -135,8 +136,8 @@ def main():
     catalog = load_catalog()
     # Photo URLs as the page writes them; dataset photos are read from data/external/.
     assets = {f"/{path}": photo_file(path) for path in photo_paths(catalog)}
-    for name in ("styles.css", "conditions.js", "preview-search.js", "app.js", "chat.css", "chat-engine.js", "chat.js"):
-        assets[f"/{name}"] = WEB / name
+    for styles, scripts in PAGE_ASSETS.values():
+        assets.update({f"/{name}": WEB / name for name in [*styles, *scripts]})
 
     index = None
     if not args.preview:

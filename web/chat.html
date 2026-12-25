@@ -9,12 +9,9 @@
   <link rel="stylesheet" href="chat.css">
 </head>
 <body class="chat-body">
+  <!-- nav.html -->
   <div class="chat-app">
     <aside class="chat-sidebar" id="chat-sidebar" aria-label="對話清單">
-      <a class="chat-brand" id="home-link" href="./">
-        <span class="brand-mark" aria-hidden="true"><i></i></span>
-        台灣小吃圖鑑
-      </a>
       <button type="button" class="new-chat" id="new-chat"><span aria-hidden="true">＋</span> 新對話</button>
       <p class="recent-label">最近</p>
       <ul class="recent-list" id="recent-list"></ul>
@@ -57,6 +54,7 @@
   <div class="drop-overlay" id="drop-overlay" hidden><span>放開就附上這張照片</span></div>
 
   <script id="chat-data" type="application/json"></script>
+  <script src="nav.js" defer></script>
   <script src="conditions.js" defer></script>
   <script src="preview-search.js" defer></script>
   <script src="chat-engine.js" defer></script>

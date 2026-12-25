@@ -18,6 +18,7 @@
   --fat: #e0a43a;
   --carbs: #a83825;
   --radius: 18px;
+  --nav-height: 70px;
   --body: "Noto Sans TC", "Noto Sans CJK TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
   --display: "Noto Serif TC", "Noto Serif CJK TC", "Songti TC", "PMingLiU", serif;
 }
@@ -45,8 +46,9 @@ a { color: inherit; }
 }
 
 .frame { width: min(1184px, calc(100% - 64px)); margin-inline: auto; }
-.site-header { border-bottom: 1px solid var(--line); background: var(--white); }
-.topbar { display: flex; align-items: center; justify-content: space-between; min-height: 69px; gap: 16px; }
+/* The navigation bar (web/nav.html) stays at the top of every page. --nav-height includes its border. */
+.site-header { position: sticky; top: 0; z-index: 15; height: var(--nav-height); border-bottom: 1px solid var(--line); background: var(--white); }
+.topbar { display: flex; align-items: center; justify-content: space-between; height: 100%; gap: 16px; }
 
 .brand {
   display: inline-flex;
@@ -455,7 +457,7 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 580px) {
   .frame { width: calc(100% - 28px); }
-  .topbar { min-height: 59px; }
+  :root { --nav-height: 60px; }
   .brand { font-size: 1.02rem; gap: 9px; }
   main { padding-top: 17px; }
   .hero { display: flex; flex-direction: column; border-radius: 17px; }
@@ -508,7 +510,7 @@ body:has(dialog[open]) { overflow: hidden; }
 
 /* ===== V2: motion, explanations, nutrition charts, night-market theme ===== */
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-height); }
 body { transition: background-color .4s, color .4s; }
 
 .topbar-tools { display: flex; align-items: center; gap: 12px; }
@@ -772,10 +774,20 @@ dialog[open]::backdrop { animation: fade .3s ease; backdrop-filter: blur(3px); }
 .ingredients-table sup.approx { margin-left: .15rem; opacity: .6; font-size: .7em; }
 .detail-sources ul { margin: .25rem 0 .5rem 1.2rem; font-size: .9em; }
 
-/* Top navigation link to the 聊天問答 page (styled like the theme toggle). */
-.nav-link {
-  display: inline-flex; align-items: center;
-  border: 1px solid var(--line); border-radius: 999px; background: var(--white);
-  padding: 6px 13px; font-size: .875rem; font-weight: 700; text-decoration: none; white-space: nowrap;
+/* The two pages of the site in the navigation bar; the open one is filled. */
+.nav-tabs { display: flex; align-items: center; gap: 4px; margin-right: auto; margin-left: 12px; padding: 4px; border-radius: 999px; background: var(--chip); }
+.nav-tab {
+  padding: 6px 16px; border-radius: 999px; font-size: .95rem; font-weight: 700; line-height: 1.5;
+  text-decoration: none; white-space: nowrap; color: var(--muted);
 }
-.nav-link:hover { border-color: var(--accent); color: var(--accent); }
+.nav-tab:hover { color: var(--accent); }
+.nav-tab[aria-current="page"] { background: var(--accent); color: #fffefa; }
+@media (max-width: 720px) {
+  .topbar { gap: 10px; }
+  .nav-tabs { margin-left: 0; }
+  .engine-text { display: none; }
+}
+@media (max-width: 580px) {
+  .brand-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .nav-tab { padding: 6px 13px; font-size: .9rem; }
+}

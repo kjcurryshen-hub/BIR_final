@@ -8,21 +8,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="frame topbar">
-      <a class="brand" href="./" id="browse-home">
-        <span class="brand-mark" aria-hidden="true"><i></i></span>
-        台灣小吃圖鑑
-      </a>
-      <div class="topbar-tools">
-        <a class="nav-link" href="chat.html">聊天問答</a>
-        <span class="engine-label" id="engine-label"><span class="engine-dot" aria-hidden="true"></span><span id="engine-text"></span></span>
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
-          <span class="lantern" aria-hidden="true"></span><span>夜市模式</span>
-        </button>
-      </div>
-    </div>
-  </header>
+  <!-- nav.html -->
 
   <main class="frame">
     <section class="hero" aria-labelledby="page-title">
@@ -120,6 +106,7 @@
   </dialog>
 
   <script id="app-data" type="application/json"></script>
+  <script src="nav.js" defer></script>
   <script src="conditions.js" defer></script>
   <script src="preview-search.js" defer></script>
   <script src="app.js" defer></script>

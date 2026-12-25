@@ -21,10 +21,10 @@ def main():
     chat = args.chat_output or args.output.with_name("BIR_Final_Chat.html")
     catalog = load_catalog()
     page = render_page(catalog, "preview", standalone=True, with_dataset_photos=args.with_dataset_photos,
-                       chat_href=chat.name)
+                       home_href=args.output.name, chat_href=chat.name)
     args.output.write_text(page, encoding="utf-8")
     chat_page = render_chat_page(catalog, "preview", standalone=True, with_dataset_photos=args.with_dataset_photos,
-                                 home_href=args.output.name)
+                                 home_href=args.output.name, chat_href=chat.name)
     chat.write_text(chat_page, encoding="utf-8")
     print(args.output.resolve())
     print(chat.resolve())

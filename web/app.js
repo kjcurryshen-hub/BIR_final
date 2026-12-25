@@ -448,9 +448,12 @@ function openRecipe(id) {
   const datasetPhoto = recipe.photo_source?.source_type === "dataset"
     ? `<p><small>照片來源：${escapeHtml(recipe.photo_source.dataset)}（學術使用）</small></p>` : "";
   const ref = recipe.nutrition_reference;
-  const nutritionNote = ref
+  // Portions counted as 「不含湯水」 divide the raw ingredient weight; a finished sample is a ready-to-eat weight.
+  const rawWeight = (recipe.adjustments || []).some((item) => item.includes("不含湯水"))
+    ? (ref ? "食材加總的一份重量以生食材計。" : "一份的重量以生食材計。") : "";
+  const nutritionNote = (ref
     ? `熱量採食藥署市售成品樣本「${escapeHtml(ref.sample)}」× 店家份量 ${escapeHtml(ref.portion)}（約 ${ref.grams} g）；用食材加總估算則是每份約 ${formatNumber.format(recipe.nutrition_ingredients.kcal)} kcal。`
-    : `熱量依食材重量與店家份量（一份約 ${recipe.portion_rule ? recipe.portion_rule.grams : "—"} g）換算。`;
+    : `熱量依食材重量與店家份量（一份約 ${recipe.portion_rule ? recipe.portion_rule.grams : "—"} g）換算。`) + rawWeight;
   const dataset = recipe.source.dataset ? `（資料集 ${link(recipe.source.dataset_url, recipe.source.dataset)}）` : "";
   $("recipe-detail").innerHTML = `
     <div class="detail-intro">
@@ -518,7 +521,7 @@ function updatePortions(change) {
   modal.querySelector('[data-portion="1"]').disabled = state.portions === 12;
 }
 
-/* ---------- hero, theme and motion ---------- */
+/* ---------- hero and motion ---------- */
 
 function setupHero() {
   const slides = [hero.id, ...recipes.filter(({ image, photo_source: source }) => image && source?.source_type !== "dataset")
@@ -552,21 +555,6 @@ function setupHero() {
   countUp($("hero-stats"));
 }
 
-function setupTheme() {
-  let saved = null;
-  try { saved = localStorage.getItem("bir-theme"); } catch { /* file:// or private mode */ }
-  const apply = (night) => {
-    document.documentElement.dataset.theme = night ? "night" : "day";
-    $("theme-toggle").setAttribute("aria-pressed", String(night));
-  };
-  apply(saved === "night");
-  $("theme-toggle").addEventListener("click", () => {
-    const night = document.documentElement.dataset.theme !== "night";
-    apply(night);
-    try { localStorage.setItem("bir-theme", night ? "night" : "day"); } catch { /* ignore */ }
-  });
-}
-
 function setupTilt() {
   if (reduceMotion || !window.matchMedia("(pointer: fine)").matches) return;
   const grid = $("recipe-grid");
@@ -590,16 +578,12 @@ function setupTilt() {
 
 /* ---------- wiring ---------- */
 
-$("engine-text").textContent = engine === "clip" ? "CLIP 搜尋" : "互動預覽";
-$("engine-label").classList.toggle("is-live", engine === "clip");
-$("engine-label").title = engine === "clip"
-  ? "使用多語 CLIP 向量搜尋"
-  : "以文字比對和照片外觀特徵試用介面";
-$("browse-home").addEventListener("click", (event) => {
+// The brand and the 「CLIP 搜尋」 tab of the navigation bar: this page is already open, so only start over.
+document.querySelectorAll("[data-nav-home]").forEach((link) => link.addEventListener("click", (event) => {
   event.preventDefault();
   reset();
   window.scrollTo(0, 0);
-});
+}));
 $("reset-results").addEventListener("click", () => { reset(); queryInput.focus(); });
 $("close-recipe").addEventListener("click", () => modal.close());
 modal.addEventListener("click", (event) => {
@@ -669,7 +653,6 @@ modal.addEventListener("close", () => {
 });
 window.addEventListener("hashchange", openFromHash);
 
-setupTheme();
 setupHero();
 setupTilt();
 renderBrowse();

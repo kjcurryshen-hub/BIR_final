@@ -1,6 +1,6 @@
 # 檢索評估報告
 
-產生日期：2026-12-23。指令：`py evaluate.py --compare-models --sweep --chat --report eval_report.md`。預設模型（config.json）：chinese-clip。所有模型都只用預訓練權重，沒有 fine-tune。
+產生日期：2026-12-25。指令：`py evaluate.py --compare-models --sweep --chat --report eval_report.md`。預設模型（config.json）：chinese-clip。所有模型都只用預訓練權重，沒有 fine-tune。
 
 測試資料：eval_photos/ 已知料理 175 張（35 道菜，其中 own_ 0 張）、未知食物 90 張；文字與圖文查詢 52 句（eval_queries.json）。
 
@@ -10,18 +10,18 @@
 
 | 實驗 | 查詢數 | Top-1 | Top-3 | Top-5 | P@1 | MRR | nDCG@3 | 誤拒率 | 平均查詢時間 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 圖片→食譜｜eval_photos 全部獨立照片 | 175 | 0.469 | 0.651 | 0.743 | 0.469 | 0.579 | 0.573 | 0.103 | 150 ms |
-| 圖片→食譜｜tw-dataset-2024 測試照片 | 146 | 0.411 | 0.596 | 0.705 | 0.411 | 0.529 | 0.517 | 0.123 | 150 ms |
-| 圖片→食譜｜food101 測試照片 | 29 | 0.759 | 0.931 | 0.931 | 0.759 | 0.830 | 0.854 | 0.000 | 153 ms |
+| 圖片→食譜｜eval_photos 全部獨立照片 | 175 | 0.469 | 0.651 | 0.743 | 0.469 | 0.579 | 0.573 | 0.046 | 174 ms |
+| 圖片→食譜｜tw-dataset-2024 測試照片 | 146 | 0.411 | 0.596 | 0.705 | 0.411 | 0.529 | 0.517 | 0.055 | 174 ms |
+| 圖片→食譜｜food101 測試照片 | 29 | 0.759 | 0.931 | 0.931 | 0.759 | 0.830 | 0.854 | 0.000 | 176 ms |
 
-誤拒率：自己資料庫有的菜，最高相似度低於門檻 0.77 而回答「無法確定」的比例。
+誤拒率：自己資料庫有的菜，最高相似度低於門檻 0.72 而回答「無法確定」的比例。
 目前 eval_photos/ 沒有 own_ 開頭的照片，所以沒有「自己拍」這一組。
 
 ### 未知食物拒答率
 
 | 實驗 | 查詢數 | 門檻 | 拒答率 | 平均查詢時間 |
 | --- | ---: | ---: | ---: | ---: |
-| eval_photos/_unknown/ | 90 | 0.77 | 0.067 | 149 ms |
+| eval_photos/_unknown/ | 90 | 0.72 | 0.011 | 170 ms |
 
 沒有拒答的未知食物（被當成哪道菜、相似度）：
 
@@ -43,6 +43,9 @@
 - food101-club_sandwich-13254.webp → shrimp-wonton（0.786）
 - food101-club_sandwich-13463.webp → fried-milk（0.814）
 - food101-club_sandwich-13478.webp → salty-crispy-chicken（0.822）
+- food101-donuts-19283.webp → waffle-taiwan（0.764）
+- food101-donuts-19460.webp → fried-chicken-cutlet（0.760）
+- food101-donuts-19477.webp → waffle-taiwan（0.743）
 - food101-french_fries-13582.webp → fried-milk（0.852）
 - food101-french_fries-13726.webp → fried-milk（0.855）
 - food101-french_fries-13735.webp → scallion-bun（0.816）
@@ -55,29 +58,26 @@
 - food101-hot_dog-05871.webp → sausage-sticky-rice（0.821）
 - food101-hot_dog-05929.webp → rice-cake-turnip（0.798）
 - food101-hot_dog-05942.webp → gua-bao（0.791）
+- food101-ice_cream-08782.webp → mango-shaved-ice（0.767）
 - food101-ice_cream-08860.webp → mango-shaved-ice（0.800）
 - food101-ice_cream-08880.webp → waffle-taiwan（0.793）
 - food101-miso_soup-03575.webp → egg-drop-soup（0.840）
 - food101-miso_soup-03623.webp → dongpo-pork（0.837）
 - food101-miso_soup-03637.webp → hot-sour-soup（0.838）
 - food101-omelette-19795.webp → waffle-taiwan（0.812）
-- food101-omelette-19827.webp → curry-rice（0.839）
-- food101-omelette-19843.webp → tomato-egg（0.830）
-- food101-oysters-12850.webp → garlic-clams（0.829）
-- food101-oysters-12894.webp → garlic-clams（0.830）
 
 ### 文字、圖文與 sanity check
 
 | 實驗 | 查詢數 | Top-1 | Top-3 | Top-5 | P@1 | MRR | nDCG@3 | 誤拒率 | 平均查詢時間 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 文字→食譜｜只用 CLIP 向量 | 39 | 0.718 | 0.872 | 0.897 | 0.718 | 0.803 | 0.815 | — | 42 ms |
-| 文字→食譜｜＋菜名／食材加分 | 39 | 0.821 | 0.923 | 0.949 | 0.821 | 0.876 | 0.882 | — | 41 ms |
-| 文字→食譜｜＋條件篩選（完整系統） | 39 | 0.821 | 0.949 | 0.949 | 0.821 | 0.880 | 0.895 | — | 41 ms |
-| 文字→照片｜完整系統 | 11 | 0.636 | 0.727 | 0.909 | 0.636 | 0.712 | 0.682 | — | 43 ms |
-| 圖文→食譜｜只看文字 | 2 | 0.500 | 0.500 | 0.500 | 0.500 | 0.542 | 0.500 | — | 186 ms |
-| 圖文→食譜｜只看圖片 | 2 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | — | 182 ms |
-| 圖文→食譜｜RRF 各半（完整系統） | 2 | 0.500 | 1.000 | 1.000 | 0.500 | 0.750 | 0.815 | — | 183 ms |
-| sanity check｜資料增強（原照片在索引裡） | 990 | 0.999 | 1.000 | 1.000 | 0.999 | 0.999 | 1.000 | 0.000 | 165 ms |
+| 文字→食譜｜只用 CLIP 向量 | 39 | 0.718 | 0.872 | 0.897 | 0.718 | 0.803 | 0.815 | — | 50 ms |
+| 文字→食譜｜＋菜名／食材加分 | 39 | 0.821 | 0.923 | 0.949 | 0.821 | 0.876 | 0.882 | — | 47 ms |
+| 文字→食譜｜＋條件篩選（完整系統） | 39 | 0.821 | 0.949 | 0.949 | 0.821 | 0.880 | 0.895 | — | 47 ms |
+| 文字→照片｜完整系統 | 11 | 0.636 | 0.727 | 0.909 | 0.636 | 0.712 | 0.682 | — | 49 ms |
+| 圖文→食譜｜只看文字 | 2 | 0.500 | 0.500 | 0.500 | 0.500 | 0.545 | 0.500 | — | 213 ms |
+| 圖文→食譜｜只看圖片 | 2 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | — | 225 ms |
+| 圖文→食譜｜RRF 各半（完整系統） | 2 | 0.500 | 1.000 | 1.000 | 0.500 | 0.750 | 0.815 | — | 213 ms |
+| sanity check｜資料增強（原照片在索引裡） | 990 | 0.999 | 1.000 | 1.000 | 0.999 | 0.999 | 1.000 | 0.000 | 192 ms |
 
 sanity check 用索引裡照片的變形版本當查詢，只確認變形後仍找得到，不代表對新照片的準確率。
 
@@ -132,8 +132,8 @@ sanity check 用索引裡照片的變形版本當查詢，只確認變形後仍�
 
 | 設定 | 門檻 | 已知料理答對率 | 已知料理誤拒率 | 回答時的準確率 | 未知食物拒答率（30 類） | 未列入候選的未知食物拒答率 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 加入前（只用門檻，config.json） | 0.770 | 0.446 | 0.103 | 0.497 | 0.067 | 0.067 |
-| 加入後（門檻＋候選，config.json） | 0.770 | 0.423 | 0.166 | 0.507 | 0.600 | 0.317 |
+| 加入前（只用門檻，config.json） | 0.720 | 0.457 | 0.046 | 0.479 | 0.011 | 0.000 |
+| 加入後（門檻＋候選，config.json） | 0.720 | 0.434 | 0.114 | 0.490 | 0.578 | 0.250 |
 | 加入前（只用門檻，誤拒約 10%） | 0.769 | 0.446 | 0.103 | 0.497 | 0.067 | 0.067 |
 | 加入後（門檻＋候選，誤拒合計約 10%） | 0.716 | 0.434 | 0.103 | 0.484 | 0.578 | 0.250 |
 
@@ -181,7 +181,7 @@ sanity check 用索引裡照片的變形版本當查詢，只確認變形後仍�
 | 0.896 | 0.120 | 0.851 | 0.808 | 0.989 | 0.114 | 0.857 | 1.000 |
 | 0.909 | 0.069 | 0.920 | 0.857 | 1.000 | 0.069 | 0.920 | 1.000 |
 
-◀ 只用門檻、已知料理誤拒率約 10% 的門檻：0.769（目前 config.json：0.77）。
+◀ 只用門檻、已知料理誤拒率約 10% 的門檻：0.769（目前 config.json：0.72）。
 ◆ 門檻加上未收錄類別候選、已知料理誤拒率合計約 10% 的門檻：0.716。
 兩個建議門檻都只用已知料理照片決定，eval_photos/_unknown/ 只拿來計算拒答率。
 
@@ -192,9 +192,9 @@ sanity check 用索引裡照片的變形版本當查詢，只確認變形後仍�
 
 | 實驗 | 查詢數 | Top-1 | Top-3 | Top-5 | P@1 | MRR | nDCG@3 | 誤拒率 | 平均查詢時間 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 文字→食譜｜只用 CLIP 向量 | 39 | 0.615 | 0.769 | 0.795 | 0.615 | 0.712 | 0.712 | — | 45 ms |
-| 文字→食譜｜＋條件篩選（完整系統） | 39 | 0.795 | 0.872 | 0.949 | 0.795 | 0.852 | 0.840 | — | 45 ms |
-| 文字→照片｜完整系統 | 11 | 0.455 | 0.636 | 0.909 | 0.455 | 0.598 | 0.557 | — | 46 ms |
+| 文字→食譜｜只用 CLIP 向量 | 39 | 0.615 | 0.769 | 0.795 | 0.615 | 0.712 | 0.712 | — | 51 ms |
+| 文字→食譜｜＋條件篩選（完整系統） | 39 | 0.795 | 0.872 | 0.949 | 0.795 | 0.852 | 0.840 | — | 47 ms |
+| 文字→照片｜完整系統 | 11 | 0.455 | 0.636 | 0.909 | 0.455 | 0.598 | 0.557 | — | 52 ms |
 
 第一名沒有命中的查詢（最多列 40 筆）：
 
@@ -208,7 +208,7 @@ sanity check 用索引裡照片的變形版本當查詢，只確認變形後仍�
 - 文字→食譜｜只用 CLIP 向量：珍奶 → ['milk-tea', 'bubble-tea', 'burning-grass-jelly']
 - 文字→食譜｜只用 CLIP 向量：擔仔麵 → ['dan-dan-noodles', 'danzai-noodles', 'zhajiang-noodles']
 - 文字→食譜｜只用 CLIP 向量：肉圓 → ['lion-head', 'goose-meat', 'pepper-bun']
-- 文字→食譜｜只用 CLIP 向量：stinky tofu → ['fried-tofu', 'almond-tofu', 'fried-milk']
+- 文字→食譜｜只用 CLIP 向量：stinky tofu → ['fried-tofu', 'almond-tofu', 'braised-tofu']
 - 文字→食譜｜只用 CLIP 向量：soup dumplings → ['shuijiao', 'xiaolongbao', 'potstickers']
 - 文字→食譜｜只用 CLIP 向量：three cup chicken → ['chicken-leg-rice', 'three-cup-chicken', 'general-tso-chicken']
 - 文字→食譜｜只用 CLIP 向量：外酥內軟、配台式泡菜的發酵豆腐 → ['fried-tofu', 'fried-milk', 'radish-cake-steamed']
@@ -234,9 +234,9 @@ sanity check 用索引裡照片的變形版本當查詢，只確認變形後仍�
 
 | 實驗 | 查詢數 | Top-1 | Top-3 | Top-5 | P@1 | MRR | nDCG@3 | 誤拒率 | 平均查詢時間 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 圖片→食譜｜eval_photos 全部獨立照片 | 175 | 0.331 | 0.480 | 0.571 | 0.331 | 0.442 | 0.420 | 0.189 | 72 ms |
-| 圖片→食譜｜tw-dataset-2024 測試照片 | 146 | 0.267 | 0.411 | 0.500 | 0.267 | 0.378 | 0.352 | 0.212 | 74 ms |
-| 圖片→食譜｜food101 測試照片 | 29 | 0.655 | 0.828 | 0.931 | 0.655 | 0.767 | 0.764 | 0.069 | 62 ms |
+| 圖片→食譜｜eval_photos 全部獨立照片 | 175 | 0.331 | 0.480 | 0.571 | 0.331 | 0.442 | 0.420 | 0.189 | 110 ms |
+| 圖片→食譜｜tw-dataset-2024 測試照片 | 146 | 0.267 | 0.411 | 0.500 | 0.267 | 0.378 | 0.352 | 0.212 | 113 ms |
+| 圖片→食譜｜food101 測試照片 | 29 | 0.655 | 0.828 | 0.931 | 0.655 | 0.767 | 0.764 | 0.069 | 95 ms |
 
 誤拒率：自己資料庫有的菜，最高相似度低於門檻 0.8 而回答「無法確定」的比例。
 目前 eval_photos/ 沒有 own_ 開頭的照片，所以沒有「自己拍」這一組。
@@ -245,7 +245,7 @@ sanity check 用索引裡照片的變形版本當查詢，只確認變形後仍�
 
 | 實驗 | 查詢數 | 門檻 | 拒答率 | 平均查詢時間 |
 | --- | ---: | ---: | ---: | ---: |
-| eval_photos/_unknown/ | 90 | 0.8 | 0.389 | 63 ms |
+| eval_photos/_unknown/ | 90 | 0.8 | 0.389 | 180 ms |
 
 沒有拒答的未知食物（被當成哪道菜、相似度）：
 
@@ -294,9 +294,9 @@ sanity check 用索引裡照片的變形版本當查詢，只確認變形後仍�
 
 | 實驗 | 查詢數 | Top-1 | Top-3 | Top-5 | P@1 | MRR | nDCG@3 | 誤拒率 | 平均查詢時間 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 文字→食譜｜只用 CLIP 向量 | 39 | 0.103 | 0.205 | 0.231 | 0.103 | 0.172 | 0.161 | — | 29 ms |
-| 文字→食譜｜＋條件篩選（完整系統） | 39 | 0.769 | 0.821 | 0.872 | 0.769 | 0.810 | 0.802 | — | 28 ms |
-| 文字→照片｜完整系統 | 11 | 0.273 | 0.455 | 0.727 | 0.273 | 0.437 | 0.387 | — | 32 ms |
+| 文字→食譜｜只用 CLIP 向量 | 39 | 0.103 | 0.205 | 0.231 | 0.103 | 0.173 | 0.161 | — | 50 ms |
+| 文字→食譜｜＋條件篩選（完整系統） | 39 | 0.769 | 0.821 | 0.872 | 0.769 | 0.811 | 0.802 | — | 36 ms |
+| 文字→照片｜完整系統 | 11 | 0.273 | 0.455 | 0.727 | 0.273 | 0.437 | 0.387 | — | 39 ms |
 
 第一名沒有命中的查詢（最多列 40 筆）：
 
@@ -431,23 +431,24 @@ sanity check 用索引裡照片的變形版本當查詢，只確認變形後仍�
 
 ## 模型比較（同一份測試集）
 
-| 模型 | 圖片查詢數 | Top-1 | Top-3 | Top-5 | MRR | 未知查詢數 | 未知拒答率（config 門檻） | 誤拒 10% 時的未知拒答率 | 文字→食譜 P@1（只用向量） | 文字→食譜 P@1（完整系統） | 文字→照片 P@1 | 圖片查詢時間 | 文字查詢時間 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Chinese-CLIP ViT-B/16（文字維持繁體） | 175 | 0.469 | 0.651 | 0.743 | 0.579 | 90 | 0.067（0.77） | 0.067（0.769） | 0.718（39） | 0.821（39） | 0.636（11） | 150 ms | 41 ms |
-| Chinese-CLIP ViT-B/16（文字轉簡體） | 同上 | 同上 | 同上 | 同上 | 同上 | 同上 | 同上 | 同上 | 0.615（39） | 0.795（39） | 0.455（11） | 同上 | 45 ms |
-| OpenAI CLIP ViT-B/32 ＋ 多語文字編碼器 | 175 | 0.331 | 0.480 | 0.571 | 0.442 | 90 | 0.389（0.8） | 0.211（0.778） | 0.103（39） | 0.769（39） | 0.273（11） | 72 ms | 28 ms |
+| 模型 | 圖片查詢數 | Top-1 | Top-3 | Top-5 | MRR | 未知查詢數 | 未知拒答率（config 門檻） | 誤拒 10% 時的未知拒答率 | 加候選、誤拒合計 10% 時的未知拒答率 | 文字→食譜 P@1（只用向量） | 文字→食譜 P@1（完整系統） | 文字→照片 P@1 | 圖片查詢時間 | 文字查詢時間 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Chinese-CLIP ViT-B/16（文字維持繁體） | 175 | 0.469 | 0.651 | 0.743 | 0.579 | 90 | 0.011（0.72） | 0.067（0.769） | 0.578（0.716） | 0.718（39） | 0.821（39） | 0.636（11） | 174 ms | 47 ms |
+| Chinese-CLIP ViT-B/16（文字轉簡體） | 同上 | 同上 | 同上 | 同上 | 同上 | 同上 | 同上 | 同上 | 同上 | 0.615（39） | 0.795（39） | 0.455（11） | 同上 | 47 ms |
+| OpenAI CLIP ViT-B/32 ＋ 多語文字編碼器 | 175 | 0.331 | 0.480 | 0.571 | 0.442 | 90 | 0.389（0.8） | 0.211（0.778） | 候選單獨就超過 10% 誤拒 | 0.103（39） | 0.769（39） | 0.273（11） | 110 ms | 36 ms |
 
 「同上」：Chinese-CLIP 繁體與簡體用同一個影像編碼器，圖片結果相同，只重跑文字查詢。
 「誤拒 10% 時的未知拒答率」：把門檻設在剛好讓 10% 已知料理照片被拒答的位置，比較兩個模型分辨未知食物的能力（不受各模型分數尺度影響）。
+「加候選、誤拒合計 10%」：再加上未收錄類別候選（data/unknown_labels.json），門檻設在兩種拒答合計誤拒 10% 已知料理的位置；候選單獨就超過 10% 時無法設定。
 
 ## 建議（不會自動修改 config.json，由你決定）
 
 - 圖片 Top-1：Chinese-CLIP 比 OpenAI CLIP 高 0.137。
 - 文字→食譜 P@1（完整系統，Chinese-CLIP ViT-B/16（文字維持繁體））：Chinese-CLIP 高 0.051。
-- 誤拒 10% 時的未知拒答率：Chinese-CLIP 低 0.144。
+- 誤拒約 10% 時的未知拒答率（只用門檻或加上未收錄類別候選，取較好的）：Chinese-CLIP 高 0.367。
 - Chinese-CLIP 文字維持繁體 vs 轉簡體：只用向量的 P@1 高 0.103，完整系統 高 0.026（目前 config.json 的 chinese_clip_simplified 是 false，用繁體）。
 - 建議：Chinese-CLIP 在多數指標較好，維持 config.json 目前的 "chinese-clip"。
-- Chinese-CLIP ViT-B/16（文字維持繁體） 的建議門檻（已知料理誤拒率約 10%，只用已知料理照片決定）：只用門檻 0.769；加上未收錄類別候選 0.716（已知料理答對率 0.434、未知食物拒答率 0.578）。目前 config.json：0.77，不會自動修改。
+- Chinese-CLIP ViT-B/16（文字維持繁體） 的建議門檻（已知料理誤拒率約 10%，只用已知料理照片決定）：只用門檻 0.769；加上未收錄類別候選 0.716（已知料理答對率 0.434、未知食物拒答率 0.578）。目前 config.json：0.72，不會自動修改。
 - OpenAI CLIP ViT-B/32 ＋ 多語文字編碼器 的建議門檻（已知料理誤拒率約 10%，只用已知料理照片決定）：只用門檻 0.778。目前 config.json：0.8，不會自動修改。
 
 ## 排除標錯照片前後的比較
@@ -460,4 +461,4 @@ data/photo_exclude.txt 不存在或是空的，這次沒有排除任何照片。
 
 測試句 32 句（含 13 句追問），意圖正確 32 句，正確率 1.000；條件正確 27／27 句。
 
-<!-- eval-summary {"current": {"exclusions": {"count": 0, "sha": "e3b0c44298fc"}, "models": {"Chinese-CLIP ViT-B/16（文字維持繁體）": {"date": "2026-12-23", "known": 175, "unknown": 90, "index_photos": 1035, "photos": {"aiyu-jelly": 5, "almond-tofu": 5, "baozi": 5, "barbecue-skewers": 5, "bean-curd-roll": 5, "beef-noodles": 11, "beef-rice-bowl": 5, "beef-roll": 5, "beef-soup-tainan": 5, "beef-stir-fry-satay": 5, "bitter-melon-egg": 5, "bitter-melon-soup": 1, "braised-beef-tendon": 0, "braised-chicken": 5, "braised-fish": 5, "braised-pork-belly": 5, "braised-pork-rice": 11, "braised-tofu": 3, "bubble-tea": 11, "buddha-jumps": 5, "burning-grass-jelly": 5, "cabbage-roll": 5, "caozai-guo": 5, "century-egg-congee": 5, "century-egg-tofu": 5, "chiayi-turkey-rice": 5, "chicken-feet": 5, "chicken-leg-rice": 5, "chicken-rice-hainan": 5, "clam-soup": 5, "coffin-bread": 5, "cold-noodles": 5, "cold-tofu": 1, "congee-sweet-potato": 4, "corn-soup": 5, "cotton-candy": 1, "curry-rice": 5, "dan-bing": 10, "dan-dan-noodles": 5, "danzai-noodles": 10, "dongpo-pork": 5, "douhua": 5, "dried-radish-omelette": 2, "drunken-chicken": 5, "duck-blood": 5, "duck-tongue": 5, "eel-noodles": 5, "egg-cake": 5, "egg-drop-soup": 5, "egg-tart": 5, "egg-yolk-pastry": 5, "eggplant-basil": 5, "fish-ball-soup": 5, "fish-soup-rice-noodles": 5, "four-herb-soup": 10, "fried-bun": 5, "fried-chicken-cutlet": 10, "fried-fish-skin": 5, "fried-milk": 5, "fried-mushroom": 5, "fried-noodles": 4, "fried-oyster": 5, "fried-pork-chop": 5, "fried-rice": 10, "fried-rice-noodles": 5, "fried-shrimp-roll": 5, "fried-spring-roll": 10, "fried-squid-basil": 5, "fried-sweet-potato": 5, "fried-tofu": 5, "fruit-tea": 5, "garlic-broccoli": 5, "garlic-clams": 5, "general-tso-chicken": 5, "ginger-duck": 5, "gong-wan-soup": 5, "goose-meat": 5, "grass-jelly": 5, "green-bean-soup": 1, "grilled-corn": 1, "grilled-king-oyster": 0, "grilled-squid": 5, "gua-bao": 11, "hakka-mochi": 5, "hakka-rice-noodles": 5, "hakka-stir-fry": 5, "hot-and-spicy-wonton": 5, "hot-pot-taiwan": 5, "hot-sour-soup": 10, "iron-egg": 5, "kung-pao-chicken": 5, "leek-box": 1, "lei-cha": 5, "lemon-aiyu": 5, "lion-head": 5, "loofah-clams": 0, "lu-wei": 5, "mango-shaved-ice": 5, "mantou": 5, "mapo-tofu": 5, "meatball-soup-fish": 3, "mi-tai-mu": 5, "mian-xian-pig-intestine": 5, "milk-tea": 5, "milkfish-belly-congee": 5, "milkfish-soup": 2, "mixed-noodles-oil": 4, "mongolian-bbq": 5, "moon-cake": 5, "mung-bean-cake": 5, "mutton-hot-pot": 1, "nian-gao": 5, "noodle-soup-meat": 5, "nougat": 5, "oil-tofu-vermicelli": 5, "oolong-tea": 5, "oyster-omelette": 11, "oyster-sauce-lettuce": 5, "oyster-vermicelli": 10, "papaya-milk": 10, "peanut-mochi": 5, "peanut-soup": 0, "pepper-bun": 1, "pepper-steak": 0, "pickled-cucumber": 1, "pineapple-cake": 1, "pineapple-shrimp-balls": 2, "plum-juice": 1, "pork-intestine-stir": 0, "pork-jerky": 5, "pork-knuckle-noodles": 0, "pork-liver-soup": 5, "pork-ribs-herbal-soup": 4, "pork-thick-soup": 5, "potstickers": 10, "pumpkin-rice-noodles": 5, "radish-cake-steamed": 1, "radish-pork-soup": 0, "red-bean-soup": 5, "red-tortoise-cake": 1, "rice-ball-fantuan": 5, "rice-cake-turnip": 10, "rice-noodle-soup": 10, "rice-pudding-wagui": 10, "roast-duck": 10, "rou-yuan": 10, "salt-pepper-shrimp": 0, "salted-chicken": 10, "salty-crispy-chicken": 10, "salty-soy-milk": 1, "sandwich-taiwan": 1, "sausage-sticky-rice": 10, "scallion-bun": 4, "scallion-pancake": 10, "seafood-congee": 4, "seaweed-egg-soup": 5, "seaweed-salad": 3, "sesame-noodles": 5, "sesame-oil-chicken": 4, "shaobing-youtiao": 11, "shaved-ice": 5, "shengjian-bao": 11, "shrimp-fried-rice": 5, "shrimp-roll": 1, "shrimp-wonton": 4, "shuijiao": 11, "smoked-duck": 4, "snow-ice": 5, "spicy-hot-pot": 11, "spring-roll": 10, "squid-thick-soup": 10, "steamed-egg": 1, "steamed-fish": 5, "stewed-pig-trotters": 5, "sticky-rice": 2, "stinky-tofu": 11, "stinky-tofu-hotpot": 2, "stir-fried-bean-sprouts": 2, "stir-fried-cabbage": 5, "stir-fried-water-spinach": 5, "stuffed-tofu": 1, "sugarcane-juice": 1, "sun-cake": 5, "sushi-taiwan": 1, "sweet-potato-balls": 5, "sweet-potato-leaves": 4, "sweet-rice-wine-egg": 0, "sweet-sour-pork": 5, "taiwanese-oden": 1, "tang-yuan": 1, "tanghulu": 11, "taro-balls": 5, "taro-cake": 5, "tea-egg": 5, "tempura-tianbula": 10, "three-cup-chicken": 2, "three-cup-squid": 0, "tofu-pudding-salty": 0, "tomato-egg": 5, "tremella-soup": 0, "twice-cooked-pork": 5, "waffle-taiwan": 10, "wheel-cake": 10, "white-cut-chicken": 1, "winter-melon-tea": 5, "wonton-noodles": 5, "wonton-soup": 5, "xiaolongbao": 1, "youtiao": 5, "zhajiang-noodles": 1, "zongzi": 1}, "Top-1": 0.4685714285714286, "Top-5": 0.7428571428571429, "MRR": 0.5792677798392084, "threshold": 0.77, "誤拒率": 0.10285714285714286, "未知拒答率": 0.06666666666666667, "誤拒率（加候選）": 0.1657142857142857, "未知拒答率（加候選）": 0.6, "t10": 0.7694770812988281, "t10_labels": 0.7156765987536658}, "OpenAI CLIP ViT-B/32 ＋ 多語文字編碼器": {"date": "2026-12-23", "known": 175, "unknown": 90, "index_photos": 1035, "photos": {"aiyu-jelly": 5, "almond-tofu": 5, "baozi": 5, "barbecue-skewers": 5, "bean-curd-roll": 5, "beef-noodles": 11, "beef-rice-bowl": 5, "beef-roll": 5, "beef-soup-tainan": 5, "beef-stir-fry-satay": 5, "bitter-melon-egg": 5, "bitter-melon-soup": 1, "braised-beef-tendon": 0, "braised-chicken": 5, "braised-fish": 5, "braised-pork-belly": 5, "braised-pork-rice": 11, "braised-tofu": 3, "bubble-tea": 11, "buddha-jumps": 5, "burning-grass-jelly": 5, "cabbage-roll": 5, "caozai-guo": 5, "century-egg-congee": 5, "century-egg-tofu": 5, "chiayi-turkey-rice": 5, "chicken-feet": 5, "chicken-leg-rice": 5, "chicken-rice-hainan": 5, "clam-soup": 5, "coffin-bread": 5, "cold-noodles": 5, "cold-tofu": 1, "congee-sweet-potato": 4, "corn-soup": 5, "cotton-candy": 1, "curry-rice": 5, "dan-bing": 10, "dan-dan-noodles": 5, "danzai-noodles": 10, "dongpo-pork": 5, "douhua": 5, "dried-radish-omelette": 2, "drunken-chicken": 5, "duck-blood": 5, "duck-tongue": 5, "eel-noodles": 5, "egg-cake": 5, "egg-drop-soup": 5, "egg-tart": 5, "egg-yolk-pastry": 5, "eggplant-basil": 5, "fish-ball-soup": 5, "fish-soup-rice-noodles": 5, "four-herb-soup": 10, "fried-bun": 5, "fried-chicken-cutlet": 10, "fried-fish-skin": 5, "fried-milk": 5, "fried-mushroom": 5, "fried-noodles": 4, "fried-oyster": 5, "fried-pork-chop": 5, "fried-rice": 10, "fried-rice-noodles": 5, "fried-shrimp-roll": 5, "fried-spring-roll": 10, "fried-squid-basil": 5, "fried-sweet-potato": 5, "fried-tofu": 5, "fruit-tea": 5, "garlic-broccoli": 5, "garlic-clams": 5, "general-tso-chicken": 5, "ginger-duck": 5, "gong-wan-soup": 5, "goose-meat": 5, "grass-jelly": 5, "green-bean-soup": 1, "grilled-corn": 1, "grilled-king-oyster": 0, "grilled-squid": 5, "gua-bao": 11, "hakka-mochi": 5, "hakka-rice-noodles": 5, "hakka-stir-fry": 5, "hot-and-spicy-wonton": 5, "hot-pot-taiwan": 5, "hot-sour-soup": 10, "iron-egg": 5, "kung-pao-chicken": 5, "leek-box": 1, "lei-cha": 5, "lemon-aiyu": 5, "lion-head": 5, "loofah-clams": 0, "lu-wei": 5, "mango-shaved-ice": 5, "mantou": 5, "mapo-tofu": 5, "meatball-soup-fish": 3, "mi-tai-mu": 5, "mian-xian-pig-intestine": 5, "milk-tea": 5, "milkfish-belly-congee": 5, "milkfish-soup": 2, "mixed-noodles-oil": 4, "mongolian-bbq": 5, "moon-cake": 5, "mung-bean-cake": 5, "mutton-hot-pot": 1, "nian-gao": 5, "noodle-soup-meat": 5, "nougat": 5, "oil-tofu-vermicelli": 5, "oolong-tea": 5, "oyster-omelette": 11, "oyster-sauce-lettuce": 5, "oyster-vermicelli": 10, "papaya-milk": 10, "peanut-mochi": 5, "peanut-soup": 0, "pepper-bun": 1, "pepper-steak": 0, "pickled-cucumber": 1, "pineapple-cake": 1, "pineapple-shrimp-balls": 2, "plum-juice": 1, "pork-intestine-stir": 0, "pork-jerky": 5, "pork-knuckle-noodles": 0, "pork-liver-soup": 5, "pork-ribs-herbal-soup": 4, "pork-thick-soup": 5, "potstickers": 10, "pumpkin-rice-noodles": 5, "radish-cake-steamed": 1, "radish-pork-soup": 0, "red-bean-soup": 5, "red-tortoise-cake": 1, "rice-ball-fantuan": 5, "rice-cake-turnip": 10, "rice-noodle-soup": 10, "rice-pudding-wagui": 10, "roast-duck": 10, "rou-yuan": 10, "salt-pepper-shrimp": 0, "salted-chicken": 10, "salty-crispy-chicken": 10, "salty-soy-milk": 1, "sandwich-taiwan": 1, "sausage-sticky-rice": 10, "scallion-bun": 4, "scallion-pancake": 10, "seafood-congee": 4, "seaweed-egg-soup": 5, "seaweed-salad": 3, "sesame-noodles": 5, "sesame-oil-chicken": 4, "shaobing-youtiao": 11, "shaved-ice": 5, "shengjian-bao": 11, "shrimp-fried-rice": 5, "shrimp-roll": 1, "shrimp-wonton": 4, "shuijiao": 11, "smoked-duck": 4, "snow-ice": 5, "spicy-hot-pot": 11, "spring-roll": 10, "squid-thick-soup": 10, "steamed-egg": 1, "steamed-fish": 5, "stewed-pig-trotters": 5, "sticky-rice": 2, "stinky-tofu": 11, "stinky-tofu-hotpot": 2, "stir-fried-bean-sprouts": 2, "stir-fried-cabbage": 5, "stir-fried-water-spinach": 5, "stuffed-tofu": 1, "sugarcane-juice": 1, "sun-cake": 5, "sushi-taiwan": 1, "sweet-potato-balls": 5, "sweet-potato-leaves": 4, "sweet-rice-wine-egg": 0, "sweet-sour-pork": 5, "taiwanese-oden": 1, "tang-yuan": 1, "tanghulu": 11, "taro-balls": 5, "taro-cake": 5, "tea-egg": 5, "tempura-tianbula": 10, "three-cup-chicken": 2, "three-cup-squid": 0, "tofu-pudding-salty": 0, "tomato-egg": 5, "tremella-soup": 0, "twice-cooked-pork": 5, "waffle-taiwan": 10, "wheel-cake": 10, "white-cut-chicken": 1, "winter-melon-tea": 5, "wonton-noodles": 5, "wonton-soup": 5, "xiaolongbao": 1, "youtiao": 5, "zhajiang-noodles": 1, "zongzi": 1}, "Top-1": 0.3314285714285714, "Top-5": 0.5714285714285714, "MRR": 0.4424831993403425, "threshold": 0.8, "誤拒率": 0.18857142857142858, "未知拒答率": 0.3888888888888889, "誤拒率（加候選）": 0.41714285714285715, "未知拒答率（加候選）": 0.6222222222222222, "t10": 0.7781514883041382, "t10_labels": null}}}, "baseline": null} -->
+<!-- eval-summary {"current": {"exclusions": {"count": 0, "sha": "e3b0c44298fc"}, "models": {"Chinese-CLIP ViT-B/16（文字維持繁體）": {"date": "2026-12-25", "known": 175, "unknown": 90, "index_photos": 1035, "Top-1": 0.4685714285714286, "Top-5": 0.7428571428571429, "MRR": 0.5792677798392084, "threshold": 0.72, "誤拒率": 0.045714285714285714, "未知拒答率": 0.011111111111111112, "誤拒率（加候選）": 0.11428571428571428, "未知拒答率（加候選）": 0.5777777777777777, "t10": 0.7694770812988281, "t10_labels": 0.7156765987536658}, "OpenAI CLIP ViT-B/32 ＋ 多語文字編碼器": {"date": "2026-12-25", "known": 175, "unknown": 90, "index_photos": 1035, "Top-1": 0.3314285714285714, "Top-5": 0.5714285714285714, "MRR": 0.4424831993403425, "threshold": 0.8, "誤拒率": 0.18857142857142858, "未知拒答率": 0.3888888888888889, "誤拒率（加候選）": 0.41714285714285715, "未知拒答率（加候選）": 0.6222222222222222, "t10": 0.7781514883041382, "t10_labels": null}}, "photos": {"aiyu-jelly": 5, "almond-tofu": 5, "baozi": 5, "barbecue-skewers": 5, "bean-curd-roll": 5, "beef-noodles": 11, "beef-rice-bowl": 5, "beef-roll": 5, "beef-soup-tainan": 5, "beef-stir-fry-satay": 5, "bitter-melon-egg": 5, "bitter-melon-soup": 1, "braised-beef-tendon": 0, "braised-chicken": 5, "braised-fish": 5, "braised-pork-belly": 5, "braised-pork-rice": 11, "braised-tofu": 3, "bubble-tea": 11, "buddha-jumps": 5, "burning-grass-jelly": 5, "cabbage-roll": 5, "caozai-guo": 5, "century-egg-congee": 5, "century-egg-tofu": 5, "chiayi-turkey-rice": 5, "chicken-feet": 5, "chicken-leg-rice": 5, "chicken-rice-hainan": 5, "clam-soup": 5, "coffin-bread": 5, "cold-noodles": 5, "cold-tofu": 1, "congee-sweet-potato": 4, "corn-soup": 5, "cotton-candy": 1, "curry-rice": 5, "dan-bing": 10, "dan-dan-noodles": 5, "danzai-noodles": 10, "dongpo-pork": 5, "douhua": 5, "dried-radish-omelette": 2, "drunken-chicken": 5, "duck-blood": 5, "duck-tongue": 5, "eel-noodles": 5, "egg-cake": 5, "egg-drop-soup": 5, "egg-tart": 5, "egg-yolk-pastry": 5, "eggplant-basil": 5, "fish-ball-soup": 5, "fish-soup-rice-noodles": 5, "four-herb-soup": 10, "fried-bun": 5, "fried-chicken-cutlet": 10, "fried-fish-skin": 5, "fried-milk": 5, "fried-mushroom": 5, "fried-noodles": 4, "fried-oyster": 5, "fried-pork-chop": 5, "fried-rice": 10, "fried-rice-noodles": 5, "fried-shrimp-roll": 5, "fried-spring-roll": 10, "fried-squid-basil": 5, "fried-sweet-potato": 5, "fried-tofu": 5, "fruit-tea": 5, "garlic-broccoli": 5, "garlic-clams": 5, "general-tso-chicken": 5, "ginger-duck": 5, "gong-wan-soup": 5, "goose-meat": 5, "grass-jelly": 5, "green-bean-soup": 1, "grilled-corn": 1, "grilled-king-oyster": 0, "grilled-squid": 5, "gua-bao": 11, "hakka-mochi": 5, "hakka-rice-noodles": 5, "hakka-stir-fry": 5, "hot-and-spicy-wonton": 5, "hot-pot-taiwan": 5, "hot-sour-soup": 10, "iron-egg": 5, "kung-pao-chicken": 5, "leek-box": 1, "lei-cha": 5, "lemon-aiyu": 5, "lion-head": 5, "loofah-clams": 0, "lu-wei": 5, "mango-shaved-ice": 5, "mantou": 5, "mapo-tofu": 5, "meatball-soup-fish": 3, "mi-tai-mu": 5, "mian-xian-pig-intestine": 5, "milk-tea": 5, "milkfish-belly-congee": 5, "milkfish-soup": 2, "mixed-noodles-oil": 4, "mongolian-bbq": 5, "moon-cake": 5, "mung-bean-cake": 5, "mutton-hot-pot": 1, "nian-gao": 5, "noodle-soup-meat": 5, "nougat": 5, "oil-tofu-vermicelli": 5, "oolong-tea": 5, "oyster-omelette": 11, "oyster-sauce-lettuce": 5, "oyster-vermicelli": 10, "papaya-milk": 10, "peanut-mochi": 5, "peanut-soup": 0, "pepper-bun": 1, "pepper-steak": 0, "pickled-cucumber": 1, "pineapple-cake": 1, "pineapple-shrimp-balls": 2, "plum-juice": 1, "pork-intestine-stir": 0, "pork-jerky": 5, "pork-knuckle-noodles": 0, "pork-liver-soup": 5, "pork-ribs-herbal-soup": 4, "pork-thick-soup": 5, "potstickers": 10, "pumpkin-rice-noodles": 5, "radish-cake-steamed": 1, "radish-pork-soup": 0, "red-bean-soup": 5, "red-tortoise-cake": 1, "rice-ball-fantuan": 5, "rice-cake-turnip": 10, "rice-noodle-soup": 10, "rice-pudding-wagui": 10, "roast-duck": 10, "rou-yuan": 10, "salt-pepper-shrimp": 0, "salted-chicken": 10, "salty-crispy-chicken": 10, "salty-soy-milk": 1, "sandwich-taiwan": 1, "sausage-sticky-rice": 10, "scallion-bun": 4, "scallion-pancake": 10, "seafood-congee": 4, "seaweed-egg-soup": 5, "seaweed-salad": 3, "sesame-noodles": 5, "sesame-oil-chicken": 4, "shaobing-youtiao": 11, "shaved-ice": 5, "shengjian-bao": 11, "shrimp-fried-rice": 5, "shrimp-roll": 1, "shrimp-wonton": 4, "shuijiao": 11, "smoked-duck": 4, "snow-ice": 5, "spicy-hot-pot": 11, "spring-roll": 10, "squid-thick-soup": 10, "steamed-egg": 1, "steamed-fish": 5, "stewed-pig-trotters": 5, "sticky-rice": 2, "stinky-tofu": 11, "stinky-tofu-hotpot": 2, "stir-fried-bean-sprouts": 2, "stir-fried-cabbage": 5, "stir-fried-water-spinach": 5, "stuffed-tofu": 1, "sugarcane-juice": 1, "sun-cake": 5, "sushi-taiwan": 1, "sweet-potato-balls": 5, "sweet-potato-leaves": 4, "sweet-rice-wine-egg": 0, "sweet-sour-pork": 5, "taiwanese-oden": 1, "tang-yuan": 1, "tanghulu": 11, "taro-balls": 5, "taro-cake": 5, "tea-egg": 5, "tempura-tianbula": 10, "three-cup-chicken": 2, "three-cup-squid": 0, "tofu-pudding-salty": 0, "tomato-egg": 5, "tremella-soup": 0, "twice-cooked-pork": 5, "waffle-taiwan": 10, "wheel-cake": 10, "white-cut-chicken": 1, "winter-melon-tea": 5, "wonton-noodles": 5, "wonton-soup": 5, "xiaolongbao": 1, "youtiao": 5, "zhajiang-noodles": 1, "zongzi": 1}}, "baseline": null} -->

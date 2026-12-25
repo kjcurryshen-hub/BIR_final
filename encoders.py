@@ -24,7 +24,7 @@ MODELS = ("openai-clip", "chinese-clip")
 #                            per model; see py evaluate.py --sweep)
 #   chinese_clip_simplified  false: Chinese-CLIP reads the text as it is (Traditional); true: converted to Simplified
 DEFAULT_CONFIG = {"model": "chinese-clip", "chinese_clip_simplified": False,
-                  "uncertain_threshold": {"openai-clip": 0.8, "chinese-clip": 0.77}}
+                  "uncertain_threshold": {"openai-clip": 0.8, "chinese-clip": 0.72}}
 
 
 def load_config(path=CONFIG):

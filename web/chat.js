@@ -304,12 +304,6 @@ function resizeInput() {
 
 // ---------- wiring ----------
 
-function setupTheme() {
-  try {
-    if (localStorage.getItem("bir-theme") === "night") document.documentElement.dataset.theme = "night";
-  } catch { /* ignore */ }
-}
-
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   void send(input.value);
@@ -392,9 +386,7 @@ $("menu-button").addEventListener("click", () => {
   $("menu-button").setAttribute("aria-expanded", String(open));
 });
 
-$("home-link").href = links.home;
 $("engine-note").textContent = engine === "clip" ? "完整版：可辨識照片" : "預覽模式：照片辨識需要完整版";
-setupTheme();
 state.store = loadStore();
 if (!currentConversation()) {
   const empty = state.store.conversations.find(({ turns }) => !turns.length);

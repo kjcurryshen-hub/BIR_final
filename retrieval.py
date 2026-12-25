@@ -128,18 +128,58 @@ def best_per_recipe(similarity, owner, count):
     return np.where(np.isfinite(best), best, 0).astype(np.float32)
 
 
-def cached_photo_vectors(image_key, shape):
-    # Photo vectors already computed for the same photos with the same image model, in any cache file.
-    if not CACHE_DIR.is_dir():
-        return None
-    for path in CACHE_DIR.glob("*.npz"):
+def image_model(encoder):
+    # Names the image model alone: encoders with the same image model (Chinese-CLIP with Simplified or Traditional
+    # text) reuse each other's photo vectors instead of encoding every photo again.
+    return json.dumps(getattr(encoder, "image_fingerprint", encoder.fingerprint), ensure_ascii=False)
+
+
+def cached_photo_vectors(model, dimension):
+    # {photo hash: vector} of every photo already computed with the same image model, in any cache file.
+    found = {}
+    for path in CACHE_DIR.glob("*.npz") if CACHE_DIR.is_dir() else ():
         try:
             with np.load(path, allow_pickle=False) as stored:
-                if "image_key" in stored.files and str(stored["image_key"]) == image_key and stored["photos"].shape == shape:
-                    return stored["photos"]
+                if "photo_keys" in stored.files and str(stored["image_model"]) == model:
+                    vectors = stored["photos"]
+                    if vectors.ndim == 2 and vectors.shape[1] == dimension:
+                        found.update(zip(stored["photo_keys"].tolist(), vectors))
         except (OSError, KeyError, ValueError, BadZipFile):
             continue
-    return None
+    return found
+
+
+def encode_photos(encoder, paths, keys):
+    # One vector per photo. Only photos without a cached vector are encoded, so switching photos on or off is quick.
+    known = cached_photo_vectors(image_model(encoder), encoder.dimension)
+    todo = [number for number, key in enumerate(keys) if key not in known]
+    vectors = np.zeros((len(paths), encoder.dimension), dtype=np.float32)
+    for number, key in enumerate(keys):
+        if key in known:
+            vectors[number] = known[key]
+    # Limit decoded images in memory even when the photo collection grows.
+    for start in range(0, len(todo), 12):
+        batch = todo[start:start + 12]
+        vectors[batch] = encoder.encode_images([read_photo(paths[number]) for number in batch])
+    return vectors
+
+
+def photo_hash(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def save_cache(cache, **arrays):
+    # Write a cache file in one step, so an interrupted run never leaves half a file.
+    CACHE_DIR.mkdir(exist_ok=True)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=CACHE_DIR, suffix=".npz", delete=False) as file:
+            temporary = Path(file.name)
+            np.savez_compressed(file, **arrays)
+        temporary.replace(cache)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
 
 # Food the database does not have (data/unknown_labels.json). Only used to reject photos: never a search result.
@@ -233,15 +273,9 @@ class ClipIndex:
         photos = [(index, photo_file(image)) for index, image in images]
         self.photo_images = [image for _, image in images]
         owner = np.array([index for index, _ in photos], dtype=np.int64)
-        # image_key names the photo vectors alone: encoders with the same image model (Chinese-CLIP with Simplified or
-        # Traditional text) reuse each other's photo vectors instead of encoding every photo again.
-        image_fingerprint = getattr(self.encoder, "image_fingerprint", self.encoder.fingerprint)
-        image_hash = hashlib.sha256(json.dumps([image_fingerprint, [[index, path.name] for index, path in photos]],
-                                               ensure_ascii=False).encode("utf-8"))
-        for _, path in photos:
-            image_hash.update(hashlib.sha256(path.read_bytes()).digest())
-        image_key = image_hash.hexdigest()
-        config = json.dumps([self.encoder.fingerprint, self.ids, texts, image_key, prompts], ensure_ascii=False)
+        photo_keys = [photo_hash(path) for _, path in photos]
+        images_used = [image_model(self.encoder), owner.tolist(), photo_keys]
+        config = json.dumps([self.encoder.fingerprint, self.ids, texts, images_used, prompts], ensure_ascii=False)
         fingerprint = hashlib.sha256(config.encode("utf-8"))
         cache = CACHE_DIR / f"{self.encoder.cache_name}-{fingerprint.hexdigest()[:24]}.npz"
         dimension = self.encoder.dimension
@@ -263,26 +297,11 @@ class ClipIndex:
         text_vectors = self.encoder.encode_texts(texts)
         prompt_vectors = (self.encoder.encode_texts(prompts) if prompts
                           else np.zeros((0, dimension), dtype=np.float32))
-        photo_vectors = cached_photo_vectors(image_key, (len(photos), dimension))
-        if photo_vectors is None:
-            # Limit decoded images in memory even when the photo collection grows.
-            photo_vectors = np.zeros((len(photos), dimension), dtype=np.float32)
-            for start in range(0, len(photos), 12):
-                batch = [read_photo(path) for _, path in photos[start:start + 12]]
-                photo_vectors[start:start + len(batch)] = self.encoder.encode_images(batch)
+        photo_vectors = encode_photos(self.encoder, [path for _, path in photos], photo_keys)
         if text_vectors.shape[1] != dimension:
             raise RuntimeError("文字模型與圖片模型的向量維度不一致。")
-        CACHE_DIR.mkdir(exist_ok=True)
-        temporary = None
-        try:
-            with tempfile.NamedTemporaryFile(dir=CACHE_DIR, suffix=".npz", delete=False) as file:
-                temporary = Path(file.name)
-                np.savez_compressed(file, text=text_vectors, photos=photo_vectors, owner=owner, prompts=prompt_vectors,
-                                    image_key=np.array(image_key))
-            temporary.replace(cache)
-        finally:
-            if temporary is not None:
-                temporary.unlink(missing_ok=True)
+        save_cache(cache, text=text_vectors, photos=photo_vectors, owner=owner, prompts=prompt_vectors,
+                   photo_keys=np.array(photo_keys, dtype="U64"), image_model=np.array(image_model(self.encoder)))
         # Older caches of the same model are outdated now.
         pattern = re.compile(re.escape(self.encoder.cache_name) + r"-[0-9a-f]{24}\.npz")
         for old in CACHE_DIR.glob("*.npz"):
