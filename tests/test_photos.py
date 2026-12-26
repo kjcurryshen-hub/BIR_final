@@ -214,8 +214,12 @@ class MissingPhotoTest(unittest.TestCase):
             asked[recipe["id"]] = per_dish - len(fetch_photos.wikimedia_photos(recipe))
             return 0
 
-        shown = {recipe["id"] for recipe in catalog.load_catalog()["recipes"] if recipe["image"]}
-        with mock.patch.object(fetch_photos, "fill_recipe", fill), mock.patch.object(fetch_photos, "write_catalog_json"), \
+        # Every dish has a photo by now, so two dishes are shown without one here.
+        current = catalog.load_catalog()
+        for recipe in current["recipes"][:2]:
+            recipe["image"] = None
+        shown = {recipe["id"] for recipe in current["recipes"] if recipe["image"]}
+        with mock.patch.object(fetch_photos, "load_catalog", return_value=current), mock.patch.object(fetch_photos, "fill_recipe", fill), mock.patch.object(fetch_photos, "write_catalog_json"), \
                 mock.patch.object(fetch_photos, "drop_excluded", return_value=0), mock.patch("sys.stdout"):
             fetch_photos.main(["--missing", "--no-review"])
         self.assertFalse(shown & set(asked))

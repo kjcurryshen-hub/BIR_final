@@ -23,11 +23,11 @@ dataset/tw-dataset-2024/刈包/刈包-18.jpg	看圖不正確：資料集標錯�
 dataset/tw-dataset-2024/刈包/刈包-32.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理；菜名排名第 67（最像客家粄條）；和菜名的相似度低（0.356）
 dataset/tw-dataset-2024/割包/割包-17.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理；菜名排名第 28（最像佛跳牆）
 dataset/tw-dataset-2024/割包/割包-36.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理；菜名排名第 6（最像豆花）；和菜名的相似度低（0.362）；和同一道菜的其他照片不像（0.583）
-dataset/tw-dataset-2024/四神湯/四神湯-22.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 21（最像油豆腐細粉）
+# 加回：dataset/tw-dataset-2024/四神湯/四神湯-22.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 21（最像油豆腐細粉）
 dataset/tw-dataset-2024/四神湯/四神湯-24.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理；菜名排名第 132（最像烏龍茶）；和菜名的相似度低（0.335）；和同一道菜的其他照片不像（0.566）
 dataset/tw-dataset-2024/四神湯/四神湯-3.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理；菜名排名第 6（最像杏仁豆腐）；和菜名的相似度低（0.388）；和同一道菜的其他照片不像（0.602）
 dataset/tw-dataset-2024/四神湯/四神湯-42.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理；和同一道菜的其他照片不像（0.578）
-dataset/tw-dataset-2024/大腸包小腸/大腸包小腸-13.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 9（最像飯糰）
+# 加回：dataset/tw-dataset-2024/大腸包小腸/大腸包小腸-13.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 9（最像飯糰）
 dataset/tw-dataset-2024/大腸包小腸/大腸包小腸-16.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理
 dataset/tw-dataset-2024/大腸包小腸/大腸包小腸-22.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理
 dataset/tw-dataset-2024/大腸包小腸/大腸包小腸-25.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理
@@ -36,13 +36,13 @@ dataset/tw-dataset-2024/大腸包小腸/大腸包小腸-34.jpg	看圖不正確�
 dataset/tw-dataset-2024/大腸包小腸/大腸包小腸-36.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理；菜名排名第 14（最像胡椒餅）；和同一道菜的其他照片不像（0.623）
 dataset/tw-dataset-2024/大腸包小腸/大腸包小腸-49.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理
 dataset/tw-dataset-2024/大腸包小腸/大腸包小腸-5.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理
-dataset/tw-dataset-2024/大腸包小腸/大腸包小腸-7.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 9（最像胡椒餅）
+# 加回：dataset/tw-dataset-2024/大腸包小腸/大腸包小腸-7.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 9（最像胡椒餅）
 dataset/tw-dataset-2024/擔仔麵/擔仔麵-10.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理；菜名排名第 14（最像關東煮）；和同一道菜的其他照片不像（0.606）
 dataset/tw-dataset-2024/擔仔麵/擔仔麵-13.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理；菜名排名第 29（最像仙草）；和菜名的相似度低（0.377）；和同一道菜的其他照片不像（0.606）
 dataset/tw-dataset-2024/擔仔麵/擔仔麵-26.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理
 dataset/tw-dataset-2024/擔仔麵/擔仔麵-28.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理；菜名排名第 19（最像花枝丸）；和菜名的相似度低（0.372）；和同一道菜的其他照片不像（0.570）
 dataset/tw-dataset-2024/擔仔麵/擔仔麵-29.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理；菜名排名第 36（最像太陽餅）；和菜名的相似度低（0.374）；和同一道菜的其他照片不像（0.570）
-dataset/tw-dataset-2024/擔仔麵/擔仔麵-31.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 9（最像乾麵）；和同一道菜的其他照片不像（0.545）
+# 加回：dataset/tw-dataset-2024/擔仔麵/擔仔麵-31.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 9（最像乾麵）；和同一道菜的其他照片不像（0.545）
 dataset/tw-dataset-2024/擔仔麵/擔仔麵-32.jpg	建議加回：看圖是這道菜，只是分數低；和同一道菜的其他照片不像（0.611）
 dataset/tw-dataset-2024/擔仔麵/擔仔麵-37.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理
 dataset/tw-dataset-2024/擔仔麵/擔仔麵-41.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理；菜名排名第 12（最像仙草）；和菜名的相似度低（0.363）；和同一道菜的其他照片不像（0.569）
@@ -87,7 +87,7 @@ dataset/tw-dataset-2024/珍珠奶茶/珍珠奶茶-31.jpg	看圖不正確：資�
 dataset/tw-dataset-2024/珍珠奶茶/珍珠奶茶-34.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理；和同一道菜的其他照片不像（0.551）
 dataset/tw-dataset-2024/珍珠奶茶/珍珠奶茶-45.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理
 dataset/tw-dataset-2024/甜不辣/甜不辣-10.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理
-dataset/tw-dataset-2024/甜不辣/甜不辣-13.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 6（最像紅油抄手）；和同一道菜的其他照片不像（0.607）
+# 加回：dataset/tw-dataset-2024/甜不辣/甜不辣-13.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 6（最像紅油抄手）；和同一道菜的其他照片不像（0.607）
 dataset/tw-dataset-2024/甜不辣/甜不辣-26.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理；和同一道菜的其他照片不像（0.516）
 dataset/tw-dataset-2024/甜不辣/甜不辣-42.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理；和同一道菜的其他照片不像（0.592）
 dataset/tw-dataset-2024/甜不辣/甜不辣-43.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理；菜名排名第 7（最像花枝丸）
@@ -134,11 +134,11 @@ dataset/tw-dataset-2024/紅豆餅/紅豆餅-44.jpg	看圖不正確：資料集�
 dataset/tw-dataset-2024/紅豆餅/紅豆餅-45.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理；菜名排名第 26（最像棉花糖）；和菜名的相似度低（0.373）；和同一道菜的其他照片不像（0.569）
 dataset/tw-dataset-2024/紅豆餅/紅豆餅-47.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理；和同一道菜的其他照片不像（0.584）
 dataset/tw-dataset-2024/紅豆餅/紅豆餅-8.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理；和同一道菜的其他照片不像（0.599）
-dataset/tw-dataset-2024/肉圓/肉圓-10.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 12（最像碗粿）
+# 加回：dataset/tw-dataset-2024/肉圓/肉圓-10.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 12（最像碗粿）
 dataset/tw-dataset-2024/肉圓/肉圓-19.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理
 dataset/tw-dataset-2024/肉圓/肉圓-33.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理；菜名排名第 8（最像生煎包）
 dataset/tw-dataset-2024/肉圓/肉圓-49.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理；和同一道菜的其他照片不像（0.591）
-dataset/tw-dataset-2024/肉圓/肉圓-9.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 6（最像碗粿）
+# 加回：dataset/tw-dataset-2024/肉圓/肉圓-9.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 6（最像碗粿）
 dataset/tw-dataset-2024/臭豆腐/臭豆腐-13.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理
 dataset/tw-dataset-2024/臭豆腐/臭豆腐-27.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理；菜名排名第 22（最像魷魚羹）
 dataset/tw-dataset-2024/臭豆腐/臭豆腐-35.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理
@@ -175,7 +175,7 @@ dataset/tw-dataset-2024/雞排/雞排-0.jpg	看圖不正確：資料集標錯：
 dataset/tw-dataset-2024/雞排/雞排-11.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理；菜名排名第 12（最像三杯雞）
 dataset/tw-dataset-2024/雞排/雞排-12.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理；菜名排名第 81（最像客家小炒）；和菜名的相似度低（0.354）；和同一道菜的其他照片不像（0.517）
 dataset/tw-dataset-2024/雞排/雞排-21.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理
-dataset/tw-dataset-2024/雞排/雞排-27.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 9（最像酥炸蚵仔）
+# 加回：dataset/tw-dataset-2024/雞排/雞排-27.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 9（最像酥炸蚵仔）
 dataset/tw-dataset-2024/雞排/雞排-47.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理
 dataset/tw-dataset-2024/雞排/雞排-6.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理
 dataset/tw-dataset-2024/魯肉飯/魯肉飯-17.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理
@@ -207,6 +207,8 @@ dataset/tw-dataset-2024/麻辣鍋/麻辣鍋-44.jpg	看圖不正確：資料集�
 dataset/tw-dataset-2024/麻辣鍋/麻辣鍋-46.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理
 dataset/tw-dataset-2024/麻辣鍋/麻辣鍋-48.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理；菜名排名第 64（最像花生麻糬）；和菜名的相似度低（0.370）
 dataset/tw-dataset-2024/麻辣鍋/麻辣鍋-6.jpg	看圖不正確：資料集標錯：招牌、人、店面，或其他料理；菜名排名第 26（最像花枝丸）；和菜名的相似度低（0.370）
+wikimedia/seaweed-salad/Miyeokmuchim.jpg	韓國涼拌海帶芽，不是台灣的涼拌海帶絲（2026-12-26）
+wikimedia/tempura-tianbula/Satsumaage.jpg	日本薩摩揚，不是台灣甜不辣（2026-12-26；已有其他正確照片）
 # 加回：wikimedia/aiyu-jelly/Aiyu jelly by abon in Taiwan.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 151（最像冬瓜茶）；和菜名的相似度低（0.351）
 # 加回：wikimedia/aiyu-jelly/Aiyu jelly by abon.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 88（最像酸辣湯）；和菜名的相似度低（0.360）
 wikimedia/aiyu-jelly/Awkeotsang Makino Corner.JPG	看圖不正確：植物、生鮮或原料，不是做好的料理；菜名排名第 17（最像檸檬愛玉）；和菜名的相似度低（0.365）
@@ -254,7 +256,7 @@ wikimedia/cabbage-roll/Postna sarma (vegetarian sarma, Cuisine of Serbia).jpg	�
 wikimedia/caozai-guo/Distributing auspicious offerings at the Yuanjiao Festival of Nanliao Fumei Temple.jpg	看圖不正確：店面、招牌、街景或人，看不到這道菜；菜名排名第 28（最像鹹水雞）；和菜名的相似度低（0.357）；和同一道菜的其他照片不像（0.580）
 wikimedia/caozai-guo/仁利菜包店頭照片.jpg	看圖不正確：店面、招牌、街景或人，看不到這道菜；和同一道菜的其他照片不像（0.628）
 wikimedia/caozai-guo/鹹花豆.jpg	看圖不正確：其他料理，或看不出是這道菜
-wikimedia/chiayi-turkey-rice/Bowl of Chiayi turkey rice 2006-10-07.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 12（最像麻醬麵）
+# 加回：wikimedia/chiayi-turkey-rice/Bowl of Chiayi turkey rice 2006-10-07.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 12（最像麻醬麵）
 wikimedia/chicken-feet/Chicken feet packaged.jpg	看圖不正確：包裝或還沒煮的半成品
 wikimedia/chicken-feet/Chicken feet. Hong Kong. (16841735339).jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 15（最像糖葫蘆）
 wikimedia/chicken-feet/Chicken foot on rice.jpg	看圖不正確：其他料理，或看不出是這道菜
@@ -290,8 +292,8 @@ wikimedia/duck-blood/Tiết canh vịt (46800).jpg	看圖不正確：外國料�
 wikimedia/duck-blood/Tiết canh vịt (92161).jpg	看圖不正確：外國料理或外國做法
 wikimedia/duck-blood/Tiết canh vịt.jpg	看圖不正確：外國料理或外國做法；菜名排名第 7（最像草仔粿）
 wikimedia/duck-tongue/Chilled duck tongue.jpg	看圖不正確：植物、生鮮或原料，不是做好的料理
-wikimedia/duck-tongue/Duck tongue, cooked - 01.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 6（最像滷味）
-wikimedia/duck-tongue/Duck tongue, cooked - 02.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 6（最像滷味）
+# 加回：wikimedia/duck-tongue/Duck tongue, cooked - 01.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 6（最像滷味）
+# 加回：wikimedia/duck-tongue/Duck tongue, cooked - 02.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 6（最像滷味）
 wikimedia/duck-tongue/Duck tongue.jpg	看圖不正確：植物、生鮮或原料，不是做好的料理
 wikimedia/eel-noodles/15-台南早餐富盛號碗粿 (29484620896).jpg	看圖不正確：其他料理，或看不出是這道菜；菜名排名第 73（最像碗粿）
 wikimedia/eel-noodles/丹丹漢堡 Dain Dain Burger (30957912775).jpg	看圖不正確：其他料理，或看不出是這道菜；菜名排名第 177（最像甜不辣）；和菜名的相似度低（0.331）
@@ -369,7 +371,7 @@ wikimedia/garlic-broccoli/Noodle stir fry with chicken, shrimp, and broccoli (18
 wikimedia/garlic-clams/Steamedclams.jpg	看圖不正確：其他料理，或看不出是這道菜
 wikimedia/garlic-clams/Yummy bowl of steamed clams in broth.jpg	看圖不正確：外國料理或外國做法
 wikimedia/general-tso-chicken/General Tso's Chicken, The Great Wall Bar & Restaurant, Tilbury, Ontario, 2026-09-07 02.jpg	看圖不正確：外國料理或外國做法
-wikimedia/ginger-duck/嘉味薑母鴨 (25363067049).jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 10（最像牛肉湯）
+# 加回：wikimedia/ginger-duck/嘉味薑母鴨 (25363067049).jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 10（最像牛肉湯）
 wikimedia/gong-wan-soup/Bakmi Bangka Bakso Kuah 3.jpg	看圖不正確：外國料理或外國做法；菜名排名第 14（最像魚湯米粉）
 wikimedia/gong-wan-soup/Bun Moc Ha Noi.jpg	看圖不正確：外國料理或外國做法
 wikimedia/gong-wan-soup/Miswajf7582.JPG	看圖不正確：外國料理或外國做法
@@ -477,7 +479,7 @@ wikimedia/pork-liver-soup/Mykyrokka.jpg	看圖不正確：外國料理或外國�
 wikimedia/pork-liver-soup/Vegetable pork barley soup with chicken livers and sour cream, by Silar 2010 I.JPG	看圖不正確：外國料理或外國做法；菜名排名第 27（最像綠豆湯）
 wikimedia/pork-liver-soup/金边粉 Cambodian Rice Noodle Soup - Thanh Ha AUD7.50 (3438081634).jpg	看圖不正確：外國料理或外國做法
 wikimedia/pork-ribs-herbal-soup/藥燉排骨 (37606124825).jpg	看圖不正確：店面、招牌、街景或人，看不到這道菜；菜名排名第 161（最像鹽酥雞）；和菜名的相似度低（0.382）
-wikimedia/pork-ribs-herbal-soup/藥燉排骨.JPG	建議加回：看圖是這道菜，只是分數低；和同一道菜的其他照片不像（0.586）
+# 加回：wikimedia/pork-ribs-herbal-soup/藥燉排骨.JPG	建議加回：看圖是這道菜，只是分數低；和同一道菜的其他照片不像（0.586）
 wikimedia/pork-ribs-herbal-soup/藥燉排骨攤販 (52445026978).jpg	看圖不正確：店面、招牌、街景或人，看不到這道菜；菜名排名第 175（最像蚵仔煎）；和菜名的相似度低（0.360）
 wikimedia/pork-thick-soup/Chinese-style geng with meat, fish cakes, and squid.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 8（最像餛飩湯）
 wikimedia/pork-thick-soup/FarmSoup.jpg	看圖不正確：外國料理或外國做法
@@ -495,6 +497,7 @@ wikimedia/rice-ball-fantuan/Spam rice ball from convenience store in Ishigaki.jp
 wikimedia/rice-ball-fantuan/Taiwanese rice balls.jpg	看圖不正確：包裝或還沒煮的半成品
 wikimedia/scallion-bun/Cousins Maine Lobster - SF Bay Area - June 2023 - Sarah Stierch 03.jpg	看圖不正確：龍蝦堡，不是花捲；菜名排名第 95（最像大腸包小腸）；和菜名的相似度低（0.346）
 wikimedia/scallion-bun/Lobster Roll at the Lobster Claw, Bar Harbor.jpg	看圖不正確：龍蝦堡，不是花捲；菜名排名第 74（最像蝦捲）
+wikimedia/scallion-bun/Mandarinrolls.jpg	看圖不確定：標題只寫花捲，看不到蔥花；已經換成兩張看得到蔥的
 wikimedia/scallion-bun/Sam's Anchor Cafe - April 2019 - Stierch 05.jpg	看圖不正確：龍蝦堡，不是花捲；菜名排名第 20（最像三明治）；和菜名的相似度低（0.372）
 wikimedia/scallion-bun/Sam's Anchor Cafe - April 2019 - Stierch 08.jpg	看圖不正確：龍蝦堡，不是花捲；菜名排名第 26（最像三明治）；和菜名的相似度低（0.391）
 wikimedia/seafood-congee/Food 炸四破魚, 炸虱目魚, 鮑魚海鮮粥, 嘉義鮑魚海產粥, 台北 (25362628825).jpg	看圖不正確：其他料理，或看不出是這道菜；菜名排名第 33（最像炸魚皮）
@@ -549,8 +552,8 @@ wikimedia/sweet-potato-leaves/Framed by Sweet Potato Leaves – A Cat in Nature�
 wikimedia/sweet-potato-leaves/Framed by Sweet Potato Leaves, A Cat in Nature’s Circle.jpg	看圖不正確：植物、生鮮或原料，不是做好的料理
 wikimedia/sweet-potato-leaves/Ipomoea batatas (Sweet Potato) Flower.jpg	看圖不正確：植物、生鮮或原料，不是做好的料理
 wikimedia/sweet-potato-leaves/Sweet potato leaves insect damage.jpg	看圖不正確：植物、生鮮或原料，不是做好的料理
-wikimedia/taro-cake/A Taro cake.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 12（最像地瓜粥）
-wikimedia/three-cup-chicken/Sanbeiji.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 9（最像塔香炒蛤蜊）
+# 加回：wikimedia/taro-cake/A Taro cake.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 12（最像地瓜粥）
+# 加回：wikimedia/three-cup-chicken/Sanbeiji.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 9（最像塔香炒蛤蜊）
 wikimedia/winter-melon-tea/Popcorn iced latte - Iydea 2025-06-21.jpg	看圖不正確：外國料理或外國做法
 wikimedia/winter-melon-tea/Winter Melon Tea (Taiwan).jpg	看圖不正確：其他料理，或看不出是這道菜
 wikimedia/wonton-soup/Kuai Tiau Pak Mo.jpg	看圖不正確：外國料理或外國做法

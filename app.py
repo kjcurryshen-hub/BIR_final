@@ -4,13 +4,15 @@ import argparse
 import json
 import logging
 import mimetypes
+import socket
+import threading
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote, urlsplit
 
 import places
-from catalog import (PAGE_ASSETS, WEB, load_catalog, photo_file, photo_paths, render_chat_page, render_page,
-                     render_places_page, set_main_photo)
+from catalog import (PAGE_ASSETS, WEB, load_catalog, load_side_dishes, photo_file, photo_paths, render_chat_page,
+                     render_page, render_places_page, set_main_photo)
 from encoders import MODELS
 
 MAX_REQUEST = 3 * 1024 * 1024
@@ -55,13 +57,33 @@ def chat_inputs(data):
     return message, photo, context
 
 
-def chat_answer(index, recipes, message, photo, context):
+def chat_answer(index, recipes, message, photo, context, sides=(), plates=None):
+    # sides: the foods of a bento (catalog.load_side_dishes). plates: plates.PlateReader, or None to treat every photo as
+    # one dish. Its model is loaded at the first bento photo: without a network (the first time) the photo is one dish.
     import chat
 
     def search(query, conditions):
         return index.search("text", "recipe", query, None, conditions=conditions)["results"]
 
-    return chat.respond(message, photo, context, recipes, search, index.recognize)
+    def read_plate(photo, recognition):
+        if recognition is not None and not plates.several(recognition):
+            return None
+        try:
+            return plates.read(photo)
+        except OSError:
+            logging.exception("無法載入切開照片的模型")
+            return {"items": [], "regions": 0, "failed": True}
+
+    return chat.respond(message, photo, context, recipes, search, index.recognize,
+                        sides, read_plate if plates else None)
+
+
+def load_plates(plates):
+    # In the background after the start: the first time the model that cuts photos (156 MB) is downloaded.
+    try:
+        plates.load()
+    except Exception as error:   # the site works without it, and the next bento photo tries again
+        logging.warning("切開便當照片的模型還沒載入，附上便當照片時會再試一次：%s", error)
 
 
 class RecipeHandler(BaseHTTPRequestHandler):
@@ -116,7 +138,8 @@ class RecipeHandler(BaseHTTPRequestHandler):
 
         try:
             if route == "/api/chat":
-                result = chat_answer(self.server.index, self.server.recipes, *chat_inputs(data))
+                result = chat_answer(self.server.index, self.server.recipes, *chat_inputs(data),
+                                     getattr(self.server, "sides", ()), getattr(self.server, "plates", None))
             elif route == "/api/places":
                 result = places.search(data, self.server.recipes, places.api_key())
             else:
@@ -131,12 +154,24 @@ class RecipeHandler(BaseHTTPRequestHandler):
         self.respond_json(HTTPStatus.OK, result)
 
 
+def lan_address():
+    # Address of this computer on the local network, or None without a network. Connecting a UDP socket sends nothing: it
+    # only makes the system choose the network card.
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as probe:
+        try:
+            probe.connect(("192.0.2.1", 9))
+            return probe.getsockname()[0]
+        except OSError:
+            return None
+
+
 def main():
     parser = argparse.ArgumentParser(description="台灣小吃圖鑑")
     parser.add_argument("--preview", action="store_true", help="用瀏覽器端的輕量比對預覽介面")
     parser.add_argument("--device", choices=("cpu", "cuda"), help="指定 CLIP 執行裝置")
     parser.add_argument("--model", choices=MODELS, help="使用的模型（預設讀 config.json 的 model）")
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--lan", action="store_true", help="同一個 Wi-Fi 的手機也能開（預設只有這台電腦能開）")
     args = parser.parse_args()
 
     catalog = load_catalog()
@@ -163,7 +198,7 @@ def main():
             set_main_photo(recipe, typical.get(recipe["id"], 0))
 
     engine = "preview" if args.preview else "clip"
-    with ThreadingHTTPServer(("127.0.0.1", args.port), RecipeHandler) as server:
+    with ThreadingHTTPServer(("0.0.0.0" if args.lan else "127.0.0.1", args.port), RecipeHandler) as server:
         server.assets = assets
         server.index = index
         server.page = render_page(catalog, engine).encode("utf-8")
@@ -171,7 +206,17 @@ def main():
         google = bool(places.api_key())
         server.places_page = render_places_page(catalog, engine, google).encode("utf-8")
         server.recipes = catalog["recipes"]
+        side_dishes = load_side_dishes(catalog["recipes"])
+        server.sides = side_dishes["sides"]
+        if index is not None:
+            from plates import PlateReader
+            server.plates = PlateReader(index, side_dishes)
+            threading.Thread(target=load_plates, args=(server.plates,), daemon=True).start()
         print(f"台灣小吃圖鑑已啟動，請開啟 http://127.0.0.1:{server.server_port}", flush=True)
+        if args.lan:
+            address = lan_address()
+            print(f"手機請連同一個 Wi-Fi，開啟 http://{address}:{server.server_port}" if address
+                  else "找不到區域網路位址，請確認電腦已連上 Wi-Fi。", flush=True)
         print("找店家頁：" + ("使用 Google 地圖評分" if google else f"沒有設定 {places.KEY_NAME}，使用觀光署開放資料"), flush=True)
         try:
             server.serve_forever()

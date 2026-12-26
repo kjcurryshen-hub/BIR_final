@@ -135,6 +135,19 @@ class UnknownMatchTest(TempIndex):
         index.photo_owner = np.append(index.photo_owner, 0)
         self.assertIsNone(index.unknown_match(vector))
 
+    def test_usual_similarity_of_the_index(self):
+        # Pairs of photos 0.3 rad apart, every pair on its own two axes: the nearest other photo has similarity cos(0.3).
+        pairs = 30
+        vectors = np.zeros((2 * pairs, 2 * pairs))
+        for pair in range(pairs):
+            for photo, angle in enumerate((0.0, 0.3)):
+                vectors[2 * pair + photo, 2 * pair:2 * pair + 2] = np.cos(angle), np.sin(angle)
+        # Copies of one picture (similarity 1) are not neighbours, and a small index keeps the strict limit.
+        self.assertAlmostEqual(retrieval.usual_similarity(vectors), np.cos(0.3))
+        self.assertAlmostEqual(retrieval.usual_similarity(np.concatenate([vectors, vectors])), np.cos(0.3))
+        self.assertEqual(retrieval.usual_similarity(vectors[:retrieval.ENOUGH_PHOTOS - 1]), retrieval.SAME_PHOTO)
+        self.assertEqual(retrieval.usual_similarity(np.zeros((0, 4))), retrieval.SAME_PHOTO)
+
     def test_labels_are_never_search_results(self):
         index = self.index()
         recipe_ids = {recipe["id"] for recipe in self.recipes}
@@ -191,6 +204,24 @@ class PhotoNameTest(TempIndex):
         # The same picture as a photo in the index keeps its dish.
         index.photo_vectors[1, 2] = 1.1
         self.assertEqual(int(np.argmax(index.photo_ranking(vector)[0])), 1)
+
+    def test_the_middle_of_the_photo_counts_as_well(self):
+        # A plate in the middle of a brown table: the whole photo looks like 牛肉麵, its middle like 蚵仔煎.
+        photo = Image.new("RGB", (40, 30), "brown")
+        photo.paste(Image.new("RGB", (30, 22), "orange"), (5, 4))
+        index = self.index(labels={"labels": []})
+        self.assertEqual(index.encode_query(photo).shape[0], 1)
+        self.assertEqual(index.recognize(photo)["results"][0]["id"], "beef")
+        index = retrieval.ClipIndex(self.recipes, encoder=KeyEncoder(), threshold=0.5, unknown_labels={"labels": []},
+                                    center_weight=0.7)
+        with mock.patch.object(retrieval, "SAME_PHOTO", 1.01):
+            self.assertEqual(index.encode_query(photo).shape[0], 2)
+            result = index.recognize(photo)
+            self.assertEqual([item["id"] for item in result["results"][:2]], ["oyster", "beef"])
+            ranked = index.search("image", "recipe", "", photo)["results"]
+            self.assertEqual([item["id"] for item in ranked[:2]], ["oyster", "beef"])
+        # A photo of the index itself is recognised by the whole picture.
+        self.assertEqual(index.recognize(photo)["results"][0]["id"], "beef")
 
     def test_a_dish_without_photos_is_found_by_its_name(self):
         self.recipes[0].update(image=None, photos=[])

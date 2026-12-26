@@ -166,6 +166,7 @@ function renderBrowse() {
 
 // A photo of food the database does not have (data/unknown_labels.json): only the closest dishes, as a reference.
 const REFERENCE_RESULTS = 3;
+const NOTHING_FITS = 0.6;   // as in retrieval.py
 
 function renderResults(response, mode, target) {
   const unknown = mode === "image" ? response.unknown : null;
@@ -174,7 +175,9 @@ function renderResults(response, mode, target) {
   state.people = response.people || null;
   $("browse-tools").hidden = true;
   $("results-title").textContent = "搜尋結果";
-  $("result-count").textContent = `${results.length} 道料理${unknown ? "（僅供參考）" : ""}`;
+  // Nothing in the database fits well (「披薩」): the closest dishes are only a reference.
+  const weak = !unknown && results.length > 0 && Math.max(...results.map(({ fit }) => fit)) < NOTHING_FITS;
+  $("result-count").textContent = `${results.length} 道料理${unknown ? "（僅供參考）" : weak ? "（沒有很相符的料理，僅供參考）" : ""}`;
   $("reset-results").hidden = false;
   const conditions = response.conditions || [];
   $("applied-conditions").hidden = conditions.length === 0 && !unknown;
@@ -187,13 +190,12 @@ function renderResults(response, mode, target) {
   $("empty-hint").textContent = conditions.length
     ? "沒有料理同時符合所有條件，試著放寬時間、熱量或食材限制。"
     : "可以換個料理名稱或只輸入一種食材試試。";
-  const top = Math.max(...results.map(({ score }) => score), 1e-9);
   $("recipe-grid").classList.add("is-results");
   $("recipe-grid").innerHTML = results.map((result, i) => {
     const recipe = recipeById.get(result.id);
-    const relative = Math.max(0.04, Math.min(1, result.score / top));
+    const relative = Math.max(0.04, Math.min(1, result.fit));
     const extra = `
-      <span class="match-meter" title="相對於第一名的分數">
+      <span class="match-meter" title="和搜尋內容的相符程度">
         <span class="meter-track"><span class="meter-fill" style="--value:${relative.toFixed(3)}"></span></span>
         <span class="meter-label">${Math.round(relative * 100)}%</span>
       </span>
@@ -541,7 +543,7 @@ function openRecipe(id, fromHash = false) {
   const ref = recipe.nutrition_reference;
   // Portions counted as 「不含湯水」 divide the raw ingredient weight; a finished sample is a ready-to-eat weight.
   const rawWeight = (recipe.adjustments || []).some((item) => item.includes("不含湯水"))
-    ? (ref ? "食材加總的一份重量以生食材計。" : "一份的重量以生食材計。") : "";
+    ? (ref ? "食材加總的一份重量以生食材計。" : `一份的重量以生食材計${["soup", "bowl-soup"].includes(recipe.portion_rule?.category) ? "，不含湯水" : ""}。`) : "";
   const nutritionNote = (ref
     ? `熱量採食藥署市售成品樣本「${escapeHtml(ref.sample)}」× 店家份量 ${escapeHtml(ref.portion)}（約 ${ref.grams} g）；用食材加總估算則是每份約 ${formatNumber.format(recipe.nutrition_ingredients.kcal)} kcal。`
     : `熱量依食材重量與店家份量（一份約 ${recipe.portion_rule ? recipe.portion_rule.grams : "—"} g）換算。`) + rawWeight;

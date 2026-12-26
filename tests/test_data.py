@@ -1,5 +1,6 @@
 """Data checks: ingredients, portions and nutrition of every dish must describe the same food."""
 
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -34,20 +35,20 @@ class DataTests(unittest.TestCase):
 
     def test_sweet_dishes_count_the_syrup(self):
         # A shop bowl or cup: grams of sugar per serving, and a sensible range of kcal.
-        expected = {"mango-shaved-ice": (25, 400, 520), "shaved-ice": (28, 300, 420), "douhua": (25, 300, 400),
+        expected = {"mango-shaved-ice": (25, 400, 520), "shaved-ice": (25, 300, 420), "douhua": (25, 300, 400),
                     "aiyu-jelly": (35, 120, 160), "green-bean-soup": (35, 220, 280), "red-bean-soup": (35, 280, 350),
-                    "burning-grass-jelly": (30, 380, 490), "taro-balls": (25, 380, 470), "milk-tea": (48, 320, 400),
-                    "fruit-tea": (35, 230, 290)}
+                    "burning-grass-jelly": (45, 380, 490), "taro-balls": (25, 380, 470), "milk-tea": (48, 320, 400),
+                    "fruit-tea": (53, 230, 290)}
         for recipe_id, (sugar, low, high) in expected.items():
             recipe = RECIPES[recipe_id]
             with self.subTest(recipe=recipe["title"]):
-                total = sum(item["grams"] for item in recipe["ingredients"] if item["nutrient_id"] == "N0100201")
+                total = sum(item["grams"] for item in recipe["ingredients"] if item["nutrient_id"] in ("N0100201", "N0100401"))
                 self.assertAlmostEqual(total / recipe["servings"], sugar, delta=1)
                 self.assertTrue(low <= recipe["nutrition"]["kcal"] <= high, recipe["nutrition"]["kcal"])
 
     def test_added_oil_matches_its_note(self):
         noted = [recipe for recipe in RECIPES.values() if any("原食譜沒有寫油量" in note for note in recipe["adjustments"])]
-        self.assertEqual(len(noted), 37)
+        self.assertEqual(len(noted), 34)
         for recipe in noted:
             with self.subTest(recipe=recipe["title"]):
                 oil = [item for item in recipe["ingredients"] if item["nutrient_id"] == "M1800101"]
@@ -59,6 +60,27 @@ class DataTests(unittest.TestCase):
             for item in recipe["ingredients"]:
                 if item["name"] in ("油蔥酥", "紅蔥酥", "蔥油酥", "油蔥"):
                     self.assertEqual(item["nutrient_id"], "P0200601", recipe["title"])
+
+    def test_main_ingredients_are_in_the_ingredient_list(self):
+        for recipe in RECIPES.values():
+            names = {item["name"] for item in recipe["ingredients"]}
+            self.assertLessEqual(set(recipe["main_ingredients"]), names, recipe["title"])
+
+    def test_changed_ingredients_say_so(self):
+        # Recipes adjusted to the plain Taiwanese version: the note is there and the taken out food is gone from the steps.
+        changed = [recipe for recipe in RECIPES.values() if recipe["adjustments"] and recipe["adjustments"][0].startswith("配料依台灣原味調整")]
+        self.assertEqual(len(changed), 87)
+        for recipe in changed:
+            note = recipe["adjustments"][0]
+            if "拿掉" not in note or recipe["id"] == "four-herb-soup":
+                continue
+            names = [name for item in recipe["ingredients"] for name in (item["name"], *item.get("aliases", []))]
+            for food in re.split("[：；。]", note.split("拿掉", 1)[1])[0].split("、"):
+                food = re.sub("（.*", "", food)
+                if any(food in name for name in names) or food in ("蔥", "鹽"):
+                    continue
+                with self.subTest(recipe=recipe["title"], food=food):
+                    self.assertNotIn(food, "".join(recipe["steps"]) + recipe["description"])
 
     def test_every_recipe_is_complete(self):
         for recipe in RECIPES.values():

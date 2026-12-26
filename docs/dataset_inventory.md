@@ -6,6 +6,8 @@
 | --- | --- | --- | --- | ---: | ---: |
 | tw-dataset-2024 | [treeleaves30760/tw-dataset-2024](https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024) | foods/ 類別 | 學術研究、非商業使用（照片來自 Flickr，著作權屬原作者） | 39 | 1950 |
 | food101 | [ethz/food101](https://huggingface.co/datasets/ethz/food101) | validation split | 學術研究使用（Food-101，照片來自 foodspotting.com） | 101 | 25250 |
+| uec-food256 | [hieupth/uec256_384](https://huggingface.co/datasets/hieupth/uec256_384) | data/photo_extra.txt 列出的照片（逐張看過） | 限非商業研究使用（UEC-Food256，Kawano & Yanai 2014；照片來自網路，著作權屬原作者） | 34 | 409 |
+| isia-food500 | [advancedcv/isiafoodcap_all](http://123.57.42.89/FoodComputing-Dataset/ISIA-Food500.html) | data/photo_extra.txt 列出的照片（逐張看過） | 限非商業研究使用（ISIA Food-500，Min 等人 2020；照片來自網路，著作權屬原作者） | 24 | 215 |
 
 ## tw-dataset-2024
 
@@ -160,3 +162,75 @@
 | tiramisu | 250 |
 | tuna_tartare | 250 |
 | waffles | 250 |
+
+## uec-food256
+
+本機資料夾：`data/external/raw/uec-food256/`
+
+| 類別 | 張數 |
+| --- | ---: |
+| almond_jelly | 12 |
+| beef_curry | 10 |
+| braised_meat_ball | 13 |
+| cabbage_roll | 13 |
+| chinese_soup | 6 |
+| chow_mein | 10 |
+| cold_tofu | 13 |
+| crullers | 13 |
+| custard_tart | 12 |
+| fish_ball_soup | 13 |
+| fried_rice | 11 |
+| fried_shrimp | 12 |
+| glutinous_oil_rice | 13 |
+| hainan_chicken_rice | 10 |
+| hot_pot | 12 |
+| hot_sour_soup | 11 |
+| inarizushi | 14 |
+| kung_pao_chicken | 12 |
+| lemon_fig_jelly | 22 |
+| mapo_tofu | 12 |
+| moon_cake | 12 |
+| oden | 14 |
+| pork_belly | 16 |
+| pork_bun | 7 |
+| potage | 4 |
+| rice_vermicelli | 13 |
+| salt_pepper_shrimp | 10 |
+| sandwiches | 12 |
+| steamed_egg | 12 |
+| three_cup_chicken | 14 |
+| twice_cooked_pork | 12 |
+| wonton_soup | 15 |
+| xiao_long_bao | 12 |
+| zha_jiang_mian | 12 |
+
+## isia-food500
+
+本機資料夾：`data/external/raw/isia-food500/`
+
+| 類別 | 張數 |
+| --- | ---: |
+| Charqui | 5 |
+| Congee | 7 |
+| Corn_soup | 3 |
+| Dandan_noodles | 10 |
+| Doufunao | 12 |
+| Drunken_chicken | 13 |
+| Fried_Tofu | 5 |
+| Hongshao_rou | 9 |
+| Jiuniang | 16 |
+| kebab | 11 |
+| Noodle_soup | 1 |
+| Pickled_cucumber | 1 |
+| Pig_s_trotters | 12 |
+| Pineapple_tart | 4 |
+| Red_bean_ice | 11 |
+| Rice_ball | 13 |
+| Shrimp_ball | 1 |
+| Steamed_clams | 6 |
+| Stir-fried_tomato_and_scrambled_eggs | 13 |
+| Suanmeitang | 16 |
+| White_cut_chicken | 19 |
+| Wonton_noodles | 10 |
+| Yeung_Chow_fried_rice | 5 |
+| Zongzi | 12 |
