@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 import places
+from conditions import recipe_traits
 
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "web"
@@ -15,6 +16,9 @@ DATA = ROOT / "data"
 MACROS = ("kcal", "protein", "fat", "carbs")
 # Photos of a recipe, by source_type:
 #   wikimedia  the main photo from tools/fetch_photos.py (recipe "image" + "photo_source")
+#   openverse, openimages, opendata
+#              freely licensed photos found with Openverse or in Open Images, and government open data; added with
+#              tools/add_photos.py after a person looked at them (records in "photos", with author and license)
 #   own        photos the team took: web/images/own/<recipe id>/*.webp|jpg|png, or records in "photos"
 #   dataset    photos imported by tools/import_dataset.py apply into data/external/ (records in "photos")
 # A photo's "image" is the path the page loads; dataset photos are served from data/external/.
@@ -24,8 +28,8 @@ PHOTO_SUFFIXES = (".webp", ".jpg", ".jpeg", ".png")
 WHEEL = ("beef-noodles", "douhua", "mian-xian-pig-intestine", "stinky-tofu", "mango-shaved-ice", "chiayi-turkey-rice",
          "beef-soup-tainan", "sweet-potato-balls", "drunken-chicken", "milkfish-belly-congee", "shuijiao", "tomato-egg",
          "mixed-noodles-oil", "mi-tai-mu", "hakka-stir-fry", "century-egg-tofu")
-SOURCE_TYPES = ("wikimedia", "own", "dataset")
-MAIN_PHOTO_ORDER = {"wikimedia": 0, "own": 0, "dataset": 1}
+SOURCE_TYPES = ("wikimedia", "openverse", "openimages", "opendata", "own", "dataset")
+MAIN_PHOTO_ORDER = {kind: int(kind == "dataset") for kind in SOURCE_TYPES}
 
 
 def write_catalog_json(path, catalog):
@@ -94,6 +98,8 @@ def photo_line(recipe_id, photo, dataset_lines):
     if photo["source_type"] == "wikimedia":
         name = photo.get("file") or commons_file(photo.get("url"))
         return f"wikimedia/{recipe_id}/{name}" if name else None
+    if photo["source_type"] in ("openverse", "openimages", "opendata") and photo.get("file"):
+        return f"{photo['source_type']}/{recipe_id}/{photo['file']}"
     return None
 
 
@@ -136,6 +142,7 @@ def load_catalog(with_quarantined=False):
         if recipe["id"] in ids:
             raise ValueError(f"重複的食譜 ID：{recipe['id']}")
         ids.add(recipe["id"])
+        recipe["traits"] = recipe_traits(recipe)
         for item in recipe["ingredients"]:
             entry = nutrients[item["nutrient_id"]]
             item["nutrient_sample"] = entry["sample"]
@@ -299,9 +306,46 @@ def render_page(catalog, engine, **options):
                                                              "eat": places.dish_shops()}, **options)
 
 
+def load_side_dishes(recipes, path=None):
+    # The foods of a bento (plates.py, the chat page): {"sides": [...], "background": [...]}. Every side gets the nutrition of
+    # one portion, where it comes from and the recipe it belongs to ("recipe_id", or None).
+    path = path or DATA / "side_dishes.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    by_id = {recipe["id"]: recipe for recipe in recipes}
+    nutrients = {**json.loads((DATA / "nutrients.json").read_text(encoding="utf-8")), **data["nutrients"]}
+    sides = []
+    for item in data["sides"]:
+        if item.get("recipe") and item["recipe"] not in by_id:   # only with a part of the recipes (tests)
+            continue
+        side = {"id": item["id"], "side": True, "title": item["title"], "aliases": item["aliases"], "group": item["group"],
+                "grams": item["grams"], "cover": item["cover"], "count": bool(item.get("count")), "names": item["names"],
+                "recipe_id": item.get("recipe") or item.get("link")}
+        if item.get("recipe"):
+            # The share of a shop portion of that recipe.
+            recipe = by_id[item["recipe"]]
+            portion = recipe_grams(recipe)
+            side["nutrition"] = {key: round(recipe["nutrition"][key] * item["grams"] / portion, 0 if key == "kcal" else 1)
+                                 for key in MACROS}
+            side["source"] = f"食譜「{recipe['title']}」的 {item['grams']} g"
+        else:
+            side["ingredients"] = item["ingredients"]
+            side["nutrition"] = estimate_nutrition({"ingredients": item["ingredients"], "servings": 1}, nutrients)
+            side["source"] = "食藥署樣本：" + "、".join(f"{nutrients[part['nutrient_id']]['sample']} {part['grams']} g" for part in item["ingredients"])
+        sides.append(side)
+    return {"sides": sides, "background": data["background"]}
+
+
+def recipe_grams(recipe):
+    # Weight of a shop portion of a recipe.
+    reference = recipe.get("nutrition_reference") or {}
+    return reference.get("grams") or (recipe.get("portion_rule") or {})["grams"]
+
+
 def render_chat_page(catalog, engine, **options):
-    # The 「算這一餐」 page (chat and the meal).
-    return render_site_page("chat.html", catalog, engine, **options)
+    # The 「算這一餐」 page (chat and the meal). The foods of a bento go with it: they are only used for the meal.
+    keys = ("id", "side", "title", "aliases", "group", "grams", "count", "nutrition", "recipe_id", "source")
+    sides = [{key: side[key] for key in keys} for side in load_side_dishes(catalog["recipes"])["sides"]]
+    return render_site_page("chat.html", catalog, engine, {"sides": sides}, **options)
 
 
 def render_places_page(catalog, engine, google=False, **options):

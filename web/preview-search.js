@@ -28,13 +28,13 @@ const PreviewSearch = (() => {
     return found.map((term) => Boolean(term) && !matched.some((other) => other !== term && other.includes(term)));
   }
 
-  function textScore(query, recipe, target, nameMatch) {
+  function textScore(query, recipe, target, nameMatch, named = []) {
     const terms = target === "photo" ? recipe.visual_terms : recipe.search_terms;
     const clues = [...new Set(terms.filter((term) => hasTerm(query, term)))];
     const foods = recipe.ingredients
       .filter(({ name, aliases = [], nutrient_id }) => nutrient_id !== "water" && [name, ...aliases].some((term) => hasTerm(query, term)))
       .map(({ name }) => name);
-    const score = (nameMatch ? 9 : 0) + clues.length * 2.5 + foods.length * (target === "photo" ? 1 : 2);
+    const score = (nameMatch ? 9 : 0) + clues.length * 2.5 + Math.max(foods.length, named.filter((food) => QueryConditions.hasNamedFood(recipe, food)).length) * (target === "photo" ? 1 : 2);
     return { score, signals: { name_match: nameMatch, matched_ingredients: foods, matched_terms: clues } };
   }
 
@@ -114,14 +114,25 @@ const PreviewSearch = (() => {
     return result;
   }
 
+  // A dish below this fit is not listed, but there are always at least three (see retrieval.py FIT_SHOWN).
+  const FIT_SHOWN = 0.5;
+  const MIN_RESULTS = 3;
+  const SEARCH_LIMIT = 12;
+
   // conditions: already parsed (and possibly changed) conditions, used by the chat follow-ups.
   async function search({ mode, target, query, photo, conditions }, recipes) {
     const found = conditions || QueryConditions.parse(mode === "image" ? "" : query);
     const terms = normalized(query);
     const names = nameMatches(terms, recipes);
-    const text = recipes.map((recipe, index) => textScore(terms, recipe, target, names[index]));
+    const dishNames = recipes.map((recipe) => longestName(terms, recipe)).filter((name) => name && !/^[a-z0-9 ]+$/.test(name));
+    const cleaned = QueryConditions.clean(query, found);
+    const foods = mode === "image" ? [] : QueryConditions.namedFoods(cleaned, QueryConditions.foodWords(recipes), dishNames);
+    const text = recipes.map((recipe, index) => textScore(terms, recipe, target, names[index], foods));
     const signals = text.map(({ signals: values }) => (mode === "image" ? {} : { ...values }));
-    let scores = text.map(({ score }) => score);
+    let scores = text.map(({ score }, index) => {
+      const [tags, traits] = mode === "image" ? [0, 0] : QueryConditions.preferences(recipes[index], found);
+      return score + tags + traits * 2.5;
+    });
     if (mode !== "text") {
       const image = await photoScores(photo, recipes);
       image.forEach((value, i) => { signals[i].image_similarity = value; });
@@ -142,7 +153,17 @@ const PreviewSearch = (() => {
       if (!hasConditions) results = anyHit ? results.filter(({ score }) => score > 0) : [];
     }
     results.sort((a, b) => b.score - a.score);
-    results = QueryConditions.apply(results, recipes, found).slice(0, 12);
+    results = QueryConditions.apply(results, recipes, found);
+    if (found.pantry.length) {
+      const top = Math.max(...results.map(({ score }) => score), 1e-9);
+      results = results.map((result) => ({ ...result, fit: result.score / top }));
+    } else if (mode !== "text" || !QueryConditions.onlyConditions(query, found)) {
+      results = QueryConditions.fitResults(results, scores, recipes, found, foods, QueryConditions.onlyFoods(cleaned, foods));
+    } else {
+      results = results.map((result) => ({ ...result, fit: 1 }));  // nothing but conditions: every dish that meets them fits
+    }
+    const fitting = results.filter(({ fit }) => fit >= FIT_SHOWN).length;
+    results = results.slice(0, Math.min(SEARCH_LIMIT, Math.max(MIN_RESULTS, fitting)));
     return { results, conditions: QueryConditions.labels(found), people: found.people, query };
   }
 

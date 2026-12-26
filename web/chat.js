@@ -12,6 +12,7 @@ const MAX_TURNS = 60;
 const MAX_PHOTO_BYTES = 15 * 1024 * 1024;
 const EXAMPLES = [
   { text: "上傳這一餐的照片", note: "認出是哪道菜，算出營養", photo: true },
+  { text: "上傳便當的照片", note: "把每樣菜切開來認，估出總熱量", photo: true, message: "這是便當，分開算每樣菜" },
   { text: "我吃了滷肉飯和兩碗貢丸湯", note: "一次算好幾道" },
   { text: "兩人、海鮮、30 分鐘內", note: "用條件找料理" },
   { text: "冰箱有雞肉和高麗菜，熱量不要太高", note: "冰箱推薦" },
@@ -22,7 +23,12 @@ const input = $("chat-input");
 const form = $("chat-form");
 const photoInput = $("chat-photo");
 const recipeById = new Map(recipes.map((recipe) => [recipe.id, recipe]));
-const state = { store: { conversations: [], current: null }, photo: null, busy: false };
+// The foods of a bento (data/side_dishes.json): they are only used for the meal.
+const sides = DATA.sides || [];
+const foodById = new Map([...recipes, ...sides].map((food) => [food.id, food]));
+// lastPhoto: the photo of the last message, to look at it again in the other way (one dish or every food).
+const state = { store: { conversations: [], current: null }, photo: null, lastPhoto: null, busy: false };
+const AGAIN_RE = /^(這是便當，分開算每樣菜|只認一道菜)$/;
 
 function escapeHtml(value) {
   const chars = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -91,7 +97,7 @@ function dishCardHtml(card) {
     <div class="card-image">${photoHtml(card)}</div>
     <div class="dish-info">
       <h3>${escapeHtml(card.title)}</h3>
-      <p class="dish-meta">${escapeHtml(card.portion_label)}${card.grams ? `（約 ${card.grams} g）` : ""} · ${card.minutes} 分鐘</p>
+      <p class="dish-meta">${escapeHtml(card.portion_label)}${card.grams ? `（約 ${card.grams} g${card.without_soup ? "，不含湯水" : ""}）` : ""} · ${card.minutes} 分鐘</p>
       <p class="dish-kcal">${card.kcal} <small>kcal</small></p>
       <ul class="macros">
         <li class="protein">蛋白質 <b>${card.protein}</b> g</li>
@@ -143,10 +149,130 @@ function mealCardHtml(card) {
     <td>${escapeHtml(item.portion_label)} × ${item.count}</td><td>${item.kcal} kcal</td></tr>`).join("")}</tbody></table></section>`;
 }
 
-function cardsHtml(cards = []) {
+// ---------- the foods of a bento: the photo with an outline for every food, the list and the sum ----------
+
+const PLATE_COLOURS = 8;
+
+function plateCardHtml(card, turn) {
+  const editable = turn.answer === plateAnswer();
+  const label = (id) => escapeHtml(foodById.get(id)?.title || id);
+  const marks = card.foods.map((food, index) => (food.outline || []).map((points) => {
+    const middle = [0, 1].map((axis) => points.reduce((sum, point) => sum + point[axis], 0) / points.length / 10);
+    return { index, points, middle };
+  })).flat();
+  const photo = turn.answer.photo && marks.length ? `<div class="plate-photo"><img src="${escapeHtml(turn.answer.photo)}" alt="照片裡認出的菜">
+      <svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">${marks.map(({ index, points }) =>
+        `<polygon class="plate-${index % PLATE_COLOURS}" data-food="${index}" points="${points.map((point) => point.join(",")).join(" ")}"></polygon>`).join("")}</svg>
+      ${marks.map(({ index, middle }) => `<b class="plate-${index % PLATE_COLOURS}" style="left:${middle[0].toFixed(1)}%;top:${middle[1].toFixed(1)}%">${index + 1}</b>`).join("")}
+    </div>` : "";
+  const choices = (food) => {
+    const near = [food.id, ...food.others];
+    const groups = [...new Set(sides.map(({ group }) => group))];
+    return `<optgroup label="看起來像">${near.map((id) => `<option value="${escapeHtml(id)}"${id === food.id ? " selected" : ""}>${label(id)}</option>`).join("")}</optgroup>
+      ${groups.map((group) => `<optgroup label="${escapeHtml(group)}">${sides.filter((side) => side.group === group && !near.includes(side.id))
+        .map((side) => `<option value="${escapeHtml(side.id)}">${escapeHtml(side.title)}</option>`).join("")}</optgroup>`).join("")}`;
+  };
+  const rows = card.foods.map((food, index) => `<li data-row="${index}">
+      <b class="plate-number plate-${index % PLATE_COLOURS}">${index + 1}</b>
+      ${editable ? `<select data-plate="id" data-index="${index}" aria-label="第 ${index + 1} 樣是什麼菜">${choices(food)}</select>` : `<span class="plate-title">${escapeHtml(food.title)}</span>`}
+      <strong>${food.kcal} <small>kcal</small></strong>
+      <div class="plate-edit">
+        ${editable ? `<select data-plate="portion" data-index="${index}" aria-label="${escapeHtml(food.title)}的份量">${Object.entries(ChatEngine.PORTIONS).map(([key, [text]]) =>
+          `<option value="${key}"${key === food.portion ? " selected" : ""}>${text}</option>`).join("")}</select>` : `<span>${escapeHtml(food.portion_label)}</span>`}
+        <span>${food.grams ? `約 ${food.grams} g` : ""}${food.count !== 1 ? ` · ${food.count} 份` : ""}</span>
+        ${food.sure ? "" : `<span class="plate-unsure">${food.hidden ? "照片沒拍到" : "不太確定"}</span>`}
+        ${editable ? `<button type="button" data-plate-remove="${index}">刪除</button>` : ""}
+      </div>
+    </li>`).join("");
+  const { total } = card;
+  return `<section class="plate-card">${photo}<div class="plate-list">
+      <ol>${rows}</ol>
+      ${editable ? `<label class="plate-more">漏掉的菜 <select data-plate-more aria-label="加上漏掉的菜"><option value="">選一樣加進來</option>${sides
+        .filter(({ id }) => !card.foods.some((food) => food.id === id)).map((side) => `<option value="${escapeHtml(side.id)}">${escapeHtml(side.title)}</option>`).join("")}</select></label>` : ""}
+      <p class="plate-total"><span>合計（估算）</span><strong>${total.kcal}</strong> kcal</p>
+      <ul class="macros"><li class="protein">蛋白質 <b>${total.protein}</b> g</li><li class="fat">脂肪 <b>${total.fat}</b> g</li><li class="carbs">碳水 <b>${total.carbs}</b> g</li></ul>
+      ${editable ? '<div class="card-actions"><button type="button" class="action-primary" data-send="加到這一餐">全部加到這一餐</button></div>' : ""}
+    </div></section>`;
+}
+
+// The last answer, while its foods can still be changed (they are not in the meal yet).
+function plateAnswer() {
+  const conversation = currentConversation();
+  const last = conversation?.turns[conversation.turns.length - 1];
+  return last?.role === "bot" && conversation.context?.plate && (last.answer.cards || []).some(({ type }) => type === "plate") ? last.answer : null;
+}
+
+// 「沒有滷蛋」 typed after a bento photo: the new list keeps the photo and the outlines of the foods it still has.
+function keepOutlines(before, answer) {
+  const find = (cards) => (cards || []).find(({ type }) => type === "plate");
+  const [old, card] = [find(before.cards), find(answer.cards)];
+  if (!old || !card) return;
+  answer.photo = before.photo;
+  card.foods.forEach((food, index) => {
+    const same = old.foods.find(({ id }) => id === food.id) || (old.foods.length === card.foods.length ? old.foods[index] : null);
+    if (same) Object.assign(food, { outline: same.outline, others: same.others.filter((id) => id !== food.id), hidden: same.hidden });
+  });
+}
+
+// change(foods): the foods of the card; the numbers are worked out again from the food data.
+function editPlate(change) {
+  const answer = plateAnswer();
+  if (!answer || state.busy) return;
+  const conversation = currentConversation();
+  const card = answer.cards.find(({ type }) => type === "plate");
+  const foods = change(card.foods.map((food) => ({ ...food })));
+  const items = foods.map(({ id, portion, count }) => ({ id, portion, count }));
+  const sum = ChatEngine.mealCard(items, foodById);
+  card.foods = foods.map((food, index) => {
+    const { title, portion_label, kcal, protein, fat, carbs } = sum.items[index];
+    const grams = foodById.get(food.id).grams;
+    return { ...food, title, portion_label, kcal, protein, fat, carbs,
+      grams: grams ? Math.round(grams * ChatEngine.PORTIONS[food.portion][1] * food.count) : food.grams };
+  });
+  Object.assign(card, { total: sum.total, daily: sum.daily });
+  conversation.context = { ...conversation.context, plate: items };
+  answer.context = conversation.context;
+  answer.reply = `你改過這份清單：${card.foods.map(({ title }) => `<b>${title}</b>`).join("、") || "沒有東西了"}。合計約 <b>${sum.total.kcal} kcal</b>，蛋白質 ${sum.total.protein} g、脂肪 ${sum.total.fat} g、碳水 ${sum.total.carbs} g，約是每日參考值的 ${sum.daily.kcal}% 熱量。`;
+  answer.suggestions = foods.length ? ["加到這一餐"] : [];
+  saveStore();
+  const scroll = $("chat-scroll").scrollTop;
+  renderThread();
+  requestAnimationFrame(() => { $("chat-scroll").scrollTop = scroll; });
+}
+
+thread.addEventListener("change", (event) => {
+  const { plate, index } = event.target.dataset;
+  if (plate === "id") {
+    editPlate((foods) => {
+      const old = foods[index].id;
+      foods[index] = { ...foods[index], id: event.target.value, sure: true, others: [old, ...foods[index].others.filter((id) => id !== event.target.value)] };
+      return foods;
+    });
+  } else if (plate === "portion") {
+    editPlate((foods) => { foods[index].portion = event.target.value; return foods; });
+  } else if (event.target.dataset.plateMore !== undefined && event.target.value) {
+    editPlate((foods) => [...foods, { id: event.target.value, portion: "medium", count: 1, outline: [], others: [], sure: true }]);
+  }
+});
+thread.addEventListener("click", (event) => {
+  const { plateRemove } = event.target.dataset;
+  if (plateRemove !== undefined) editPlate((foods) => foods.filter((food, index) => index !== Number(plateRemove)));
+});
+// Pointing at a row shows its region, and the other way round.
+thread.addEventListener("pointerover", (event) => {
+  const card = event.target.closest(".plate-card");
+  const index = event.target.dataset.food ?? event.target.closest("[data-row]")?.dataset.row;
+  card?.querySelectorAll("[data-food], [data-row]").forEach((item) => {
+    item.classList.toggle("is-marked", index !== undefined && (item.dataset.food ?? item.dataset.row) === index);
+  });
+});
+
+function cardsHtml(turn) {
+  const cards = turn.answer.cards || [];
   const small = cards.filter(({ type }) => type === "small");
   return cards.filter(({ type }) => type !== "small").map((card) => {
     if (card.type === "dish") return dishCardHtml(card);
+    if (card.type === "plate") return plateCardHtml(card, turn);
     if (card.type === "recipe") return recipeCardHtml(card);
     if (card.type === "map") return mapCardHtml(card);
     if (card.type === "meal") return mealCardHtml(card);
@@ -166,27 +292,36 @@ function turnHtml(turn) {
     </div>`;
   }
   return `<div class="msg-bot">${avatar()}<div class="bot-content">
-    <p class="bot-text">${replyHtml(turn.answer)}</p>${cardsHtml(turn.answer.cards)}</div></div>`;
+    <p class="bot-text">${replyHtml(turn.answer)}</p>${cardsHtml(turn)}</div></div>`;
 }
 
 function welcomeHtml() {
   return `<div class="msg-bot">${avatar()}<div class="bot-content welcome">
     <h2>這一餐吃了什麼？</h2>
-    <p>拍一張照片，或直接打菜名，我會把每一道的熱量、蛋白質、脂肪和碳水加起來。數字是店家一份的估算，根據圖鑑裡 ${recipes.length} 道食譜和食藥署營養資料。</p>
+    <p>拍一張照片，或直接打菜名，我會把每一道的熱量、蛋白質、脂肪和碳水加起來。便當和餐盤會把每樣菜切開來算。數字是店家一份的估算，根據圖鑑裡 ${recipes.length} 道食譜和食藥署營養資料。</p>
     <div class="examples">${EXAMPLES.map((example, index) => `<button type="button" data-example="${index}">${escapeHtml(example.text)}<small>${escapeHtml(example.note)}</small></button>`).join("")}</div>
   </div></div>`;
 }
+
+// Cutting a photo into its foods takes a while: say so.
+const BUSY_TEXT = "正在看照片；如果有好幾樣菜會一樣一樣切開來認，大約需要半分鐘";
 
 function renderThread(typing = false) {
   const conversation = currentConversation();
   const turns = conversation ? conversation.turns : [];
   thread.innerHTML = (turns.length ? turns.map(turnHtml).join("") : welcomeHtml())
-    + (typing ? `<div class="msg-bot">${avatar()}<div class="bot-content"><span class="typing" aria-label="回覆中"><i></i><i></i><i></i></span></div></div>` : "");
+    + (typing ? `<div class="msg-bot">${avatar()}<div class="bot-content"><span class="typing" aria-label="回覆中"><i></i><i></i><i></i></span>${
+      engine === "clip" && turns[turns.length - 1]?.thumb ? `<span class="typing-note">${BUSY_TEXT}</span>` : ""}</div></div>` : "");
   $("chat-title").textContent = conversation && conversation.turns.length ? conversation.title : "算這一餐";
   const last = [...turns].reverse().find(({ role }) => role === "bot");
   $("suggestions").innerHTML = (last && !typing ? last.answer.suggestions || [] : []).slice(0, 4)
     .map((text) => `<button type="button" data-send="${escapeHtml(text)}">${escapeHtml(text)}</button>`).join("");
-  requestAnimationFrame(() => { $("chat-scroll").scrollTop = $("chat-scroll").scrollHeight; });
+  requestAnimationFrame(() => {
+    // The end of the conversation, but never past the start of the last answer (a bento can be longer than the window).
+    const area = $("chat-scroll");
+    const answer = thread.lastElementChild;
+    area.scrollTop = answer && answer.offsetHeight > area.clientHeight ? answer.offsetTop - thread.offsetTop : area.scrollHeight;
+  });
 }
 
 function renderSidebar() {
@@ -199,17 +334,23 @@ function renderSidebar() {
 
 const mealOf = () => currentConversation()?.context?.meal || [];
 
+// A dish links to its recipe; a food of a bento to the recipe it belongs to, if there is one.
+function slipName({ id, title }) {
+  const recipe = recipeById.has(id) ? id : foodById.get(id).recipe_id;
+  return recipe ? `<a href="${escapeHtml(recipeLink(recipe))}" target="_blank" rel="noopener">${escapeHtml(title)}</a>` : `<span class="slip-name">${escapeHtml(title)}</span>`;
+}
+
 function renderSlip() {
-  const meal = mealOf().filter(({ id }) => recipeById.has(id));
+  const meal = mealOf().filter(({ id }) => foodById.has(id));
   $("slip-button").textContent = meal.length ? `這一餐 ${meal.length} 道` : "這一餐";
   if (!meal.length) {
     $("slip-body").innerHTML = '<p class="slip-empty">還沒有東西。說「我吃了滷肉飯」，或上傳照片後按「加到這一餐」。</p>';
     return;
   }
-  const { items, total, daily } = ChatEngine.mealCard(meal, recipeById);
+  const { items, total, daily } = ChatEngine.mealCard(meal, foodById);
   const rows = [["熱量", "kcal", "kcal"], ["蛋白質", "protein", "g"], ["脂肪", "fat", "g"], ["碳水", "carbs", "g"]];
   $("slip-body").innerHTML = `<ol class="slip-items">${items.map((item, index) => `<li>
-      <a href="${escapeHtml(recipeLink(item.id))}" target="_blank" rel="noopener">${escapeHtml(item.title)}</a><b>${item.kcal}</b>
+      ${slipName(item)}<b>${item.kcal}</b>
       <div class="slip-edit">
         <select data-portion="${index}" aria-label="${escapeHtml(item.title)}的份量">${Object.entries(ChatEngine.PORTIONS).map(([key, [label]]) =>
           `<option value="${key}"${key === item.portion ? " selected" : ""}>${label}</option>`).join("")}</select>
@@ -295,7 +436,7 @@ async function pickPhoto(file) {
   try {
     const image = await loadImage(url);
     state.image = image;
-    state.photo = { data: toDataUrl(image, 900, 0.9), thumb: toDataUrl(image, 260, 0.72), name: file.name || "貼上的照片" };
+    state.photo = { data: toDataUrl(image, 900, 0.9), thumb: toDataUrl(image, 260, 0.72), card: toDataUrl(image, 640, 0.75), name: file.name || "貼上的照片" };
     $("photo-chip-img").src = state.photo.thumb;
     $("photo-chip-name").textContent = state.photo.name;
     $("photo-chip").hidden = false;
@@ -357,6 +498,7 @@ $("split-stage").addEventListener("pointerup", (event) => {
 });
 $("split-undo").addEventListener("click", () => { split.boxes.pop(); drawBoxes(); });
 $("split-cancel").addEventListener("click", () => $("split-dialog").close());
+$("photo-plate").addEventListener("click", () => { void send("這是便當，分開算每樣菜"); });
 $("split-done").addEventListener("click", async () => {
   const { image } = state;
   $("split-dialog").close();
@@ -386,12 +528,15 @@ async function apiChat(payload) {
 
 async function send(text) {
   text = (text || "").trim();
-  const photo = state.photo;
+  // 「這是便當，分開算每樣菜」 and 「只認一道菜」 look at the last photo again.
+  const photo = state.photo || (AGAIN_RE.test(text) && state.lastPhoto?.conversation === state.store.current ? state.lastPhoto : null);
   if (state.busy || (!text && !photo)) return;
   setError();
   state.busy = true;
   $("send-button").disabled = true;
   const conversation = currentConversation() || newConversation();
+  const before = plateAnswer();
+  if (photo) state.lastPhoto = { ...photo, conversation: conversation.id };
   conversation.turns.push({ role: "user", text, thumb: photo ? photo.thumb : null });
   if (conversation.turns.length === 1) conversation.title = (text || "照片辨識").slice(0, 24);
   input.value = "";
@@ -402,7 +547,9 @@ async function send(text) {
   try {
     answer = engine === "clip"
       ? await apiChat({ message: text, photo: photo ? photo.data : null, context: conversation.context })
-      : await ChatEngine.respond(text, photo ? photo.data : null, conversation.context, recipes);
+      : await ChatEngine.respond(text, photo ? photo.data : null, conversation.context, recipes, sides);
+    if (photo && (answer.cards || []).some(({ type }) => type === "plate")) answer.photo = photo.card || photo.thumb;
+    else if (before) keepOutlines(before, answer);
   } catch (error) {
     answer = { intent: "error", interpreted: [], reply: error.message || "回覆失敗，請再試一次。", cards: [], suggestions: [], context: conversation.context };
   }
@@ -464,7 +611,7 @@ document.addEventListener("click", (event) => {
   if (example) {
     const item = EXAMPLES[Number(example.dataset.example)];
     if (item.photo) {
-      input.value = "這是什麼？熱量多少？";
+      input.value = item.message || "這是什麼？熱量多少？";
       resizeInput();
       photoInput.click();
     } else {

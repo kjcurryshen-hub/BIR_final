@@ -24,7 +24,7 @@ MIN_PHOTOS = 5
 LOOSE_MIN_PHOTOS = 3
 TARGET = 100
 EVAL = ROOT / "eval_photos"
-SOURCE_LABELS = {"wikimedia": "Wikimedia", "own": "自己拍"}
+SOURCE_LABELS = {"wikimedia": "Wikimedia", "openverse": "Openverse", "openimages": "Open Images", "opendata": "政府開放資料", "own": "自己拍"}
 
 
 def source_name(photo):

@@ -1,0 +1,841 @@
+# 另外加進索引的資料集照片（2026-12-26 逐張看過兩次才列入）。格式：dataset/<資料集>/<類別>/<檔名>  # 菜名
+# 只列百分之百確定是那道菜的照片；和 eval_photos/ 測試照片幾乎一樣的已經排除。加入：py tools/import_dataset.py extra
+dataset/tw-dataset-2024/大腸包小腸/大腸包小腸-11.jpg  # 大腸包小腸
+dataset/tw-dataset-2024/大腸包小腸/大腸包小腸-18.jpg  # 大腸包小腸
+dataset/tw-dataset-2024/大腸包小腸/大腸包小腸-3.jpg  # 大腸包小腸
+dataset/tw-dataset-2024/大腸包小腸/大腸包小腸-35.jpg  # 大腸包小腸
+dataset/tw-dataset-2024/大腸包小腸/大腸包小腸-42.jpg  # 大腸包小腸
+dataset/tw-dataset-2024/大腸包小腸/大腸包小腸-44.jpg  # 大腸包小腸
+dataset/tw-dataset-2024/大腸包小腸/大腸包小腸-45.jpg  # 大腸包小腸
+dataset/tw-dataset-2024/大腸包小腸/大腸包小腸-6.jpg  # 大腸包小腸
+dataset/tw-dataset-2024/擔仔麵/擔仔麵-0.jpg  # 擔仔麵
+dataset/tw-dataset-2024/擔仔麵/擔仔麵-21.jpg  # 擔仔麵
+dataset/tw-dataset-2024/擔仔麵/擔仔麵-23.jpg  # 擔仔麵
+dataset/tw-dataset-2024/擔仔麵/擔仔麵-24.jpg  # 擔仔麵
+dataset/tw-dataset-2024/擔仔麵/擔仔麵-45.jpg  # 擔仔麵
+dataset/tw-dataset-2024/擔仔麵/擔仔麵-49.jpg  # 擔仔麵
+dataset/tw-dataset-2024/擔仔麵/擔仔麵-5.jpg  # 擔仔麵
+dataset/tw-dataset-2024/木瓜牛奶/木瓜牛奶-36.jpg  # 木瓜牛奶
+dataset/tw-dataset-2024/木瓜牛奶/木瓜牛奶-45.jpg  # 木瓜牛奶
+dataset/tw-dataset-2024/木瓜牛奶/木瓜牛奶-47.jpg  # 木瓜牛奶
+dataset/tw-dataset-2024/木瓜牛奶/木瓜牛奶-6.jpg  # 木瓜牛奶
+dataset/tw-dataset-2024/潤餅/潤餅-12.jpg  # 潤餅
+dataset/tw-dataset-2024/潤餅/潤餅-45.jpg  # 潤餅
+dataset/tw-dataset-2024/潤餅/潤餅-49.jpg  # 潤餅
+dataset/tw-dataset-2024/甜不辣/甜不辣-0.jpg  # 甜不辣
+dataset/tw-dataset-2024/甜不辣/甜不辣-1.jpg  # 甜不辣
+dataset/tw-dataset-2024/甜不辣/甜不辣-11.jpg  # 甜不辣
+dataset/tw-dataset-2024/甜不辣/甜不辣-19.jpg  # 甜不辣
+dataset/tw-dataset-2024/甜不辣/甜不辣-25.jpg  # 甜不辣
+dataset/tw-dataset-2024/甜不辣/甜不辣-3.jpg  # 甜不辣
+dataset/tw-dataset-2024/甜不辣/甜不辣-49.jpg  # 甜不辣
+dataset/tw-dataset-2024/甜不辣/甜不辣-8.jpg  # 甜不辣
+dataset/tw-dataset-2024/生煎包/生煎包-1.jpg  # 生煎包
+dataset/tw-dataset-2024/生煎包/生煎包-10.jpg  # 生煎包
+dataset/tw-dataset-2024/生煎包/生煎包-13.jpg  # 生煎包
+dataset/tw-dataset-2024/生煎包/生煎包-17.jpg  # 生煎包
+dataset/tw-dataset-2024/生煎包/生煎包-18.jpg  # 生煎包
+dataset/tw-dataset-2024/生煎包/生煎包-26.jpg  # 生煎包
+dataset/tw-dataset-2024/生煎包/生煎包-34.jpg  # 生煎包
+dataset/tw-dataset-2024/生煎包/生煎包-4.jpg  # 生煎包
+dataset/tw-dataset-2024/生煎包/生煎包-46.jpg  # 生煎包
+dataset/tw-dataset-2024/生煎包/生煎包-5.jpg  # 生煎包
+dataset/tw-dataset-2024/紅豆餅/紅豆餅-15.jpg  # 車輪餅
+dataset/tw-dataset-2024/紅豆餅/紅豆餅-21.jpg  # 車輪餅
+dataset/tw-dataset-2024/紅豆餅/紅豆餅-26.jpg  # 車輪餅
+dataset/tw-dataset-2024/紅豆餅/紅豆餅-42.jpg  # 車輪餅
+dataset/tw-dataset-2024/紅豆餅/紅豆餅-6.jpg  # 車輪餅
+dataset/tw-dataset-2024/紅豆餅/紅豆餅-7.jpg  # 車輪餅
+dataset/tw-dataset-2024/麻辣鍋/麻辣鍋-20.jpg  # 麻辣鍋
+dataset/tw-dataset-2024/麻辣鍋/麻辣鍋-26.jpg  # 麻辣鍋
+dataset/tw-dataset-2024/麻辣鍋/麻辣鍋-35.jpg  # 麻辣鍋
+dataset/tw-dataset-2024/麻辣鍋/麻辣鍋-7.jpg  # 麻辣鍋
+dataset/tw-dataset-2024/麻辣鍋/麻辣鍋-8.jpg  # 麻辣鍋
+dataset/tw-dataset-2024/糖葫蘆/糖葫蘆-11.jpg  # 糖葫蘆
+dataset/tw-dataset-2024/糖葫蘆/糖葫蘆-12.jpg  # 糖葫蘆
+dataset/tw-dataset-2024/糖葫蘆/糖葫蘆-28.jpg  # 糖葫蘆
+dataset/tw-dataset-2024/糖葫蘆/糖葫蘆-3.jpg  # 糖葫蘆
+dataset/tw-dataset-2024/糖葫蘆/糖葫蘆-37.jpg  # 糖葫蘆
+dataset/tw-dataset-2024/糖葫蘆/糖葫蘆-4.jpg  # 糖葫蘆
+dataset/tw-dataset-2024/糖葫蘆/糖葫蘆-45.jpg  # 糖葫蘆
+dataset/tw-dataset-2024/糖葫蘆/糖葫蘆-48.jpg  # 糖葫蘆
+dataset/tw-dataset-2024/糖葫蘆/糖葫蘆-6.jpg  # 糖葫蘆
+dataset/tw-dataset-2024/糖葫蘆/糖葫蘆-8.jpg  # 糖葫蘆
+dataset/tw-dataset-2024/蛋餅/蛋餅-1.jpg  # 蛋餅
+dataset/tw-dataset-2024/蛋餅/蛋餅-2.jpg  # 蛋餅
+dataset/tw-dataset-2024/蛋餅/蛋餅-22.jpg  # 蛋餅
+dataset/tw-dataset-2024/蛋餅/蛋餅-31.jpg  # 蛋餅
+dataset/tw-dataset-2024/蛋餅/蛋餅-33.jpg  # 蛋餅
+dataset/tw-dataset-2024/蛋餅/蛋餅-36.jpg  # 蛋餅
+dataset/tw-dataset-2024/蛋餅/蛋餅-8.jpg  # 蛋餅
+dataset/tw-dataset-2024/蛋餅/蛋餅-9.jpg  # 蛋餅
+dataset/tw-dataset-2024/雞排/雞排-17.jpg  # 雞排
+dataset/tw-dataset-2024/雞排/雞排-26.jpg  # 雞排
+dataset/tw-dataset-2024/雞排/雞排-28.jpg  # 雞排
+dataset/tw-dataset-2024/雞排/雞排-3.jpg  # 雞排
+dataset/tw-dataset-2024/雞排/雞排-5.jpg  # 雞排
+dataset/tw-dataset-2024/雞排/雞排-8.jpg  # 雞排
+dataset/tw-dataset-2024/米粉湯/米粉湯-15.jpg  # 米粉湯
+dataset/tw-dataset-2024/米粉湯/米粉湯-49.jpg  # 米粉湯
+dataset/tw-dataset-2024/米粉湯/米粉湯-6.jpg  # 米粉湯
+dataset/tw-dataset-2024/鹽水雞/鹽水雞-10.jpg  # 鹹水雞
+dataset/tw-dataset-2024/鹽水雞/鹽水雞-12.jpg  # 鹹水雞
+dataset/tw-dataset-2024/鹽水雞/鹽水雞-16.jpg  # 鹹水雞
+dataset/tw-dataset-2024/鹽水雞/鹽水雞-23.jpg  # 鹹水雞
+dataset/tw-dataset-2024/鹽水雞/鹽水雞-48.jpg  # 鹹水雞
+dataset/tw-dataset-2024/鹽水雞/鹽水雞-6.jpg  # 鹹水雞
+dataset/tw-dataset-2024/鹽水雞/鹽水雞-9.jpg  # 鹹水雞
+dataset/tw-dataset-2024/刈包/刈包-15.jpg  # 台式刈包
+dataset/tw-dataset-2024/刈包/刈包-28.jpg  # 台式刈包
+dataset/tw-dataset-2024/刈包/刈包-43.jpg  # 台式刈包
+dataset/tw-dataset-2024/刈包/刈包-44.jpg  # 台式刈包
+dataset/tw-dataset-2024/刈包/刈包-48.jpg  # 台式刈包
+dataset/tw-dataset-2024/割包/割包-1.jpg  # 台式刈包
+dataset/tw-dataset-2024/割包/割包-11.jpg  # 台式刈包
+dataset/tw-dataset-2024/割包/割包-13.jpg  # 台式刈包
+dataset/tw-dataset-2024/割包/割包-5.jpg  # 台式刈包
+dataset/tw-dataset-2024/割包/割包-6.jpg  # 台式刈包
+dataset/tw-dataset-2024/四神湯/四神湯-0.jpg  # 四神湯
+dataset/tw-dataset-2024/四神湯/四神湯-12.jpg  # 四神湯
+dataset/tw-dataset-2024/四神湯/四神湯-13.jpg  # 四神湯
+dataset/tw-dataset-2024/四神湯/四神湯-14.jpg  # 四神湯
+dataset/tw-dataset-2024/四神湯/四神湯-18.jpg  # 四神湯
+dataset/tw-dataset-2024/四神湯/四神湯-23.jpg  # 四神湯
+dataset/tw-dataset-2024/四神湯/四神湯-31.jpg  # 四神湯
+dataset/tw-dataset-2024/四神湯/四神湯-39.jpg  # 四神湯
+dataset/tw-dataset-2024/四神湯/四神湯-41.jpg  # 四神湯
+dataset/tw-dataset-2024/四神湯/四神湯-45.jpg  # 四神湯
+dataset/tw-dataset-2024/炸春捲/炸春捲-0.jpg  # 炸春捲
+dataset/tw-dataset-2024/炸春捲/炸春捲-10.jpg  # 炸春捲
+dataset/tw-dataset-2024/炸春捲/炸春捲-13.jpg  # 炸春捲
+dataset/tw-dataset-2024/炸春捲/炸春捲-19.jpg  # 炸春捲
+dataset/tw-dataset-2024/炸春捲/炸春捲-28.jpg  # 炸春捲
+dataset/tw-dataset-2024/炸春捲/炸春捲-3.jpg  # 炸春捲
+dataset/tw-dataset-2024/炸春捲/炸春捲-42.jpg  # 炸春捲
+dataset/tw-dataset-2024/炸春捲/炸春捲-5.jpg  # 炸春捲
+dataset/tw-dataset-2024/炸春捲/炸春捲-6.jpg  # 炸春捲
+dataset/tw-dataset-2024/炸春捲/炸春捲-7.jpg  # 炸春捲
+dataset/tw-dataset-2024/鍋貼/鍋貼-0.jpg  # 鍋貼
+dataset/tw-dataset-2024/鍋貼/鍋貼-12.jpg  # 鍋貼
+dataset/tw-dataset-2024/鍋貼/鍋貼-16.jpg  # 鍋貼
+dataset/tw-dataset-2024/鍋貼/鍋貼-2.jpg  # 鍋貼
+dataset/tw-dataset-2024/鍋貼/鍋貼-20.jpg  # 鍋貼
+dataset/tw-dataset-2024/鍋貼/鍋貼-3.jpg  # 鍋貼
+dataset/tw-dataset-2024/鍋貼/鍋貼-33.jpg  # 鍋貼
+dataset/tw-dataset-2024/鍋貼/鍋貼-35.jpg  # 鍋貼
+dataset/tw-dataset-2024/鍋貼/鍋貼-37.jpg  # 鍋貼
+dataset/tw-dataset-2024/鍋貼/鍋貼-45.jpg  # 鍋貼
+dataset/tw-dataset-2024/燒餅油條/燒餅油條-0.jpg  # 燒餅油條
+dataset/tw-dataset-2024/燒餅油條/燒餅油條-10.jpg  # 燒餅油條
+dataset/tw-dataset-2024/燒餅油條/燒餅油條-12.jpg  # 燒餅油條
+dataset/tw-dataset-2024/燒餅油條/燒餅油條-13.jpg  # 燒餅油條
+dataset/tw-dataset-2024/燒餅油條/燒餅油條-24.jpg  # 燒餅油條
+dataset/tw-dataset-2024/燒餅油條/燒餅油條-31.jpg  # 燒餅油條
+dataset/tw-dataset-2024/燒餅油條/燒餅油條-32.jpg  # 燒餅油條
+dataset/tw-dataset-2024/燒餅油條/燒餅油條-35.jpg  # 燒餅油條
+dataset/tw-dataset-2024/燒餅油條/燒餅油條-40.jpg  # 燒餅油條
+dataset/tw-dataset-2024/燒餅油條/燒餅油條-48.jpg  # 燒餅油條
+dataset/tw-dataset-2024/燒餅油條/燒餅油條-7.jpg  # 燒餅油條
+dataset/tw-dataset-2024/珍珠奶茶/珍珠奶茶-17.jpg  # 珍珠奶茶
+dataset/tw-dataset-2024/珍珠奶茶/珍珠奶茶-3.jpg  # 珍珠奶茶
+dataset/tw-dataset-2024/珍珠奶茶/珍珠奶茶-30.jpg  # 珍珠奶茶
+dataset/tw-dataset-2024/珍珠奶茶/珍珠奶茶-39.jpg  # 珍珠奶茶
+dataset/tw-dataset-2024/珍珠奶茶/珍珠奶茶-43.jpg  # 珍珠奶茶
+dataset/tw-dataset-2024/珍珠奶茶/珍珠奶茶-49.jpg  # 珍珠奶茶
+dataset/tw-dataset-2024/珍珠奶茶/珍珠奶茶-6.jpg  # 珍珠奶茶
+dataset/tw-dataset-2024/珍珠奶茶/珍珠奶茶-7.jpg  # 珍珠奶茶
+dataset/tw-dataset-2024/魷魚羹/魷魚羹-10.jpg  # 魷魚羹
+dataset/tw-dataset-2024/魷魚羹/魷魚羹-23.jpg  # 魷魚羹
+dataset/tw-dataset-2024/魷魚羹/魷魚羹-32.jpg  # 魷魚羹
+dataset/tw-dataset-2024/魷魚羹/魷魚羹-35.jpg  # 魷魚羹
+dataset/tw-dataset-2024/魷魚羹/魷魚羹-40.jpg  # 魷魚羹
+dataset/tw-dataset-2024/魷魚羹/魷魚羹-42.jpg  # 魷魚羹
+dataset/tw-dataset-2024/魷魚羹/魷魚羹-44.jpg  # 魷魚羹
+dataset/tw-dataset-2024/魷魚羹/魷魚羹-46.jpg  # 魷魚羹
+dataset/tw-dataset-2024/蚵仔煎/蚵仔煎-0.jpg  # 蚵仔煎
+dataset/tw-dataset-2024/蚵仔煎/蚵仔煎-13.jpg  # 蚵仔煎
+dataset/tw-dataset-2024/蚵仔煎/蚵仔煎-21.jpg  # 蚵仔煎
+dataset/tw-dataset-2024/蚵仔煎/蚵仔煎-22.jpg  # 蚵仔煎
+dataset/tw-dataset-2024/蚵仔煎/蚵仔煎-26.jpg  # 蚵仔煎
+dataset/tw-dataset-2024/蚵仔煎/蚵仔煎-29.jpg  # 蚵仔煎
+dataset/tw-dataset-2024/蚵仔煎/蚵仔煎-31.jpg  # 蚵仔煎
+dataset/tw-dataset-2024/蚵仔煎/蚵仔煎-37.jpg  # 蚵仔煎
+dataset/tw-dataset-2024/蚵仔煎/蚵仔煎-44.jpg  # 蚵仔煎
+dataset/tw-dataset-2024/蚵仔煎/蚵仔煎-5.jpg  # 蚵仔煎
+dataset/tw-dataset-2024/蚵仔麵線/蚵仔麵線-17.jpg  # 蚵仔麵線
+dataset/tw-dataset-2024/蚵仔麵線/蚵仔麵線-27.jpg  # 蚵仔麵線
+dataset/tw-dataset-2024/蚵仔麵線/蚵仔麵線-29.jpg  # 蚵仔麵線
+dataset/tw-dataset-2024/蚵仔麵線/蚵仔麵線-33.jpg  # 蚵仔麵線
+dataset/tw-dataset-2024/蚵仔麵線/蚵仔麵線-35.jpg  # 蚵仔麵線
+dataset/tw-dataset-2024/蚵仔麵線/蚵仔麵線-39.jpg  # 蚵仔麵線
+dataset/tw-dataset-2024/蚵仔麵線/蚵仔麵線-40.jpg  # 蚵仔麵線
+dataset/tw-dataset-2024/蚵仔麵線/蚵仔麵線-46.jpg  # 蚵仔麵線
+dataset/tw-dataset-2024/蚵仔麵線/蚵仔麵線-47.jpg  # 蚵仔麵線
+dataset/tw-dataset-2024/蚵仔麵線/蚵仔麵線-48.jpg  # 蚵仔麵線
+dataset/tw-dataset-2024/鹹酥雞/鹹酥雞-0.jpg  # 鹽酥雞
+dataset/tw-dataset-2024/鹹酥雞/鹹酥雞-1.jpg  # 鹽酥雞
+dataset/tw-dataset-2024/鹹酥雞/鹹酥雞-44.jpg  # 鹽酥雞
+dataset/tw-dataset-2024/鹽酥雞/鹽酥雞-10.jpg  # 鹽酥雞
+dataset/tw-dataset-2024/鹽酥雞/鹽酥雞-2.jpg  # 鹽酥雞
+dataset/tw-dataset-2024/鹽酥雞/鹽酥雞-3.jpg  # 鹽酥雞
+dataset/tw-dataset-2024/鹽酥雞/鹽酥雞-8.jpg  # 鹽酥雞
+dataset/tw-dataset-2024/蔥油餅/蔥油餅-1.jpg  # 蔥油餅
+dataset/tw-dataset-2024/蔥油餅/蔥油餅-13.jpg  # 蔥油餅
+dataset/tw-dataset-2024/蔥油餅/蔥油餅-16.jpg  # 蔥油餅
+dataset/tw-dataset-2024/蔥油餅/蔥油餅-17.jpg  # 蔥油餅
+dataset/tw-dataset-2024/蔥油餅/蔥油餅-24.jpg  # 蔥油餅
+dataset/tw-dataset-2024/蔥油餅/蔥油餅-28.jpg  # 蔥油餅
+dataset/tw-dataset-2024/蔥油餅/蔥油餅-35.jpg  # 蔥油餅
+dataset/tw-dataset-2024/蔥油餅/蔥油餅-47.jpg  # 蔥油餅
+dataset/tw-dataset-2024/蘿蔔糕/蘿蔔糕-0.jpg  # 蘿蔔糕
+dataset/tw-dataset-2024/蘿蔔糕/蘿蔔糕-10.jpg  # 蘿蔔糕
+dataset/tw-dataset-2024/蘿蔔糕/蘿蔔糕-15.jpg  # 蘿蔔糕
+dataset/tw-dataset-2024/蘿蔔糕/蘿蔔糕-22.jpg  # 蘿蔔糕
+dataset/tw-dataset-2024/蘿蔔糕/蘿蔔糕-23.jpg  # 蘿蔔糕
+dataset/tw-dataset-2024/蘿蔔糕/蘿蔔糕-8.jpg  # 蘿蔔糕
+dataset/tw-dataset-2024/魯肉飯/魯肉飯-10.jpg  # 滷肉飯
+dataset/tw-dataset-2024/魯肉飯/魯肉飯-13.jpg  # 滷肉飯
+dataset/tw-dataset-2024/魯肉飯/魯肉飯-36.jpg  # 滷肉飯
+dataset/tw-dataset-2024/魯肉飯/魯肉飯-40.jpg  # 滷肉飯
+dataset/tw-dataset-2024/魯肉飯/魯肉飯-5.jpg  # 滷肉飯
+dataset/tw-dataset-2024/魯肉飯/魯肉飯-8.jpg  # 滷肉飯
+dataset/tw-dataset-2024/牛肉麵/牛肉麵-12.jpg  # 紅燒牛肉麵
+dataset/tw-dataset-2024/牛肉麵/牛肉麵-3.jpg  # 紅燒牛肉麵
+dataset/tw-dataset-2024/牛肉麵/牛肉麵-38.jpg  # 紅燒牛肉麵
+dataset/tw-dataset-2024/牛肉麵/牛肉麵-47.jpg  # 紅燒牛肉麵
+dataset/tw-dataset-2024/牛肉麵/牛肉麵-5.jpg  # 紅燒牛肉麵
+dataset/tw-dataset-2024/牛肉麵/牛肉麵-7.jpg  # 紅燒牛肉麵
+dataset/tw-dataset-2024/臭豆腐/臭豆腐-12.jpg  # 臭豆腐
+dataset/tw-dataset-2024/臭豆腐/臭豆腐-22.jpg  # 臭豆腐
+dataset/tw-dataset-2024/臭豆腐/臭豆腐-36.jpg  # 臭豆腐
+dataset/tw-dataset-2024/臭豆腐/臭豆腐-39.jpg  # 臭豆腐
+dataset/tw-dataset-2024/臭豆腐/臭豆腐-41.jpg  # 臭豆腐
+dataset/tw-dataset-2024/臭豆腐/臭豆腐-46.jpg  # 臭豆腐
+dataset/tw-dataset-2024/臭豆腐/臭豆腐-49.jpg  # 臭豆腐
+
+# UEC-Food256 的照片（2026-12-26 逐張看過兩次才列入；只用和台灣做法相同的類別）。這個資料集沒有列在
+# dataset_mapping.csv，每行用「= recipe_id」寫明是哪一道菜。
+dataset/uec-food256/three_cup_chicken/327772.jpg = three-cup-chicken  # 三杯雞
+dataset/uec-food256/three_cup_chicken/328087.jpg = three-cup-chicken  # 三杯雞
+dataset/uec-food256/three_cup_chicken/328206.jpg = three-cup-chicken  # 三杯雞
+dataset/uec-food256/three_cup_chicken/328674.jpg = three-cup-chicken  # 三杯雞
+dataset/uec-food256/three_cup_chicken/328743.jpg = three-cup-chicken  # 三杯雞
+dataset/uec-food256/three_cup_chicken/328763.jpg = three-cup-chicken  # 三杯雞
+dataset/uec-food256/three_cup_chicken/328871.jpg = three-cup-chicken  # 三杯雞
+dataset/uec-food256/three_cup_chicken/329088.jpg = three-cup-chicken  # 三杯雞
+dataset/uec-food256/three_cup_chicken/329403.jpg = three-cup-chicken  # 三杯雞
+dataset/uec-food256/three_cup_chicken/329450.jpg = three-cup-chicken  # 三杯雞
+dataset/uec-food256/three_cup_chicken/329741.jpg = three-cup-chicken  # 三杯雞
+dataset/uec-food256/three_cup_chicken/329794.jpg = three-cup-chicken  # 三杯雞
+dataset/uec-food256/three_cup_chicken/330124.jpg = three-cup-chicken  # 三杯雞
+dataset/uec-food256/three_cup_chicken/330313.jpg = three-cup-chicken  # 三杯雞
+dataset/uec-food256/salt_pepper_shrimp/326813.jpg = salt-pepper-shrimp  # 椒鹽蝦
+dataset/uec-food256/salt_pepper_shrimp/326822.jpg = salt-pepper-shrimp  # 椒鹽蝦
+dataset/uec-food256/salt_pepper_shrimp/326833.jpg = salt-pepper-shrimp  # 椒鹽蝦
+dataset/uec-food256/salt_pepper_shrimp/326860.jpg = salt-pepper-shrimp  # 椒鹽蝦
+dataset/uec-food256/salt_pepper_shrimp/327184.jpg = salt-pepper-shrimp  # 椒鹽蝦
+dataset/uec-food256/salt_pepper_shrimp/327764.jpg = salt-pepper-shrimp  # 椒鹽蝦
+dataset/uec-food256/salt_pepper_shrimp/327812.jpg = salt-pepper-shrimp  # 椒鹽蝦
+dataset/uec-food256/salt_pepper_shrimp/328130.jpg = salt-pepper-shrimp  # 椒鹽蝦
+dataset/uec-food256/salt_pepper_shrimp/328651.jpg = salt-pepper-shrimp  # 椒鹽蝦
+dataset/uec-food256/salt_pepper_shrimp/328762.jpg = salt-pepper-shrimp  # 椒鹽蝦
+dataset/uec-food256/steamed_egg/5291.jpg = steamed-egg  # 蒸蛋
+dataset/uec-food256/steamed_egg/5293.jpg = steamed-egg  # 蒸蛋
+dataset/uec-food256/steamed_egg/5303.jpg = steamed-egg  # 蒸蛋
+dataset/uec-food256/steamed_egg/5310.jpg = steamed-egg  # 蒸蛋
+dataset/uec-food256/steamed_egg/5330.jpg = steamed-egg  # 蒸蛋
+dataset/uec-food256/steamed_egg/5335.jpg = steamed-egg  # 蒸蛋
+dataset/uec-food256/steamed_egg/5339.jpg = steamed-egg  # 蒸蛋
+dataset/uec-food256/steamed_egg/5341.jpg = steamed-egg  # 蒸蛋
+dataset/uec-food256/steamed_egg/5356.jpg = steamed-egg  # 蒸蛋
+dataset/uec-food256/steamed_egg/5363.jpg = steamed-egg  # 蒸蛋
+dataset/uec-food256/steamed_egg/5372.jpg = steamed-egg  # 蒸蛋
+dataset/uec-food256/steamed_egg/5374.jpg = steamed-egg  # 蒸蛋
+dataset/uec-food256/lemon_fig_jelly/60130.jpg = aiyu-jelly  # 愛玉
+dataset/uec-food256/lemon_fig_jelly/60392.jpg = aiyu-jelly  # 愛玉
+dataset/uec-food256/lemon_fig_jelly/60501.jpg = aiyu-jelly  # 愛玉
+dataset/uec-food256/lemon_fig_jelly/60698.jpg = aiyu-jelly  # 愛玉
+dataset/uec-food256/lemon_fig_jelly/60714.jpg = aiyu-jelly  # 愛玉
+dataset/uec-food256/lemon_fig_jelly/60833.jpg = aiyu-jelly  # 愛玉
+dataset/uec-food256/lemon_fig_jelly/61068.jpg = aiyu-jelly  # 愛玉
+dataset/uec-food256/lemon_fig_jelly/61101.jpg = aiyu-jelly  # 愛玉
+dataset/uec-food256/lemon_fig_jelly/178504.jpg = aiyu-jelly  # 愛玉
+dataset/uec-food256/lemon_fig_jelly/178795.jpg = aiyu-jelly  # 愛玉
+dataset/uec-food256/lemon_fig_jelly/180025.jpg = aiyu-jelly  # 愛玉
+dataset/uec-food256/lemon_fig_jelly/180217.jpg = aiyu-jelly  # 愛玉
+dataset/uec-food256/lemon_fig_jelly/59885.jpg = lemon-aiyu  # 檸檬愛玉
+dataset/uec-food256/lemon_fig_jelly/60029.jpg = lemon-aiyu  # 檸檬愛玉
+dataset/uec-food256/lemon_fig_jelly/60454.jpg = lemon-aiyu  # 檸檬愛玉
+dataset/uec-food256/lemon_fig_jelly/60490.jpg = lemon-aiyu  # 檸檬愛玉
+dataset/uec-food256/lemon_fig_jelly/61039.jpg = lemon-aiyu  # 檸檬愛玉
+dataset/uec-food256/lemon_fig_jelly/61045.jpg = lemon-aiyu  # 檸檬愛玉
+dataset/uec-food256/lemon_fig_jelly/61050.jpg = lemon-aiyu  # 檸檬愛玉
+dataset/uec-food256/lemon_fig_jelly/178535.jpg = lemon-aiyu  # 檸檬愛玉
+dataset/uec-food256/lemon_fig_jelly/180053.jpg = lemon-aiyu  # 檸檬愛玉
+dataset/uec-food256/lemon_fig_jelly/180248.jpg = lemon-aiyu  # 檸檬愛玉
+dataset/uec-food256/glutinous_oil_rice/51055.jpg = sticky-rice  # 油飯
+dataset/uec-food256/glutinous_oil_rice/51088.jpg = sticky-rice  # 油飯
+dataset/uec-food256/glutinous_oil_rice/51102.jpg = sticky-rice  # 油飯
+dataset/uec-food256/glutinous_oil_rice/51168.jpg = sticky-rice  # 油飯
+dataset/uec-food256/glutinous_oil_rice/51213.jpg = sticky-rice  # 油飯
+dataset/uec-food256/glutinous_oil_rice/51219.jpg = sticky-rice  # 油飯
+dataset/uec-food256/glutinous_oil_rice/51240.jpg = sticky-rice  # 油飯
+dataset/uec-food256/glutinous_oil_rice/56420.jpg = sticky-rice  # 油飯
+dataset/uec-food256/glutinous_oil_rice/56877.jpg = sticky-rice  # 油飯
+dataset/uec-food256/glutinous_oil_rice/57265.jpg = sticky-rice  # 油飯
+dataset/uec-food256/glutinous_oil_rice/57394.jpg = sticky-rice  # 油飯
+dataset/uec-food256/glutinous_oil_rice/57953.jpg = sticky-rice  # 油飯
+dataset/uec-food256/glutinous_oil_rice/58284.jpg = sticky-rice  # 油飯
+dataset/uec-food256/fish_ball_soup/50748.jpg = fish-ball-soup  # 魚丸湯
+dataset/uec-food256/fish_ball_soup/50752.jpg = fish-ball-soup  # 魚丸湯
+dataset/uec-food256/fish_ball_soup/129518.jpg = fish-ball-soup  # 魚丸湯
+dataset/uec-food256/fish_ball_soup/129863.jpg = fish-ball-soup  # 魚丸湯
+dataset/uec-food256/fish_ball_soup/171854.jpg = fish-ball-soup  # 魚丸湯
+dataset/uec-food256/fish_ball_soup/171915.jpg = fish-ball-soup  # 魚丸湯
+dataset/uec-food256/fish_ball_soup/171932.jpg = fish-ball-soup  # 魚丸湯
+dataset/uec-food256/fish_ball_soup/171953.jpg = fish-ball-soup  # 魚丸湯
+dataset/uec-food256/fish_ball_soup/172041.jpg = fish-ball-soup  # 魚丸湯
+dataset/uec-food256/fish_ball_soup/172274.jpg = fish-ball-soup  # 魚丸湯
+dataset/uec-food256/fish_ball_soup/172894.jpg = fish-ball-soup  # 魚丸湯
+dataset/uec-food256/fish_ball_soup/172954.jpg = fish-ball-soup  # 魚丸湯
+dataset/uec-food256/fish_ball_soup/173190.jpg = fish-ball-soup  # 魚丸湯
+dataset/uec-food256/xiao_long_bao/42407.jpg = xiaolongbao  # 小籠包
+dataset/uec-food256/xiao_long_bao/42414.jpg = xiaolongbao  # 小籠包
+dataset/uec-food256/xiao_long_bao/42555.jpg = xiaolongbao  # 小籠包
+dataset/uec-food256/xiao_long_bao/54478.jpg = xiaolongbao  # 小籠包
+dataset/uec-food256/xiao_long_bao/54633.jpg = xiaolongbao  # 小籠包
+dataset/uec-food256/xiao_long_bao/54824.jpg = xiaolongbao  # 小籠包
+dataset/uec-food256/xiao_long_bao/55767.jpg = xiaolongbao  # 小籠包
+dataset/uec-food256/xiao_long_bao/121879.jpg = xiaolongbao  # 小籠包
+dataset/uec-food256/xiao_long_bao/122166.jpg = xiaolongbao  # 小籠包
+dataset/uec-food256/xiao_long_bao/122283.jpg = xiaolongbao  # 小籠包
+dataset/uec-food256/xiao_long_bao/122447.jpg = xiaolongbao  # 小籠包
+dataset/uec-food256/xiao_long_bao/122808.jpg = xiaolongbao  # 小籠包
+dataset/uec-food256/hainan_chicken_rice/53819.jpg = chicken-rice-hainan  # 海南雞飯
+dataset/uec-food256/hainan_chicken_rice/54653.jpg = chicken-rice-hainan  # 海南雞飯
+dataset/uec-food256/hainan_chicken_rice/56035.jpg = chicken-rice-hainan  # 海南雞飯
+dataset/uec-food256/hainan_chicken_rice/56083.jpg = chicken-rice-hainan  # 海南雞飯
+dataset/uec-food256/hainan_chicken_rice/56647.jpg = chicken-rice-hainan  # 海南雞飯
+dataset/uec-food256/hainan_chicken_rice/56923.jpg = chicken-rice-hainan  # 海南雞飯
+dataset/uec-food256/hainan_chicken_rice/57314.jpg = chicken-rice-hainan  # 海南雞飯
+dataset/uec-food256/hainan_chicken_rice/173912.jpg = chicken-rice-hainan  # 海南雞飯
+dataset/uec-food256/hainan_chicken_rice/174240.jpg = chicken-rice-hainan  # 海南雞飯
+dataset/uec-food256/hainan_chicken_rice/174684.jpg = chicken-rice-hainan  # 海南雞飯
+dataset/uec-food256/oden/3810.jpg = taiwanese-oden  # 關東煮
+dataset/uec-food256/oden/3814.jpg = taiwanese-oden  # 關東煮
+dataset/uec-food256/oden/3820.jpg = taiwanese-oden  # 關東煮
+dataset/uec-food256/oden/3822.jpg = taiwanese-oden  # 關東煮
+dataset/uec-food256/oden/3828.jpg = taiwanese-oden  # 關東煮
+dataset/uec-food256/oden/3830.jpg = taiwanese-oden  # 關東煮
+dataset/uec-food256/oden/3831.jpg = taiwanese-oden  # 關東煮
+dataset/uec-food256/oden/3836.jpg = taiwanese-oden  # 關東煮
+dataset/uec-food256/oden/3837.jpg = taiwanese-oden  # 關東煮
+dataset/uec-food256/oden/3844.jpg = taiwanese-oden  # 關東煮
+dataset/uec-food256/oden/3847.jpg = taiwanese-oden  # 關東煮
+dataset/uec-food256/oden/3857.jpg = taiwanese-oden  # 關東煮
+dataset/uec-food256/oden/3866.jpg = taiwanese-oden  # 關東煮
+dataset/uec-food256/oden/3868.jpg = taiwanese-oden  # 關東煮
+dataset/uec-food256/braised_meat_ball/335218.jpg = lion-head  # 獅子頭
+dataset/uec-food256/braised_meat_ball/335223.jpg = lion-head  # 獅子頭
+dataset/uec-food256/braised_meat_ball/335225.jpg = lion-head  # 獅子頭
+dataset/uec-food256/braised_meat_ball/335385.jpg = lion-head  # 獅子頭
+dataset/uec-food256/braised_meat_ball/335424.jpg = lion-head  # 獅子頭
+dataset/uec-food256/braised_meat_ball/335477.jpg = lion-head  # 獅子頭
+dataset/uec-food256/braised_meat_ball/335483.jpg = lion-head  # 獅子頭
+dataset/uec-food256/braised_meat_ball/335638.jpg = lion-head  # 獅子頭
+dataset/uec-food256/braised_meat_ball/335879.jpg = lion-head  # 獅子頭
+dataset/uec-food256/braised_meat_ball/335943.jpg = lion-head  # 獅子頭
+dataset/uec-food256/braised_meat_ball/335962.jpg = lion-head  # 獅子頭
+dataset/uec-food256/braised_meat_ball/336077.jpg = lion-head  # 獅子頭
+dataset/uec-food256/braised_meat_ball/336147.jpg = lion-head  # 獅子頭
+dataset/uec-food256/fried_shrimp/8938.jpg = fried-shrimp-roll  # 炸蝦
+dataset/uec-food256/fried_shrimp/8942.jpg = fried-shrimp-roll  # 炸蝦
+dataset/uec-food256/fried_shrimp/8947.jpg = fried-shrimp-roll  # 炸蝦
+dataset/uec-food256/fried_shrimp/8951.jpg = fried-shrimp-roll  # 炸蝦
+dataset/uec-food256/fried_shrimp/8971.jpg = fried-shrimp-roll  # 炸蝦
+dataset/uec-food256/fried_shrimp/8974.jpg = fried-shrimp-roll  # 炸蝦
+dataset/uec-food256/fried_shrimp/8985.jpg = fried-shrimp-roll  # 炸蝦
+dataset/uec-food256/fried_shrimp/8988.jpg = fried-shrimp-roll  # 炸蝦
+dataset/uec-food256/fried_shrimp/8995.jpg = fried-shrimp-roll  # 炸蝦
+dataset/uec-food256/fried_shrimp/8996.jpg = fried-shrimp-roll  # 炸蝦
+dataset/uec-food256/fried_shrimp/9016.jpg = fried-shrimp-roll  # 炸蝦
+dataset/uec-food256/fried_shrimp/9027.jpg = fried-shrimp-roll  # 炸蝦
+dataset/uec-food256/wonton_soup/115895.jpg = wonton-soup  # 餛飩湯
+dataset/uec-food256/wonton_soup/115914.jpg = wonton-soup  # 餛飩湯
+dataset/uec-food256/wonton_soup/115922.jpg = wonton-soup  # 餛飩湯
+dataset/uec-food256/wonton_soup/115951.jpg = wonton-soup  # 餛飩湯
+dataset/uec-food256/wonton_soup/116009.jpg = wonton-soup  # 餛飩湯
+dataset/uec-food256/wonton_soup/116117.jpg = wonton-soup  # 餛飩湯
+dataset/uec-food256/wonton_soup/116164.jpg = wonton-soup  # 餛飩湯
+dataset/uec-food256/wonton_soup/116179.jpg = wonton-soup  # 餛飩湯
+dataset/uec-food256/wonton_soup/116204.jpg = wonton-soup  # 餛飩湯
+dataset/uec-food256/wonton_soup/116236.jpg = wonton-soup  # 餛飩湯
+dataset/uec-food256/wonton_soup/116274.jpg = wonton-soup  # 餛飩湯
+dataset/uec-food256/wonton_soup/126963.jpg = wonton-soup  # 餛飩湯
+dataset/uec-food256/wonton_soup/126967.jpg = wonton-soup  # 餛飩湯
+dataset/uec-food256/wonton_soup/127113.jpg = wonton-soup  # 餛飩湯
+dataset/uec-food256/wonton_soup/127369.jpg = wonton-soup  # 餛飩湯
+dataset/uec-food256/kung_pao_chicken/322674.jpg = kung-pao-chicken  # 宮保雞丁
+dataset/uec-food256/kung_pao_chicken/322890.jpg = kung-pao-chicken  # 宮保雞丁
+dataset/uec-food256/kung_pao_chicken/322952.jpg = kung-pao-chicken  # 宮保雞丁
+dataset/uec-food256/kung_pao_chicken/323138.jpg = kung-pao-chicken  # 宮保雞丁
+dataset/uec-food256/kung_pao_chicken/323268.jpg = kung-pao-chicken  # 宮保雞丁
+dataset/uec-food256/kung_pao_chicken/323512.jpg = kung-pao-chicken  # 宮保雞丁
+dataset/uec-food256/kung_pao_chicken/323600.jpg = kung-pao-chicken  # 宮保雞丁
+dataset/uec-food256/kung_pao_chicken/323890.jpg = kung-pao-chicken  # 宮保雞丁
+dataset/uec-food256/kung_pao_chicken/324021.jpg = kung-pao-chicken  # 宮保雞丁
+dataset/uec-food256/kung_pao_chicken/324336.jpg = kung-pao-chicken  # 宮保雞丁
+dataset/uec-food256/kung_pao_chicken/324462.jpg = kung-pao-chicken  # 宮保雞丁
+dataset/uec-food256/kung_pao_chicken/324503.jpg = kung-pao-chicken  # 宮保雞丁
+dataset/uec-food256/mapo_tofu/6400.jpg = mapo-tofu  # 麻婆豆腐
+dataset/uec-food256/mapo_tofu/6405.jpg = mapo-tofu  # 麻婆豆腐
+dataset/uec-food256/mapo_tofu/6418.jpg = mapo-tofu  # 麻婆豆腐
+dataset/uec-food256/mapo_tofu/6423.jpg = mapo-tofu  # 麻婆豆腐
+dataset/uec-food256/mapo_tofu/6426.jpg = mapo-tofu  # 麻婆豆腐
+dataset/uec-food256/mapo_tofu/6432.jpg = mapo-tofu  # 麻婆豆腐
+dataset/uec-food256/mapo_tofu/6445.jpg = mapo-tofu  # 麻婆豆腐
+dataset/uec-food256/mapo_tofu/6454.jpg = mapo-tofu  # 麻婆豆腐
+dataset/uec-food256/mapo_tofu/6458.jpg = mapo-tofu  # 麻婆豆腐
+dataset/uec-food256/mapo_tofu/6461.jpg = mapo-tofu  # 麻婆豆腐
+dataset/uec-food256/mapo_tofu/6464.jpg = mapo-tofu  # 麻婆豆腐
+dataset/uec-food256/mapo_tofu/6473.jpg = mapo-tofu  # 麻婆豆腐
+dataset/uec-food256/custard_tart/57537.jpg = egg-tart  # 蛋塔
+dataset/uec-food256/custard_tart/57553.jpg = egg-tart  # 蛋塔
+dataset/uec-food256/custard_tart/57785.jpg = egg-tart  # 蛋塔
+dataset/uec-food256/custard_tart/57807.jpg = egg-tart  # 蛋塔
+dataset/uec-food256/custard_tart/57963.jpg = egg-tart  # 蛋塔
+dataset/uec-food256/custard_tart/58218.jpg = egg-tart  # 蛋塔
+dataset/uec-food256/custard_tart/58502.jpg = egg-tart  # 蛋塔
+dataset/uec-food256/custard_tart/117724.jpg = egg-tart  # 蛋塔
+dataset/uec-food256/custard_tart/118264.jpg = egg-tart  # 蛋塔
+dataset/uec-food256/custard_tart/118329.jpg = egg-tart  # 蛋塔
+dataset/uec-food256/custard_tart/170486.jpg = egg-tart  # 蛋塔
+dataset/uec-food256/custard_tart/170546.jpg = egg-tart  # 蛋塔
+dataset/uec-food256/chow_mein/322614.jpg = fried-noodles  # 炒麵
+dataset/uec-food256/chow_mein/322880.jpg = fried-noodles  # 炒麵
+dataset/uec-food256/chow_mein/322900.jpg = fried-noodles  # 炒麵
+dataset/uec-food256/chow_mein/323463.jpg = fried-noodles  # 炒麵
+dataset/uec-food256/chow_mein/323969.jpg = fried-noodles  # 炒麵
+dataset/uec-food256/chow_mein/324287.jpg = fried-noodles  # 炒麵
+dataset/uec-food256/chow_mein/324661.jpg = fried-noodles  # 炒麵
+dataset/uec-food256/chow_mein/325023.jpg = fried-noodles  # 炒麵
+dataset/uec-food256/chow_mein/325044.jpg = fried-noodles  # 炒麵
+dataset/uec-food256/chow_mein/325933.jpg = fried-noodles  # 炒麵
+dataset/uec-food256/zha_jiang_mian/322647.jpg = zhajiang-noodles  # 炸醬麵
+dataset/uec-food256/zha_jiang_mian/323075.jpg = zhajiang-noodles  # 炸醬麵
+dataset/uec-food256/zha_jiang_mian/323320.jpg = zhajiang-noodles  # 炸醬麵
+dataset/uec-food256/zha_jiang_mian/323549.jpg = zhajiang-noodles  # 炸醬麵
+dataset/uec-food256/zha_jiang_mian/323829.jpg = zhajiang-noodles  # 炸醬麵
+dataset/uec-food256/zha_jiang_mian/323911.jpg = zhajiang-noodles  # 炸醬麵
+dataset/uec-food256/zha_jiang_mian/324257.jpg = zhajiang-noodles  # 炸醬麵
+dataset/uec-food256/zha_jiang_mian/324540.jpg = zhajiang-noodles  # 炸醬麵
+dataset/uec-food256/zha_jiang_mian/325299.jpg = zhajiang-noodles  # 炸醬麵
+dataset/uec-food256/zha_jiang_mian/325312.jpg = zhajiang-noodles  # 炸醬麵
+dataset/uec-food256/zha_jiang_mian/325396.jpg = zhajiang-noodles  # 炸醬麵
+dataset/uec-food256/zha_jiang_mian/326027.jpg = zhajiang-noodles  # 炸醬麵
+dataset/uec-food256/crullers/322687.jpg = youtiao  # 油條
+dataset/uec-food256/crullers/322695.jpg = youtiao  # 油條
+dataset/uec-food256/crullers/322734.jpg = youtiao  # 油條
+dataset/uec-food256/crullers/322779.jpg = youtiao  # 油條
+dataset/uec-food256/crullers/322849.jpg = youtiao  # 油條
+dataset/uec-food256/crullers/322896.jpg = youtiao  # 油條
+dataset/uec-food256/crullers/323026.jpg = youtiao  # 油條
+dataset/uec-food256/crullers/323107.jpg = youtiao  # 油條
+dataset/uec-food256/crullers/323161.jpg = youtiao  # 油條
+dataset/uec-food256/crullers/323538.jpg = youtiao  # 油條
+dataset/uec-food256/crullers/323604.jpg = youtiao  # 油條
+dataset/uec-food256/crullers/323734.jpg = youtiao  # 油條
+dataset/uec-food256/crullers/324066.jpg = youtiao  # 油條
+dataset/uec-food256/cabbage_roll/6597.jpg = cabbage-roll  # 高麗菜捲
+dataset/uec-food256/cabbage_roll/6602.jpg = cabbage-roll  # 高麗菜捲
+dataset/uec-food256/cabbage_roll/6633.jpg = cabbage-roll  # 高麗菜捲
+dataset/uec-food256/cabbage_roll/6634.jpg = cabbage-roll  # 高麗菜捲
+dataset/uec-food256/cabbage_roll/6636.jpg = cabbage-roll  # 高麗菜捲
+dataset/uec-food256/cabbage_roll/6641.jpg = cabbage-roll  # 高麗菜捲
+dataset/uec-food256/cabbage_roll/6644.jpg = cabbage-roll  # 高麗菜捲
+dataset/uec-food256/cabbage_roll/6648.jpg = cabbage-roll  # 高麗菜捲
+dataset/uec-food256/cabbage_roll/6652.jpg = cabbage-roll  # 高麗菜捲
+dataset/uec-food256/cabbage_roll/6654.jpg = cabbage-roll  # 高麗菜捲
+dataset/uec-food256/cabbage_roll/6656.jpg = cabbage-roll  # 高麗菜捲
+dataset/uec-food256/cabbage_roll/6657.jpg = cabbage-roll  # 高麗菜捲
+dataset/uec-food256/cabbage_roll/6671.jpg = cabbage-roll  # 高麗菜捲
+dataset/uec-food256/cold_tofu/7440.jpg = cold-tofu  # 涼拌豆腐
+dataset/uec-food256/cold_tofu/7445.jpg = cold-tofu  # 涼拌豆腐
+dataset/uec-food256/cold_tofu/7459.jpg = cold-tofu  # 涼拌豆腐
+dataset/uec-food256/cold_tofu/7460.jpg = cold-tofu  # 涼拌豆腐
+dataset/uec-food256/cold_tofu/7463.jpg = cold-tofu  # 涼拌豆腐
+dataset/uec-food256/cold_tofu/7464.jpg = cold-tofu  # 涼拌豆腐
+dataset/uec-food256/cold_tofu/7474.jpg = cold-tofu  # 涼拌豆腐
+dataset/uec-food256/cold_tofu/7480.jpg = cold-tofu  # 涼拌豆腐
+dataset/uec-food256/cold_tofu/7486.jpg = cold-tofu  # 涼拌豆腐
+dataset/uec-food256/cold_tofu/7492.jpg = cold-tofu  # 涼拌豆腐
+dataset/uec-food256/cold_tofu/7502.jpg = cold-tofu  # 涼拌豆腐
+dataset/uec-food256/cold_tofu/7510.jpg = cold-tofu  # 涼拌豆腐
+dataset/uec-food256/cold_tofu/7518.jpg = cold-tofu  # 涼拌豆腐
+dataset/uec-food256/almond_jelly/169.jpg = almond-tofu  # 杏仁豆腐
+dataset/uec-food256/almond_jelly/517.jpg = almond-tofu  # 杏仁豆腐
+dataset/uec-food256/almond_jelly/857.jpg = almond-tofu  # 杏仁豆腐
+dataset/uec-food256/almond_jelly/1954.jpg = almond-tofu  # 杏仁豆腐
+dataset/uec-food256/almond_jelly/2250.jpg = almond-tofu  # 杏仁豆腐
+dataset/uec-food256/almond_jelly/2456.jpg = almond-tofu  # 杏仁豆腐
+dataset/uec-food256/almond_jelly/2466.jpg = almond-tofu  # 杏仁豆腐
+dataset/uec-food256/almond_jelly/2494.jpg = almond-tofu  # 杏仁豆腐
+dataset/uec-food256/almond_jelly/3033.jpg = almond-tofu  # 杏仁豆腐
+dataset/uec-food256/almond_jelly/3871.jpg = almond-tofu  # 杏仁豆腐
+dataset/uec-food256/almond_jelly/3997.jpg = almond-tofu  # 杏仁豆腐
+dataset/uec-food256/almond_jelly/4074.jpg = almond-tofu  # 杏仁豆腐
+dataset/uec-food256/inarizushi/31247.jpg = bean-curd-roll  # 豆皮壽司
+dataset/uec-food256/inarizushi/31898.jpg = bean-curd-roll  # 豆皮壽司
+dataset/uec-food256/inarizushi/32129.jpg = bean-curd-roll  # 豆皮壽司
+dataset/uec-food256/inarizushi/32136.jpg = bean-curd-roll  # 豆皮壽司
+dataset/uec-food256/inarizushi/32144.jpg = bean-curd-roll  # 豆皮壽司
+dataset/uec-food256/inarizushi/32158.jpg = bean-curd-roll  # 豆皮壽司
+dataset/uec-food256/inarizushi/32165.jpg = bean-curd-roll  # 豆皮壽司
+dataset/uec-food256/inarizushi/102984.jpg = bean-curd-roll  # 豆皮壽司
+dataset/uec-food256/inarizushi/102990.jpg = bean-curd-roll  # 豆皮壽司
+dataset/uec-food256/inarizushi/103021.jpg = bean-curd-roll  # 豆皮壽司
+dataset/uec-food256/inarizushi/103222.jpg = bean-curd-roll  # 豆皮壽司
+dataset/uec-food256/inarizushi/103605.jpg = bean-curd-roll  # 豆皮壽司
+dataset/uec-food256/inarizushi/134019.jpg = bean-curd-roll  # 豆皮壽司
+dataset/uec-food256/inarizushi/134242.jpg = bean-curd-roll  # 豆皮壽司
+dataset/uec-food256/hot_pot/35432.jpg = hot-pot-taiwan  # 火鍋
+dataset/uec-food256/hot_pot/37752.jpg = hot-pot-taiwan  # 火鍋
+dataset/uec-food256/hot_pot/38843.jpg = hot-pot-taiwan  # 火鍋
+dataset/uec-food256/hot_pot/38852.jpg = hot-pot-taiwan  # 火鍋
+dataset/uec-food256/hot_pot/110096.jpg = hot-pot-taiwan  # 火鍋
+dataset/uec-food256/hot_pot/111172.jpg = hot-pot-taiwan  # 火鍋
+dataset/uec-food256/hot_pot/111462.jpg = hot-pot-taiwan  # 火鍋
+dataset/uec-food256/hot_pot/111491.jpg = hot-pot-taiwan  # 火鍋
+dataset/uec-food256/hot_pot/112721.jpg = hot-pot-taiwan  # 火鍋
+dataset/uec-food256/hot_pot/115822.jpg = hot-pot-taiwan  # 火鍋
+dataset/uec-food256/hot_pot/116205.jpg = hot-pot-taiwan  # 火鍋
+dataset/uec-food256/hot_pot/155753.jpg = hot-pot-taiwan  # 火鍋
+dataset/uec-food256/moon_cake/49643.jpg = moon-cake  # 月餅
+dataset/uec-food256/moon_cake/49690.jpg = moon-cake  # 月餅
+dataset/uec-food256/moon_cake/49695.jpg = moon-cake  # 月餅
+dataset/uec-food256/moon_cake/49853.jpg = moon-cake  # 月餅
+dataset/uec-food256/moon_cake/112020.jpg = moon-cake  # 月餅
+dataset/uec-food256/moon_cake/112221.jpg = moon-cake  # 月餅
+dataset/uec-food256/moon_cake/112809.jpg = moon-cake  # 月餅
+dataset/uec-food256/moon_cake/113145.jpg = moon-cake  # 月餅
+dataset/uec-food256/moon_cake/113263.jpg = moon-cake  # 月餅
+dataset/uec-food256/moon_cake/113306.jpg = moon-cake  # 月餅
+dataset/uec-food256/moon_cake/113345.jpg = moon-cake  # 月餅
+dataset/uec-food256/moon_cake/158491.jpg = moon-cake  # 月餅
+dataset/uec-food256/sandwiches/1792.jpg = sandwich-taiwan  # 三明治
+dataset/uec-food256/sandwiches/1794.jpg = sandwich-taiwan  # 三明治
+dataset/uec-food256/sandwiches/1812.jpg = sandwich-taiwan  # 三明治
+dataset/uec-food256/sandwiches/1822.jpg = sandwich-taiwan  # 三明治
+dataset/uec-food256/sandwiches/1823.jpg = sandwich-taiwan  # 三明治
+dataset/uec-food256/sandwiches/1824.jpg = sandwich-taiwan  # 三明治
+dataset/uec-food256/sandwiches/1828.jpg = sandwich-taiwan  # 三明治
+dataset/uec-food256/sandwiches/1832.jpg = sandwich-taiwan  # 三明治
+dataset/uec-food256/sandwiches/1846.jpg = sandwich-taiwan  # 三明治
+dataset/uec-food256/sandwiches/1856.jpg = sandwich-taiwan  # 三明治
+dataset/uec-food256/sandwiches/1860.jpg = sandwich-taiwan  # 三明治
+dataset/uec-food256/sandwiches/1869.jpg = sandwich-taiwan  # 三明治
+dataset/uec-food256/beef_curry/504.jpg = curry-rice  # 咖哩飯
+dataset/uec-food256/beef_curry/506.jpg = curry-rice  # 咖哩飯
+dataset/uec-food256/beef_curry/521.jpg = curry-rice  # 咖哩飯
+dataset/uec-food256/beef_curry/525.jpg = curry-rice  # 咖哩飯
+dataset/uec-food256/beef_curry/535.jpg = curry-rice  # 咖哩飯
+dataset/uec-food256/beef_curry/536.jpg = curry-rice  # 咖哩飯
+dataset/uec-food256/beef_curry/547.jpg = curry-rice  # 咖哩飯
+dataset/uec-food256/beef_curry/554.jpg = curry-rice  # 咖哩飯
+dataset/uec-food256/beef_curry/555.jpg = curry-rice  # 咖哩飯
+dataset/uec-food256/beef_curry/576.jpg = curry-rice  # 咖哩飯
+dataset/uec-food256/chinese_soup/12299.jpg = egg-drop-soup  # 蛋花湯
+dataset/uec-food256/chinese_soup/12326.jpg = egg-drop-soup  # 蛋花湯
+dataset/uec-food256/chinese_soup/12331.jpg = egg-drop-soup  # 蛋花湯
+dataset/uec-food256/chinese_soup/12332.jpg = egg-drop-soup  # 蛋花湯
+dataset/uec-food256/chinese_soup/12336.jpg = egg-drop-soup  # 蛋花湯
+dataset/uec-food256/chinese_soup/12341.jpg = egg-drop-soup  # 蛋花湯
+dataset/uec-food256/potage/3601.jpg = corn-soup  # 玉米濃湯
+dataset/uec-food256/potage/3611.jpg = corn-soup  # 玉米濃湯
+dataset/uec-food256/potage/3658.jpg = corn-soup  # 玉米濃湯
+dataset/uec-food256/potage/3670.jpg = corn-soup  # 玉米濃湯
+dataset/uec-food256/hot_sour_soup/333770.jpg = hot-sour-soup  # 酸辣湯
+dataset/uec-food256/hot_sour_soup/333965.jpg = hot-sour-soup  # 酸辣湯
+dataset/uec-food256/hot_sour_soup/334004.jpg = hot-sour-soup  # 酸辣湯
+dataset/uec-food256/hot_sour_soup/334117.jpg = hot-sour-soup  # 酸辣湯
+dataset/uec-food256/hot_sour_soup/334190.jpg = hot-sour-soup  # 酸辣湯
+dataset/uec-food256/hot_sour_soup/334264.jpg = hot-sour-soup  # 酸辣湯
+dataset/uec-food256/hot_sour_soup/334306.jpg = hot-sour-soup  # 酸辣湯
+dataset/uec-food256/hot_sour_soup/334362.jpg = hot-sour-soup  # 酸辣湯
+dataset/uec-food256/hot_sour_soup/334479.jpg = hot-sour-soup  # 酸辣湯
+dataset/uec-food256/hot_sour_soup/334793.jpg = hot-sour-soup  # 酸辣湯
+dataset/uec-food256/hot_sour_soup/338016.jpg = hot-sour-soup  # 酸辣湯
+dataset/uec-food256/twice_cooked_pork/12130.jpg = twice-cooked-pork  # 回鍋肉
+dataset/uec-food256/twice_cooked_pork/12254.jpg = twice-cooked-pork  # 回鍋肉
+dataset/uec-food256/twice_cooked_pork/12468.jpg = twice-cooked-pork  # 回鍋肉
+dataset/uec-food256/twice_cooked_pork/14722.jpg = twice-cooked-pork  # 回鍋肉
+dataset/uec-food256/twice_cooked_pork/14729.jpg = twice-cooked-pork  # 回鍋肉
+dataset/uec-food256/twice_cooked_pork/82520.jpg = twice-cooked-pork  # 回鍋肉
+dataset/uec-food256/twice_cooked_pork/82644.jpg = twice-cooked-pork  # 回鍋肉
+dataset/uec-food256/twice_cooked_pork/185325.jpg = twice-cooked-pork  # 回鍋肉
+dataset/uec-food256/twice_cooked_pork/185430.jpg = twice-cooked-pork  # 回鍋肉
+dataset/uec-food256/twice_cooked_pork/185648.jpg = twice-cooked-pork  # 回鍋肉
+dataset/uec-food256/twice_cooked_pork/185681.jpg = twice-cooked-pork  # 回鍋肉
+dataset/uec-food256/twice_cooked_pork/185737.jpg = twice-cooked-pork  # 回鍋肉
+dataset/uec-food256/rice_vermicelli/5254.jpg = fried-rice-noodles  # 炒米粉
+dataset/uec-food256/rice_vermicelli/5260.jpg = fried-rice-noodles  # 炒米粉
+dataset/uec-food256/rice_vermicelli/5264.jpg = fried-rice-noodles  # 炒米粉
+dataset/uec-food256/rice_vermicelli/5275.jpg = fried-rice-noodles  # 炒米粉
+dataset/uec-food256/rice_vermicelli/5295.jpg = fried-rice-noodles  # 炒米粉
+dataset/uec-food256/rice_vermicelli/33254.jpg = fried-rice-noodles  # 炒米粉
+dataset/uec-food256/rice_vermicelli/69061.jpg = fried-rice-noodles  # 炒米粉
+dataset/uec-food256/rice_vermicelli/69630.jpg = fried-rice-noodles  # 炒米粉
+dataset/uec-food256/rice_vermicelli/69756.jpg = fried-rice-noodles  # 炒米粉
+dataset/uec-food256/rice_vermicelli/69874.jpg = fried-rice-noodles  # 炒米粉
+dataset/uec-food256/rice_vermicelli/182551.jpg = fried-rice-noodles  # 炒米粉
+dataset/uec-food256/rice_vermicelli/182874.jpg = fried-rice-noodles  # 炒米粉
+dataset/uec-food256/rice_vermicelli/182905.jpg = fried-rice-noodles  # 炒米粉
+dataset/uec-food256/pork_belly/49089.jpg = dongpo-pork  # 東坡肉
+dataset/uec-food256/pork_belly/49118.jpg = dongpo-pork  # 東坡肉
+dataset/uec-food256/pork_belly/49155.jpg = dongpo-pork  # 東坡肉
+dataset/uec-food256/pork_belly/49199.jpg = dongpo-pork  # 東坡肉
+dataset/uec-food256/pork_belly/49310.jpg = dongpo-pork  # 東坡肉
+dataset/uec-food256/pork_belly/49337.jpg = dongpo-pork  # 東坡肉
+dataset/uec-food256/pork_belly/49460.jpg = dongpo-pork  # 東坡肉
+dataset/uec-food256/pork_belly/49464.jpg = dongpo-pork  # 東坡肉
+dataset/uec-food256/pork_belly/53005.jpg = dongpo-pork  # 東坡肉
+dataset/uec-food256/pork_belly/53176.jpg = dongpo-pork  # 東坡肉
+dataset/uec-food256/pork_belly/53473.jpg = dongpo-pork  # 東坡肉
+dataset/uec-food256/pork_belly/54042.jpg = dongpo-pork  # 東坡肉
+dataset/uec-food256/pork_belly/66900.jpg = dongpo-pork  # 東坡肉
+dataset/uec-food256/pork_belly/49497.jpg = braised-pork-belly  # 滷五花肉
+dataset/uec-food256/pork_belly/53261.jpg = braised-pork-belly  # 滷五花肉
+dataset/uec-food256/pork_belly/156650.jpg = braised-pork-belly  # 滷五花肉
+dataset/uec-food256/pork_bun/163585.jpg = baozi  # 肉包
+dataset/uec-food256/pork_bun/170159.jpg = baozi  # 肉包
+dataset/uec-food256/pork_bun/206632.jpg = baozi  # 肉包
+dataset/uec-food256/pork_bun/206822.jpg = baozi  # 肉包
+dataset/uec-food256/pork_bun/207356.jpg = baozi  # 肉包
+dataset/uec-food256/pork_bun/207384.jpg = baozi  # 肉包
+dataset/uec-food256/pork_bun/207815.jpg = baozi  # 肉包
+dataset/uec-food256/fried_rice/807.jpg = fried-rice  # 蛋炒飯
+dataset/uec-food256/fried_rice/821.jpg = fried-rice  # 蛋炒飯
+dataset/uec-food256/fried_rice/834.jpg = fried-rice  # 蛋炒飯
+dataset/uec-food256/fried_rice/838.jpg = fried-rice  # 蛋炒飯
+dataset/uec-food256/fried_rice/842.jpg = fried-rice  # 蛋炒飯
+dataset/uec-food256/fried_rice/844.jpg = fried-rice  # 蛋炒飯
+dataset/uec-food256/fried_rice/856.jpg = fried-rice  # 蛋炒飯
+dataset/uec-food256/fried_rice/860.jpg = fried-rice  # 蛋炒飯
+dataset/uec-food256/fried_rice/873.jpg = fried-rice  # 蛋炒飯
+dataset/uec-food256/fried_rice/879.jpg = fried-rice  # 蛋炒飯
+dataset/uec-food256/fried_rice/890.jpg = fried-rice  # 蛋炒飯
+dataset/isia-food500/Suanmeitang/Suanmeitang_0045.jpg = plum-juice  # 酸梅湯
+dataset/isia-food500/Suanmeitang/Suanmeitang_0048.jpg = plum-juice  # 酸梅湯
+dataset/isia-food500/Suanmeitang/Suanmeitang_0051.jpg = plum-juice  # 酸梅湯
+dataset/isia-food500/Suanmeitang/Suanmeitang_0053.jpg = plum-juice  # 酸梅湯
+dataset/isia-food500/Suanmeitang/Suanmeitang_0054.jpg = plum-juice  # 酸梅湯
+dataset/isia-food500/Suanmeitang/Suanmeitang_0057.jpg = plum-juice  # 酸梅湯
+dataset/isia-food500/Suanmeitang/Suanmeitang_0066.jpg = plum-juice  # 酸梅湯
+dataset/isia-food500/Suanmeitang/Suanmeitang_0070.jpg = plum-juice  # 酸梅湯
+dataset/isia-food500/Suanmeitang/Suanmeitang_0077.jpg = plum-juice  # 酸梅湯
+dataset/isia-food500/Suanmeitang/Suanmeitang_0078.jpg = plum-juice  # 酸梅湯
+dataset/isia-food500/Suanmeitang/Suanmeitang_0081.jpg = plum-juice  # 酸梅湯
+dataset/isia-food500/Suanmeitang/Suanmeitang_0083.jpg = plum-juice  # 酸梅湯
+dataset/isia-food500/Suanmeitang/Suanmeitang_0088.jpg = plum-juice  # 酸梅湯
+dataset/isia-food500/Suanmeitang/Suanmeitang_0093.jpg = plum-juice  # 酸梅湯
+dataset/isia-food500/Suanmeitang/Suanmeitang_0095.jpg = plum-juice  # 酸梅湯
+dataset/isia-food500/Suanmeitang/Suanmeitang_0099.jpg = plum-juice  # 酸梅湯
+dataset/isia-food500/White_cut_chicken/White_cut_chicken_0021.jpg = white-cut-chicken  # 白斬雞
+dataset/isia-food500/White_cut_chicken/White_cut_chicken_0022.jpg = white-cut-chicken  # 白斬雞
+dataset/isia-food500/White_cut_chicken/White_cut_chicken_0024.jpg = white-cut-chicken  # 白斬雞
+dataset/isia-food500/White_cut_chicken/White_cut_chicken_0026.jpg = white-cut-chicken  # 白斬雞
+dataset/isia-food500/White_cut_chicken/White_cut_chicken_0029.jpg = white-cut-chicken  # 白斬雞
+dataset/isia-food500/White_cut_chicken/White_cut_chicken_0030.jpg = white-cut-chicken  # 白斬雞
+dataset/isia-food500/White_cut_chicken/White_cut_chicken_0032.jpg = white-cut-chicken  # 白斬雞
+dataset/isia-food500/White_cut_chicken/White_cut_chicken_0034.jpg = white-cut-chicken  # 白斬雞
+dataset/isia-food500/White_cut_chicken/White_cut_chicken_0036.jpg = white-cut-chicken  # 白斬雞
+dataset/isia-food500/White_cut_chicken/White_cut_chicken_0038.jpg = white-cut-chicken  # 白斬雞
+dataset/isia-food500/White_cut_chicken/White_cut_chicken_0042.jpg = white-cut-chicken  # 白斬雞
+dataset/isia-food500/White_cut_chicken/White_cut_chicken_0046.jpg = white-cut-chicken  # 白斬雞
+dataset/isia-food500/White_cut_chicken/White_cut_chicken_0048.jpg = white-cut-chicken  # 白斬雞
+dataset/isia-food500/White_cut_chicken/White_cut_chicken_0058.jpg = white-cut-chicken  # 白斬雞
+dataset/isia-food500/White_cut_chicken/White_cut_chicken_0061.jpg = white-cut-chicken  # 白斬雞
+dataset/isia-food500/White_cut_chicken/White_cut_chicken_0064.jpg = white-cut-chicken  # 白斬雞
+dataset/isia-food500/White_cut_chicken/White_cut_chicken_0068.jpg = white-cut-chicken  # 白斬雞
+dataset/isia-food500/White_cut_chicken/White_cut_chicken_0070.jpg = white-cut-chicken  # 白斬雞
+dataset/isia-food500/White_cut_chicken/White_cut_chicken_0074.jpg = white-cut-chicken  # 白斬雞
+dataset/isia-food500/Drunken_chicken/Drunken_chicken_0048.jpg = drunken-chicken  # 醉雞
+dataset/isia-food500/Drunken_chicken/Drunken_chicken_0051.jpg = drunken-chicken  # 醉雞
+dataset/isia-food500/Drunken_chicken/Drunken_chicken_0052.jpg = drunken-chicken  # 醉雞
+dataset/isia-food500/Drunken_chicken/Drunken_chicken_0053.jpg = drunken-chicken  # 醉雞
+dataset/isia-food500/Drunken_chicken/Drunken_chicken_0054.jpg = drunken-chicken  # 醉雞
+dataset/isia-food500/Drunken_chicken/Drunken_chicken_0056.jpg = drunken-chicken  # 醉雞
+dataset/isia-food500/Drunken_chicken/Drunken_chicken_0057.jpg = drunken-chicken  # 醉雞
+dataset/isia-food500/Drunken_chicken/Drunken_chicken_0059.jpg = drunken-chicken  # 醉雞
+dataset/isia-food500/Drunken_chicken/Drunken_chicken_0061.jpg = drunken-chicken  # 醉雞
+dataset/isia-food500/Drunken_chicken/Drunken_chicken_0065.jpg = drunken-chicken  # 醉雞
+dataset/isia-food500/Drunken_chicken/Drunken_chicken_0073.jpg = drunken-chicken  # 醉雞
+dataset/isia-food500/Drunken_chicken/Drunken_chicken_0076.jpg = drunken-chicken  # 醉雞
+dataset/isia-food500/Drunken_chicken/Drunken_chicken_0079.jpg = drunken-chicken  # 醉雞
+dataset/isia-food500/Steamed_clams/Steamed_clams_0084.jpg = garlic-clams  # 蒜蒸蛤蜊
+dataset/isia-food500/Steamed_clams/Steamed_clams_0103.jpg = garlic-clams  # 蒜蒸蛤蜊
+dataset/isia-food500/Steamed_clams/Steamed_clams_0114.jpg = garlic-clams  # 蒜蒸蛤蜊
+dataset/isia-food500/Steamed_clams/Steamed_clams_0131.jpg = garlic-clams  # 蒜蒸蛤蜊
+dataset/isia-food500/Steamed_clams/Steamed_clams_0132.jpg = garlic-clams  # 蒜蒸蛤蜊
+dataset/isia-food500/Steamed_clams/Steamed_clams_0125.jpg = fried-squid-basil  # 塔香炒蛤蜊
+dataset/isia-food500/Doufunao/Doufunao_0028.jpg = tofu-pudding-salty  # 鹹豆花
+dataset/isia-food500/Doufunao/Doufunao_0032.jpg = tofu-pudding-salty  # 鹹豆花
+dataset/isia-food500/Doufunao/Doufunao_0037.jpg = tofu-pudding-salty  # 鹹豆花
+dataset/isia-food500/Doufunao/Doufunao_0038.jpg = tofu-pudding-salty  # 鹹豆花
+dataset/isia-food500/Doufunao/Doufunao_0045.jpg = tofu-pudding-salty  # 鹹豆花
+dataset/isia-food500/Doufunao/Doufunao_0048.jpg = tofu-pudding-salty  # 鹹豆花
+dataset/isia-food500/Doufunao/Doufunao_0049.jpg = tofu-pudding-salty  # 鹹豆花
+dataset/isia-food500/Doufunao/Doufunao_0050.jpg = tofu-pudding-salty  # 鹹豆花
+dataset/isia-food500/Doufunao/Doufunao_0052.jpg = tofu-pudding-salty  # 鹹豆花
+dataset/isia-food500/Doufunao/Doufunao_0053.jpg = tofu-pudding-salty  # 鹹豆花
+dataset/isia-food500/Doufunao/Doufunao_0064.jpg = tofu-pudding-salty  # 鹹豆花
+dataset/isia-food500/Doufunao/Doufunao_0067.jpg = tofu-pudding-salty  # 鹹豆花
+dataset/isia-food500/Dandan_noodles/Dandan_noodles_0097.jpg = dan-dan-noodles  # 擔擔麵
+dataset/isia-food500/Dandan_noodles/Dandan_noodles_0102.jpg = dan-dan-noodles  # 擔擔麵
+dataset/isia-food500/Dandan_noodles/Dandan_noodles_0105.jpg = dan-dan-noodles  # 擔擔麵
+dataset/isia-food500/Dandan_noodles/Dandan_noodles_0110.jpg = dan-dan-noodles  # 擔擔麵
+dataset/isia-food500/Dandan_noodles/Dandan_noodles_0118.jpg = dan-dan-noodles  # 擔擔麵
+dataset/isia-food500/Dandan_noodles/Dandan_noodles_0119.jpg = dan-dan-noodles  # 擔擔麵
+dataset/isia-food500/Dandan_noodles/Dandan_noodles_0124.jpg = dan-dan-noodles  # 擔擔麵
+dataset/isia-food500/Dandan_noodles/Dandan_noodles_0126.jpg = dan-dan-noodles  # 擔擔麵
+dataset/isia-food500/Dandan_noodles/Dandan_noodles_0136.jpg = dan-dan-noodles  # 擔擔麵
+dataset/isia-food500/Dandan_noodles/Dandan_noodles_0137.jpg = dan-dan-noodles  # 擔擔麵
+dataset/isia-food500/Jiuniang/Jiuniang_0080.jpg = sweet-rice-wine-egg  # 酒釀蛋
+dataset/isia-food500/Jiuniang/Jiuniang_0095.jpg = sweet-rice-wine-egg  # 酒釀蛋
+dataset/isia-food500/Jiuniang/Jiuniang_0098.jpg = sweet-rice-wine-egg  # 酒釀蛋
+dataset/isia-food500/Jiuniang/Jiuniang_0103.jpg = sweet-rice-wine-egg  # 酒釀蛋
+dataset/isia-food500/Jiuniang/Jiuniang_0104.jpg = sweet-rice-wine-egg  # 酒釀蛋
+dataset/isia-food500/Jiuniang/Jiuniang_0106.jpg = sweet-rice-wine-egg  # 酒釀蛋
+dataset/isia-food500/Jiuniang/Jiuniang_0121.jpg = sweet-rice-wine-egg  # 酒釀蛋
+dataset/isia-food500/Jiuniang/Jiuniang_0141.jpg = sweet-rice-wine-egg  # 酒釀蛋
+dataset/isia-food500/Jiuniang/Jiuniang_0145.jpg = sweet-rice-wine-egg  # 酒釀蛋
+dataset/isia-food500/Jiuniang/Jiuniang_0151.jpg = sweet-rice-wine-egg  # 酒釀蛋
+dataset/isia-food500/Jiuniang/Jiuniang_0160.jpg = sweet-rice-wine-egg  # 酒釀蛋
+dataset/isia-food500/Jiuniang/Jiuniang_0167.jpg = sweet-rice-wine-egg  # 酒釀蛋
+dataset/isia-food500/Jiuniang/Jiuniang_0180.jpg = sweet-rice-wine-egg  # 酒釀蛋
+dataset/isia-food500/Jiuniang/Jiuniang_0182.jpg = sweet-rice-wine-egg  # 酒釀蛋
+dataset/isia-food500/Jiuniang/Jiuniang_0224.jpg = sweet-rice-wine-egg  # 酒釀蛋
+dataset/isia-food500/Jiuniang/Jiuniang_0257.jpg = sweet-rice-wine-egg  # 酒釀蛋
+dataset/isia-food500/Red_bean_ice/Red_bean_ice_0049.jpg = shaved-ice  # 剉冰
+dataset/isia-food500/Red_bean_ice/Red_bean_ice_0084.jpg = shaved-ice  # 剉冰
+dataset/isia-food500/Red_bean_ice/Red_bean_ice_0092.jpg = shaved-ice  # 剉冰
+dataset/isia-food500/Red_bean_ice/Red_bean_ice_0102.jpg = shaved-ice  # 剉冰
+dataset/isia-food500/Red_bean_ice/Red_bean_ice_0103.jpg = shaved-ice  # 剉冰
+dataset/isia-food500/Red_bean_ice/Red_bean_ice_0113.jpg = shaved-ice  # 剉冰
+dataset/isia-food500/Red_bean_ice/Red_bean_ice_0123.jpg = shaved-ice  # 剉冰
+dataset/isia-food500/Red_bean_ice/Red_bean_ice_0165.jpg = shaved-ice  # 剉冰
+dataset/isia-food500/Red_bean_ice/Red_bean_ice_0190.jpg = shaved-ice  # 剉冰
+dataset/isia-food500/Red_bean_ice/Red_bean_ice_0218.jpg = shaved-ice  # 剉冰
+dataset/isia-food500/Red_bean_ice/Red_bean_ice_0071.jpg = snow-ice  # 雪花冰
+dataset/isia-food500/Pineapple_tart/Pineapple_tart_0108.jpg = pineapple-cake  # 鳳梨酥
+dataset/isia-food500/Pineapple_tart/Pineapple_tart_0148.jpg = pineapple-cake  # 鳳梨酥
+dataset/isia-food500/Pineapple_tart/Pineapple_tart_0283.jpg = pineapple-cake  # 鳳梨酥
+dataset/isia-food500/Pineapple_tart/Pineapple_tart_0284.jpg = pineapple-cake  # 鳳梨酥
+dataset/isia-food500/Congee/Congee_0179.jpg = century-egg-congee  # 皮蛋瘦肉粥
+dataset/isia-food500/Congee/Congee_0182.jpg = century-egg-congee  # 皮蛋瘦肉粥
+dataset/isia-food500/Congee/Congee_0195.jpg = century-egg-congee  # 皮蛋瘦肉粥
+dataset/isia-food500/Congee/Congee_0206.jpg = century-egg-congee  # 皮蛋瘦肉粥
+dataset/isia-food500/Congee/Congee_0215.jpg = century-egg-congee  # 皮蛋瘦肉粥
+dataset/isia-food500/Congee/Congee_0122.jpg = seafood-congee  # 海鮮粥
+dataset/isia-food500/Congee/Congee_0173.jpg = seafood-congee  # 海鮮粥
+dataset/isia-food500/Pig_s_trotters/Pig_s_trotters_0071.jpg = stewed-pig-trotters  # 豬腳
+dataset/isia-food500/Pig_s_trotters/Pig_s_trotters_0073.jpg = stewed-pig-trotters  # 豬腳
+dataset/isia-food500/Pig_s_trotters/Pig_s_trotters_0079.jpg = stewed-pig-trotters  # 豬腳
+dataset/isia-food500/Pig_s_trotters/Pig_s_trotters_0080.jpg = stewed-pig-trotters  # 豬腳
+dataset/isia-food500/Pig_s_trotters/Pig_s_trotters_0088.jpg = stewed-pig-trotters  # 豬腳
+dataset/isia-food500/Pig_s_trotters/Pig_s_trotters_0096.jpg = stewed-pig-trotters  # 豬腳
+dataset/isia-food500/Pig_s_trotters/Pig_s_trotters_0097.jpg = stewed-pig-trotters  # 豬腳
+dataset/isia-food500/Pig_s_trotters/Pig_s_trotters_0099.jpg = stewed-pig-trotters  # 豬腳
+dataset/isia-food500/Pig_s_trotters/Pig_s_trotters_0111.jpg = stewed-pig-trotters  # 豬腳
+dataset/isia-food500/Pig_s_trotters/Pig_s_trotters_0116.jpg = stewed-pig-trotters  # 豬腳
+dataset/isia-food500/Pig_s_trotters/Pig_s_trotters_0119.jpg = stewed-pig-trotters  # 豬腳
+dataset/isia-food500/Pig_s_trotters/Pig_s_trotters_0122.jpg = stewed-pig-trotters  # 豬腳
+dataset/isia-food500/Rice_ball/Rice_ball_0074.jpg = rice-ball-fantuan  # 飯糰
+dataset/isia-food500/Rice_ball/Rice_ball_0090.jpg = rice-ball-fantuan  # 飯糰
+dataset/isia-food500/Rice_ball/Rice_ball_0125.jpg = rice-ball-fantuan  # 飯糰
+dataset/isia-food500/Rice_ball/Rice_ball_0131.jpg = rice-ball-fantuan  # 飯糰
+dataset/isia-food500/Rice_ball/Rice_ball_0134.jpg = rice-ball-fantuan  # 飯糰
+dataset/isia-food500/Rice_ball/Rice_ball_0136.jpg = rice-ball-fantuan  # 飯糰
+dataset/isia-food500/Rice_ball/Rice_ball_0138.jpg = rice-ball-fantuan  # 飯糰
+dataset/isia-food500/Rice_ball/Rice_ball_0139.jpg = rice-ball-fantuan  # 飯糰
+dataset/isia-food500/Rice_ball/Rice_ball_0165.jpg = rice-ball-fantuan  # 飯糰
+dataset/isia-food500/Rice_ball/Rice_ball_0204.jpg = rice-ball-fantuan  # 飯糰
+dataset/isia-food500/Rice_ball/Rice_ball_0220.jpg = rice-ball-fantuan  # 飯糰
+dataset/isia-food500/Rice_ball/Rice_ball_0231.jpg = rice-ball-fantuan  # 飯糰
+dataset/isia-food500/Rice_ball/Rice_ball_0246.jpg = rice-ball-fantuan  # 飯糰
+dataset/isia-food500/Fried_Tofu/Fried_Tofu_0095.jpg = fried-tofu  # 炸豆腐
+dataset/isia-food500/Fried_Tofu/Fried_Tofu_0096.jpg = fried-tofu  # 炸豆腐
+dataset/isia-food500/Fried_Tofu/Fried_Tofu_0099.jpg = fried-tofu  # 炸豆腐
+dataset/isia-food500/Fried_Tofu/Fried_Tofu_0110.jpg = fried-tofu  # 炸豆腐
+dataset/isia-food500/Fried_Tofu/Fried_Tofu_0113.jpg = fried-tofu  # 炸豆腐
+dataset/isia-food500/Stir-fried_tomato_and_scrambled_eggs/Stir-fried_tomato_and_scrambled_eggs_0054.jpg = tomato-egg  # 番茄炒蛋
+dataset/isia-food500/Stir-fried_tomato_and_scrambled_eggs/Stir-fried_tomato_and_scrambled_eggs_0058.jpg = tomato-egg  # 番茄炒蛋
+dataset/isia-food500/Stir-fried_tomato_and_scrambled_eggs/Stir-fried_tomato_and_scrambled_eggs_0064.jpg = tomato-egg  # 番茄炒蛋
+dataset/isia-food500/Stir-fried_tomato_and_scrambled_eggs/Stir-fried_tomato_and_scrambled_eggs_0065.jpg = tomato-egg  # 番茄炒蛋
+dataset/isia-food500/Stir-fried_tomato_and_scrambled_eggs/Stir-fried_tomato_and_scrambled_eggs_0069.jpg = tomato-egg  # 番茄炒蛋
+dataset/isia-food500/Stir-fried_tomato_and_scrambled_eggs/Stir-fried_tomato_and_scrambled_eggs_0073.jpg = tomato-egg  # 番茄炒蛋
+dataset/isia-food500/Stir-fried_tomato_and_scrambled_eggs/Stir-fried_tomato_and_scrambled_eggs_0077.jpg = tomato-egg  # 番茄炒蛋
+dataset/isia-food500/Stir-fried_tomato_and_scrambled_eggs/Stir-fried_tomato_and_scrambled_eggs_0080.jpg = tomato-egg  # 番茄炒蛋
+dataset/isia-food500/Stir-fried_tomato_and_scrambled_eggs/Stir-fried_tomato_and_scrambled_eggs_0085.jpg = tomato-egg  # 番茄炒蛋
+dataset/isia-food500/Stir-fried_tomato_and_scrambled_eggs/Stir-fried_tomato_and_scrambled_eggs_0087.jpg = tomato-egg  # 番茄炒蛋
+dataset/isia-food500/Stir-fried_tomato_and_scrambled_eggs/Stir-fried_tomato_and_scrambled_eggs_0089.jpg = tomato-egg  # 番茄炒蛋
+dataset/isia-food500/Stir-fried_tomato_and_scrambled_eggs/Stir-fried_tomato_and_scrambled_eggs_0095.jpg = tomato-egg  # 番茄炒蛋
+dataset/isia-food500/Stir-fried_tomato_and_scrambled_eggs/Stir-fried_tomato_and_scrambled_eggs_0097.jpg = tomato-egg  # 番茄炒蛋
+dataset/isia-food500/Zongzi/Zongzi_0058.jpg = zongzi  # 粽子
+dataset/isia-food500/Zongzi/Zongzi_0062.jpg = zongzi  # 粽子
+dataset/isia-food500/Zongzi/Zongzi_0074.jpg = zongzi  # 粽子
+dataset/isia-food500/Zongzi/Zongzi_0076.jpg = zongzi  # 粽子
+dataset/isia-food500/Zongzi/Zongzi_0077.jpg = zongzi  # 粽子
+dataset/isia-food500/Zongzi/Zongzi_0079.jpg = zongzi  # 粽子
+dataset/isia-food500/Zongzi/Zongzi_0083.jpg = zongzi  # 粽子
+dataset/isia-food500/Zongzi/Zongzi_0089.jpg = zongzi  # 粽子
+dataset/isia-food500/Zongzi/Zongzi_0094.jpg = zongzi  # 粽子
+dataset/isia-food500/Zongzi/Zongzi_0097.jpg = zongzi  # 粽子
+dataset/isia-food500/Zongzi/Zongzi_0104.jpg = zongzi  # 粽子
+dataset/isia-food500/Zongzi/Zongzi_0108.jpg = zongzi  # 粽子
+dataset/isia-food500/Wonton_noodles/Wonton_noodles_0046.jpg = wonton-noodles  # 餛飩麵
+dataset/isia-food500/Wonton_noodles/Wonton_noodles_0052.jpg = wonton-noodles  # 餛飩麵
+dataset/isia-food500/Wonton_noodles/Wonton_noodles_0062.jpg = wonton-noodles  # 餛飩麵
+dataset/isia-food500/Wonton_noodles/Wonton_noodles_0066.jpg = wonton-noodles  # 餛飩麵
+dataset/isia-food500/Wonton_noodles/Wonton_noodles_0069.jpg = wonton-noodles  # 餛飩麵
+dataset/isia-food500/Wonton_noodles/Wonton_noodles_0073.jpg = wonton-noodles  # 餛飩麵
+dataset/isia-food500/Wonton_noodles/Wonton_noodles_0076.jpg = wonton-noodles  # 餛飩麵
+dataset/isia-food500/Wonton_noodles/Wonton_noodles_0079.jpg = wonton-noodles  # 餛飩麵
+dataset/isia-food500/Wonton_noodles/Wonton_noodles_0080.jpg = wonton-noodles  # 餛飩麵
+dataset/isia-food500/Wonton_noodles/Wonton_noodles_0094.jpg = wonton-noodles  # 餛飩麵
+dataset/isia-food500/Pickled_cucumber/Pickled_cucumber_0016.jpg = pickled-cucumber  # 涼拌小黃瓜
+dataset/isia-food500/Corn_soup/Corn_soup_0105.jpg = corn-soup  # 玉米濃湯
+dataset/isia-food500/Corn_soup/Corn_soup_0111.jpg = corn-soup  # 玉米濃湯
+dataset/isia-food500/Corn_soup/Corn_soup_0126.jpg = corn-soup  # 玉米濃湯
+dataset/isia-food500/Shrimp_ball/Shrimp_ball_0103.jpg = pineapple-shrimp-balls  # 鳳梨蝦球
+dataset/isia-food500/Noodle_soup/Noodle_soup_0096.jpg = noodle-soup-meat  # 陽春麵
+dataset/isia-food500/Yeung_Chow_fried_rice/Yeung_Chow_fried_rice_0104.jpg = shrimp-fried-rice  # 蝦仁炒飯
+dataset/isia-food500/Yeung_Chow_fried_rice/Yeung_Chow_fried_rice_0107.jpg = shrimp-fried-rice  # 蝦仁炒飯
+dataset/isia-food500/Yeung_Chow_fried_rice/Yeung_Chow_fried_rice_0112.jpg = shrimp-fried-rice  # 蝦仁炒飯
+dataset/isia-food500/Yeung_Chow_fried_rice/Yeung_Chow_fried_rice_0117.jpg = shrimp-fried-rice  # 蝦仁炒飯
+dataset/isia-food500/Yeung_Chow_fried_rice/Yeung_Chow_fried_rice_0129.jpg = shrimp-fried-rice  # 蝦仁炒飯
+dataset/isia-food500/kebab/kebab_0024.jpg = barbecue-skewers  # 烤肉串
+dataset/isia-food500/kebab/kebab_0025.jpg = barbecue-skewers  # 烤肉串
+dataset/isia-food500/kebab/kebab_0026.jpg = barbecue-skewers  # 烤肉串
+dataset/isia-food500/kebab/kebab_0030.jpg = barbecue-skewers  # 烤肉串
+dataset/isia-food500/kebab/kebab_0038.jpg = barbecue-skewers  # 烤肉串
+dataset/isia-food500/kebab/kebab_0041.jpg = barbecue-skewers  # 烤肉串
+dataset/isia-food500/kebab/kebab_0043.jpg = barbecue-skewers  # 烤肉串
+dataset/isia-food500/kebab/kebab_0046.jpg = barbecue-skewers  # 烤肉串
+dataset/isia-food500/kebab/kebab_0057.jpg = barbecue-skewers  # 烤肉串
+dataset/isia-food500/kebab/kebab_0065.jpg = barbecue-skewers  # 烤肉串
+dataset/isia-food500/kebab/kebab_0076.jpg = barbecue-skewers  # 烤肉串
+dataset/isia-food500/Charqui/Charqui_0104.jpg = pork-jerky  # 豬肉乾
+dataset/isia-food500/Charqui/Charqui_0111.jpg = pork-jerky  # 豬肉乾
+dataset/isia-food500/Charqui/Charqui_0114.jpg = pork-jerky  # 豬肉乾
+dataset/isia-food500/Charqui/Charqui_0122.jpg = pork-jerky  # 豬肉乾
+dataset/isia-food500/Charqui/Charqui_0126.jpg = pork-jerky  # 豬肉乾
+dataset/isia-food500/Hongshao_rou/Hongshao_rou_0013.jpg = braised-pork-belly  # 滷五花肉
+dataset/isia-food500/Hongshao_rou/Hongshao_rou_0014.jpg = braised-pork-belly  # 滷五花肉
+dataset/isia-food500/Hongshao_rou/Hongshao_rou_0022.jpg = braised-pork-belly  # 滷五花肉
+dataset/isia-food500/Hongshao_rou/Hongshao_rou_0030.jpg = braised-pork-belly  # 滷五花肉
+dataset/isia-food500/Hongshao_rou/Hongshao_rou_0033.jpg = braised-pork-belly  # 滷五花肉
+dataset/isia-food500/Hongshao_rou/Hongshao_rou_0036.jpg = braised-pork-belly  # 滷五花肉
+dataset/isia-food500/Hongshao_rou/Hongshao_rou_0046.jpg = braised-pork-belly  # 滷五花肉
+dataset/isia-food500/Hongshao_rou/Hongshao_rou_0063.jpg = braised-pork-belly  # 滷五花肉
+dataset/isia-food500/Hongshao_rou/Hongshao_rou_0066.jpg = braised-pork-belly  # 滷五花肉

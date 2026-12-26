@@ -6,7 +6,7 @@
   {"message": "雞肉、白飯、醬油", "intent": "conditions", "labels": ["食材：雞肉、白飯、醬油"]},
   {"message": "兩人、海鮮、30 分鐘內", "intent": "conditions", "labels": ["30 分鐘內", "換算 2 人份", "偏好：海鮮"]},
   {"message": "三十分鐘內的高蛋白料理", "intent": "conditions", "labels": ["30 分鐘內", "蛋白質 ≥ 25 g"]},
-  {"message": "不吃牛肉的麵", "intent": "conditions", "labels": ["不含牛肉"]},
+  {"message": "不吃牛肉的麵", "intent": "conditions", "labels": ["不含牛肉", "偏好：麵"]},
   {"message": "吃素", "intent": "conditions", "labels": ["素食"]},
   {"message": "500大卡以下的點心", "intent": "conditions", "labels": ["每份 ≤ 500 kcal", "偏好：點心"]},
   {"message": "冰箱有雞肉和高麗菜，熱量不要太高", "intent": "fridge", "labels": ["每份 ≤ 550 kcal", "有：雞肉、高麗菜"]},
@@ -48,6 +48,14 @@
   {"message": "拿掉貢丸湯", "intent": "meal_remove", "labels": ["拿掉：貢丸湯"], "context": {"meal": [{"id": "gong-wan-soup", "portion": "medium", "count": 1}]}},
   {"message": "清空這一餐", "intent": "meal_clear"},
   {"message": "不是貢丸湯，是魚丸湯", "intent": "correct", "dish": "fish-ball-soup", "context": {"selected": "gong-wan-soup"}},
-  {"message": "附近哪裡還有滷肉飯", "intent": "nearby", "dish": "braised-pork-rice"}
+  {"message": "附近哪裡還有滷肉飯", "intent": "nearby", "dish": "braised-pork-rice"},
+  {"message": "我吃了排骨便當", "intent": "meal_add", "labels": ["加入：白飯、排骨"]},
+  {"message": "便當裡有白飯、排骨、滷蛋和高麗菜，總共多少熱量", "intent": "meal_add", "labels": ["加入：白飯、排骨、滷蛋、炒高麗菜"]},
+  {"message": "白飯熱量多少", "intent": "side", "labels": ["配菜：白飯", "問：熱量與營養"]},
+  {"message": "便當熱量怎麼算", "intent": "plate_ask"},
+  {"message": "拿掉滷蛋", "intent": "meal_remove", "labels": ["拿掉：滷蛋"], "context": {"meal": [{"id": "side-braised-egg", "portion": "medium", "count": 1}]}},
+  {"message": "不是排骨，是雞腿排", "intent": "meal_swap", "labels": ["更正：排骨 → 雞腿排"], "context": {"meal": [{"id": "side-pork-chop", "portion": "medium", "count": 1}]}},
+  {"message": "冰箱有雞肉還有高麗菜", "intent": "fridge", "labels": ["有：雞肉、高麗菜"]},
+  {"message": "適合帶便當的高麗菜料理", "intent": "conditions", "labels": ["食材：高麗菜"]}
  ]
 }

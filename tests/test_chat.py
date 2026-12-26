@@ -29,6 +29,8 @@ from tests.test_encoders import small_recipes  # noqa: E402
 
 RECIPES = catalog.load_catalog()["recipes"]
 BY_ID = {recipe["id"]: recipe for recipe in RECIPES}
+SIDES = catalog.load_side_dishes(RECIPES)["sides"]
+FOODS = {**BY_ID, **{side["id"]: side for side in SIDES}}
 CASES = json.loads((ROOT / "data" / "chat_cases.json").read_text(encoding="utf-8"))["cases"]
 
 
@@ -42,8 +44,8 @@ def stub_search(ids, signals=None):
     return search
 
 
-def ask(message, context=None, photo=None, search=None, recognize=None):
-    return chat.respond(message, photo, context or {}, RECIPES, search or stub_search([]), recognize)
+def ask(message, context=None, photo=None, search=None, recognize=None, read_plate=None):
+    return chat.respond(message, photo, context or {}, RECIPES, search or stub_search([]), recognize, SIDES, read_plate)
 
 
 class IntentTest(unittest.TestCase):
@@ -55,7 +57,7 @@ class IntentTest(unittest.TestCase):
                               "ordinal", "search"}, intents)
 
     def test_every_case_is_understood(self):
-        report = chat.evaluate_cases(CASES, RECIPES)
+        report = chat.evaluate_cases(CASES, RECIPES, SIDES)
         self.assertEqual(report["errors"], [])
         self.assertEqual(report["accuracy"], 1.0)
         self.assertEqual(report["conditions_correct"], report["conditions_total"])
@@ -123,7 +125,7 @@ class FollowUpTest(unittest.TestCase):
         why = ask("為什麼是這道？", first["context"])
         self.assertIn("語意相似 0.41", why["reply"])
         self.assertIn("菜名命中 0.22", why["reply"])
-        self.assertIn("食材命中 2 樣 × 0.09", why["reply"])
+        self.assertIn("食材命中 2 樣 × 0.03", why["reply"])
         fridge = ask("冰箱有蚵仔、雞蛋和地瓜粉", search=stub_search(["oyster-omelette", "fried-oyster"]))
         why = ask("為什麼是這道？", fridge["context"])
         self.assertIn("0.45 × 食材覆蓋", why["reply"])
@@ -277,10 +279,103 @@ class MealTest(unittest.TestCase):
                     + 1.3 * BY_ID["bubble-tea"]["nutrition"][key])
             self.assertAlmostEqual(card["total"][key], want, delta=0.51)
 
+    # The foods of a bento, added by name.
+    BENTO_TALKS = [["我吃了排骨便當", "再加兩顆滷蛋", "不是排骨，是雞腿", "拿掉滷蛋", "清空這一餐"],
+                   ["便當裡有白飯、排骨、滷蛋和高麗菜", "還有青菜"], ["白飯和滷蛋熱量多少"],
+                   ["白飯熱量多少", "加一份白飯", "再來一碗白飯"], ["便當有什麼菜", "便當熱量怎麼算"], ["兩顆滷蛋熱量多少"]]
+
+    def test_bento_foods_by_name(self):
+        answers = self.talk(self.BENTO_TALKS[0])
+        meals = [[(item["id"], item["count"]) for item in answer["context"]["meal"]] for answer in answers]
+        self.assertEqual(meals, [[("side-rice", 1), ("side-pork-chop", 1)], [("side-rice", 1), ("side-pork-chop", 1), ("side-braised-egg", 2)],
+                                 [("side-rice", 1), ("side-fried-chicken-leg", 1), ("side-braised-egg", 2)],
+                                 [("side-rice", 1), ("side-fried-chicken-leg", 1)], []])
+        self.assertIn(chat.RICE_NOTE, answers[0]["reply"])
+        self.assertNotIn(chat.PIECE_NOTE, answers[1]["reply"])
+        want = FOODS["side-rice"]["nutrition"]["kcal"] + FOODS["side-pork-chop"]["nutrition"]["kcal"]
+        self.assertAlmostEqual(answers[0]["cards"][0]["total"]["kcal"], want, delta=1)
+
+    def test_bento_foods_are_no_dishes(self):
+        # Ingredients stay ingredients unless the message is about eating them, and a dish wins over a food of the same name.
+        for message, intent in (("冰箱有雞肉還有高麗菜", "fridge"), ("雞肉加上高麗菜", "conditions"), ("適合帶便當的高麗菜料理", "conditions"),
+                                ("炒高麗菜熱量多少", "dish"), ("我吃了滷雞腿", "meal_add")):
+            with self.subTest(message=message):
+                plan = chat.interpret(message, False, {}, RECIPES, SIDES)
+                self.assertEqual(plan["intent"], intent)
+                self.assertFalse(any(item["id"].startswith("side-") for item in plan.get("items", [])))
+        self.assertTrue(all(result["id"] in BY_ID for result in ask("高麗菜", search=stub_search(["stir-fried-cabbage"]))["cards"]))
+
+    PLATE = {"items": [{"id": "side-rice", "portion": "medium", "count": 1.0, "outlines": [], "others": [], "sure": True},
+                       {"id": "side-pork-chop", "portion": "large", "count": 1.0, "outlines": [[[1, 2], [3, 4], [5, 6]]],
+                        "others": ["side-chicken-steak", "nothing"], "sure": False}], "regions": 9}
+    ONE_DISH = {"results": [{"id": "chicken-leg-rice", "score": 0.8, "photo": None}, {"id": "braised-pork-rice", "score": 0.7, "photo": None}],
+                "unknown": None, "uncertain": False, "threshold": 0.7}
+
+    def test_bento_photo(self):
+        # The photo looks like several foods (recognition given), or the user says so (no recognition needed).
+        calls = []
+
+        def read_plate(photo, recognition):
+            calls.append(recognition is not None)
+            return self.PLATE
+        for message, looked in (("這是什麼？", [True]), ("這是便當，分開算每樣菜", [False])):
+            calls.clear()
+            answer = ask(message, {}, "photo", recognize=lambda photo: self.ONE_DISH, read_plate=read_plate)
+            self.assertEqual(calls, looked)
+            card = answer["cards"][0]
+            self.assertEqual((card["type"], [food["title"] for food in card["foods"]]), ("plate", ["白飯", "排骨"]))
+            self.assertEqual(card["foods"][1]["others"], ["side-chicken-steak"])
+            self.assertEqual(card["foods"][1]["grams"], round(FOODS["side-pork-chop"]["grams"] * 1.3))
+            want = FOODS["side-rice"]["nutrition"]["kcal"] + 1.3 * FOODS["side-pork-chop"]["nutrition"]["kcal"]
+            self.assertAlmostEqual(card["total"]["kcal"], want, delta=1)
+            self.assertEqual(answer["context"]["plate"], [{key: item[key] for key in ("id", "portion", "count")} for item in self.PLATE["items"]])
+            self.assertNotIn("meal", answer["context"])
+            self.assertIn("只認一道菜", answer["suggestions"])
+            self.assertIn("不是排骨，是雞腿排", answer["suggestions"])
+
+    def test_one_dish_photo_is_not_cut(self):
+        answer = ask("這是什麼？", {}, "photo", recognize=lambda photo: self.ONE_DISH, read_plate=lambda photo, recognition: None)
+        self.assertEqual(answer["cards"][0]["id"], "chicken-leg-rice")
+        self.assertIn("這是便當，分開算每樣菜", answer["suggestions"])
+        # 「只認一道菜」 never cuts the photo.
+        answer = ask("只認一道菜", {}, "photo", recognize=lambda photo: self.ONE_DISH, read_plate=lambda photo, recognition: self.PLATE)
+        self.assertEqual(answer["cards"][0]["id"], "chicken-leg-rice")
+
+    def test_plate_is_changed_and_added_to_the_meal(self):
+        context = {"plate": [{"id": "side-rice", "portion": "medium", "count": 1}, {"id": "side-pork-chop", "portion": "large", "count": 1},
+                             {"id": "side-braised-egg", "portion": "medium", "count": 1}],
+                   "meal": [{"id": "gong-wan-soup", "portion": "medium", "count": 1}]}
+        plates = []
+        for message in ("沒有滷蛋", "不是排骨，是雞腿排", "還有青菜", "加到這一餐"):
+            answer = ask(message, context)
+            context = answer["context"]
+            plates.append([item["id"] for item in context.get("plate", [])])
+        self.assertEqual(plates, [["side-rice", "side-pork-chop"], ["side-rice", "side-chicken-steak"],
+                                  ["side-rice", "side-chicken-steak", "side-greens"], []])
+        self.assertEqual([(item["id"], item["portion"]) for item in context["meal"]],
+                         [("gong-wan-soup", "medium"), ("side-rice", "medium"), ("side-chicken-steak", "large"), ("side-greens", "medium")])
+
+    def test_plate_portions_and_sum(self):
+        plate = [{"id": "side-rice", "portion": "medium", "count": 1.0}, {"id": "side-pork-chop", "portion": "large", "count": 1.0}]
+        for message, want in (("排骨小份", {"side-pork-chop": "small"}), ("飯沒吃完", {"side-rice": "small"}),
+                              ("白飯比較多", {"side-rice": "large"}), ("總共多少熱量", {}), ("沒有飯", {"side-rice": None}),
+                              ("多一顆滷蛋", {"side-braised-egg": "medium"}), ("不是排骨，是三杯雞", {"side-pork-chop": None, "three-cup-chicken": "small"})):
+            with self.subTest(message=message):
+                answer = ask(message, {"plate": plate})
+                expected = {**{item["id"]: item["portion"] for item in plate}, **want}
+                self.assertEqual({item["id"]: item["portion"] for item in answer["context"]["plate"]},
+                                 {key: value for key, value in expected.items() if value})
+                self.assertEqual(answer["cards"][0]["type"], "plate")
+                self.assertNotIn("meal", answer["context"])
+
     def test_remove_and_correct(self):
         answers = self.talk(["我吃了滷肉飯和貢丸湯", "不是貢丸湯，是魚丸湯", "拿掉滷肉飯", "清空這一餐"])
         self.assertEqual([[item["id"] for item in answer["context"]["meal"]] for answer in answers],
                          [["braised-pork-rice", "gong-wan-soup"], ["braised-pork-rice", "fish-ball-soup"], ["fish-ball-soup"], []])
+
+    def test_soup_weight_says_it_is_without_the_soup(self):
+        self.assertIn("g，不含湯水）", chat.nutrition_sentence(BY_ID["clam-soup"]))
+        self.assertNotIn("不含湯水", chat.nutrition_sentence(BY_ID["braised-pork-rice"]))
 
     def test_pieces_are_not_servings(self):
         answer = ask("我吃了水餃五顆")
@@ -311,22 +406,27 @@ class MealTest(unittest.TestCase):
         script = f"""
         global.PreviewSearch = null;
         const engine = require({json.dumps(str(ROOT / "web" / "chat-engine.js"))});
-        const recipes = JSON.parse(require("fs").readFileSync(0, "utf8"));
+        const {{ recipes, sides }} = JSON.parse(require("fs").readFileSync(0, "utf8"));
         (async () => {{
-          let context = {{}};
-          const answers = [];
-          for (const message of {json.dumps(self.TALK, ensure_ascii=False)}) {{
-            answers.push(await engine.respond(message, null, context, recipes));
-            context = answers[answers.length - 1].context;
+          const talks = [];
+          for (const talk of {json.dumps([self.TALK, *self.BENTO_TALKS], ensure_ascii=False)}) {{
+            let context = {{}};
+            const answers = [];
+            for (const message of talk) {{
+              answers.push(await engine.respond(message, null, context, recipes, sides));
+              context = answers[answers.length - 1].context;
+            }}
+            talks.push(answers);
           }}
-          console.log(JSON.stringify(answers));
+          console.log(JSON.stringify(talks));
         }})();
         """
-        result = subprocess.run(["node", "-e", script], input=json.dumps(RECIPES, ensure_ascii=False),
+        result = subprocess.run(["node", "-e", script], input=json.dumps({"recipes": RECIPES, "sides": SIDES}, ensure_ascii=False),
                                 capture_output=True, text=True, check=True, encoding="utf-8")
-        for message, want, got in zip(self.TALK, self.talk(self.TALK), json.loads(result.stdout)):
-            with self.subTest(message=message):
-                self.assertEqual(got, want)
+        for talk, answers in zip([self.TALK, *self.BENTO_TALKS], json.loads(result.stdout)):
+            for message, want, got in zip(talk, self.talk(talk), answers):
+                with self.subTest(message=message):
+                    self.assertEqual(got, want)
 
 
 class ChatPageTest(unittest.TestCase):
@@ -368,17 +468,18 @@ class ChatPageTest(unittest.TestCase):
     def test_javascript_mirror_matches_python(self):
         script = f"""
         const engine = require({json.dumps(str(ROOT / "web" / "chat-engine.js"))});
-        const recipes = JSON.parse(require("fs").readFileSync(0, "utf8"));
+        const {{ recipes, sides }} = JSON.parse(require("fs").readFileSync(0, "utf8"));
         const cases = {json.dumps(CASES, ensure_ascii=False)};
         console.log(JSON.stringify(cases.map((c) => {{
-          const plan = engine.interpret(c.message, Boolean(c.photo), engine.cleanContext(c.context || {{}}, recipes), recipes);
+          const plan = engine.interpret(c.message, Boolean(c.photo), engine.cleanContext(c.context || {{}}, recipes, sides), recipes, sides);
           return [plan.intent, plan.labels, plan.dish, plan.topic, plan.portion, plan.people, plan.ordinal];
         }})));
         """
-        result = subprocess.run(["node", "-e", script], input=json.dumps(RECIPES, ensure_ascii=False),
+        result = subprocess.run(["node", "-e", script], input=json.dumps({"recipes": RECIPES, "sides": SIDES}, ensure_ascii=False),
                                 capture_output=True, text=True, check=True, encoding="utf-8")
         for case, got in zip(CASES, json.loads(result.stdout)):
-            plan = chat.interpret(case["message"], case.get("photo", False), chat.clean_context(case.get("context"), RECIPES), RECIPES)
+            plan = chat.interpret(case["message"], case.get("photo", False),
+                                  chat.clean_context(case.get("context"), RECIPES, SIDES), RECIPES, SIDES)
             with self.subTest(message=case["message"]):
                 self.assertEqual(got, [plan[key] for key in ("intent", "labels", "dish", "topic", "portion", "people", "ordinal")])
 

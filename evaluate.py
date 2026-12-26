@@ -4,8 +4,11 @@
 #   py evaluate.py --model chinese-clip             # another model
 #   py evaluate.py --compare-models                 # openai-clip vs chinese-clip (Simplified and Traditional text)
 #   py evaluate.py --sweep                          # accuracy and rejection rate for a range of 「無法確定」 thresholds
+#   py evaluate.py --text                           # only the text search: the 227 judged queries of data/search_queries.json
 #   py evaluate.py --chat                           # only the intent accuracy of chat.py (data/chat_cases.json)
-#   py evaluate.py --compare-models --sweep --chat --report eval_report.md   # everything, written to a report
+#   py evaluate.py --plate                          # only the bento photos of the chat page (data/plate_photos.json)
+#   py evaluate.py --phone                          # also the test photos as a phone may take them (dark, blurred, too far…)
+#   py evaluate.py --compare-models --sweep --phone --chat --plate --report eval_report.md   # everything, written to a report
 #   py evaluate.py --compare-models --limit-per-dish 2                       # quick run: 2 test photos per dish
 #
 # Image queries:
@@ -15,11 +18,17 @@
 #            (data/unknown_labels.json). These photos are only scored: they never choose a threshold or a label.
 #   holdout  data/external/raw/food101/<class>/ for HOLDOUT_CLASSES, food that is neither in the database nor in
 #            data/unknown_labels.json: how well the rejection works for food nobody listed.
-#   sanity   augmented copies of every main photo (crop, flip, colour, rotation, small). The original photo is in
-#            the index, so this only checks robustness, not generalisation ("sanity check").
+#   checked  the part of `main` whose label was confirmed by eye (data/photo_visual_check.csv): the datasets hold
+#            photos of shops, people and other dishes under a dish name, which no system can answer.
+#   sanity   the main photo of every dish, changed in one of five ways (crop, flip, colour, rotation, small). The
+#            original photo is in the index, so this only checks robustness, not generalisation ("sanity check").
+#   phone    the checked photos changed like problems of a phone photo, with and without the closer middle view.
+# Text queries (data/search_queries.json): 227 sentences, each with every dish that fits it. "dev" queries were used to
+# set the weights in retrieval.py, "test" queries were only scored.
 # A model that cannot be downloaded or loaded is skipped and noted in the report.
 
 import argparse
+import csv
 import datetime
 import gc
 import hashlib
@@ -28,12 +37,14 @@ import re
 import math
 import sys
 import time
+from collections import Counter
+from io import BytesIO
 from pathlib import Path
 
 import numpy as np
-from PIL import ImageEnhance, ImageOps
+from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 
-from catalog import DATA, ROOT, load_catalog, photo_file
+from catalog import DATA, ROOT, load_catalog, load_side_dishes, photo_file
 
 K = 3
 TOP_K = (1, 3, 5)
@@ -44,7 +55,8 @@ OWN_PREFIX = "own_"
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp"}
 FALSE_REJECT_TARGET = 0.10
 # (model, Simplified text) pairs compared by --compare-models.
-VARIANTS = (("openai-clip", True), ("chinese-clip", True), ("chinese-clip", False))
+VARIANTS = (("openai-clip", True), ("chinese-clip", True), ("chinese-clip", False), ("chinese-clip-large", False),
+            ("chinese-clip-mix", False))
 MAX_MISSES = 40
 # Food-101 classes with no dish in the database and no entry in data/unknown_labels.json (role=skip in
 # data/dataset_mapping.csv), the first HOLDOUT_PER_CLASS photos by file name of each.
@@ -54,6 +66,13 @@ HOLDOUT_CLASSES = ("baklava", "beef_carpaccio", "beet_salad", "bread_pudding", "
                    "huevos_rancheros", "lobster_bisque", "ravioli", "scallops", "shrimp_and_grits", "tuna_tartare")
 HOLDOUT_PER_CLASS = 3
 EXCLUDE = DATA / "photo_exclude.txt"
+SEARCH_QUERIES = DATA / "search_queries.json"
+VISUAL_CHECK = DATA / "photo_visual_check.csv"
+IMPORTED = DATA / "external" / "imported.json"
+CHECKED_GROUP = "圖片→食譜｜標籤經人工確認正確的測試照片"
+ALL_GROUP = "圖片→食譜｜eval_photos 全部獨立照片"
+QUERY_KINDS = {"item": "描述一道菜", "set": "多個條件、多個答案"}
+QUERY_PARTS = {"dev": "調整用", "test": "只拿來測試"}
 SUMMARY_RE = re.compile(r"<!-- eval-summary (\{.*\}) -->")
 
 
@@ -125,6 +144,18 @@ def eval_photos(folder=EVAL_PHOTOS, recipe_ids=None, limit=None):
     return known, unknown, ignored
 
 
+def checked_labels(check=None, imported=None):
+    # {photo below eval_photos/: True when its label was confirmed by eye}; empty without the two files.
+    check, imported = check or VISUAL_CHECK, imported or IMPORTED
+    if not (check.is_file() and imported.is_file()):
+        return {}
+    with check.open(encoding="utf-8-sig", newline="") as file:
+        right = {row["照片"]: row["看圖結果"] == "正確" for row in csv.DictReader(file)}
+    sources = json.loads(imported.read_text(encoding="utf-8")).get("sources", {})
+    return {name.removeprefix("eval/"): right[source] for name, source in sources.items()
+            if name.startswith("eval/") and source in right}
+
+
 def holdout_photos(folder=None, per_class=HOLDOUT_PER_CLASS):
     folder = folder or RAW_FOOD101
     photos = []
@@ -150,13 +181,58 @@ def augmentations(photo):
 def sanity_queries(recipes):
     from retrieval import read_photo
     queries = []
-    for recipe in recipes:
-        if not recipe.get("image"):
-            continue
-        photo = read_photo(photo_file(recipe["image"]))
-        for name, image in augmentations(photo).items():
-            queries.append({"label": f"{recipe['title']}・{name}", "photo": image, "relevant": [recipe["id"]]})
+    for number, recipe in enumerate(recipe for recipe in recipes if recipe.get("image")):
+        changed = list(augmentations(read_photo(photo_file(recipe["image"]))).items())
+        name, image = changed[number % len(changed)]
+        queries.append({"label": f"{recipe['title']}・{name}", "photo": image, "relevant": [recipe["id"]]})
     return queries
+
+
+def phone_photos(photo):
+    # The photo as a phone may take it.
+    width, height = photo.size
+    table = Image.new("RGB", (int(width * 1.6), int(height * 1.6)), (139, 115, 90))
+    table.paste(photo, (int(width * .3), int(height * .3)))
+    small = photo.copy()
+    small.thumbnail((480, 480))
+    stored = BytesIO()
+    small.save(stored, "JPEG", quality=30)
+    warm = np.asarray(photo, dtype=np.float32) * np.array([1.15, .95, .65], dtype=np.float32)
+    return {
+        "原圖": photo,
+        "偏暗（亮度 45%）": ImageEnhance.Brightness(photo).enhance(.45),
+        "黃光": Image.fromarray(warm.clip(0, 255).astype(np.uint8)),
+        "模糊": photo.filter(ImageFilter.GaussianBlur(max(photo.size) / 200)),
+        "縮到 480 px、低畫質 JPEG": Image.open(stored).convert("RGB"),
+        "歪 20 度": photo.rotate(20, fillcolor=(120, 110, 100)),
+        "拍太遠（菜占畫面 40%）": table,
+    }
+
+
+def run_phone(index, known):
+    # {(problem, variant): average scores}: only the whole photo, and the whole photo with its middle (see
+    # retrieval.photo_views).
+    from retrieval import read_photo
+    rows = {}
+    for query in known:
+        for name, photo in phone_photos(read_photo(query["path"])).items():
+            vectors = index.encode_query(photo)
+            for variant, used in (("只看整張", vectors[:1]), ("整張＋中間（完整系統）", vectors)):
+                order = np.argsort(-index.rank_views(used)[0], kind="stable")
+                rows.setdefault((name, variant), []).append(ranking_metrics([index.ids[number] for number in order],
+                                                                            query["relevant"]))
+    return {key: average(items) for key, items in rows.items()}, len(known)
+
+
+def phone_section(label, groups, count):
+    lines = [f"## 手機照片的常見狀況（{label}）", "",
+             f"{count} 張標籤正確的測試照片，用程式改成手機照片常見的狀況再搜尋一次。「拍太遠」是在照片四周補上桌面顏色，"
+             "不是真的重拍，所以只能看趨勢。", "",
+             "| 狀況 | 只看整張：Top-1 | Top-3 | Top-5 | 整張＋中間：Top-1 | Top-3 | Top-5 |", "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
+    for name in dict.fromkeys(name for name, _ in groups):
+        cells = [percent(row[f"Top-{k}"]) for (problem, _), row in groups.items() if problem == name for k in TOP_K]
+        lines.append(f"| {name} | " + " | ".join(cells) + " |")
+    return lines
 
 
 # ---------- running ----------
@@ -168,11 +244,12 @@ def run_images(index, queries):
     for query in queries:
         photo = query["photo"] if "photo" in query else read_photo(query["path"])
         start = time.perf_counter()
-        response = index.search("image", "recipe", "", photo)
+        response = index.search("image", "recipe", "", photo, everything=True)
         seconds = time.perf_counter() - start
         ranked = ids(response)
         unknown = response.get("unknown") or {}
         row = {"label": query["label"], "own": query.get("own", False), "ranked": ranked[:5], "seconds": seconds,
+               "shown": ranked[:response["shown"]],
                "top": response["best_photo"],
                "unknown": unknown.get("name"), "unknown_class": unknown.get("class")}
         if query.get("relevant"):
@@ -213,7 +290,7 @@ def run_text(index, queries, ablations=True):
             rows, misses, seconds = [], [], 0.0
             for query in subset:
                 start = time.perf_counter()
-                ranked = ids(index.search("text", target, query["query"], None, **options))
+                ranked = ids(index.search("text", target, query["query"], None, everything=True, **options))
                 seconds += time.perf_counter() - start
                 rows.append(ranking_metrics(ranked, query["relevant"]))
                 if rows[-1]["P@1"] == 0:
@@ -223,12 +300,12 @@ def run_text(index, queries, ablations=True):
             groups[f"{name}｜{variant}"] = (scores, len(rows), misses)
     hybrid = [query for query in queries if query["mode"] == "hybrid"]
     if hybrid and ablations:
-        for variant, weight in (("只看文字", 1.0), ("只看圖片", 0.0), ("RRF 各半（完整系統）", 0.5)):
+        for variant, weight in (("只看文字", 1.0), ("只看圖片", 0.0), ("圖文相加（完整系統）", 0.5)):
             rows, misses, seconds = [], [], 0.0
             for query in hybrid:
                 photo = read_photo(photo_file(query["photo"]))
                 start = time.perf_counter()
-                ranked = ids(index.search("hybrid", "recipe", query["query"], photo, text_weight=weight))
+                ranked = ids(index.search("hybrid", "recipe", query["query"], photo, text_weight=weight, everything=True))
                 seconds += time.perf_counter() - start
                 rows.append(ranking_metrics(ranked, query["relevant"]))
                 if rows[-1]["P@1"] == 0:
@@ -239,7 +316,91 @@ def run_text(index, queries, ablations=True):
     return groups
 
 
-def evaluate_index(index, recipes, queries, known, unknown, *, images=True, sanity=True, ablations=True, holdout=()):
+def hybrid_texts(recipe):
+    # Short texts a person could type next to a photo of the dish: two ingredients, one ingredient, what it looks like.
+    foods = (recipe.get("main_ingredients") or [item["name"] for item in recipe["ingredients"]])[:2] or [recipe["title"]]
+    return {"兩種食材": f"有{'和'.join(foods)}的料理", "一種食材": f"有{foods[0]}",
+            "外觀": (recipe.get("visual_terms") or [recipe["title"]])[0]}
+
+
+def run_hybrid(index, recipes, known):
+    # Test photos together with a short text of the same dish, for several ways to join the two.
+    from retrieval import rank_fusion, read_photo, score_fusion
+    variants = {"只看文字": {"text_weight": 1.0}, "只看圖片": {"text_weight": 0.0}, "名次相加（RRF）": {"fusion": rank_fusion},
+                "分數相加（完整系統）": {"fusion": score_fusion}}
+    by_id, rows = {recipe["id"]: recipe for recipe in recipes}, {}
+    for query in known:
+        vector = index.encode_query(read_photo(query["path"]))
+        for kind, text in hybrid_texts(by_id[query["relevant"][0]]).items():
+            for variant, options in variants.items():
+                ranked = ids(index.search("hybrid", "recipe", text, vector, everything=True, **options))
+                rows.setdefault(f"照片＋{kind}｜{variant}", []).append(ranking_metrics(ranked, query["relevant"]))
+    return {name: (average(items), len(items), []) for name, items in rows.items()}
+
+
+def run_search_queries(index, queries, ablations=True):
+    # The judged sentences of data/search_queries.json: {(variant, part, kind): (P@1, P@5, MRR, dishes listed, share of
+    # them that fit, share of the fitting dishes in the list, the last two with a full list, number of queries)}
+    # and the test sentences whose first dish is wrong with the complete system.
+    from retrieval import SEARCH_LIMIT
+    variants = [("完整系統", True, {})]
+    if ablations:
+        variants = [("只用 CLIP 向量", False, {"use_bonus": False, "use_conditions": False}),
+                    ("＋文字模型", True, {"use_bonus": False, "use_conditions": False}),
+                    ("＋菜名、食材、做法與口感", True, {"use_conditions": False}),
+                    ("＋條件篩選（完整系統）", True, {})]
+    encoder, groups, misses = index.text_encoder, {}, []
+    try:
+        for name, sentences, options in variants:
+            index.text_encoder = encoder if sentences else None
+            for query in queries:
+                relevant = set(query["relevant"])
+                response = index.search("text", "recipe", query["query"], None, everything=True, **options)
+                ranked = ids(response)
+                first = next((place for place, item in enumerate(ranked, 1) if item in relevant), None)
+                hits = len(relevant & set(ranked[:5])) / min(5, len(relevant))
+                # The list on the page: how many dishes it has, how many of them fit and how many of the fitting ones it has.
+                full, shown = ranked, ranked[:response["shown"]]
+                found = [len(relevant & set(part)) for part in (full, shown)]
+                row = (float(first == 1), hits, 1 / first if first else 0.0, len(shown), found[1] / max(1, len(shown)),
+                       found[1] / min(SEARCH_LIMIT, len(relevant)), found[0] / max(1, len(full)), found[0] / min(SEARCH_LIMIT, len(relevant)))
+                groups.setdefault((name, query["part"], query["kind"]), []).append(row)
+                if name == variants[-1][0] and query["part"] == "test" and first != 1:
+                    misses.append(f"{query['query']} → {ranked[:3]}")
+    finally:
+        index.text_encoder = encoder
+    return {key: (*np.mean(rows, axis=0), len(rows)) for key, rows in groups.items()}, misses
+
+
+def search_queries_section(label, groups, misses):
+    from retrieval import MIN_RESULTS, SEARCH_LIMIT
+    count = {part: sum(row[-1] for (name, key, _), row in groups.items()
+                       if key == part and name == next(iter(groups))[0]) for part in QUERY_PARTS}
+    lines = [f"## 文字搜尋：人工判定的測試句（{label}）", "",
+             f"data/search_queries.json 共 {sum(count.values())} 句，每一句都列出所有符合的菜。"
+             f"「調整用」{count['dev']} 句用來決定 retrieval.py 的加分，「只拿來測試」{count['test']} 句沒有拿來決定加分的數值，看後者才準。"
+             "句子和答案都是為這個專案寫的，沒有請外部使用者判定，和真實使用者的問法可能不同。", "",
+             "P@1：第一名就符合；P@5：前五名裡找到的正確菜色比例（分母是正確菜色數，最多 5）；MRR：第一個正確答案名次的倒數。", "",
+             "| 設定 | 句子 | 句數 | P@1 | P@5 | MRR |", "| --- | --- | ---: | ---: | ---: | ---: |"]
+    for (name, part, kind), row in groups.items():
+        lines.append(f"| {name} | {QUERY_PARTS[part]}・{QUERY_KINDS[kind]} | {row[-1]} | "
+                     + " | ".join(percent(value) for value in row[:3]) + " |")
+    last = list(groups)[-1][0]
+    lines += ["", "### 搜尋結果清單（完整系統）", "",
+              f"頁面只列出夠相符的菜（retrieval.py 的 FIT_SHOWN，至少 {MIN_RESULTS} 道、最多 {SEARCH_LIMIT} 道），"
+              f"和每次都列滿 {SEARCH_LIMIT} 道比較。清單準確率：列出的菜裡真的符合的比例；找到比例：符合的菜（最多算 {SEARCH_LIMIT} 道）有列出來的比例。", "",
+              f"| 句子 | 平均列出 | 清單準確率 | 找到比例 | 列滿 {SEARCH_LIMIT} 道的準確率 | 列滿 {SEARCH_LIMIT} 道的找到比例 |",
+              "| --- | ---: | ---: | ---: | ---: | ---: |"]
+    for (name, part, kind), row in groups.items():
+        if name == last:
+            lines.append(f"| {QUERY_PARTS[part]}・{QUERY_KINDS[kind]} | {row[3]:.1f} 道 | " + " | ".join(percent(value) for value in row[4:8]) + " |")
+    if misses:
+        lines += ["", "「只拿來測試」裡第一名不符合的句子：", ""] + [f"- {miss}" for miss in misses[:MAX_MISSES]]
+    return lines
+
+
+def evaluate_index(index, recipes, queries, known, unknown, *, images=True, sanity=True, ablations=True, holdout=(),
+                   search_queries=(), phone=False):
     result = {"model": index.encoder.label, "name": index.model, "threshold": index.threshold, "groups": {},
               "known": [], "unknown": [], "holdout": [], "labels": len(getattr(index, "unknown_labels", [])),
               "photos": {}}
@@ -248,7 +409,11 @@ def evaluate_index(index, recipes, queries, known, unknown, *, images=True, sani
         result["photos"] = {recipe_id: int(count) for recipe_id, count in zip(index.ids, counts)}
     if images and known:
         result["known"] = run_images(index, known)
-        result["groups"]["圖片→食譜｜eval_photos 全部獨立照片"] = image_group(result["known"], index.threshold)
+        result["groups"][ALL_GROUP] = image_group(result["known"], index.threshold)
+        labels = checked_labels()
+        checked = [row for row in result["known"] if row["own"] or labels.get(row["label"])]
+        if labels and checked:
+            result["groups"][CHECKED_GROUP] = image_group(checked, index.threshold)
         for source in ("tw-dataset-2024", "food101"):
             rows = [row for row in result["known"] if row["label"].split("/", 1)[1].startswith(source + "-")]
             if rows:
@@ -261,6 +426,14 @@ def evaluate_index(index, recipes, queries, known, unknown, *, images=True, sani
     if images and holdout:
         result["holdout"] = run_images(index, holdout)
     result["groups"].update(run_text(index, queries, ablations))
+    if images and known and ablations:
+        labels = checked_labels()
+        checked = [query for query in known if query["own"] or labels.get(query["label"])]
+        result["groups"].update(run_hybrid(index, recipes, checked or known))
+        if phone:
+            result["phone"] = run_phone(index, checked or known)
+    if search_queries:
+        result["search"] = run_search_queries(index, search_queries, ablations)
     if sanity:
         rows = run_images(index, sanity_queries(recipes))
         if rows:
@@ -350,6 +523,12 @@ def model_section(result, known_count, unknown_count):
         lines += groups_table(main)
         lines.append("")
         lines.append(f"誤拒率：自己資料庫有的菜，最高相似度低於門檻 {result['threshold']} 而回答「無法確定」的比例。")
+        checked = checked_labels()
+        shown = [row for row in result["known"] if "shown" in row and checked.get(row["label"])]
+        if shown:
+            found = sum(bool(set(row["relevant"]) & set(row["shown"])) for row in shown)
+            lines.append(f"照片搜尋只列出夠像的菜：標籤經人工確認的 {len(shown)} 張平均列出 {sum(len(row['shown']) for row in shown) / len(shown):.1f} 道，"
+                         f"正確的菜在清單裡的比例 {percent(found / len(shown))}。")
         if not any(key.endswith("自己拍（own_）") for key in main):
             lines.append("目前 eval_photos/ 沒有 own_ 開頭的照片，所以沒有「自己拍」這一組。")
     elif known_count == 0:
@@ -369,7 +548,7 @@ def model_section(result, known_count, unknown_count):
         lines += ["", "### 文字、圖文與 sanity check", ""]
         lines += groups_table(others)
         if any(key.startswith("sanity check") for key in others):
-            lines += ["", "sanity check 用索引裡照片的變形版本當查詢，只確認變形後仍找得到，不代表對新照片的準確率。"]
+            lines += ["", "sanity check 用索引裡照片的變形版本當查詢（每道菜一張），只確認變形後仍找得到，不代表對新照片的準確率。"]
     misses = [(name, miss) for name, (_, _, items) in result["groups"].items() for miss in items]
     if misses:
         lines += ["", f"第一名沒有命中的查詢（最多列 {MAX_MISSES} 筆）：", ""]
@@ -460,7 +639,7 @@ def compare_section(results, skipped):
              "文字→食譜 P@1（只用向量） | 文字→食譜 P@1（完整系統） | 文字→照片 P@1 | 圖片查詢時間 | 文字查詢時間 |",
              "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for result in results:
-        main = result["groups"].get("圖片→食譜｜eval_photos 全部獨立照片")
+        main = result["groups"].get(ALL_GROUP)
         text_only = result["groups"].get("文字→食譜｜只用 CLIP 向量")
         full = result["groups"].get("文字→食譜｜＋條件篩選（完整系統）")
         photo = result["groups"].get("文字→照片｜完整系統")
@@ -495,62 +674,51 @@ def compare_section(results, skipped):
 def recommendation(results, sweeps):
     # A short, number-based recommendation. The default model in config.json is never changed here.
     from encoders import load_config
-    rows = {result["name"] + ("" if "繁體" not in result["model"] else "-zh-hant"): result for result in results}
-    openai = rows.get("openai-clip")
-    simplified_default = load_config()["chinese_clip_simplified"]
-    # The Chinese-CLIP variant config.json uses compares the text; the photos were searched with one of the two.
-    chinese = rows.get("chinese-clip" if simplified_default else "chinese-clip-zh-hant") or rows.get("chinese-clip")
+    current, simplified = load_config()["model"], load_config()["chinese_clip_simplified"]
     lines = ["## 建議（不會自動修改 config.json，由你決定）", ""]
-    if not (openai and chinese):
-        return lines + ["只有一個模型有結果，無法比較。"]
-    chinese_images = next((result for result in results if result["name"] == "chinese-clip" and result["known"]), chinese)
-
-    def value(result, group, key):
-        entry = result["groups"].get(group)
-        return entry[0][key] if entry else 0.0
-
-    main = "圖片→食譜｜eval_photos 全部獨立照片"
     text = "文字→食譜｜＋條件篩選（完整系統）"
-    image_gap = value(chinese_images, main, "Top-1") - value(openai, main, "Top-1")
-    text_gap = value(chinese, text, "P@1") - value(openai, text, "P@1")
+    plain = "文字→食譜｜完整系統"
+
+    def text_score(result):
+        group = result["groups"].get(text) or result["groups"].get(plain)
+        return group[0]["P@1"] if group else 0.0
+
     def best_rejection(result):
         # Unknown food rejected at about 10% false rejection: with the labels when they can reach it, else without.
         with_labels = threshold_at_false_reject(result["known"], use_labels=True) if result["labels"] else None
-        plain = rejection(result["unknown"], threshold_at_false_reject(result["known"]))
-        return max(plain, rejection(result["unknown"], with_labels, True)) if with_labels is not None else plain
+        without = rejection(result["unknown"], threshold_at_false_reject(result["known"]))
+        return max(without, rejection(result["unknown"], with_labels, True)) if with_labels is not None else without
 
-    reject_gap = best_rejection(chinese_images) - best_rejection(openai)
-    lines.append(f"- 圖片 Top-1：Chinese-CLIP 比 OpenAI CLIP {'高' if image_gap >= 0 else '低'} {abs(image_gap):.3f}。")
-    lines.append(f"- 文字→食譜 P@1（完整系統，{chinese['model']}）：Chinese-CLIP {'高' if text_gap >= 0 else '低'} {abs(text_gap):.3f}。")
-    lines.append(f"- 誤拒約 10% 時的未知拒答率（只用門檻或加上未收錄類別候選，取較好的）：Chinese-CLIP "
-                 f"{'高' if reject_gap >= 0 else '低'} {abs(reject_gap):.3f}。")
-    traditional, simplified = rows.get("chinese-clip-zh-hant"), rows.get("chinese-clip")
-    if traditional and simplified:
-        only = "文字→食譜｜只用 CLIP 向量"
-        vector_gap = value(traditional, only, "P@1") - value(simplified, only, "P@1")
-        full_gap = value(traditional, text, "P@1") - value(simplified, text, "P@1")
-        current = "簡體" if simplified_default else "繁體"
-        lines.append(f"- Chinese-CLIP 文字維持繁體 vs 轉簡體：只用向量的 P@1 {'高' if vector_gap >= 0 else '低'} {abs(vector_gap):.3f}，"
-                     f"完整系統 {'高' if full_gap >= 0 else '低'} {abs(full_gap):.3f}"
-                     f"（目前 config.json 的 chinese_clip_simplified 是 {str(simplified_default).lower()}，用{current}）。")
-    wins = sum(gap > 0.01 for gap in (image_gap, text_gap, reject_gap))
-    losses = sum(gap < -0.01 for gap in (image_gap, text_gap, reject_gap))
-    current = load_config()["model"]
-    if wins > losses:
-        lines.append("- 建議：Chinese-CLIP 在多數指標較好，" + ("維持 config.json 目前的 \"chinese-clip\"。" if current == "chinese-clip"
-                     else "可以考慮把 config.json 的 model 改成 \"chinese-clip\"。"))
-    elif losses > wins:
-        lines.append("- 建議：OpenAI CLIP 在多數指標較好，" + ("維持 config.json 目前的 \"openai-clip\"。" if current == "openai-clip"
-                     else "可以考慮把 config.json 的 model 改回 \"openai-clip\"。"))
-    else:
-        lines.append("- 建議：兩個模型互有勝負，依你比較重視圖片辨識或文字搜尋決定。")
+    with_photos = [result for result in results if result["known"]]
+    if len(with_photos) < 2:
+        return lines + ["只有一個模型有圖片結果，無法比較。"]
+    images = CHECKED_GROUP if all(CHECKED_GROUP in result["groups"] for result in with_photos) else ALL_GROUP
+    measures = [(f"圖片 {key}（{images.split('｜')[1]}）", lambda result, key=key: result["groups"][images][0][key])
+                for key in ("Top-1", "Top-3")]
+    measures += [("文字→食譜 P@1（完整系統）", text_score), ("誤拒約 10% 時的未知食物拒答率", best_rejection)]
+    wins = {}
+    for name, measure in measures:
+        values = {result["name"]: measure(result) for result in with_photos}
+        top = max(values.values())
+        for model, value in values.items():
+            wins[model] = wins.get(model, 0) + (value >= top - 0.01)
+        lines.append(f"- {name}：" + "、".join(f"{model} {value:.3f}" for model, value in values.items()) + "。")
+    texts = {("簡體" if "簡體" in result["model"] else "繁體"): text_score(result) for result in results
+             if result["name"] == "chinese-clip"}
+    if len(texts) == 2:
+        lines.append(f"- Chinese-CLIP ViT-B/16 的文字用繁體 {texts['繁體']:.3f}、轉簡體 {texts['簡體']:.3f}（文字→食譜 P@1，完整系統；"
+                     f"目前 config.json 的 chinese_clip_simplified 是 {str(simplified).lower()}）。")
+    leader = max(wins, key=lambda model: (wins[model], model == current))
+    lines.append(f"- 四項裡最好或和最好差不到 0.01 的項數：" + "、".join(f"{model} {count}" for model, count in wins.items()) + "。"
+                 + (f"建議維持 config.json 目前的 \"{current}\"。" if leader == current
+                    else f"可以考慮把 config.json 的 model 改成 \"{leader}\"（目前是 \"{current}\"）。"))
     for name, (result, marks) in sweeps.items():
-        text = f"- {name} 的建議門檻（已知料理誤拒率約 {FALSE_REJECT_TARGET:.0%}，只用已知料理照片決定）：只用門檻 {marks['threshold']:.3f}"
+        text_line = f"- {name} 的建議門檻（已知料理誤拒率約 {FALSE_REJECT_TARGET:.0%}，只用已知料理照片決定）：只用門檻 {marks['threshold']:.3f}"
         if "labels" in marks:
             values = outcome(result["known"], result["unknown"], marks["labels"], use_labels=True)
-            text += (f"；加上未收錄類別候選 {marks['labels']:.3f}（已知料理答對率 {values['已知料理答對率']:.3f}、"
-                     f"未知食物拒答率 {values['未知食物拒答率']:.3f}）")
-        lines.append(text + f"。目前 config.json：{result['threshold']}，不會自動修改。")
+            text_line += (f"；加上未收錄類別候選 {marks['labels']:.3f}（已知料理答對率 {values['已知料理答對率']:.3f}、"
+                          f"未知食物拒答率 {values['未知食物拒答率']:.3f}）")
+        lines.append(text_line + f"。目前 config.json：{result['threshold']}，不會自動修改。")
     return lines
 
 
@@ -572,7 +740,7 @@ def summary(results, exclusions):
         if not result["known"]:
             continue
         photos = photos or result["photos"]
-        main = result["groups"]["圖片→食譜｜eval_photos 全部獨立照片"][0]
+        main = result["groups"][ALL_GROUP][0]
         t10 = threshold_at_false_reject(result["known"])
         models[result["model"]] = {
             "date": datetime.date.today().isoformat(), "known": len(result["known"]), "unknown": len(result["unknown"]),
@@ -650,7 +818,8 @@ def chat_section(path=DATA / "chat_cases.json"):
     except ModuleNotFoundError:
         return ["## 聊天意圖判斷", "", "chat.py 還沒有加入。"], None
     cases = json.loads(path.read_text(encoding="utf-8"))["cases"]
-    report = chat.evaluate_cases(cases, load_catalog()["recipes"])
+    recipes = load_catalog()["recipes"]
+    report = chat.evaluate_cases(cases, recipes, load_side_dishes(recipes)["sides"])
     lines = ["## 聊天意圖判斷（規則，不用模型）", "",
              f"測試句 {report['total']} 句（含 {report['followups']} 句追問），意圖正確 {report['correct']} 句，"
              f"正確率 {report['accuracy']:.3f}；條件正確 {report['conditions_correct']}／{report['conditions_total']} 句。"]
@@ -660,15 +829,106 @@ def chat_section(path=DATA / "chat_cases.json"):
     return lines, report
 
 
+# ---------- photos with several foods ----------
+
+PLATE_SETS = {"tune": "調整用", "test": "只拿來測試"}
+KCAL_CLOSE = 0.25
+
+
+def run_plates(reader):
+    # The bento photos of data/plate_photos.json with the rules of plates.py. A photo is never compared with the regions of
+    # the same photographer. Returns {set: numbers} and one line per test photo.
+    from plates import RICE, choose_regions
+    reader.prepare()
+    examples = reader.examples
+    kcal = {side["id"]: side["nutrition"]["kcal"] for side in reader.sides}
+    title = {side["id"]: side["title"] for side in reader.sides}
+    staples = {side["id"] for side in reader.sides if side["group"] == "主食"}
+    count = {key: Counter() for key in PLATE_SETS}
+    errors, lines = {key: [] for key in PLATE_SETS}, []
+    for number, photo in enumerate(examples.photos):
+        regions = np.nonzero(examples.photo == number)[0]
+        same = examples.photographer[examples.photo] == examples.photographer[number]
+        shares = reader.shares(examples.box[regions], examples.grey[regions], np.tile(same, (len(regions), 1)))
+        total, labels, named = count[photo["set"]], examples.label[regions], shares.argmax(axis=1)
+        food, background = (labels >= 0) & (labels < len(examples.foods)), labels == len(examples.foods)
+        total.update(photos=1, regions=int(food.sum()), regions_right=int((named == labels)[food].sum()), background=int(background.sum()),
+                     background_wrong=int((named != labels)[background].sum()))
+        chosen = choose_regions(examples.masks[regions], examples.quality[regions], shares)
+        listed = [item["id"] for item in reader.items(examples.masks[regions], shares, chosen)]
+        # "names": every name that is right for the food. "small": a garnish, right when it is listed and no mistake when not.
+        foods = [(food["names"], food.get("small", False)) for food in photo["foods"]]
+        if not any(staples & set(names) for names, _ in foods):   # the rice lies under the other food
+            foods.append(([RICE], False))
+        right = [item for item in listed if any(item in names for names, _ in foods)]
+        found = [bool(set(names) & set(listed)) for names, small in foods if not small]
+        total.update(listed=len(listed), right=len(right), foods=len(found), found=sum(found))
+        true = sum(next((kcal[item] for item in names if item in listed), 0 if small else kcal[names[0]]) for names, small in foods)
+        errors[photo["set"]].append(sum(kcal[item] for item in listed) / true - 1)
+        if photo["set"] == "test":
+            wrong = [title[item] for item in listed if item not in right]
+            missed = [title[names[0]] for names, small in foods if not small and not set(names) & set(listed)]
+            lines.append(f"| {photo['title']} | {'、'.join(title[item] for item in right) or '－'} | {'、'.join(wrong) or '－'} | {'、'.join(missed) or '－'} |")
+    return {key: {**count[key], "kcal_error": float(np.mean(np.abs(errors[key]))), "kcal_bias": float(np.mean(errors[key])),
+                  "kcal_close": float(np.mean(np.abs(errors[key]) <= KCAL_CLOSE))} for key in PLATE_SETS}, lines
+
+
+def run_several(reader, tests=()):
+    # Share of the bento photos that are taken for one dish, and of the photos of the dishes that are taken for a bento.
+    # tests: files of photos of one dish that are not in the index.
+    from plates import SEVERAL
+    reader.prepare()
+    examples, photos = reader.examples, reader.index.photo_vectors
+    bentos = reader.several_scores(examples.whole, same_bento=examples.photographer[:, None] == examples.photographer[None])
+    dishes = reader.several_scores(photos, same_photo=np.eye(len(photos), dtype=bool))
+    test = np.array([photo["set"] == "test" for photo in examples.photos])
+    wrong = Counter(reader.index.ids[owner] for owner in reader.index.photo_owner[dishes > SEVERAL])
+    others = reader.several_scores(reader.model().encode_images([Image.open(file).convert("RGB") for file in tests])) if tests else np.zeros(0)
+    return {"tests": len(tests), "tests_taken": int((others > SEVERAL).sum()), "bentos": int(test.sum()), "missed": int((bentos[test] <= SEVERAL).sum()), "all_bentos": len(test),
+            "all_missed": int((bentos <= SEVERAL).sum()), "dishes": len(dishes), "taken": int((dishes > SEVERAL).sum()), "wrong": wrong}
+
+
+def plate_section(numbers, lines, several, titles):
+    result = ["## 便當和餐盤：切出每樣菜（plates.py）", "",
+              f"data/plate_photos.json 的 {sum(row['photos'] for row in numbers.values())} 張便當照片（Wikimedia Commons，作者和授權列在檔案裡），每一塊是什麼菜、"
+              "每張有哪些菜都是人工看照片標的。數值只用「調整用」的照片決定；算分數時不和同一位攝影者的照片比對。SAM 2.1 和 Chinese-CLIP 都只用預訓練權重。", "",
+              "| 照片 | 張數 | 菜的區塊認對 | 背景當成菜 | 列出的菜正確 | 照片裡的菜有找到 | 總熱量平均誤差 | 誤差 25% 以內的照片 |",
+              "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
+    for key, row in numbers.items():
+        rates = [row["regions_right"] / row["regions"], row["background_wrong"] / row["background"], row["right"] / max(1, row["listed"]),
+                 row["found"] / row["foods"], row["kcal_error"], row["kcal_close"]]
+        result.append(f"| {PLATE_SETS[key]} | {row['photos']} | " + " | ".join(percent(value) for value in rates) + " |")
+    result += ["", "總熱量誤差只算認錯或漏掉菜造成的差（兩邊都用每樣菜的標準份量）。照片沒有秤重資料，份量大小的誤差無法評估，實際誤差會更大。"
+               "標準份量下的總熱量平均" + "、".join(f"{PLATE_SETS[key]}{'高估' if row['kcal_bias'] > 0 else '低估'} {abs(row['kcal_bias']):.1%}"
+                                        for key, row in numbers.items()) + "。"]
+    if several:
+        wrong = "、".join(f"{titles.get(dish, dish)} {number}" for dish, number in several["wrong"].most_common(8))
+        result += ["", f"自動判斷是不是便當：只拿來測試的 {several['bentos']} 張便當漏掉 {several['missed']} 張（全部 {several['all_bentos']} 張漏掉 {several['all_missed']} 張）；"
+                   f"{several['dishes']} 張單道菜的照片有 {several['taken']} 張（{several['taken'] / several['dishes']:.1%}）被當成便當" + (f"（{wrong}）" if wrong else "")
+                   + (f"，沒有用來調整的 {several['tests']} 張測試照片（標籤經人工確認）有 {several['tests_taken']} 張" if several["tests"] else "") + "。"
+                   "判斷錯時，聊天頁可以改按「便當：每樣菜分開算」，或回「這是一道菜」。"]
+    return result + ["", "### 只拿來測試的照片", "", "| 照片 | 認對 | 認錯或多出 | 漏掉 |", "| --- | --- | --- | --- |", *lines]
+
+
+def plate_report(index, recipes):
+    from plates import SAME_MODEL, PlateReader
+    reader = PlateReader(index, load_side_dishes(recipes))
+    checked = checked_labels()
+    tests = [query["path"] for query in eval_photos(EVAL_PHOTOS, {recipe["id"] for recipe in recipes})[0] if checked.get(query["label"])]
+    several = run_several(reader, tests) if index.model in SAME_MODEL else None
+    return plate_section(*run_plates(reader), several, {recipe["id"]: recipe["title"] for recipe in recipes})
+
+
 # ---------- main ----------
 
 def load_index(name, simplified, recipes, device, skipped):
-    from encoders import make_encoder
+    from encoders import load_config, make_encoder, make_text_encoder
     from retrieval import ClipIndex
     label = name if name == "openai-clip" else f"{name}（{'簡體' if simplified else '繁體'}文字）"
     try:
         encoder = make_encoder(name, device, simplified=simplified)
-        return ClipIndex(recipes, encoder=encoder)
+        # The text model of config.json works next to every CLIP model, as in py app.py.
+        return ClipIndex(recipes, encoder=encoder, text_encoder=make_text_encoder(load_config()["text_model"], device))
     except Exception as error:  # a model that cannot be downloaded or loaded is skipped, not fatal
         skipped.append((label, f"{type(error).__name__}: {str(error)[:200]}"))
         print(f"跳過 {label}：{error}", file=sys.stderr, flush=True)
@@ -681,8 +941,12 @@ def main(argv=None):
     parser.add_argument("--queries", type=Path, default=DATA / "eval_queries.json")
     parser.add_argument("--device", choices=("cpu", "cuda"))
     parser.add_argument("--model", choices=MODELS, help="評估的模型（預設讀 config.json）")
-    parser.add_argument("--compare-models", action="store_true", help="openai-clip 與 chinese-clip 比較")
+    parser.add_argument("--compare-models", action="store_true", help="比較 openai-clip 與三種 Chinese-CLIP")
     parser.add_argument("--sweep", action="store_true", help="掃描「無法確定」門檻")
+    parser.add_argument("--phone", action="store_true", help="把測試照片改成手機照片常見的狀況（偏暗、模糊、拍太遠…）再搜尋")
+    parser.add_argument("--text", action="store_true",
+                        help="人工判定的文字搜尋測試句（單獨使用時只跑這一項，不搜尋照片）")
+    parser.add_argument("--plate", action="store_true", help="便當照片切出每樣菜的正確率（單獨使用時只跑這一項）")
     parser.add_argument("--chat", action="store_true", help="聊天意圖判斷正確率（單獨使用時不載入模型）")
     parser.add_argument("--report", type=Path, help="另存 Markdown 報表")
     parser.add_argument("--limit-per-dish", type=int, help="快速版：每道菜（和每個未知類別）只用前 N 張測試照片")
@@ -694,9 +958,22 @@ def main(argv=None):
     lines = ["# 檢索評估報告", "",
              f"產生日期：{datetime.date.today().isoformat()}。指令：`py evaluate.py {' '.join(argv if argv is not None else sys.argv[1:])}`。"
              f"預設模型（config.json）：{load_config()['model']}。所有模型都只用預訓練權重，沒有 fine-tune。", ""]
-    only_chat = args.chat and not (args.compare_models or args.sweep or args.model)
+    only_chat = args.chat and not (args.compare_models or args.sweep or args.model or args.text or args.phone or args.plate)
+    only_text = (args.text or args.plate) and not (args.compare_models or args.sweep or args.phone)
+    search_queries = (json.loads(SEARCH_QUERIES.read_text(encoding="utf-8"))["queries"]
+                      if SEARCH_QUERIES.is_file() and not only_chat and (args.text or not only_text) else [])
     stored = None
-    if not only_chat:
+    if only_text:
+        skipped = []
+        index = load_index(primary, load_config()["chinese_clip_simplified"], recipes, args.device, skipped)
+        if index is None:
+            lines += ["跳過的模型："] + [f"- {label}：{reason}" for label, reason in skipped] + [""]
+        else:
+            if args.text:
+                lines += search_queries_section(index.encoder.label, *run_search_queries(index, search_queries)) + [""]
+            if args.plate:
+                lines += plate_report(index, recipes) + [""]
+    elif not only_chat:
         queries = json.loads(args.queries.read_text(encoding="utf-8"))["queries"]
         known, unknown, ignored = eval_photos(EVAL_PHOTOS, {recipe["id"] for recipe in recipes}, args.limit_per_dish)
         lines += [f"測試資料：eval_photos/ 已知料理 {len(known)} 張（{len({q['relevant'][0] for q in known})} 道菜，"
@@ -722,11 +999,18 @@ def main(argv=None):
             with_images.add(name)
             print(f"評估 {index.encoder.label}", flush=True)
             result = evaluate_index(index, recipes, queries, known, unknown, images=images, sanity=is_primary,
-                                    ablations=is_primary, holdout=holdout)
+                                    ablations=is_primary, holdout=holdout,
+                                    search_queries=search_queries if is_primary else (), phone=args.phone and is_primary)
             results.append(result)
             lines += model_section(result, len(known), len(unknown)) + [""]
+            if "phone" in result:
+                lines += phone_section(result["model"], *result["phone"]) + [""]
+            if "search" in result:
+                lines += search_queries_section(result["model"], *result["search"]) + [""]
             if result["known"] and result["unknown"]:
                 lines += unknown_labels_section(result) + [""]
+            if args.plate and is_primary:
+                lines += plate_report(index, recipes) + [""]
             if args.sweep and result["known"] and result["unknown"]:
                 section, marks = sweep_section(result)
                 sweeps[result["model"]] = (result, marks)

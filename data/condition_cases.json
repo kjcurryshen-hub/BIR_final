@@ -13,5 +13,17 @@
   {"query": "快速又簡單的飯類", "labels": ["40 分鐘內"], "includes": ["oyster-omelette", "chiayi-turkey-rice", "bubble-tea"], "excludes": ["braised-pork-rice", "beef-noodles"]},
   {"query": "四人份的滷肉飯", "labels": ["換算 4 人份"], "includes": ["braised-pork-rice", "beef-noodles"], "excludes": []},
   {"query": "雞肉、白飯、醬油", "labels": [], "includes": ["chiayi-turkey-rice", "bubble-tea"], "excludes": []},
-  {"query": "不要炸物的小吃", "labels": ["不含炸"], "includes": ["oyster-omelette", "tea-egg"], "excludes": ["stinky-tofu", "fried-chicken-cutlet"]}
+  {"query": "不要炸物的小吃", "labels": ["不含炸"], "includes": ["oyster-omelette", "tea-egg"], "excludes": ["stinky-tofu", "fried-chicken-cutlet"]},
+  {"query": "不要辣的湯", "labels": ["不要辣"], "includes": ["clam-soup", "oyster-omelette"], "excludes": ["hot-sour-soup", "dan-dan-noodles"]},
+  {"query": "不要太甜的點心", "labels": [], "includes": ["tea-egg", "douhua"], "excludes": []},
+  {"query": "不要花生和香菜的小吃", "labels": ["不含花生", "不含香菜"], "includes": ["tea-egg"], "excludes": ["gua-bao", "peanut-soup"]},
+  {"query": "不要雞蛋", "labels": ["不含蛋"], "includes": ["white-cut-chicken", "beef-noodles"], "excludes": ["oyster-omelette", "tea-egg"]},
+  {"query": "對蝦過敏", "labels": ["不含蝦"], "includes": ["beef-noodles"], "excludes": ["shrimp-roll", "shrimp-fried-rice"]},
+  {"query": "有沒有雞肉料理", "labels": [], "includes": ["salty-crispy-chicken", "beef-noodles"], "excludes": []},
+  {"query": "不要牛奶的飲料", "labels": ["不含奶"], "includes": ["winter-melon-tea", "beef-noodles"], "excludes": ["papaya-milk", "milk-tea"]},
+  {"query": "鹹的點心", "labels": ["不要甜"], "includes": ["scallion-pancake", "tea-egg"], "excludes": ["pineapple-cake", "wheel-cake"]},
+  {"query": "下雨天想吃熱的", "labels": [], "includes": ["ginger-duck", "winter-melon-tea"], "excludes": []},
+  {"query": "不要辣的牛肉料理", "labels": ["不要辣"], "includes": ["beef-noodles", "beef-roll"], "excludes": ["mapo-tofu"]},
+  {"query": "不吃海鮮和牛肉", "labels": ["不含海鮮", "不含牛肉"], "includes": ["tea-egg"], "excludes": ["clam-soup", "beef-noodles"]},
+  {"query": "不吃麵", "labels": ["不含麵"], "includes": ["braised-pork-rice"], "excludes": ["beef-noodles", "dan-dan-noodles"]}
 ]

@@ -1,7 +1,7 @@
 # Download the public food photo datasets that tools/import_dataset.py maps onto our recipes.
 #
-#   py tools/download_datasets.py                          # both datasets
-#   py tools/download_datasets.py --only food101           # one dataset (tw-dataset-2024 or food101)
+#   py tools/download_datasets.py                          # all four datasets
+#   py tools/download_datasets.py --only food101           # one dataset (see the list below)
 #   py tools/download_datasets.py --inventory              # only rewrite docs/dataset_inventory.md
 #
 # Photos are saved as data/external/raw/<dataset>/<class>/<file> (data/external/ is in .gitignore).
@@ -11,23 +11,32 @@
 #                    The dataset is gated: log in to Hugging Face and accept its conditions first.
 #   food101          ethz/food101, only the validation split (101 classes x 250 photos), read as a stream so
 #                    the 1.3 GB of parquet files are not kept in the Hugging Face cache.
+#   uec-food256      hieupth/uec256_384, a copy of UEC-Food256 (Kawano and Yanai, 2014). Only the photos named in
+#                    data/photo_extra.txt are read from the online zip (about 20 MB instead of 1.4 GB).
+#   isia-food500     advancedcv/isiafoodcap_all, a copy of ISIA Food-500 (Min et al., 2020). Only the parts that hold
+#                    the photos named in data/photo_extra.txt are read (a few hundred MB instead of 9 GB).
 #
 # Needs: py -m pip install huggingface_hub datasets
 
 import argparse
+import re
 import sys
+import zipfile
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "external" / "raw"
 INVENTORY = ROOT / "docs" / "dataset_inventory.md"
+EXTRA = ROOT / "data" / "photo_extra.txt"
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".gif"}
 
 # name: Hugging Face repository, the folder under RAW that holds one sub-folder per class, and how the
 # photos may be used. "unmatched_role" is the role tools/import_dataset.py map guesses for a class that matches
 # no recipe: Food-101 is mostly non-Taiwanese food (unknown), while an unmatched Taiwanese food is left blank
-# because it may still be a dish we have under another name.
+# because it may still be a dish we have under another name. "picked": only the photos named in data/photo_extra.txt
+# are used, so the classes are not in data/dataset_mapping.csv. "bars": the photos were padded with black bars.
 SOURCES = {
     "tw-dataset-2024": {
         "repo": "treeleaves30760/tw-dataset-2024",
@@ -45,6 +54,37 @@ SOURCES = {
         "url": "https://huggingface.co/datasets/ethz/food101",
         "unmatched_role": "unknown",
     },
+    "uec-food256": {
+        "repo": "hieupth/uec256_384",
+        "revision": "bd80e9e8a50662846247f4ffdb1858dc03fd8c9f",
+        "folder": Path("uec-food256"),
+        "part": "data/photo_extra.txt 列出的照片（逐張看過）",
+        "license": "限非商業研究使用（UEC-Food256，Kawano & Yanai 2014；照片來自網路，著作權屬原作者）",
+        "url": "https://huggingface.co/datasets/hieupth/uec256_384",
+        "unmatched_role": "",
+        "picked": True,
+        "bars": True,
+    },
+    "isia-food500": {
+        "repo": "advancedcv/isiafoodcap_all",
+        "revision": "e9ca6fc3adeaf5936131c338805844c51f9b7ad4",
+        "folder": Path("isia-food500"),
+        "part": "data/photo_extra.txt 列出的照片（逐張看過）",
+        "license": "限非商業研究使用（ISIA Food-500，Min 等人 2020；照片來自網路，著作權屬原作者）",
+        "url": "http://123.57.42.89/FoodComputing-Dataset/ISIA-Food500.html",
+        "unmatched_role": "",
+        "picked": True,
+    },
+}
+# Our folder name for a UEC-Food256 class: its number in the dataset.
+UEC_CLASSES = {
+    "three_cup_chicken": 247, "salt_pepper_shrimp": 249, "steamed_egg": 53, "lemon_fig_jelly": 181,
+    "glutinous_oil_rice": 178, "fish_ball_soup": 176, "xiao_long_bao": 170, "hainan_chicken_rice": 185, "oden": 39,
+    "braised_meat_ball": 251, "fried_shrimp": 85, "wonton_soup": 201, "kung_pao_chicken": 244, "mapo_tofu": 64,
+    "custard_tart": 172, "chow_mein": 242, "zha_jiang_mian": 243, "crullers": 245, "cabbage_roll": 66,
+    "cold_tofu": 70, "almond_jelly": 104, "inarizushi": 138, "hot_pot": 168, "moon_cake": 171, "sandwiches": 19,
+    "beef_curry": 6, "chinese_soup": 91, "potage": 37, "hot_sour_soup": 256, "twice_cooked_pork": 122,
+    "rice_vermicelli": 109, "pork_belly": 169, "pork_bun": 212, "fried_rice": 9,
 }
 
 GATED_HELP = """沒有權限下載 {repo}。這個資料集需要登入 Hugging Face 並接受使用條件：
@@ -56,6 +96,19 @@ GATED_HELP = """沒有權限下載 {repo}。這個資料集需要登入 Hugging 
 
 def class_folder(name, raw=RAW):
     return raw / SOURCES[name]["folder"]
+
+
+def read_photo_list(path):
+    # Lines "dataset/<dataset>/<class>/<file> = <recipe_id>  # comment" as {photo: recipe_id}. The recipe is "" when the
+    # line does not name one (the class then decides). Comments and blank lines are skipped.
+    if not path.is_file():
+        return {}
+    photos = {}
+    for line in path.read_text(encoding="utf-8-sig").splitlines():
+        photo, _, recipe_id = line.split("#", 1)[0].partition("=")
+        if photo.strip():
+            photos[photo.strip().replace("\\", "/")] = recipe_id.strip()
+    return photos
 
 
 def image_files(folder):
@@ -147,7 +200,98 @@ def download_food101(raw=RAW, limit=None, out=sys.stdout):
     print(f"food101：新存 {saved} 張，共 {sum(counts.values())} 張", file=out, flush=True)
 
 
-DOWNLOADERS = {"tw-dataset-2024": download_tw_dataset, "food101": download_food101}
+def picked_files(name, extra=EXTRA):
+    # (class folder, file name) of every photo of a dataset that data/photo_extra.txt names.
+    parts = [photo.split("/") for photo in read_photo_list(extra)]
+    return sorted((part[2], part[3]) for part in parts if len(part) == 4 and part[:2] == ["dataset", name])
+
+
+def open_uec_zip():
+    # The zip stays online: zipfile reads its list of files and then only the bytes of the photos we ask for.
+    from huggingface_hub import HfFileSystem
+
+    source = SOURCES["uec-food256"]
+    return HfFileSystem().open(f"datasets/{source['repo']}@{source['revision']}/images.zip", "rb", block_size=2 ** 16)
+
+
+def download_uec(raw=RAW, limit=None, out=sys.stdout, extra=EXTRA, open_zip=open_uec_zip):
+    # Only the photos named in data/photo_extra.txt are fetched.
+    folder = class_folder("uec-food256", raw)
+    wanted, taken = [], Counter()
+    for label, file in picked_files("uec-food256", extra):
+        taken[label] += 1
+        if (not limit or taken[label] <= limit) and not (folder / label / file).is_file():
+            wanted.append((label, file))
+    print(f"uec-food256：還要下載 {len(wanted)} 張到 {folder}", file=out, flush=True)
+    if not wanted:
+        return
+    with open_zip() as remote, zipfile.ZipFile(remote) as archive:
+        members = {tuple(name.split("/")[-2:]): name for name in archive.namelist()}
+        for number, (label, file) in enumerate(wanted, start=1):
+            write_atomic(folder / label / file, archive.read(members[(str(UEC_CLASSES[label]), file)]))
+            if number % 100 == 0:
+                print(f"  已下載 {number} 張", file=out, flush=True)
+
+
+def isia_name(path):
+    # 「Pig's_trotters_0071.jpg」 as we write it: only letters, digits, 「_」, 「-」, without the file type.
+    return re.sub(r"[^\w-]", "_", path.rsplit(".", 1)[0])
+
+
+def isia_parts(groups, wanted):
+    # Which parts of a file can hold a wanted photo. groups: [(first photo name, last photo name)]; the names are sorted.
+    return [number for number, (first, last) in enumerate(groups)
+            if any(isia_name(first) <= name <= isia_name(last) for name in wanted)]
+
+
+def read_isia(wanted):
+    # Yields (name, encoded photo) for the wanted names. The parquet files stay online: first the list of parts of each
+    # file is read, then only the parts that can hold a wanted photo.
+    import pyarrow.parquet as parquet
+    from huggingface_hub import HfFileSystem
+
+    source = SOURCES["isia-food500"]
+    files = HfFileSystem()
+
+    def parts_of(path):
+        with files.open(path, "rb", block_size=2 ** 18) as remote:
+            table = parquet.ParquetFile(remote).metadata
+            column = table.schema.names.index("path")
+            limits = [table.row_group(number).column(column).statistics for number in range(table.num_row_groups)]
+            return [(path, number) for number in isia_parts([(limit.min, limit.max) for limit in limits], wanted)]
+
+    def photos_of(part):
+        with files.open(part[0], "rb", block_size=2 ** 20) as remote:
+            rows = parquet.ParquetFile(remote).read_row_group(part[1], columns=["image"]).column("image").to_pylist()
+        return [(isia_name(row["path"]), row["bytes"]) for row in rows if isia_name(row["path"]) in wanted]
+
+    paths = files.glob(f"datasets/{source['repo']}@{source['revision']}/data/*.parquet")
+    with ThreadPoolExecutor(6) as pool:
+        parts = [part for found in pool.map(parts_of, paths) for part in found]
+        for photos in pool.map(photos_of, parts):
+            yield from photos
+
+
+def download_isia(raw=RAW, limit=None, out=sys.stdout, extra=EXTRA, read_photos=read_isia):
+    # Only the photos named in data/photo_extra.txt are kept.
+    folder = class_folder("isia-food500", raw)
+    wanted, taken = {}, Counter()
+    for label, file in picked_files("isia-food500", extra):
+        taken[label] += 1
+        if (not limit or taken[label] <= limit) and not (folder / label / file).is_file():
+            wanted[Path(file).stem] = folder / label / file
+    print(f"isia-food500：還要下載 {len(wanted)} 張到 {folder}", file=out, flush=True)
+    if not wanted:
+        return
+    for name, encoded in read_photos(set(wanted)):
+        if name in wanted:
+            write_atomic(wanted.pop(name), encoded)
+    if wanted:
+        print(f"  找不到 {len(wanted)} 張：{'、'.join(sorted(wanted)[:5])}", file=out, flush=True)
+
+
+DOWNLOADERS = {"tw-dataset-2024": download_tw_dataset, "food101": download_food101, "uec-food256": download_uec,
+               "isia-food500": download_isia}
 
 
 def shown(path):

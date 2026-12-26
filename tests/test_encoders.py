@@ -3,6 +3,7 @@
 
 import io
 import json
+import os
 import sys
 import tempfile
 import unittest
@@ -24,6 +25,13 @@ import catalog  # noqa: E402
 import encoders  # noqa: E402
 import evaluate  # noqa: E402
 import retrieval  # noqa: E402
+from tools.save_vectors import save_vectors  # noqa: E402
+
+def saved_model():
+    # The image model that made data/photo_vectors.npz.
+    with np.load(ROOT / "data" / "photo_vectors.npz", allow_pickle=False) as stored:
+        return json.loads(str(stored["image_model"]))
+
 
 COLORS = {"oyster": "orange", "beef": "brown", "tea": "beige", "rice": "white"}
 
@@ -67,21 +75,25 @@ class ConfigTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "config.json"
             defaults = encoders.load_config(path)
-            self.assertEqual((defaults["model"], defaults["chinese_clip_simplified"]), ("chinese-clip", False))
+            self.assertEqual((defaults["model"], defaults["chinese_clip_simplified"]), ("chinese-clip-mix", False))
+            self.assertEqual(defaults["text_model"], "bge-small-zh")
             path.write_text(json.dumps({"model": "openai-clip", "uncertain_threshold": {"chinese-clip": 0.4}}), encoding="utf-8")
             config = encoders.load_config(path)
             self.assertEqual(config["model"], "openai-clip")
-            self.assertEqual(config["uncertain_threshold"], {"openai-clip": 0.8, "chinese-clip": 0.4})
-            for stored in ({"model": "gpt"}, {"chinese_clip_simplified": "no"}):
+            self.assertEqual(config["uncertain_threshold"]["openai-clip"], 0.8)
+            self.assertEqual(config["uncertain_threshold"]["chinese-clip"], 0.4)
+            for stored in ({"model": "gpt"}, {"text_model": "gpt"}, {"chinese_clip_simplified": "no"}):
                 path.write_text(json.dumps(stored), encoding="utf-8")
                 with self.assertRaises(ValueError):
                     encoders.load_config(path)
 
-    def test_project_config_uses_chinese_clip_with_traditional_text(self):
+    def test_project_config_uses_both_chinese_clip_models_with_traditional_text(self):
         config = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
-        self.assertEqual(config["model"], "chinese-clip")
+        self.assertEqual((config["model"], config["text_model"]), ("chinese-clip-mix", "bge-small-zh"))
         self.assertIs(config["chinese_clip_simplified"], False)
-        self.assertEqual(config["uncertain_threshold"]["chinese-clip"], 0.72)
+        self.assertEqual(set(config["uncertain_threshold"]), set(encoders.MODELS))
+        self.assertEqual(set(config["photo_name_weight"]), set(encoders.MODELS))
+        self.assertEqual(set(config["photo_center_weight"]), set(encoders.MODELS))
         self.assertEqual(encoders.load_config(), encoders.load_config(ROOT / "config.json"))
 
     def test_make_encoder_reads_the_text_setting_from_config(self):
@@ -97,6 +109,14 @@ class ConfigTest(unittest.TestCase):
 
 
 class ChineseClipTest(unittest.TestCase):
+    def test_saved_vectors_belong_to_the_pinned_models(self):
+        # Another revision in encoders.py would make every computer encode all photos again.
+        parts = [encoders.ChineseClipEncoder, encoders.ChineseClipLargeEncoder]
+        self.assertEqual(saved_model(), [encoders.ChineseClipMixEncoder.BASE_SHARE, *([part.MODEL, part.REVISION] for part in parts)])
+
+    def test_weights_are_downloaded_once(self):
+        self.assertEqual(os.environ["DISABLE_SAFETENSORS_CONVERSION"], "true")
+
     def test_text_is_converted_to_simplified_and_vectors_are_normalised(self):
         encoder = encoders.make_encoder("chinese-clip", simplified=True)
         self.assertEqual(encoder.prepare("滷肉飯、臺灣"), "卤肉饭、台湾".replace("湾", "灣"))
@@ -116,6 +136,32 @@ class ChineseClipTest(unittest.TestCase):
         self.assertEqual(fake_models.FakeChineseClipProcessor.texts_seen, ["滷肉飯"])
         self.assertNotEqual(encoder.cache_name, encoders.make_encoder("chinese-clip", simplified=True).cache_name)
         self.assertNotEqual(encoder.fingerprint, encoders.make_encoder("chinese-clip", simplified=True).fingerprint)
+
+    def test_mix_similarity_is_the_weighted_similarity_of_both_models(self):
+        class Fixed:
+            dimension, device, fingerprint, image_fingerprint = 2, "cpu", ["fixed"], ["fixed"]
+
+            def __init__(self, first, second):
+                self.vectors = np.array([first, second], dtype=np.float32)
+
+            def encode_texts(self, texts):
+                return self.vectors[:len(texts)]
+
+        mix = encoders.make_encoder("chinese-clip-mix", simplified=False)
+        self.assertEqual(mix.dimension, 2 * fake_models.DIM)
+        self.assertNotEqual(mix.image_fingerprint, mix.parts[0].image_fingerprint)
+        mix.parts = [Fixed([1, 0], [1, 0]), Fixed([1, 0], [0, 1])]  # the two texts: 1.0 alike for one model, 0.0 for the other
+        vectors = mix.encode_texts(["a", "b"])
+        self.assertTrue(np.allclose(np.linalg.norm(vectors, axis=1), 1))
+        self.assertAlmostEqual(float(vectors[0] @ vectors[1]), mix.BASE_SHARE, places=5)
+
+    def test_text_model_reads_simplified_and_can_be_switched_off(self):
+        encoder = encoders.make_text_encoder("bge-small-zh")
+        self.assertEqual(encoder.convert("滷肉飯"), "卤肉饭")
+        vectors = encoder.encode_texts(["滷肉飯", "蝦仁"])
+        self.assertEqual(vectors.shape, (2, fake_models.DIM))
+        self.assertTrue(np.allclose(np.linalg.norm(vectors, axis=1), 1))
+        self.assertIsNone(encoders.make_text_encoder(""))
 
     def test_both_models_share_the_interface(self):
         for name in encoders.MODELS:
@@ -150,6 +196,20 @@ class IndexCacheTest(TempProject):
         with mock.patch.object(other, "encode_images", wraps=other.encode_images) as encode:
             retrieval.ClipIndex(self.recipes, encoder=other)
         self.assertTrue(encode.called)
+
+    def test_saved_vectors_spare_a_new_computer_the_encoding(self):
+        dataset = "external/tea.webp"
+        write_photo(self.root / "data" / dataset, "yellow")
+        self.recipes[2]["photos"].append({"image": dataset, "source_type": "dataset", "dataset": "x"})
+        index = retrieval.ClipIndex(self.recipes, model="chinese-clip")
+        path = self.root / "data" / retrieval.SAVED_VECTORS
+        self.assertEqual(save_vectors(index, path, out=io.StringIO()), 4)  # not the dataset photo
+        retrieval.CACHE_DIR = self.root / "new computer"
+        encoder = encoders.make_encoder("chinese-clip")
+        with mock.patch.object(encoder, "encode_images", wraps=encoder.encode_images) as encode:
+            again = retrieval.ClipIndex(self.recipes, encoder=encoder)
+        self.assertEqual(sum(len(call.args[0]) for call in encode.call_args_list), 1)
+        self.assertTrue(np.allclose(again.photo_vectors, index.photo_vectors, atol=1e-3))
 
     def test_changed_recipes_replace_the_old_cache_of_the_same_model(self):
         retrieval.ClipIndex(self.recipes, model="chinese-clip")
@@ -235,12 +295,14 @@ class EvaluateTest(TempProject):
         return report.read_text(encoding="utf-8")
 
     def test_single_model_report(self):
-        text = self.run_main("--sweep")
+        text = self.run_main("--sweep", "--phone")
         self.assertIn("eval_photos 全部獨立照片 | 2 |", text)
         self.assertIn("自己拍（own_） | 1 |", text)
         self.assertIn("未知食物拒答率", text)
         self.assertIn("sanity check｜資料增強", text)
         self.assertIn("「無法確定」門檻掃描", text)
+        self.assertIn("## 手機照片的常見狀況", text)
+        self.assertRegex(text, r"\| 拍太遠（菜占畫面 40%） \|( [01]\.\d{3} \|){6}")
         self.assertIn("ms", text)
 
     def test_report_compares_the_runs_before_and_after_the_exclusions(self):
@@ -251,7 +313,9 @@ class EvaluateTest(TempProject):
             encoding="utf-8")
         first = self.run_main()
         self.assertIn("未收錄類別候選（zero-shot 拒答）加入前後", first)
-        self.assertIn("| 加入後（門檻＋候選，config.json） | 0.720 |", first)
+        config = encoders.load_config()
+        threshold = config["uncertain_threshold"][config["model"]]
+        self.assertIn(f"| 加入後（門檻＋候選，config.json） | {threshold:.3f} |", first)
         self.assertIn("## 排除標錯照片前後的比較", first)
         self.assertIn("還沒有排除前的數字", first)
         self.assertIn("未列入候選的未知食物 1 張", first)
@@ -271,11 +335,48 @@ class EvaluateTest(TempProject):
         lines = evaluate.exclusion_section(stored["baseline"], stored["current"])
         self.assertIn("索引照片變少的菜（1 道）：oyster 3→1", "\n".join(lines))
 
+    def test_judged_text_queries(self):
+        queries = self.root / "search_queries.json"
+        queries.write_text(json.dumps({"queries": [
+            {"query": "蚵仔煎", "relevant": ["oyster"], "kind": "item", "part": "test"},
+            {"query": "奶茶", "relevant": ["tea", "rice"], "kind": "set", "part": "dev"}]}, ensure_ascii=False), encoding="utf-8")
+        with mock.patch.object(evaluate, "SEARCH_QUERIES", queries):
+            text = self.run_main("--text")
+        self.assertIn("共 2 句", text)
+        self.assertIn("| 只用 CLIP 向量 | 只拿來測試・描述一道菜 | 1 |", text)
+        self.assertRegex(text, r"＋條件篩選（完整系統） \| 只拿來測試・描述一道菜 \| 1 \| 1\.000 \| 1\.000 \| 1\.000")
+        self.assertNotIn("圖片→食譜", text)
+
+    def test_every_judged_query_names_real_dishes(self):
+        data = json.loads((ROOT / "data" / "search_queries.json").read_text(encoding="utf-8"))["queries"]
+        known = {recipe["id"] for recipe in json.loads((ROOT / "data" / "catalog.json").read_text(encoding="utf-8"))["recipes"]}
+        self.assertEqual(len({item["query"] for item in data}), len(data))
+        for item in data:
+            self.assertTrue(item["relevant"] and set(item["relevant"]) <= known, item["query"])
+            self.assertIn((item["kind"] in evaluate.QUERY_KINDS, item["part"] in evaluate.QUERY_PARTS), [(True, True)])
+
+    def test_photos_with_confirmed_labels_are_scored_on_their_own(self):
+        check, imported = self.root / "check.csv", self.root / "imported.json"
+        check.write_text("照片,看圖結果,說明\ndataset/x/蚵仔煎/1.jpg,正確,\ndataset/x/蚵仔煎/2.jpg,不正確,招牌\n", encoding="utf-8-sig")
+        imported.write_text(json.dumps({"sources": {
+            "eval/oyster/tw-dataset-2024-蚵仔煎-1.webp": "dataset/x/蚵仔煎/1.jpg",
+            "eval/oyster/tw-dataset-2024-蚵仔煎-2.webp": "dataset/x/蚵仔煎/2.jpg",
+            "index/oyster/3.webp": "dataset/x/蚵仔煎/1.jpg"}}, ensure_ascii=False), encoding="utf-8")
+        self.assertEqual(evaluate.checked_labels(check, imported), {
+            "oyster/tw-dataset-2024-蚵仔煎-1.webp": True, "oyster/tw-dataset-2024-蚵仔煎-2.webp": False})
+        self.assertEqual(evaluate.checked_labels(self.root / "missing.csv", imported), {})
+        with mock.patch.object(evaluate, "VISUAL_CHECK", check), mock.patch.object(evaluate, "IMPORTED", imported):
+            text = self.run_main()
+        # One dataset photo with a confirmed label and the own_ photo.
+        self.assertIn("標籤經人工確認正確的測試照片 | 2 |", text)
+
     def test_compare_models_skips_a_model_that_fails(self):
         text = self.run_main("--compare-models", "--limit-per-dish", "1", failing=("chinese-clip", False))
         self.assertIn("## 模型比較（同一份測試集）", text)
         self.assertIn("跳過的模型", text)
         self.assertIn("模型下載失敗（測試）", text)
+        for model in ("openai-clip", "chinese-clip", "chinese-clip-large", "chinese-clip-mix"):
+            self.assertRegex(text, rf"圖片 Top-1（[^）]+）：.*{model} \d")
         self.assertIn("Chinese-CLIP ViT-B/16（文字轉簡體）", text)
         self.assertIn("不會自動修改 config.json", text)
         self.assertIn("快速版", text)

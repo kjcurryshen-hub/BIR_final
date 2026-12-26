@@ -1,7 +1,8 @@
 // Browser version of chat.py for the preview mode (py app.py --preview and BIR_Final_Chat.html): the same intents,
 // templates and follow-up rules, with web/conditions.js for the conditions and web/preview-search.js for the
 // text search. Photos cannot be recognised here; that needs the full version (py app.py).
-// Keep this file in step with chat.py: both are checked against data/chat_cases.json.
+// Keep this file in step with chat.py: both are checked against data/chat_cases.json. The rules for the foods found on
+// a bento photo ("plate" in the context) are only in chat.py; the foods of a bento can be added by name here too.
 const ChatEngine = (() => {
   const QC = typeof QueryConditions !== "undefined" ? QueryConditions : require("./conditions.js");
   const PORTIONS = { small: ["小份", 0.7], medium: ["中份", 1.0], large: ["大份", 1.3] };
@@ -20,15 +21,23 @@ const ChatEngine = (() => {
 
   // The meal (see chat.py): dishes with a portion and a count, summed up from the recipes' nutrition.
   const DAILY = { kcal: 2000, protein: 60, fat: 65, carbs: 300 };
-  const MEAL_ITEMS = 12;
+  const MEAL_ITEMS = 16;
+  const RICE = "side-rice";
   const MEAL_COUNT = 20;
   const MEAL_PROTEIN = 20;
   const MEAL_KCAL = 800;
-  const MEAL_ADD_RE = /吃了|喝了|點了|再加|再來|還有|還吃|還喝|加入|加到|加進|加上|記錄|加(?=[半一二兩三四五六七八九十\d])/;
+  const MEAL_ADD_RE = /吃了|喝了|點了|再加|再來|還有|還吃|還喝|加入|加到|加進|加上|記錄|加(?=[半一二兩三四五六七八九十\d])|多(?=[半一二兩三四五六七八九十\d]\s*(?:份|碗|個|顆|盤|杯|片|塊))/;
   const MEAL_THIS_RE = /(?:加入|加到|加進|記錄)(?:這|到|進|我)?.*餐|加進去|加入餐點/;
   const MEAL_REMOVE_RE = /移除|刪掉|刪除|拿掉|取消|去掉|不要|沒有?吃|沒有?喝/;
   const MEAL_CLEAR_RE = /清空|重新算|重算|從頭算/;
   const MEAL_SHOW_RE = /[這整]一?餐|總共|一共|加起來|總熱量|合計/;
+  const PLATE_RE = /便當|餐盒|自助餐|合菜|分開算|每[一]?[樣道種]|各[是有]什麼|(?:裡面|裡|盤子?)有(?:什麼|哪些)|哪些菜|幾[道樣種]菜|配菜/;
+  const BENTO_RE = /便當|餐盒/;
+  const SIDE_ADD_RE = /吃了|喝了|點了|再加|再來|記錄|便當|餐盒|自助餐|加(?=[半一二兩三四五六七八九十\d])|(?:加入|加到|加進)(?:這|到|進|我)?.*餐/;
+  const NOT_EATEN_RE = /料理|推薦|適合|想吃|想煮|想做|可以做|怎麼|找/;
+  const RICE_NOTE = "便當先算一份白飯，沒吃完可以改小份。";
+  const EGG_RE = /([半一二兩三四五六七八九十]|\d{1,2})\s*(?:顆|個|片|碗)(?:的|\s)*$/;
+  const PLATE_HELP = "請附上便當或餐盤的照片，我會把每樣菜切開來認，估出每一樣和整份的熱量。也可以直接打「便當裡有白飯、排骨、滷蛋和高麗菜」。";
   const CORRECT_RE = /(?:其實是|應該是|不是.*?(?:而是|是))(.+)$/;
   const COUNT = "([半一二兩三四五六七八九十]|\\d{1,2})\\s*(?:份|碗|個|盤|杯|串|支|籠)";
   const PIECE_RE = /([一二兩三四五六七八九十]|\d{1,3})\s*(?:顆|粒|片|塊|隻|條)/;
@@ -117,7 +126,7 @@ const ChatEngine = (() => {
     return dishes.map(([start, end, recipe], number) => {
       const before = text.slice(number ? dishes[number - 1][1] : 0, start);
       const after = text.slice(end, number + 1 < dishes.length ? dishes[number + 1][0] : text.length);
-      const count = before.match(COUNT_BEFORE_RE) || after.match(COUNT_AFTER_RE);
+      const count = (recipe.count && before.match(EGG_RE)) || before.match(COUNT_BEFORE_RE) || after.match(COUNT_AFTER_RE);
       const size = before.split(/[，,、。和跟與]/).pop().match(PORTION_RE)
         || after.trim().match(new RegExp("^(?:" + PORTION_RE.source + ")"));
       return { id: recipe.id, portion: size ? PORTION_WORDS[size[0]] : "medium", count: count ? countValue(count[1]) : 1 };
@@ -132,6 +141,22 @@ const ChatEngine = (() => {
       else if (merged.length < MEAL_ITEMS) merged.push({ ...item });
     });
     return merged;
+  }
+
+  // The foods a message about the meal can name (see eaten_foods in chat.py).
+  function eatenFoods(text, meal, recipes, sides, several = false) {
+    const ids = new Set(sides.map(({ id }) => id));
+    return (SIDE_ADD_RE.test(text) || several || meal.some(({ id }) => ids.has(id))) && !NOT_EATEN_RE.test(text) ? [...recipes, ...sides] : recipes;
+  }
+
+  // 「不是排骨，是雞腿排」 for the foods of the meal: [the id it was, the food it is].
+  function correctedFood(text, foods, known) {
+    const correct = text.match(CORRECT_RE);
+    const right = correct && findDish(correct[1], foods);
+    if (!right) return null;
+    const before = text.slice(0, correct.index + correct[0].length - correct[1].length);
+    const wrong = findDishes(before, [...foods.filter(({ id }) => known.includes(id)), ...foods]).map(([, , food]) => food.id).filter((id) => known.includes(id));
+    return wrong.length ? [wrong[0], right] : null;
   }
 
   function ingredientWords(text, recipes) {
@@ -239,8 +264,9 @@ const ChatEngine = (() => {
     return labels;
   }
 
-  function interpret(message, hasPhoto, context, recipes) {
-    const byId = new Map(recipes.map((recipe) => [recipe.id, recipe]));
+  function interpret(message, hasPhoto, context, recipes, sides = []) {
+    const foods = [...recipes, ...sides];
+    const byId = new Map(foods.map((food) => [food.id, food]));
     const text = normalize(message);
     const found = QC.parse(message || "");
     const dish = findDish(text, recipes);
@@ -251,24 +277,44 @@ const ChatEngine = (() => {
     };
     if (hasPhoto) return Object.assign(plan, { intent: "photo", dish: null });
     const meal = context.meal || [];
+    const title = (id) => byId.get(id).title;
+    const others = QC.labels(found).filter((label) => !label.startsWith("換算"));
     if (MEAL_CLEAR_RE.test(text)) return Object.assign(plan, { intent: "meal_clear", labels: ["清空這一餐"] });
+    if (meal.some(({ id }) => id.startsWith("side-"))) {
+      const change = correctedFood(text, foods, meal.map(({ id }) => id));
+      if (change) {
+        return Object.assign(plan, {
+          intent: "meal_swap", dish: null, wrong: change[0], right: change[1].id, labels: [`更正：${title(change[0])} → ${change[1].title}`],
+        });
+      }
+    }
     const correct = text.match(CORRECT_RE);
     const right = correct && findDish(correct[1], recipes);
     if (right) return Object.assign(plan, { intent: "correct", dish: right.id, labels: [`更正：${right.title}`] });
     if (!found.pantry.length && !PANTRY_RE.test(text)) {
-      const title = (id) => byId.get(id).title;
-      const removed = MEAL_REMOVE_RE.test(text) ? findDishes(text, recipes).map(([, , recipe]) => recipe.id)
-        .filter((id) => meal.some((item) => item.id === id)) : [];
+      const inMeal = new Set(meal.map(({ id }) => id));
+      const removed = MEAL_REMOVE_RE.test(text) ? findDishes(text, [...foods.filter(({ id }) => inMeal.has(id)), ...foods])
+        .map(([, , food]) => food.id).filter((id) => inMeal.has(id)) : [];
       if (removed.length) {
         return Object.assign(plan, { intent: "meal_remove", items: removed, labels: ["拿掉：" + removed.map(title).join("、")] });
       }
-      const items = mealItems(text, recipes);
-      const several = items.length > 1 && (TOPICS[0][1].test(text) || MEAL_SHOW_RE.test(text));
+      const asksSum = TOPICS[0][1].test(text) || MEAL_SHOW_RE.test(text);
+      const items = mealItems(text, eatenFoods(text, meal, recipes, sides, asksSum && !others.length));
+      const several = items.length > 1 && asksSum;
       const asks = NEARBY_RE.test(text) || WHY_RE.test(text) || TOPICS[1][1].test(text) || TOPICS[2][1].test(text);
-      if (items.length && !asks && (MEAL_ADD_RE.test(text) || several)) {
+      const bento = BENTO_RE.test(text) && sides.length > 0 && !NOT_EATEN_RE.test(text) && !others.length;
+      if (items.length && !asks && (MEAL_ADD_RE.test(text) || several || bento)) {
+        if (bento && !items.some(({ id }) => byId.get(id).group === "主食" || title(id).includes("飯"))) {
+          items.unshift({ id: RICE, portion: "medium", count: 1 });
+          plan.rice = true;
+        }
+        const last = [...items].reverse().find(({ id }) => !byId.get(id).side);
         return Object.assign(plan, {
-          intent: "meal_add", items, dish: items[items.length - 1].id, labels: ["加入：" + items.map(({ id }) => title(id)).join("、")],
+          intent: "meal_add", items, dish: last ? last.id : null, labels: ["加入：" + items.map(({ id }) => title(id)).join("、")],
         });
+      }
+      if (items.length === 1 && byId.get(items[0].id).side && TOPICS[0][1].test(text) && !others.length) {
+        return Object.assign(plan, { intent: "side", dish: null, items, labels: [`配菜：${title(items[0].id)}`, "問：熱量與營養"] });
       }
       if (MEAL_THIS_RE.test(text)) {
         const results = context.results || [];
@@ -281,6 +327,9 @@ const ChatEngine = (() => {
             labels: [`加入：${title(chosen)}`],
           });
         }
+      }
+      if (!items.length && !dish && PLATE_RE.test(text) && !NOT_EATEN_RE.test(text.replaceAll("怎麼算", "")) && !others.length) {
+        return Object.assign(plan, { intent: "plate_ask", dish: null, labels: ["分開算每樣菜"] });
       }
       if (MEAL_SHOW_RE.test(text) && !dish) return Object.assign(plan, { intent: "meal", labels: ["這一餐的總和"] });
     }
@@ -299,7 +348,6 @@ const ChatEngine = (() => {
       const number = QC.parseNumber(ordinal[1]);
       return Object.assign(plan, { intent: "ordinal", ordinal: number, labels: [`第 ${number} 個`], topic: topicOf(text) || "summary" });
     }
-    const others = QC.labels(found).filter((label) => !label.startsWith("換算"));
     if (found.people && !others.length && !found.pantry.length && currentId) {
       return Object.assign(plan, { intent: "people", people: found.people, dish: currentId, labels: [`${found.people} 人份`] });
     }
@@ -349,6 +397,12 @@ const ChatEngine = (() => {
     return (recipe.portion_rule || {}).grams || null;
   }
 
+  // The weight of a soup counts only what is in it (「不含湯水」), so the card has to say so.
+  function withoutSoup(recipe) {
+    return ["soup", "bowl-soup"].includes((recipe.portion_rule || {}).category) && !recipe.nutrition_reference
+      && (recipe.adjustments || []).some((note) => note.includes("不含湯水"));
+  }
+
   function dishCard(recipe, portion = "medium") {
     const [label, factor] = PORTIONS[portion];
     const { nutrition } = recipe;
@@ -356,7 +410,7 @@ const ChatEngine = (() => {
     return {
       type: "dish", id: recipe.id, title: recipe.title, image: recipe.image || null, photo: photoInfo(recipe), portion,
       portion_label: portion === "medium" ? "店家一份" : `${label}（店家一份 ×${factor}）`,
-      grams: grams ? Math.round(grams * factor) : null, minutes: recipe.minutes,
+      grams: grams ? Math.round(grams * factor) : null, without_soup: withoutSoup(recipe), minutes: recipe.minutes,
       kcal: Math.round(nutrition.kcal * factor), protein: round1(nutrition.protein * factor),
       fat: round1(nutrition.fat * factor), carbs: round1(nutrition.carbs * factor),
       category: CATEGORY_LABELS[(recipe.portion_rule || {}).category] || "台灣料理",
@@ -450,7 +504,7 @@ const ChatEngine = (() => {
 
   function nutritionSentence(recipe, portion = "medium") {
     const card = dishCard(recipe, portion);
-    const grams = card.grams ? `（約 ${card.grams} g）` : "";
+    const grams = card.grams ? `（約 ${card.grams} g${card.without_soup ? "，不含湯水" : ""}）` : "";
     return `${card.portion_label}${grams}約 ${card.kcal} kcal，蛋白質 ${card.protein} g、脂肪 ${card.fat} g、碳水 ${card.carbs} g。`;
   }
 
@@ -526,8 +580,9 @@ const ChatEngine = (() => {
 
   // ---------- answering ----------
 
-  function cleanContext(context, recipes) {
+  function cleanContext(context, recipes, sides = []) {
     const ids = new Set(recipes.map(({ id }) => id));
+    const foods = new Set([...ids, ...sides.map(({ id }) => id)]);
     context = context && typeof context === "object" ? context : {};
     const clean = {};
     if (typeof context.query === "string") clean.query = context.query.slice(0, 400);
@@ -544,7 +599,7 @@ const ChatEngine = (() => {
     if (ids.has(context.selected)) clean.selected = context.selected;
     if (PORTIONS[context.portion]) clean.portion = context.portion;
     if (Array.isArray(context.meal)) {
-      clean.meal = mergeMeal([], context.meal.filter((item) => item && ids.has(item.id) && PORTIONS[item.portion]
+      clean.meal = mergeMeal([], context.meal.filter((item) => item && foods.has(item.id) && PORTIONS[item.portion]
         && typeof item.count === "number" && item.count > 0 && item.count <= MEAL_COUNT)
         .map(({ id, portion, count }) => ({ id, portion, count })));
     }
@@ -555,10 +610,10 @@ const ChatEngine = (() => {
     return clean;
   }
 
-  async function respond(message, photo, contextIn, recipes) {
-    const byId = new Map(recipes.map((recipe) => [recipe.id, recipe]));
-    const context = cleanContext(contextIn, recipes);
-    const plan = interpret(message, Boolean(photo), context, recipes);
+  async function respond(message, photo, contextIn, recipes, sides = []) {
+    const byId = new Map([...recipes, ...sides].map((food) => [food.id, food]));
+    const context = cleanContext(contextIn, recipes, sides);
+    const plan = interpret(message, Boolean(photo), context, recipes, sides);
     const { intent } = plan;
     const answer = { intent, interpreted: plan.labels, reply: "", cards: [], suggestions: [], context: { ...context } };
     const fresh = answer.context;
@@ -572,6 +627,11 @@ const ChatEngine = (() => {
     }
     const names = (ids) => ids.map((id) => bold(byId.get(id).title)).join("、");
     const meal = context.meal || [];
+    if (intent === "plate_ask") {
+      answer.reply = PLATE_HELP;
+      answer.suggestions = ["我吃了排骨便當"];
+      return answer;
+    }
     if (intent === "meal_clear") {
       fresh.meal = [];
       answer.reply = "已清空這一餐。";
@@ -579,10 +639,23 @@ const ChatEngine = (() => {
       return answer;
     }
     if (intent === "meal_add") {
-      const last = plan.items[plan.items.length - 1];
-      Object.assign(fresh, { selected: last.id, portion: last.portion });
-      const note = PIECE_RE.test(normalize(message)) ? PIECE_NOTE : "";
+      if (plan.dish) Object.assign(fresh, { selected: plan.dish, portion: plan.items.find(({ id }) => id === plan.dish).portion });
+      const pieces = PIECE_RE.test(normalize(message)) && !plan.items.every(({ id }) => byId.get(id).count);
+      const note = (plan.rice ? RICE_NOTE : "") + (pieces ? PIECE_NOTE : "");
       return answerMeal(answer, mergeMeal(meal, plan.items), byId, recipes, `已加入${names(plan.items.map(({ id }) => id))}。${note}`);
+    }
+    if (intent === "side") {
+      const [item] = plan.items;
+      const food = byId.get(item.id);
+      const { total } = mealCard(plan.items, byId);
+      answer.reply = `便當裡的${bold(food.title)}約 ${pyRound(food.grams * PORTIONS[item.portion][1] * item.count)} g、${bold(total.kcal + " kcal")}，`
+        + `蛋白質 ${total.protein} g、脂肪 ${total.fat} g、碳水 ${total.carbs} g（${food.source}）。`;
+      answer.suggestions = [`加一份${food.title}`];
+      return answer;
+    }
+    if (intent === "meal_swap") {
+      const changed = meal.map((item) => (item.id === plan.wrong ? { ...item, id: plan.right } : item));
+      return answerMeal(answer, mergeMeal([], changed), byId, recipes, `已把${byId.get(plan.wrong).title}改成${bold(byId.get(plan.right).title)}。`);
     }
     if (intent === "meal_remove") {
       return answerMeal(answer, meal.filter(({ id }) => !plan.items.includes(id)), byId, recipes, `已拿掉${names(plan.items)}。`);

@@ -5,6 +5,7 @@ import json
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -186,6 +187,62 @@ class DownloadTest(unittest.TestCase):
         self.assertEqual(download.run(["food101"], out=out, downloaders={"food101": missing}), ["food101"])
         self.assertIn("pip install huggingface_hub datasets", out.getvalue())
 
+    def test_uec_download_fetches_only_the_listed_photos(self):
+        archive = io.BytesIO()
+        with zipfile.ZipFile(archive, "w") as file:
+            for name in ("247/1.jpg", "247/2.jpg", "9/1.jpg"):
+                file.writestr("images/UECFOOD256/" + name, name)
+        with tempfile.TemporaryDirectory() as folder:
+            raw, extra = Path(folder) / "raw", Path(folder) / "photo_extra.txt"
+            extra.write_text("dataset/uec-food256/three_cup_chicken/2.jpg = three-cup-chicken  # 三杯雞\n"
+                             "dataset/uec-food256/fried_rice/1.jpg = fried-rice\n"
+                             "dataset/tw-dataset-2024/刈包/刈包-1.jpg  # 刈包\n", encoding="utf-8")
+            download.download_uec(raw, out=io.StringIO(), extra=extra, open_zip=lambda: archive)
+            self.assertEqual(download.class_counts("uec-food256", raw), {"fried_rice": 1, "three_cup_chicken": 1})
+            self.assertEqual((raw / "uec-food256" / "three_cup_chicken" / "2.jpg").read_text(), "247/2.jpg")
+            # Nothing is opened when every photo is already on disk.
+            download.download_uec(raw, out=io.StringIO(), extra=extra, open_zip=None)
+
+    def test_isia_download_keeps_only_the_listed_photos(self):
+        with tempfile.TemporaryDirectory() as folder:
+            raw = Path(folder)
+            extra = raw / "extra.txt"
+            extra.write_text("dataset/isia-food500/Pig_s_trotters/Pig_s_trotters_0071.jpg = pork-knuckle  # 豬腳\n"
+                             "dataset/isia-food500/Zongzi/Zongzi_0009.jpg = zongzi\n", encoding="utf-8")
+            asked, out = [], io.StringIO()
+
+            def read(wanted):
+                asked.append(wanted)
+                return [("Pig_s_trotters_0071", b"photo"), ("Pig_s_trotters_0072", b"other")]
+
+            download.download_isia(raw, out=out, extra=extra, read_photos=read)
+            self.assertEqual(asked, [{"Pig_s_trotters_0071", "Zongzi_0009"}])
+            self.assertEqual(download.class_counts("isia-food500", raw), {"Pig_s_trotters": 1})
+            self.assertIn("找不到 1 張：Zongzi_0009", out.getvalue())
+            # Photos on disk are not asked for again.
+            download.download_isia(raw, out=io.StringIO(), extra=extra, read_photos=read)
+            self.assertEqual(asked[1], {"Zongzi_0009"})
+
+    def test_isia_parts_that_can_hold_a_photo(self):
+        groups = [("Pig's_trotters_0001.jpg", "Pig's_trotters_0100.jpg"), ("Pig's_trotters_0101.jpg", "Zongzi_0050.jpg"),
+                  ("Zongzi_0051.jpg", "Zongzi_0150.png")]
+        self.assertEqual(download.isia_parts(groups, {"Pig_s_trotters_0071"}), [0])
+        self.assertEqual(download.isia_parts(groups, {"Zongzi_0051", "Zongzi_0009"}), [1, 2])
+
+    def test_listed_uec_photos_name_a_known_class_and_recipe(self):
+        ids = {recipe["id"] for recipe in json.loads((ROOT / "data" / "catalog.json").read_text(encoding="utf-8"))["recipes"]}
+        photos = download.read_photo_list(ROOT / "data" / "photo_extra.txt")
+        listed = {photo: recipe_id for photo, recipe_id in photos.items() if "/uec-food256/" in photo}
+        self.assertTrue(listed)
+        for photo, recipe_id in listed.items():
+            self.assertIn(photo.split("/")[2], download.UEC_CLASSES)
+        # A photo of a dataset without rows in dataset_mapping.csv must name its recipe.
+        for photo, recipe_id in photos.items():
+            if download.SOURCES[photo.split("/")[1]].get("picked"):
+                self.assertIn(recipe_id, ids, photo)
+            if "/isia-food500/" in photo:
+                self.assertEqual(download.isia_name(photo.split("/")[3]).rsplit("_", 1)[0], photo.split("/")[2])
+
     def test_image_suffix_from_bytes(self):
         self.assertEqual(download.image_suffix(b"\xff\xd8\xff\xe0rest"), ".jpg")
         self.assertEqual(download.image_suffix(b"\x89PNG\r\n\x1a\nrest"), ".png")
@@ -223,6 +280,9 @@ class ApplyTest(unittest.TestCase):
         self.report = self.root / "import_report.md"
         self.catalog = self.root / "catalog.json"
         catalog = json.loads((ROOT / "data" / "catalog.json").read_text(encoding="utf-8"))
+        # Photos already in the real catalog would change the counts below.
+        for recipe in catalog["recipes"]:
+            recipe["photos"] = []
         self.catalog.write_bytes(json.dumps(catalog, ensure_ascii=False, indent=1).replace("\n", "\r\n").encode("utf-8"))
         tw = self.raw / download.SOURCES["tw-dataset-2024"]["folder"]
         food = self.raw / download.SOURCES["food101"]["folder"]
@@ -257,7 +317,8 @@ class ApplyTest(unittest.TestCase):
     def apply(self, **options):
         settings = dict(index_per_dish=10, eval_per_dish=5, unknown_per_class=3, raw=self.raw, mapping=self.mapping,
                         catalog=self.catalog, external=self.external, eval_dir=self.eval, web=self.web,
-                        report=self.report, hasher=block_hash, exclude=self.root / "no_exclude.txt", out=io.StringIO())
+                        report=self.report, hasher=block_hash, exclude=self.root / "no_exclude.txt",
+                        extra=self.root / "photo_extra.txt", out=io.StringIO())
         settings.update(options)
         return mapper.run_apply(**settings)
 
@@ -314,7 +375,7 @@ class ApplyTest(unittest.TestCase):
         self.assertTrue(all(photo["image"].startswith("external/tw-dataset-2024/oyster-omelette/") for photo in photos))
         self.assertTrue(all(photo["license"] for photo in photos))
         self.assertEqual(recipes["oyster-omelette"]["photo_source"]["source_type"], "wikimedia")
-        self.assertNotIn("photos", recipes["beef-noodles"])
+        self.assertFalse([photo for photo in recipes["beef-noodles"].get("photos", []) if photo["source_type"] == "dataset"])
 
     def test_same_seed_same_photos_and_rerun_replaces_files(self):
         first = self.apply()
@@ -357,6 +418,57 @@ class ApplyTest(unittest.TestCase):
         sources = second["written"]["sources"]
         self.assertTrue(all(key.startswith(("index/", "eval/")) for key in sources))
         self.assertIn(f"dataset/tw-dataset-2024/蚵仔煎/{new_index[0]}", sources.values())
+
+    def test_extra_photos_join_the_index_and_never_a_test_photo(self):
+        plan = self.apply()["dishes"]["oyster-omelette"]
+        used = {mapper.exclusion_key(record) for record in plan["index"] + plan["eval"]}
+        test_photo = mapper.exclusion_key(plan["eval"][0])
+        free = [f"dataset/tw-dataset-2024/蚵仔煎/蚵仔煎-{i}.jpg" for i in range(22)
+                if i != 2 and f"dataset/tw-dataset-2024/蚵仔煎/蚵仔煎-{i}.jpg" not in used][:3]
+        (self.root / "photo_extra.txt").write_text("\n".join(["# 看過的照片", *free[:2], test_photo]), encoding="utf-8")
+        options = dict(raw=self.raw, mapping=self.mapping, catalog=self.catalog, external=self.external,
+                       exclude=self.root / "no_exclude.txt", extra=self.root / "photo_extra.txt", out=io.StringIO())
+        self.assertEqual(mapper.run_extra(**options), 2)
+        self.assertEqual(mapper.run_extra(**options), 0)  # nothing new the second time
+        recipe = next(r for r in json.loads(self.catalog.read_text(encoding="utf-8"))["recipes"] if r["id"] == "oyster-omelette")
+        added = [photo["image"] for photo in recipe["photos"] if photo["source_type"] == "dataset"]
+        self.assertEqual(len(added), len(plan["index"]) + 2)
+        # A new import gives the same photos: the picked ones, the extra ones and the same test photos.
+        again = self.apply()["dishes"]["oyster-omelette"]
+        self.assertEqual({mapper.exclusion_key(r) for r in again["index"]}, {mapper.exclusion_key(r) for r in plan["index"]} | set(free[:2]))
+        self.assertEqual(self.names(again["eval"]), self.names(plan["eval"]))
+
+    def test_picked_photos_name_their_recipe(self):
+        # UEC-Food256 photos are not in dataset_mapping.csv: the line in photo_extra.txt names the recipe.
+        folder = self.raw / "uec-food256" / "three_cup_chicken"
+        for i in range(3):
+            write_photo(folder / f"{i}.jpg", 500 + i)
+        test_photo = self.apply()["dishes"]["oyster-omelette"]["eval"][0]
+        (folder / "9.jpg").write_bytes(Path(test_photo["path"]).read_bytes())
+        lines = [f"dataset/uec-food256/three_cup_chicken/{i}.jpg = three-cup-chicken" for i in (0, 1, 9, 77)]
+        (self.root / "photo_extra.txt").write_text("\n".join(lines), encoding="utf-8")
+        out = io.StringIO()
+        added = mapper.run_extra(raw=self.raw, mapping=self.mapping, catalog=self.catalog, external=self.external,
+                                 web=self.web, exclude=self.root / "no_exclude.txt", hasher=block_hash, out=out,
+                                 extra=self.root / "photo_extra.txt")
+        self.assertEqual(added, 2)  # 9 is a copy of a test photo, 77 is not on disk
+        self.assertIn("9.jpg：和現有的照片重複", out.getvalue())
+        self.assertIn("1 張還沒下載", out.getvalue())
+        recipe = next(r for r in json.loads(self.catalog.read_text(encoding="utf-8"))["recipes"] if r["id"] == "three-cup-chicken")
+        images = [photo["image"] for photo in recipe["photos"] if photo.get("dataset") == "uec-food256"]
+        self.assertEqual(images, [f"external/uec-food256/three-cup-chicken/three_cup_chicken-{i}.webp" for i in (0, 1)])
+        # A new import adds the same photos and leaves the test photos as they were.
+        again = self.apply()["dishes"]
+        self.assertEqual(self.names(again["three-cup-chicken"]["index"]), ["0.jpg", "1.jpg"])
+        self.assertIn(Path(test_photo["path"]).name, self.names(again["oyster-omelette"]["eval"]))
+
+    def test_black_bars_are_cut(self):
+        from PIL import Image
+        photo = Image.new("RGB", (100, 100))
+        photo.paste((200, 120, 40), (0, 20, 100, 80))
+        self.assertEqual(mapper.cut_bars(photo).size, (100, 56))
+        self.assertEqual(mapper.cut_bars(Image.new("RGB", (40, 30), "white")).size, (40, 30))
+        self.assertEqual(mapper.cut_bars(Image.new("RGB", (40, 30))).size, (40, 30))
 
     def test_unconfirmed_rows_stop_the_import(self):
         rows = mapper.read_csv(self.mapping)
