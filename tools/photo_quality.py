@@ -15,7 +15,6 @@
 
 import argparse
 import csv
-import json
 import sys
 from pathlib import Path
 from urllib.parse import quote
@@ -27,11 +26,12 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from catalog import DATA, RESTORED, dataset_photo_lines, load_catalog, photo_line, read_quarantine  # noqa: E402
+from tools.download_datasets import read_photo_list  # noqa: E402
 from tools.photo_review import LOOKS_RIGHT, QUARANTINE_FILE, read_restored  # noqa: E402
 
 REPORT = ROOT / "docs" / "photo_quality.md"
 VISUAL = DATA / "photo_visual_check.csv"
-IMPORTED = DATA / "external" / "imported.json"
+EVAL_LABELS = DATA / "eval_labels.txt"
 RANK_LIMIT = 5
 LOW_PERCENT = 10
 
@@ -118,17 +118,16 @@ def cause_summary(rows):
     return "；".join(f"{reason}（{count} 張）" for reason, count in sorted(counts.items(), key=lambda item: -item[1]))
 
 
-def eval_errors(visual, manifest=IMPORTED):
-    # Test photos whose label is wrong: [(file below eval_photos/, note)] and the number of test photos looked at.
-    if not manifest.is_file():
-        return [], 0
-    sources = json.loads(manifest.read_text(encoding="utf-8")).get("sources", {})
-    found = [(key.removeprefix("eval/"), *visual[line]) for key, line in sorted(sources.items())
-             if key.startswith("eval/") and line in visual]
-    return [(name, note) for name, right, note in found if not right], len(found)
+def eval_errors(path=EVAL_LABELS):
+    # Test photos whose label in the dataset was wrong: [(photo, recipe id or "", what it shows)].
+    if not path.is_file():
+        return []
+    notes = {line.split("#")[0].partition("=")[0].strip(): line.partition("#")[2].strip()
+             for line in path.read_text(encoding="utf-8").splitlines()}
+    return [(photo, recipe_id, notes[photo]) for photo, recipe_id in read_photo_list(path).items()]
 
 
-def report(rows, recipes, visual, wrong_tests=(), tests_seen=0):
+def report(rows, recipes, visual, wrong_tests=()):
     low_name, low_same = limits(rows)
     dishes = {}
     for row in rows:
@@ -194,12 +193,14 @@ def report(rows, recipes, visual, wrong_tests=(), tests_seen=0):
                   + f" | {row['rank']} | {cell(row['reason'])} |" for row in gone]
     clean = [items[0]["title"] for items in dishes.values() if not any(row["off"] for row in items)]
     lines += ["", f"## 5. 照片都沒有問題的菜（{len(clean)} 道）", "", "、".join(clean) or "無"]
-    if tests_seen:
-        lines += ["", f"## 6. 測試照片的標籤也有錯（{len(wrong_tests)}／{tests_seen} 張，還沒有改）", "",
+    if wrong_tests:
+        titles = {recipe["id"]: recipe["title"] for recipe in recipes}
+        lines += ["", f"## 6. 標籤錯誤的測試照片（{len(wrong_tests)} 張，已處理）", "",
                   "`eval_photos/` 的測試照片來自同一個資料集，也有招牌、人、店面和其他料理。只看照片和標籤判斷，沒有參考模型答對或答錯。"
-                  "這些照片會讓準確率偏低；要不要從測試集拿掉，等你決定（見 `docs/TODO.md`）。", "",
-                  "| 測試照片 | 看到的內容 |", "| --- | --- |"]
-        lines += [f"| {cell(name)} | {cell(note)} |" for name, note in wrong_tests]
+                  "清單在 `data/eval_labels.txt`：看得出是資料庫裡另一道菜的改到那道菜，其他的不再用來測試。", "",
+                  "| 測試照片 | 看到的內容 | 處理 |", "| --- | --- | --- |"]
+        lines += [f"| {cell(name.removeprefix('dataset/'))} | {cell(note)} | {'改標為' + titles.get(recipe_id, recipe_id) if recipe_id else '不使用'} |"
+                  for name, recipe_id, note in wrong_tests]
     return "\n".join(lines) + "\n"
 
 
@@ -240,8 +241,7 @@ def main(argv=None):
     else:
         write_quarantine(rows, restored)
         print(f"已寫入 {QUARANTINE_FILE}：停用 {sum(1 for row in rows if row['off'])} 張")
-    wrong_tests, tests_seen = eval_errors(visual)
-    REPORT.write_text(report(rows, recipes, visual, wrong_tests, tests_seen), encoding="utf-8")
+    REPORT.write_text(report(rows, recipes, visual, eval_errors()), encoding="utf-8")
     print(f"已寫入 {REPORT}")
     return 0
 

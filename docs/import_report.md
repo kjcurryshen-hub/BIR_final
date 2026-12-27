@@ -1,56 +1,115 @@
 # 資料集照片匯入報告
 
-產生日期：2026-12-22。指令：`py tools/import_dataset.py apply --unknown-per-class 3`（隨機種子 2026）。
+產生日期：2026-12-27。指令：`py tools/import_dataset.py apply`（隨機種子 2026）。
 
 ## 摘要
 
-- 讀取：tw-dataset-2024 1,950 張、food101 8,000 張（只算 dataset_mapping.csv 裡 role 是 dish 或 unknown 的類別）。
-- 去除：同一張照片出現在不同的類別 36 張、重複的照片 27 張（感知雜湊 pHash 相差 ≤ 6 位元視為同一張；也和 web/images/ 現有的照片比對）。
+- 讀取：tw-dataset-2024 1,950 張、food101 8,000 張、uec-food256 0 張、isia-food500 0 張（只算 dataset_mapping.csv 裡 role 是 dish 或 unknown 的類別）。
+- 去除：同一張照片出現在不同的類別 34 張、和現有的照片重複 2 張、重複的照片 27 張（感知雜湊 pHash 相差 ≤ 6 位元視為同一張；也和 web/images/ 現有的照片比對）。
 - data/photo_exclude.txt 排除：0 張（從同一道菜其他照片補足張數）。
-- 進索引 350 張（35 道菜），進測試 eval_photos/<recipe_id>/ 175 張（35 道菜），未知食物 eval_photos/_unknown/ 90 張（30 類）。
+- 進索引 1186 張（94 道菜），進測試 eval_photos/<recipe_id>/ 112 張（35 道菜），未知食物 eval_photos/_unknown/ 90 張（30 類）。
 - 索引照片存在 data/external/<資料集>/<recipe_id>/，WebP、最長邊 720 px；索引和測試照片不重複。
 
 ## 每道菜的照片
 
 「既有」是 Wikimedia 或自己拍的照片（不會被取代）。
 
-| 食譜 | 菜名 | 既有 | tw-dataset-2024 索引 | tw-dataset-2024 測試 | food101 索引 | food101 測試 | 索引合計 | 測試合計 | 備註 |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| gua-bao | 台式刈包 | 1 | 10 | 5 | 0 | 0 | 10 | 5 |  |
-| four-herb-soup | 四神湯 | 0 | 10 | 5 | 0 | 0 | 10 | 5 |  |
-| sausage-sticky-rice | 大腸包小腸 | 0 | 10 | 5 | 0 | 0 | 10 | 5 |  |
-| danzai-noodles | 擔仔麵 | 0 | 10 | 5 | 0 | 0 | 10 | 5 |  |
-| papaya-milk | 木瓜牛奶 | 0 | 10 | 5 | 0 | 0 | 10 | 5 |  |
-| shuijiao | 水餃 | 1 | 0 | 0 | 10 | 5 | 10 | 5 |  |
-| braised-pork-rice | 滷肉飯 | 1 | 10 | 5 | 0 | 0 | 10 | 5 |  |
-| spring-roll | 潤餅 | 0 | 10 | 5 | 0 | 0 | 10 | 5 |  |
-| fried-spring-roll | 炸春捲 | 0 | 5 | 3 | 5 | 2 | 10 | 5 |  |
-| roast-duck | 烤鴨 | 0 | 0 | 0 | 10 | 5 | 10 | 5 |  |
-| shaobing-youtiao | 燒餅油條 | 1 | 10 | 5 | 0 | 0 | 10 | 5 |  |
-| bubble-tea | 珍珠奶茶 | 1 | 10 | 5 | 0 | 0 | 10 | 5 |  |
-| tempura-tianbula | 甜不辣 | 0 | 10 | 5 | 0 | 0 | 10 | 5 |  |
-| shengjian-bao | 生煎包 | 1 | 10 | 5 | 0 | 0 | 10 | 5 |  |
-| rice-pudding-wagui | 碗粿 | 0 | 10 | 5 | 0 | 0 | 10 | 5 |  |
-| rice-noodle-soup | 米粉湯 | 0 | 10 | 5 | 0 | 0 | 10 | 5 |  |
-| tanghulu | 糖葫蘆 | 1 | 10 | 5 | 0 | 0 | 10 | 5 |  |
-| beef-noodles | 紅燒牛肉麵 | 1 | 10 | 5 | 0 | 0 | 10 | 5 |  |
-| rou-yuan | 肉圓 | 0 | 10 | 5 | 0 | 0 | 10 | 5 |  |
-| stinky-tofu | 臭豆腐 | 1 | 10 | 5 | 0 | 0 | 10 | 5 |  |
-| scallion-pancake | 蔥油餅 | 0 | 10 | 5 | 0 | 0 | 10 | 5 |  |
-| rice-cake-turnip | 蘿蔔糕 | 0 | 10 | 5 | 0 | 0 | 10 | 5 |  |
-| oyster-omelette | 蚵仔煎 | 1 | 10 | 5 | 0 | 0 | 10 | 5 |  |
-| oyster-vermicelli | 蚵仔麵線 | 0 | 10 | 5 | 0 | 0 | 10 | 5 |  |
-| fried-rice | 蛋炒飯 | 0 | 0 | 0 | 10 | 5 | 10 | 5 |  |
-| dan-bing | 蛋餅 | 0 | 10 | 5 | 0 | 0 | 10 | 5 |  |
-| wheel-cake | 車輪餅 | 0 | 10 | 5 | 0 | 0 | 10 | 5 |  |
-| hot-sour-soup | 酸辣湯 | 0 | 0 | 0 | 10 | 5 | 10 | 5 |  |
-| potstickers | 鍋貼 | 0 | 7 | 3 | 3 | 2 | 10 | 5 |  |
-| fried-chicken-cutlet | 雞排 | 0 | 10 | 5 | 0 | 0 | 10 | 5 |  |
-| waffle-taiwan | 鬆餅 | 0 | 0 | 0 | 10 | 5 | 10 | 5 |  |
-| squid-thick-soup | 魷魚羹 | 0 | 10 | 5 | 0 | 0 | 10 | 5 |  |
-| salted-chicken | 鹹水雞 | 0 | 10 | 5 | 0 | 0 | 10 | 5 |  |
-| salty-crispy-chicken | 鹽酥雞 | 0 | 10 | 5 | 0 | 0 | 10 | 5 |  |
-| spicy-hot-pot | 麻辣鍋 | 1 | 10 | 5 | 0 | 0 | 10 | 5 |  |
+| 食譜 | 菜名 | 既有 | tw-dataset-2024 索引 | tw-dataset-2024 測試 | food101 索引 | food101 測試 | uec-food256 索引 | uec-food256 測試 | isia-food500 索引 | isia-food500 測試 | 索引合計 | 測試合計 | 備註 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| sandwich-taiwan | 三明治 | 1 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 12 | 0 |  |
+| three-cup-chicken | 三杯雞 | 1 | 0 | 0 | 0 | 0 | 14 | 0 | 0 | 0 | 14 | 0 |  |
+| shaved-ice | 剉冰 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | 0 | 10 | 0 |  |
+| gua-bao | 台式刈包 | 1 | 20 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 5 |  |
+| curry-rice | 咖哩飯 | 1 | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 | 10 | 0 |  |
+| four-herb-soup | 四神湯 | 1 | 20 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 3 |  |
+| twice-cooked-pork | 回鍋肉 | 1 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 12 | 0 |  |
+| fried-squid-basil | 塔香炒蛤蜊 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 |  |
+| sausage-sticky-rice | 大腸包小腸 | 1 | 18 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 2 |  |
+| kung-pao-chicken | 宮保雞丁 | 1 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 12 | 0 |  |
+| xiaolongbao | 小籠包 | 1 | 0 | 0 | 0 | 3 | 12 | 0 | 0 | 0 | 12 | 3 |  |
+| aiyu-jelly | 愛玉 | 1 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 12 | 0 |  |
+| danzai-noodles | 擔仔麵 | 1 | 17 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | 3 |  |
+| dan-dan-noodles | 擔擔麵 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | 0 | 10 | 0 |  |
+| moon-cake | 月餅 | 1 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 12 | 0 |  |
+| papaya-milk | 木瓜牛奶 | 1 | 14 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 14 | 1 |  |
+| almond-tofu | 杏仁豆腐 | 1 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 12 | 0 |  |
+| dongpo-pork | 東坡肉 | 1 | 0 | 0 | 0 | 0 | 13 | 0 | 0 | 0 | 13 | 0 |  |
+| salt-pepper-shrimp | 椒鹽蝦 | 1 | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 | 10 | 0 |  |
+| lemon-aiyu | 檸檬愛玉 | 1 | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 | 10 | 0 |  |
+| shuijiao | 水餃 | 1 | 0 | 0 | 10 | 0 | 0 | 0 | 0 | 0 | 10 | 0 |  |
+| youtiao | 油條 | 1 | 0 | 0 | 0 | 0 | 13 | 0 | 0 | 0 | 13 | 0 |  |
+| sticky-rice | 油飯 | 1 | 0 | 0 | 0 | 0 | 13 | 0 | 0 | 0 | 13 | 0 |  |
+| chicken-rice-hainan | 海南雞飯 | 1 | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 | 10 | 0 |  |
+| seafood-congee | 海鮮粥 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 2 | 0 | 2 | 0 |  |
+| pickled-cucumber | 涼拌小黃瓜 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 |  |
+| cold-tofu | 涼拌豆腐 | 1 | 0 | 0 | 0 | 0 | 13 | 0 | 0 | 0 | 13 | 0 |  |
+| braised-pork-belly | 滷五花肉 | 1 | 0 | 0 | 0 | 0 | 3 | 0 | 9 | 0 | 12 | 0 |  |
+| braised-pork-rice | 滷肉飯 | 1 | 16 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | 4 |  |
+| spring-roll | 潤餅 | 1 | 13 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | 1 |  |
+| hot-pot-taiwan | 火鍋 | 1 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 12 | 0 |  |
+| fried-rice-noodles | 炒米粉 | 1 | 0 | 0 | 0 | 0 | 13 | 0 | 0 | 0 | 13 | 0 |  |
+| fried-noodles | 炒麵 | 1 | 0 | 0 | 0 | 0 | 10 | 0 | 0 | 0 | 10 | 0 |  |
+| fried-spring-roll | 炸春捲 | 1 | 15 | 3 | 5 | 1 | 0 | 0 | 0 | 0 | 20 | 4 |  |
+| fried-shrimp-roll | 炸蝦 | 1 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 12 | 0 |  |
+| fried-tofu | 炸豆腐 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 5 | 0 |  |
+| zhajiang-noodles | 炸醬麵 | 1 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 12 | 0 |  |
+| barbecue-skewers | 烤肉串 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 11 | 0 | 11 | 0 |  |
+| roast-duck | 烤鴨 | 1 | 0 | 0 | 10 | 5 | 0 | 0 | 0 | 0 | 10 | 5 |  |
+| shaobing-youtiao | 燒餅油條 | 1 | 21 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 21 | 2 |  |
+| lion-head | 獅子頭 | 1 | 0 | 0 | 0 | 0 | 13 | 0 | 0 | 0 | 13 | 0 |  |
+| corn-soup | 玉米濃湯 | 1 | 0 | 0 | 0 | 0 | 4 | 0 | 3 | 0 | 7 | 0 |  |
+| bubble-tea | 珍珠奶茶 | 1 | 18 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 2 |  |
+| tempura-tianbula | 甜不辣 | 1 | 18 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 3 |  |
+| shengjian-bao | 生煎包 | 1 | 20 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 5 |  |
+| tomato-egg | 番茄炒蛋 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | 0 | 13 | 0 |  |
+| white-cut-chicken | 白斬雞 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 19 | 0 | 19 | 0 |  |
+| century-egg-congee | 皮蛋瘦肉粥 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 5 | 0 |  |
+| rice-pudding-wagui | 碗粿 | 1 | 10 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | 3 |  |
+| rice-noodle-soup | 米粉湯 | 1 | 13 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | 1 |  |
+| zongzi | 粽子 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 |  |
+| tanghulu | 糖葫蘆 | 1 | 20 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 3 |  |
+| beef-noodles | 紅燒牛肉麵 | 1 | 16 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | 3 |  |
+| baozi | 肉包 | 1 | 0 | 0 | 0 | 0 | 7 | 0 | 0 | 0 | 7 | 0 |  |
+| rou-yuan | 肉圓 | 1 | 10 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | 3 |  |
+| stinky-tofu | 臭豆腐 | 1 | 17 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | 4 |  |
+| garlic-clams | 蒜蒸蛤蜊 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 5 | 0 |  |
+| steamed-egg | 蒸蛋 | 1 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 12 | 0 |  |
+| scallion-pancake | 蔥油餅 | 1 | 18 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 4 |  |
+| rice-cake-turnip | 蘿蔔糕 | 1 | 16 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | 5 |  |
+| oyster-omelette | 蚵仔煎 | 1 | 20 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 4 |  |
+| oyster-vermicelli | 蚵仔麵線 | 1 | 20 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 20 | 4 |  |
+| egg-tart | 蛋塔 | 1 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 12 | 0 |  |
+| fried-rice | 蛋炒飯 | 1 | 0 | 0 | 10 | 4 | 11 | 0 | 0 | 0 | 21 | 4 |  |
+| egg-drop-soup | 蛋花湯 | 1 | 0 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 6 | 0 |  |
+| dan-bing | 蛋餅 | 1 | 18 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 3 |  |
+| shrimp-fried-rice | 蝦仁炒飯 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 5 | 0 |  |
+| bean-curd-roll | 豆皮壽司 | 1 | 0 | 0 | 0 | 0 | 14 | 0 | 0 | 0 | 14 | 0 |  |
+| pork-jerky | 豬肉乾 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 5 | 0 |  |
+| stewed-pig-trotters | 豬腳 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 |  |
+| wheel-cake | 車輪餅 | 1 | 16 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | 2 |  |
+| sweet-rice-wine-egg | 酒釀蛋 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | 0 | 16 | 0 |  |
+| plum-juice | 酸梅湯 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | 0 | 16 | 0 |  |
+| hot-sour-soup | 酸辣湯 | 1 | 0 | 0 | 10 | 5 | 11 | 0 | 0 | 0 | 21 | 5 |  |
+| drunken-chicken | 醉雞 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | 0 | 13 | 0 |  |
+| potstickers | 鍋貼 | 1 | 17 | 3 | 3 | 3 | 0 | 0 | 0 | 0 | 20 | 6 |  |
+| taiwanese-oden | 關東煮 | 1 | 0 | 0 | 0 | 0 | 14 | 0 | 0 | 0 | 14 | 0 |  |
+| noodle-soup-meat | 陽春麵 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 |  |
+| fried-chicken-cutlet | 雞排 | 1 | 16 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 16 | 1 |  |
+| snow-ice | 雪花冰 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 |  |
+| rice-ball-fantuan | 飯糰 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 13 | 0 | 13 | 0 |  |
+| wonton-soup | 餛飩湯 | 1 | 0 | 0 | 0 | 0 | 15 | 0 | 0 | 0 | 15 | 0 |  |
+| wonton-noodles | 餛飩麵 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 10 | 0 | 10 | 0 |  |
+| cabbage-roll | 高麗菜捲 | 1 | 0 | 0 | 0 | 0 | 13 | 0 | 0 | 0 | 13 | 0 |  |
+| waffle-taiwan | 鬆餅 | 1 | 0 | 0 | 10 | 5 | 0 | 0 | 0 | 0 | 10 | 5 |  |
+| fish-ball-soup | 魚丸湯 | 1 | 0 | 0 | 0 | 0 | 13 | 0 | 0 | 0 | 13 | 0 |  |
+| squid-thick-soup | 魷魚羹 | 1 | 18 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 18 | 3 |  |
+| pineapple-shrimp-balls | 鳳梨蝦球 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 0 |  |
+| pineapple-cake | 鳳梨酥 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 4 | 0 | 4 | 0 |  |
+| salted-chicken | 鹹水雞 | 1 | 17 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | 1 |  |
+| tofu-pudding-salty | 鹹豆花 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 12 | 0 |  |
+| salty-crispy-chicken | 鹽酥雞 | 1 | 17 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | 4 |  |
+| mapo-tofu | 麻婆豆腐 | 1 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 12 | 0 |  |
+| spicy-hot-pot | 麻辣鍋 | 1 | 15 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 15 | 1 |  |
 
 ## 照片少於 6 張、全部進索引的菜（0 道）
 
@@ -100,10 +159,10 @@
 - tw-dataset-2024／花枝羹：1 張
 - tw-dataset-2024／蚵仔煎：1 張
 - tw-dataset-2024／鍋貼：1 張
-- tw-dataset-2024／雞排：14 張
+- tw-dataset-2024／雞排：12 張
 - tw-dataset-2024／鹹酥雞：14 張
 - tw-dataset-2024／鹽酥雞：1 張
 
-## 沒有任何照片的菜（138 道，共 211 道）
+## 沒有任何照片的菜（0 道，共 197 道）
 
-愛玉（aiyu-jelly）、杏仁豆腐（almond-tofu）、肉包（baozi）、烤肉串（barbecue-skewers）、豆皮壽司（bean-curd-roll）、牛肉燴飯（beef-rice-bowl）、牛肉捲餅（beef-roll）、牛肉湯（beef-soup-tainan）、沙茶牛肉（beef-stir-fry-satay）、苦瓜炒蛋（bitter-melon-egg）、苦瓜排骨湯（bitter-melon-soup）、紅燒牛筋（braised-beef-tendon）、滷雞腿（braised-chicken）、紅燒魚（braised-fish）、滷五花肉（braised-pork-belly）、滷豆腐（braised-tofu）、佛跳牆（buddha-jumps）、燒仙草（burning-grass-jelly）、高麗菜捲（cabbage-roll）、皮蛋瘦肉粥（century-egg-congee）、皮蛋豆腐（century-egg-tofu）、雞腳（chicken-feet）、雞腿飯（chicken-leg-rice）、蛤蜊湯（clam-soup）、涼拌豆腐（cold-tofu）、地瓜粥（congee-sweet-potato）、玉米濃湯（corn-soup）、咖哩飯（curry-rice）、東坡肉（dongpo-pork）、豆花（douhua）、菜脯蛋（dried-radish-omelette）、鴨舌（duck-tongue）、鱔魚意麵（eel-noodles）、雞蛋糕（egg-cake）、蛋花湯（egg-drop-soup）、蛋塔（egg-tart）、蛋黃酥（egg-yolk-pastry）、塔香茄子（eggplant-basil）、魚丸湯（fish-ball-soup）、魚湯米粉（fish-soup-rice-noodles）、水煎包（fried-bun）、炸魚皮（fried-fish-skin）、炸鮮奶（fried-milk）、炸香菇（fried-mushroom）、酥炸蚵仔（fried-oyster）、炸排骨（fried-pork-chop）、炸蝦（fried-shrimp-roll）、塔香炒蛤蜊（fried-squid-basil）、炸地瓜（fried-sweet-potato）、炸豆腐（fried-tofu）、水果茶（fruit-tea）、蒜炒花椰菜（garlic-broccoli）、蒜蒸蛤蜊（garlic-clams）、薑母鴨（ginger-duck）、貢丸湯（gong-wan-soup）、鵝肉（goose-meat）、仙草（grass-jelly）、綠豆湯（green-bean-soup）、烤玉米（grilled-corn）、烤杏鮑菇（grilled-king-oyster）、烤魷魚（grilled-squid）、麻糬（hakka-mochi）、客家小炒（hakka-stir-fry）、鐵蛋（iron-egg）、宮保雞丁（kung-pao-chicken）、韭菜盒（leek-box）、擂茶（lei-cha）、檸檬愛玉（lemon-aiyu）、獅子頭（lion-head）、絲瓜蛤蜊（loofah-clams）、滷味（lu-wei）、饅頭（mantou）、大腸麵線（mian-xian-pig-intestine）、奶茶（milk-tea）、虱目魚粥（milkfish-belly-congee）、虱目魚湯（milkfish-soup）、乾麵（mixed-noodles-oil）、蒙古烤肉（mongolian-bbq）、綠豆糕（mung-bean-cake）、羊肉爐（mutton-hot-pot）、年糕（nian-gao）、陽春麵（noodle-soup-meat）、牛軋糖（nougat）、油豆腐細粉（oil-tofu-vermicelli）、烏龍茶（oolong-tea）、蠔油生菜（oyster-sauce-lettuce）、花生麻糬（peanut-mochi）、花生湯（peanut-soup）、夜市牛排（pepper-steak）、涼拌小黃瓜（pickled-cucumber）、鳳梨蝦球（pineapple-shrimp-balls）、酸梅湯（plum-juice）、薑絲炒大腸（pork-intestine-stir）、豬腳麵線（pork-knuckle-noodles）、豬肝湯（pork-liver-soup）、藥燉排骨（pork-ribs-herbal-soup）、肉羹湯（pork-thick-soup）、金瓜米粉（pumpkin-rice-noodles）、蘿蔔排骨湯（radish-pork-soup）、紅豆湯（red-bean-soup）、紅龜粿（red-tortoise-cake）、飯糰（rice-ball-fantuan）、椒鹽蝦（salt-pepper-shrimp）、鹹豆漿（salty-soy-milk）、蔥花捲（scallion-bun）、海鮮粥（seafood-congee）、紫菜蛋花湯（seaweed-egg-soup）、涼拌海帶（seaweed-salad）、麻醬麵（sesame-noodles）、麻油雞（sesame-oil-chicken）、剉冰（shaved-ice）、蝦仁炒飯（shrimp-fried-rice）、蝦捲（shrimp-roll）、鮮蝦餛飩（shrimp-wonton）、鴨賞（smoked-duck）、雪花冰（snow-ice）、清蒸魚（steamed-fish）、油飯（sticky-rice）、臭臭鍋（stinky-tofu-hotpot）、炒豆芽菜（stir-fried-bean-sprouts）、炒高麗菜（stir-fried-cabbage）、炒空心菜（stir-fried-water-spinach）、太陽餅（sun-cake）、壽司（sushi-taiwan）、地瓜球（sweet-potato-balls）、地瓜葉（sweet-potato-leaves）、酒釀蛋（sweet-rice-wine-egg）、芋圓（taro-balls）、芋頭糕（taro-cake）、三杯雞（three-cup-chicken）、三杯中卷（three-cup-squid）、鹹豆花（tofu-pudding-salty）、番茄炒蛋（tomato-egg）、白木耳湯（tremella-soup）、回鍋肉（twice-cooked-pork）、冬瓜茶（winter-melon-tea）、餛飩湯（wonton-soup）、油條（youtiao）
+無

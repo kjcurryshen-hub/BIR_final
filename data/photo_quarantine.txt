@@ -287,10 +287,6 @@ wikimedia/curry-rice/Curry Beef Omelette Rice (Taiwan).jpg	看圖不正確：其
 wikimedia/dongpo-pork/東坡肉.jpg	看圖不正確：其他料理，或看不出是這道菜
 wikimedia/dried-radish-omelette/Vermicelles, œufs au radis salé et marmite de mouton.jpg	看圖不正確：其他料理，或看不出是這道菜；菜名排名第 101（最像魚湯米粉）；和菜名的相似度低（0.380）
 wikimedia/drunken-chicken/Kai rom khwan.jpg	看圖不正確：外國料理或外國做法
-wikimedia/duck-blood/Duck blood brick.jpg	看圖不正確：植物、生鮮或原料，不是做好的料理
-wikimedia/duck-blood/Tiết canh vịt (46800).jpg	看圖不正確：外國料理或外國做法；菜名排名第 13（最像擂茶）
-wikimedia/duck-blood/Tiết canh vịt (92161).jpg	看圖不正確：外國料理或外國做法
-wikimedia/duck-blood/Tiết canh vịt.jpg	看圖不正確：外國料理或外國做法；菜名排名第 7（最像草仔粿）
 wikimedia/duck-tongue/Chilled duck tongue.jpg	看圖不正確：植物、生鮮或原料，不是做好的料理
 # 加回：wikimedia/duck-tongue/Duck tongue, cooked - 01.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 6（最像滷味）
 # 加回：wikimedia/duck-tongue/Duck tongue, cooked - 02.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 6（最像滷味）
@@ -328,10 +324,6 @@ wikimedia/fried-fish-skin/マルハゲの皮を剥いた姿PB112236.jpg	看圖�
 wikimedia/fried-milk/French fries and halo-halo.jpg	看圖不正確：外國料理或外國做法
 wikimedia/fried-milk/GD 廣東 Guangdong 佛山 Foshan 順德 Shunde 四季炖湯 Siji Duntang Chinese Restaurant food 炸鮮奶 fried milk January 2024 R12S 01.jpg	看圖不正確：其他料理，或看不出是這道菜
 wikimedia/fried-milk/Leche frita.jpg	看圖不正確：外國料理或外國做法
-wikimedia/fried-mushroom/Beef and Pea Pod Stir Fry (4423896316).jpg	看圖不正確：外國料理或外國做法；菜名排名第 42（最像牛肉燴飯）；和菜名的相似度低（0.369）
-wikimedia/fried-mushroom/Beer Food (2615195757).jpg	看圖不正確：外國料理或外國做法
-wikimedia/fried-mushroom/Easy vegan pho (48839662497).jpg	看圖不正確：外國料理或外國做法；菜名排名第 19（最像紅燒牛肉麵）；和同一道菜的其他照片不像（0.626）
-wikimedia/fried-mushroom/Vegan BBQ Boss Loaded Waffle Fries - Brewhouse & Kitchen, Worthing 2026-06-08.jpg	看圖不正確：外國料理或外國做法；菜名排名第 29（最像牛肉捲餅）；和菜名的相似度低（0.383）
 wikimedia/fried-noodles/Chow mein con carne y verduras - Restaurante chino «Mimi» de Puerto Iguazú.jpg	看圖不正確：外國料理或外國做法
 wikimedia/fried-noodles/Kung Pao Chicken (in Fresno, California) - 宮保雞丁（在加利福尼亞州的弗雷斯諾）.jpg	看圖不正確：外國料理或外國做法；菜名排名第 44（最像宮保雞丁）；和菜名的相似度低（0.380）
 wikimedia/fried-noodles/Pancit bihon - seafood stir fried rice noodles.jpg	看圖不正確：外國料理或外國做法
@@ -364,10 +356,6 @@ wikimedia/fruit-tea/Fruit tea (hot).jpg	看圖不正確：其他料理，或看�
 wikimedia/fruit-tea/Lapacho als Tee zubereitet.jpg	看圖不正確：植物、生鮮或原料，不是做好的料理
 wikimedia/fruit-tea/Mixture for herbal tea 01.jpg	看圖不正確：植物、生鮮或原料，不是做好的料理
 wikimedia/fruit-tea/Pomegranate and Berries Tea.jpg	看圖不正確：其他料理，或看不出是這道菜
-wikimedia/garlic-broccoli/Beef and broccoli stir fry.jpg	看圖不正確：其他料理，或看不出是這道菜
-wikimedia/garlic-broccoli/Black pan with stir-fried vegetables (broccoli, onion, red pepper).jpg	看圖不正確：其他料理，或看不出是這道菜
-wikimedia/garlic-broccoli/HK CWB 銅鑼灣廣場 Causeway Bay Plaza 太湖海鮮城 Tai Woo Seafood Restaurant food Jan 2017 Lnv2 西蘭花炒蝦仁球 prawn n vegetable.jpg	看圖不正確：其他料理，或看不出是這道菜
-wikimedia/garlic-broccoli/Noodle stir fry with chicken, shrimp, and broccoli (18471621051).jpg	看圖不正確：其他料理，或看不出是這道菜
 wikimedia/garlic-clams/Steamedclams.jpg	看圖不正確：其他料理，或看不出是這道菜
 wikimedia/garlic-clams/Yummy bowl of steamed clams in broth.jpg	看圖不正確：外國料理或外國做法
 wikimedia/general-tso-chicken/General Tso's Chicken, The Great Wall Bar & Restaurant, Tilbury, Ontario, 2026-09-07 02.jpg	看圖不正確：外國料理或外國做法
@@ -451,20 +439,11 @@ wikimedia/nougat/Bruges Belgium Belgian-Nougat-01.jpg	看圖不正確：外國�
 wikimedia/nougat/Nougat de Montélimar.JPG	看圖不正確：外國料理或外國做法；菜名排名第 10（最像鹹豆花）
 wikimedia/nougat/Nougat.jpg	看圖不正確：外國料理或外國做法
 wikimedia/nougat/Nougats-Prague.jpg	看圖不正確：外國料理或外國做法
-wikimedia/oil-tofu-vermicelli/Dinner at Pho Brighton 2023-09-04.jpg	看圖不正確：外國料理或外國做法；菜名排名第 45（最像海南雞飯）
-wikimedia/oil-tofu-vermicelli/Duck blood and vermicelli soup (20150819124849).JPG	看圖不正確：其他料理，或看不出是這道菜
-wikimedia/oil-tofu-vermicelli/Duck blood vermicelli soup and soup-filled buns in Nanjing (20190224120657).jpg	看圖不正確：其他料理，或看不出是這道菜；菜名排名第 40（最像小籠包）
-wikimedia/oil-tofu-vermicelli/Xiaolongbao & Duck blood and vermicelli soup.JPG	看圖不正確：其他料理，或看不出是這道菜；菜名排名第 54（最像餛飩湯）
 wikimedia/oolong-tea/BZC Oolong tea leaf.jpg	看圖不正確：植物、生鮮或原料，不是做好的料理
 wikimedia/oolong-tea/Ban Tian Yao Oolong tea leaf close.jpg	看圖不正確：植物、生鮮或原料，不是做好的料理
 wikimedia/oolong-tea/Ban Tian Yao Oolong tea leaf.jpg	看圖不正確：植物、生鮮或原料，不是做好的料理
 wikimedia/oolong-tea/Dung-ti-oolong-gross.jpg	看圖不正確：植物、生鮮或原料，不是做好的料理
 wikimedia/oolong-tea/HGY Oolong tea leaf close.jpg	看圖不正確：植物、生鮮或原料，不是做好的料理
-wikimedia/oyster-sauce-lettuce/AlfaceDSC7235.jpg	看圖不正確：植物、生鮮或原料，不是做好的料理
-wikimedia/oyster-sauce-lettuce/HK YTM Jordan Road n Canton Road 青葉海鮮酒家 Holly Seafood Restaurant diner sauce oyster n salt prawn n vegetable June 2025 R12S.jpg	看圖不正確：其他料理，或看不出是這道菜
-wikimedia/oyster-sauce-lettuce/Lactuca sativa 1 2018-06-17.JPG	看圖不正確：植物、生鮮或原料，不是做好的料理
-wikimedia/oyster-sauce-lettuce/Lactuca sativa结球莴苣 包心生菜 Iceberg lettuce1.jpg	看圖不正確：植物、生鮮或原料，不是做好的料理
-wikimedia/oyster-sauce-lettuce/Romaine lettuce.jpg	看圖不正確：植物、生鮮或原料，不是做好的料理
 wikimedia/peanut-mochi/Kue Moci Kacang.jpg	看圖不正確：外國料理或外國做法
 wikimedia/peanut-mochi/Peanuts Mochi - 1.jpg	看圖不正確：包裝或還沒煮的半成品
 wikimedia/peanut-mochi/Peanuts Mochi - 2.jpg	看圖不正確：包裝或還沒煮的半成品
@@ -502,11 +481,6 @@ wikimedia/scallion-bun/Sam's Anchor Cafe - April 2019 - Stierch 05.jpg	看圖不
 wikimedia/scallion-bun/Sam's Anchor Cafe - April 2019 - Stierch 08.jpg	看圖不正確：龍蝦堡，不是花捲；菜名排名第 26（最像三明治）；和菜名的相似度低（0.391）
 wikimedia/seafood-congee/Food 炸四破魚, 炸虱目魚, 鮑魚海鮮粥, 嘉義鮑魚海產粥, 台北 (25362628825).jpg	看圖不正確：其他料理，或看不出是這道菜；菜名排名第 33（最像炸魚皮）
 wikimedia/seafood-congee/Food 炸蝦仁酥, 炸四破魚, 炸虱目魚, 鮑魚海鮮粥, 嘉義鮑魚海產粥, 台北 (25244376422).jpg	看圖不正確：其他料理，或看不出是這道菜；菜名排名第 101（最像酥炸蚵仔）
-wikimedia/seaweed-egg-soup/Aosa-misoshiru.jpg	看圖不正確：外國料理或外國做法；菜名排名第 7（最像餛飩湯）
-wikimedia/seaweed-egg-soup/Chicken and egg domburi over brown rice with seaweed and scallion miso soup 玄米の親子丼とワカメとネギの味噌汁.jpg	看圖不正確：外國料理或外國做法；菜名排名第 34（最像菜脯蛋）
-wikimedia/seaweed-egg-soup/Clear Soup 2018-04-02 (1).jpg	看圖不正確：外國料理或外國做法
-wikimedia/seaweed-egg-soup/Clear Soup 2018-04-02 (2).jpg	看圖不正確：外國料理或外國做法；菜名排名第 20（最像皮蛋豆腐）；和菜名的相似度低（0.392）
-wikimedia/seaweed-egg-soup/Japanese Raw Aonori Misoshiru.JPG	看圖不正確：外國料理或外國做法
 wikimedia/seaweed-salad/Dasima-salad.jpg	看圖不正確：外國料理或外國做法；和同一道菜的其他照片不像（0.535）
 wikimedia/seaweed-salad/SARP Flikr 23 (36065403843).jpg	看圖不正確：外國料理或外國做法；和菜名的相似度低（0.350）；和同一道菜的其他照片不像（0.487）
 wikimedia/seaweed-salad/Tendon set by avlxyz.jpg	看圖不正確：外國料理或外國做法；菜名排名第 130（最像擔仔麵）；和菜名的相似度低（0.355）；和同一道菜的其他照片不像（0.528）
@@ -548,10 +522,6 @@ wikimedia/stir-fried-cabbage/Plates of stir-fried vegetables in Din Tai Fung.jpg
 wikimedia/sun-cake/Baking suncake at the culinary class in Baozhong Junior High School 20130301.jpg	看圖不正確：製作過程，不是成品
 wikimedia/sun-cake/Recipe of suncake at the culinary class in Baozhong Junior High School 20130301.jpg	看圖不正確：店面、招牌、街景或人，看不到這道菜；菜名排名第 36（最像潤餅）；和同一道菜的其他照片不像（0.623）
 wikimedia/sun-cake/Suncakes in taichung.jpg	看圖不正確：店面、招牌、街景或人，看不到這道菜；菜名排名第 13（最像紅龜粿）；和同一道菜的其他照片不像（0.607）
-wikimedia/sweet-potato-leaves/Framed by Sweet Potato Leaves – A Cat in Nature’s Circle.jpg	看圖不正確：植物、生鮮或原料，不是做好的料理
-wikimedia/sweet-potato-leaves/Framed by Sweet Potato Leaves, A Cat in Nature’s Circle.jpg	看圖不正確：植物、生鮮或原料，不是做好的料理
-wikimedia/sweet-potato-leaves/Ipomoea batatas (Sweet Potato) Flower.jpg	看圖不正確：植物、生鮮或原料，不是做好的料理
-wikimedia/sweet-potato-leaves/Sweet potato leaves insect damage.jpg	看圖不正確：植物、生鮮或原料，不是做好的料理
 # 加回：wikimedia/taro-cake/A Taro cake.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 12（最像地瓜粥）
 # 加回：wikimedia/three-cup-chicken/Sanbeiji.jpg	建議加回：看圖是這道菜，只是分數低；菜名排名第 9（最像塔香炒蛤蜊）
 wikimedia/winter-melon-tea/Popcorn iced latte - Iydea 2025-06-21.jpg	看圖不正確：外國料理或外國做法

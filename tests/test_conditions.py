@@ -178,7 +178,7 @@ class ConditionTests(unittest.TestCase):
         self.assertEqual(pantry_coverage(by_title["蛋花湯"], ["雞蛋", "番茄", "蔥"])[1], [])  # stock is not missing
         self.assertIn("油條", pantry_coverage(by_title["鹹豆漿"], ["油條", "豆漿"])[0])
         self.assertIn("豆漿（無糖）", pantry_coverage(by_title["鹹豆漿"], ["油條", "豆漿"])[0])
-        self.assertIn("油豆腐", pantry_coverage(by_title["油豆腐細粉"], ["油豆腐"])[0])
+        self.assertIn("油豆腐", pantry_coverage(by_title["米粉湯"], ["油豆腐"])[0])
         for title in ("蛋花湯", "鹹豆漿"):
             self.assertFalse({"沙拉油", "香油", "鹽"} & set(pantry_coverage(by_title[title], [])[1]))
 

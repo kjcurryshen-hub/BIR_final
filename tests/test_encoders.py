@@ -365,10 +365,16 @@ class EvaluateTest(TempProject):
         self.assertEqual(evaluate.checked_labels(check, imported), {
             "oyster/tw-dataset-2024-蚵仔煎-1.webp": True, "oyster/tw-dataset-2024-蚵仔煎-2.webp": False})
         self.assertEqual(evaluate.checked_labels(self.root / "missing.csv", imported), {})
+        corrected = self.root / "eval_labels.txt"
+        corrected.write_text("dataset/x/蚵仔煎/2.jpg = oyster  # 蚵仔煎\n", encoding="utf-8")
+        self.assertTrue(evaluate.checked_labels(check, imported, corrected)["oyster/tw-dataset-2024-蚵仔煎-2.webp"])
         with mock.patch.object(evaluate, "VISUAL_CHECK", check), mock.patch.object(evaluate, "IMPORTED", imported):
             text = self.run_main()
-        # One dataset photo with a confirmed label and the own_ photo.
-        self.assertIn("標籤經人工確認正確的測試照片 | 2 |", text)
+            # Every label is confirmed (the own_ photo counts as right): no group of its own.
+            self.assertIn("這些照片的標籤都逐張看過", text)
+            self.assertNotIn(evaluate.CHECKED_GROUP, text)
+            check.write_text(check.read_text(encoding="utf-8").replace("蚵仔煎/1.jpg,正確", "蚵仔煎/1.jpg,不正確"), encoding="utf-8")
+            self.assertIn("標籤經人工確認正確的測試照片 | 1 |", self.run_main())
 
     def test_compare_models_skips_a_model_that_fails(self):
         text = self.run_main("--compare-models", "--limit-per-dish", "1", failing=("chinese-clip", False))

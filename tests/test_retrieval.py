@@ -94,9 +94,9 @@ class RetrievalTests(unittest.TestCase):
         self.assertGreater(bonus, 0)
 
     def test_english_query_finds_the_english_name(self):
-        response = self.index.search("text", "recipe", "soup with bitter melon", None)
+        response = self.index.search("text", "recipe", "bitter melon with egg", None)
         by_id = {result["id"]: result["signals"] for result in response["results"]}
-        self.assertAlmostEqual(by_id["bitter-melon-soup"]["english_match"], 1.0, places=5)
+        self.assertAlmostEqual(by_id["bitter-melon-egg"]["english_match"], 1.0, places=5)
         self.assertNotIn("english_match", self.index.search("text", "recipe", "苦瓜", None)["results"][0]["signals"])
 
     def test_text_model_can_be_switched_off(self):

@@ -104,7 +104,7 @@ class ReviewPageTest(unittest.TestCase):
         self.assertIn('data-line="dataset/tw-dataset-2024/蚵仔煎/蚵仔煎-7.jpg" checked', text)
         self.assertIn("檔案已刪除", text)
         self.assertIn("../external/tw-dataset-2024/oyster-omelette/", text)
-        self.assertIn("py tools/import_dataset.py apply --unknown-per-class 3 --rebuild-index", text)
+        self.assertIn("py tools/import_dataset.py apply --rebuild-index", text)
         self.assertLess(text.index("愛玉（aiyu-jelly）"), text.index("已排除（取消勾選就會恢復）"))
 
     def test_commons_file_from_page_address(self):

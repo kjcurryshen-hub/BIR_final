@@ -16,7 +16,7 @@
   {"query": "不要炸物的小吃", "labels": ["不含炸"], "includes": ["oyster-omelette", "tea-egg"], "excludes": ["stinky-tofu", "fried-chicken-cutlet"]},
   {"query": "不要辣的湯", "labels": ["不要辣"], "includes": ["clam-soup", "oyster-omelette"], "excludes": ["hot-sour-soup", "dan-dan-noodles"]},
   {"query": "不要太甜的點心", "labels": [], "includes": ["tea-egg", "douhua"], "excludes": []},
-  {"query": "不要花生和香菜的小吃", "labels": ["不含花生", "不含香菜"], "includes": ["tea-egg"], "excludes": ["gua-bao", "peanut-soup"]},
+  {"query": "不要花生和香菜的小吃", "labels": ["不含花生", "不含香菜"], "includes": ["tea-egg"], "excludes": ["gua-bao"]},
   {"query": "不要雞蛋", "labels": ["不含蛋"], "includes": ["white-cut-chicken", "beef-noodles"], "excludes": ["oyster-omelette", "tea-egg"]},
   {"query": "對蝦過敏", "labels": ["不含蝦"], "includes": ["beef-noodles"], "excludes": ["shrimp-roll", "shrimp-fried-rice"]},
   {"query": "有沒有雞肉料理", "labels": [], "includes": ["salty-crispy-chicken", "beef-noodles"], "excludes": []},

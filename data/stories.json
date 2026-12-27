@@ -54,11 +54,6 @@
   "source": "維基百科「苦瓜」",
   "url": "https://zh.wikipedia.org/zh-tw/%E8%8B%A6%E7%93%9C"
  },
- "bitter-melon-soup": {
-  "text": "苦瓜又名涼瓜，原產非洲，後來在亞洲各地落地生根。和排骨一起久煮，苦味會變淡，湯反而帶一點回甘。",
-  "source": "維基百科「苦瓜」",
-  "url": "https://zh.wikipedia.org/zh-tw/%E8%8B%A6%E7%93%9C"
- },
  "braised-beef-tendon": {
   "text": "「紅燒」是先把主料煮或煎過，再加醬油等調味，用中小火燒到入味軟爛，最後大火收汁。牛筋很硬，正適合這種需要時間的做法。",
   "source": "維基百科「紅燒」",
@@ -184,11 +179,6 @@
   "source": "維基百科「番薯」",
   "url": "https://zh.wikipedia.org/zh-tw/%E7%95%AA%E8%96%AF"
  },
- "sweet-potato-leaves": {
-  "text": "早年農家種番薯是為了地下的塊根，葉子長得又快又多，台語和客語都叫它「豬菜」，常拿去餵豬。後來才變成餐桌上受歡迎的青菜，燙熟淋蒜油就很好吃。",
-  "source": "維基百科「番薯葉」",
-  "url": "https://zh.wikipedia.org/zh-tw/%E7%95%AA%E8%96%AF%E8%91%89"
- },
  "corn-soup": {
   "text": "加了奶的濃湯是歐美的做法，北美新英格蘭的巧達湯就是代表；廣東和香港的玉米湯則是和豬肉、蔬菜一起煮成清湯。台灣的早餐店和鐵板麵攤多半是濃湯這一派。",
   "source": "維基百科「玉米濃湯」",
@@ -244,11 +234,6 @@
   "source": "維基百科「醉雞」",
   "url": "https://zh.wikipedia.org/zh-tw/%E9%86%89%E9%9B%9E"
  },
- "duck-blood": {
-  "text": "鴨血和豬血、雞血一樣是常見食材，多半用來煮湯，南京的鴨血粉絲湯就靠它撐場。台灣則常把它放進麻辣鍋和臭豆腐鍋，煮得越久越入味。",
-  "source": "維基百科「鴨血」",
-  "url": "https://zh.wikipedia.org/zh-tw/%E9%B4%A8%E8%A1%80"
- },
  "eel-noodles": {
   "text": "台灣的夜市和台菜館都吃得到，台南最有名。大火快炒讓鱔魚保持脆口，再勾芡成酸甜的醬汁，配上炸過的意麵。",
   "source": "維基百科「鱔魚意麵」",
@@ -261,11 +246,6 @@
  },
  "egg-drop-soup": {
   "text": "把打散的蛋淋進熱湯裡，瞬間結成一片片蛋花，再撒點蔥花就完成。便宜又快，是最普及的中式家常湯。",
-  "source": "維基百科「蛋花湯」",
-  "url": "https://zh.wikipedia.org/zh-tw/%E8%9B%8B%E8%8A%B1%E6%B9%AF"
- },
- "seaweed-egg-soup": {
-  "text": "蛋花湯的做法是把蛋液淋進滾湯，便宜又好做。加了紫菜就多一點海味；紫菜是生長在海邊的紅藻，乾燥後很好保存，家裡隨時都能煮。",
   "source": "維基百科「蛋花湯」",
   "url": "https://zh.wikipedia.org/zh-tw/%E8%9B%8B%E8%8A%B1%E6%B9%AF"
  },
@@ -354,16 +334,6 @@
   "source": "維基百科「炸鮮奶」",
   "url": "https://zh.wikipedia.org/zh-tw/%E7%82%B8%E9%B2%9C%E5%A5%B6"
  },
- "fried-mushroom": {
-  "text": "香菇原產東亞和東南亞，是全世界都在吃的菇類。最高級的叫「花菇」，菌傘厚，表面有像花一樣的裂紋。裹粉炸過之後，汁水會鎖在裡面。",
-  "source": "維基百科「香菇」",
-  "url": "https://zh.wikipedia.org/zh-tw/%E9%A6%99%E8%8F%87"
- },
- "grilled-king-oyster": {
-  "text": "原生在中東、北非和亞洲部分地區，是同類菇裡體型最大的，現在已經大量人工栽培。肉厚又有彈性，烤起來口感接近肉，是夜市烤攤上常見的素食選擇。",
-  "source": "維基百科「杏鮑菇」",
-  "url": "https://zh.wikipedia.org/zh-tw/%E6%9D%8F%E9%AE%91%E8%8F%87"
- },
  "fried-noodles": {
   "text": "把麵條和配料大火快炒，口味以醬油為主，各地有上海、廣東和日式等不同做法。台灣的麵攤多半用油麵，加上肉絲、高麗菜和紅蘿蔔。",
   "source": "維基百科「炒麵」",
@@ -414,11 +384,6 @@
   "source": "維基百科「炸豆腐」",
   "url": "https://zh.wikipedia.org/zh-tw/%E7%82%B8%E8%B1%86%E8%85%90"
  },
- "garlic-broccoli": {
-  "text": "青花菜最早在義大利一帶栽種，紀錄可以追到古羅馬時期。它和高麗菜、花椰菜其實是同一種植物的不同變種，只是長得很不一樣。",
-  "source": "維基百科「青花菜」",
-  "url": "https://zh.wikipedia.org/zh-tw/%E8%A5%BF%E8%98%AD%E8%8A%B1"
- },
  "stir-fried-cabbage": {
   "text": "高麗菜這個叫法主要用在台灣和閩南，北京叫圓白菜，上海叫捲心菜，香港叫椰菜，都是同一種菜。大火快炒加蒜頭，是熱炒店點菜率最高的青菜之一。",
   "source": "維基百科「高麗菜」",
@@ -448,11 +413,6 @@
   "text": "台灣說的「文蛤」其實是一個獨立的物種，叫台灣文蛤，生長在河口和潮間帶。本身就很鮮，煮湯只要加薑絲和一點鹽。",
   "source": "維基百科「文蛤」",
   "url": "https://zh.wikipedia.org/zh-tw/%E6%99%AE%E9%80%9A%E6%96%87%E8%9B%A4"
- },
- "loofah-clams": {
-  "text": "絲瓜原產印度，台灣又叫菜瓜。煮的時候會自己出水，配上蛤蜊的鮮味，幾乎不必加水。",
-  "source": "維基百科「絲瓜」",
-  "url": "https://zh.wikipedia.org/zh-tw/%E4%B8%9D%E7%93%9C"
  },
  "general-tso-chicken": {
   "text": "名字用的是晚清將領左宗棠，但菜是名廚彭長貴 1952 年在台灣創的。它在美國和加拿大的中餐館特別紅，幾乎成了美式中餐的代名詞。",
@@ -644,16 +604,6 @@
   "source": "維基百科「牛軋糖」",
   "url": "https://zh.wikipedia.org/zh-tw/%E7%89%9B%E8%BD%A7%E7%B3%96"
  },
- "oil-tofu-vermicelli": {
-  "text": "上海人的傳統早餐常是一客焦底的生煎包，配一碗油豆腐粉絲湯。油豆腐是整塊豆腐下鍋油炸而成，放進湯裡會慢慢吸飽湯汁。",
-  "source": "維基百科「生煎包」",
-  "url": "https://zh.wikipedia.org/zh-tw/%E7%94%9F%E7%85%8E%E9%A6%92%E5%A4%B4"
- },
- "oyster-sauce-lettuce": {
-  "text": "蠔油是把煮牡蠣的汁液濃縮成的醬料，一般認為是李錦記的創辦人李錦裳意外煮出來的，最早在廣東流行。淋在燙好的生菜上，是港式餐廳最常見的青菜。",
-  "source": "維基百科「蚝油」",
-  "url": "https://zh.wikipedia.org/zh-tw/%E8%A0%94%E6%B2%B9"
- },
  "papaya-milk": {
   "text": "在台灣的夜市、冰果室和便利商店都買得到。台灣培育的「台農一號」木瓜果大肉厚，本來就適合加工做果汁，也讓這杯飲料更普及。",
   "source": "維基百科「木瓜牛奶」",
@@ -743,11 +693,6 @@
   "text": "廣東和香港茶樓的點心，做法和蘿蔔糕類似，只是換成芋頭，再加蝦米和臘腸。可以蒸好直接吃，也可以煎過或炸過再沾辣椒醬。",
   "source": "維基百科「芋頭糕」",
   "url": "https://zh.wikipedia.org/zh-tw/%E8%8A%8B%E9%A0%AD%E7%B3%95"
- },
- "radish-pork-soup": {
-  "text": "蘿蔔在台語叫「菜頭」。常吃的是根部，其實整株都能吃，種子也是常用的中藥。冬天的蘿蔔最甜，和排骨一起燉湯剛剛好。",
-  "source": "維基百科「蘿蔔」",
-  "url": "https://zh.wikipedia.org/zh-tw/%E8%90%9D%E5%8D%9C"
  },
  "red-tortoise-cake": {
   "text": "用糯米做成紅色的龜形，烏龜代表長壽，是拜神、滿月和祝壽常用的供品。福建、台灣和新馬都有，新加坡和馬來西亞直接用閩南語叫它 ang ku kueh。",
@@ -894,20 +839,10 @@
   "source": "維基百科「三杯雞」",
   "url": "https://zh.wikipedia.org/zh-tw/%E4%B8%89%E6%9D%AF"
  },
- "three-cup-squid": {
-  "text": "「三杯」最早可能用在雞肉上，後來推廣到中卷、田雞、豆腐和杏鮑菇。中卷熟得快，下鍋時間要短，肉質才會脆彈。",
-  "source": "維基百科「三杯」",
-  "url": "https://zh.wikipedia.org/zh-tw/%E4%B8%89%E6%9D%AF"
- },
  "tomato-egg": {
   "text": "材料好買、步驟簡單，常是很多人學會的第一道菜。各家口味不同：有的偏甜，有的偏鹹；台灣的版本常加番茄醬，再勾一點芡。",
   "source": "維基百科「番茄炒蛋」",
   "url": "https://zh.wikipedia.org/zh-tw/%E7%95%AA%E8%8C%84%E7%82%92%E8%9B%8B"
- },
- "tremella-soup": {
-  "text": "銀耳又叫白木耳，是一種真菌，曬乾後像一朵白花。古代是很貴重的補品，現在人工栽培普及，和紅棗、枸杞、冰糖慢慢燉到出膠，就是平價的甜湯。",
-  "source": "維基百科「銀耳」",
-  "url": "https://zh.wikipedia.org/zh-tw/%E9%8A%80%E8%80%B3"
  },
  "twice-cooked-pork": {
   "text": "四川名菜，因為肉要下鍋兩次：先整塊煮熟，再切片回鍋炒，所以叫回鍋肉。傳到台灣後常加高麗菜和豆干，口味也沒那麼辣。",
