@@ -842,12 +842,21 @@ PLATE_SETS = {"tune": "調整用", "test": "只拿來測試"}
 KCAL_CLOSE = 0.25
 
 
+def plate_results(reader):
+    # ({photo id: ids of the foods}, whether they belong to the present settings of plates.py).
+    from plates import RESULTS, settings_mark
+    stored = json.loads((DATA / RESULTS).read_text(encoding="utf-8"))
+    return stored["photos"], stored["settings"] == settings_mark(reader.sides)
+
+
 def run_plates(reader):
-    # The bento photos of data/plate_photos.json with the rules of plates.py. A photo is never compared with the regions of
-    # the same photographer. Returns {set: numbers} and one line per test photo.
-    from plates import RICE, choose_regions
+    # The bento photos of data/plate_photos.json. The names of the regions are worked out here; the foods that the program
+    # lists for the whole photo are stored in data/plate_results.json (the photos are not in the repository). A photo is never
+    # compared with the regions of the same photographer. Returns {set: numbers} and one line per test photo.
+    from plates import RICE
     reader.prepare()
     examples = reader.examples
+    results, _ = plate_results(reader)
     kcal = {side["id"]: side["nutrition"]["kcal"] for side in reader.sides}
     title = {side["id"]: side["title"] for side in reader.sides}
     staples = {side["id"] for side in reader.sides if side["group"] == "主食"}
@@ -861,8 +870,7 @@ def run_plates(reader):
         food, background = (labels >= 0) & (labels < len(examples.foods)), labels == len(examples.foods)
         total.update(photos=1, regions=int(food.sum()), regions_right=int((named == labels)[food].sum()), background=int(background.sum()),
                      background_wrong=int((named != labels)[background].sum()))
-        chosen = choose_regions(examples.masks[regions], examples.quality[regions], shares)
-        listed = [item["id"] for item in reader.items(examples.masks[regions], shares, chosen)]
+        listed = results[photo["id"]]
         # "names": every name that is right for the food. "small": a garnish, right when it is listed and no mistake when not.
         foods = [(food["names"], food.get("small", False)) for food in photo["foods"]]
         if not any(staples & set(names) for names, _ in foods):   # the rice lies under the other food
@@ -898,7 +906,7 @@ def run_several(reader, tests=()):
 def plate_section(numbers, lines, several, titles):
     result = ["## 便當和餐盤：切出每樣菜（plates.py）", "",
               f"data/plate_photos.json 的 {sum(row['photos'] for row in numbers.values())} 張便當照片（Wikimedia Commons，作者和授權列在檔案裡），每一塊是什麼菜、"
-              "每張有哪些菜都是人工看照片標的。數值只用「調整用」的照片決定；算分數時不和同一位攝影者的照片比對。SAM 2.1 和 Chinese-CLIP 都只用預訓練權重。", "",
+              "每張有哪些菜都是人工看照片標的。數值只用「調整用」的照片決定，但 2026-12-27 決定要不要換成新做法時看過全部 45 張；算分數時不和同一位攝影者的照片比對。SAM 2.1 和 Chinese-CLIP 都只用預訓練權重。", "",
               "| 照片 | 張數 | 菜的區塊認對 | 背景當成菜 | 列出的菜正確 | 照片裡的菜有找到 | 總熱量平均誤差 | 誤差 25% 以內的照片 |",
               "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for key, row in numbers.items():
@@ -923,7 +931,11 @@ def plate_report(index, recipes):
     checked = checked_labels()
     tests = [query["path"] for query in eval_photos(EVAL_PHOTOS, {recipe["id"] for recipe in recipes})[0] if checked.get(query["label"])]
     several = run_several(reader, tests) if index.model in SAME_MODEL else None
-    return plate_section(*run_plates(reader), several, {recipe["id"]: recipe["title"] for recipe in recipes})
+    lines = plate_section(*run_plates(reader), several, {recipe["id"]: recipe["title"] for recipe in recipes})
+    if not plate_results(reader)[1]:
+        lines[2:2] = ["**注意：plates.py 或它的資料改過，但 data/plate_results.json 還是舊的，「列出的菜」之後的欄位不是現在的結果。"
+                      "請先執行 `py tools/plate_regions.py <照片資料夾> --results`。**", ""]
+    return lines
 
 
 # ---------- main ----------
