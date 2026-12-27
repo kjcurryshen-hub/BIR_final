@@ -4,6 +4,7 @@ import argparse
 import json
 import logging
 import mimetypes
+import os
 import socket
 import threading
 from http import HTTPStatus
@@ -84,6 +85,13 @@ def load_plates(plates):
         plates.load()
     except Exception as error:   # the site works without it, and the next bento photo tries again
         logging.warning("切開便當照片的模型還沒載入，附上便當照片時會再試一次：%s", error)
+
+
+class RecipeServer(ThreadingHTTPServer):
+    # A browser asks for all files of a page at once; with the usual queue of 5 some of them are refused on a busy computer.
+    request_queue_size = 100
+    # On Windows a second server would share the port without a word, and the browser may still get the old one.
+    allow_reuse_address = os.name != "nt"
 
 
 class RecipeHandler(BaseHTTPRequestHandler):
@@ -174,6 +182,13 @@ def main():
     parser.add_argument("--lan", action="store_true", help="同一個 Wi-Fi 的手機也能開（預設只有這台電腦能開）")
     args = parser.parse_args()
 
+    # Before the models: whoever starts the site twice hears it at once.
+    try:
+        server = RecipeServer(("0.0.0.0" if args.lan else "127.0.0.1", args.port), RecipeHandler)
+    except OSError:
+        parser.exit(1, f"埠號 {args.port} 已經有程式在用，可能是網站已經開著。請先關掉原本的視窗（或在裡面按 Ctrl+C），"
+                       f"或改用另一個埠號：py app.py --port {args.port + 1}\n")
+
     catalog = load_catalog()
     # Photo URLs as the page writes them; dataset photos are read from data/external/.
     assets = {f"/{path}": photo_file(path) for path in photo_paths(catalog)}
@@ -198,7 +213,7 @@ def main():
             set_main_photo(recipe, typical.get(recipe["id"], 0))
 
     engine = "preview" if args.preview else "clip"
-    with ThreadingHTTPServer(("0.0.0.0" if args.lan else "127.0.0.1", args.port), RecipeHandler) as server:
+    with server:
         server.assets = assets
         server.index = index
         server.page = render_page(catalog, engine).encode("utf-8")

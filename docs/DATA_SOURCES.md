@@ -48,7 +48,7 @@
 ## 便當菜（只用在「算這一餐」）
 
 - **營養**：`data/side_dishes.json` 的 53 樣便當菜，6 樣用圖鑑裡同一道食譜的營養按重量換算，其他 47 樣用食藥署樣本加上炒菜的油和調味（每樣的食材和克數寫在檔案裡，另外查了 13 個樣本）。一份的重量是便當裡常見的份量，屬於估計值。
-- **比對用的照片**：45 張 Wikimedia Commons 的便當照片（31 位作者；CC BY-SA 2.0 14 張、CC BY 2.0 12 張、CC BY-SA 4.0 10 張、CC BY-SA 3.0 5 張、CC BY 3.0 2 張、CC0 1 張、Public domain 1 張）。照片沒有放進專案，只存切出來的 983 個區塊的向量和輪廓（`data/plate_regions.npz`）；標題、作者、授權、網址和每一塊的名稱在 `data/plate_photos.json`。
+- **比對用的照片**：45 張 Wikimedia Commons 的便當照片（31 位作者；CC BY-SA 2.0 14 張、CC BY 2.0 12 張、CC BY-SA 4.0 10 張、CC BY-SA 3.0 5 張、CC BY 3.0 2 張、CC0 1 張、Public domain 1 張）。照片沒有放進專案，只存切出來的 983 個區塊的向量和輪廓（`data/plate_regions.npz`）；標題、作者、授權、網址和每一塊的名稱在 `data/plate_photos.json`；程式在這些照片上列出的菜在 `data/plate_results.json`。
 
 ## 份量與熱量規則
 
