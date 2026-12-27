@@ -2,7 +2,7 @@
 # unknown-food test photos) and every Wikimedia photo with its CLIP similarity to its own dish name. In each dish the
 # least similar photos come first and the suspicious ones are marked red, so wrongly labelled photos are quick to
 # find. Tick them and press 「匯出排除清單」 to write data/photo_exclude.txt, then run
-#   py tools/import_dataset.py apply --unknown-per-class 3 --rebuild-index   # dataset photos
+#   py tools/import_dataset.py apply --rebuild-index   # dataset photos
 #   py tools/fetch_photos.py --per-dish 5 --clip --rebuild-index             # Wikimedia photos
 # Excluded photos leave the index and the test set and are replaced by other photos of the same dish.
 #
@@ -247,7 +247,7 @@ body.only-off section[data-off="0"]:not(:has([data-off]:checked)) {{ display: no
 <p class="help">
   數字是照片和自己菜名的 CLIP 相似度（越低越可能標錯）。每道菜由低到高排列；相似度低於全部照片第 {percentile} 百分位、或比同一道菜的中位數低 {below} 以上的照片標紅。
   勾選標錯的照片後按「匯出排除清單」：用 <code>py tools/photo_review.py --serve</code> 開的頁面會直接寫入 <code>data/photo_exclude.txt</code>；直接開檔案時會下載 <code>photo_exclude.txt</code>，請放到 <code>data/</code>。
-  之後執行 <code>py tools/import_dataset.py apply --unknown-per-class 3 --rebuild-index</code>（資料集照片）和 <code>py tools/fetch_photos.py --per-dish 5 --clip --rebuild-index</code>（Wikimedia 照片），被排除的照片會從索引和測試集移除，並用同一道菜的其他照片補足張數。
+  之後執行 <code>py tools/import_dataset.py apply --rebuild-index</code>（資料集照片）和 <code>py tools/fetch_photos.py --per-dish 5 --clip --rebuild-index</code>（Wikimedia 照片），被排除的照片會從索引和測試集移除，並用同一道菜的其他照片補足張數。
 </p>
 <p class="help">
   「停用」和「排除」不同：停用的照片（黃框）只是網站和索引不用，檔案還在、不會補新照片。誤判的照片取消勾選「停用」，按「儲存停用清單」就會加回；要多停用一張就勾起來再儲存。用 <code>--serve</code> 開的頁面會直接寫入 <code>data/photo_quarantine.txt</code>，直接開檔案時會下載，請放到 <code>data/</code>。儲存後重新啟動 <code>py app.py</code> 就會用新的清單。

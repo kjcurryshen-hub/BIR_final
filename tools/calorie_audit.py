@@ -338,7 +338,7 @@ def render(recipes, nutrients, references, today=None):
         "表中「修正後」都是估計值，用來決定要改哪些。",
         f"營養資料：{references['tfda']['name']}，{references['tfda']['version']}（{references['tfda']['url']}）。", "",
         "## 重點", "",
-        f"- 211 道菜每份熱量中位數 {number(statistics.median(kcal))} kcal；{sum(1 for value in kcal if value < 150)} 道低於 150 kcal，"
+        f"- {len(recipes)} 道菜每份熱量中位數 {number(statistics.median(kcal))} kcal；{sum(1 for value in kcal if value < 150)} 道低於 150 kcal，"
         f"多半是炒青菜、蛤蜊、清湯和無糖飲料。",
         f"- **漏掉油**：{len(fixed_oil)} 道菜已經補上步驟有用、原食譜沒寫用量的油；還有 {len(oil)} 道菜的步驟有用油，食材卻沒有油"
         + (f"（{'、'.join(by_id[key]['title'] for key in oil)}）" if 0 < len(oil) <= 5 else "")

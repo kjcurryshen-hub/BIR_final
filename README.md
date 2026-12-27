@@ -1,20 +1,92 @@
 # 台灣小吃圖鑑
 
-Biomedical Information Retrieval 期末專案初版。使用和前面 Lab 相同的本機操作方式，從 `app.py` 啟動，再用瀏覽器開啟搜尋頁。這是獨立專案，內含 211 道台灣料理與小吃，每道都換算自公開食譜資料集，並附來源連結（清單見 `docs/DATA_SOURCES.md`）。
+Biomedical Information Retrieval 期末專案初版。使用和前面 Lab 相同的本機操作方式，從 `app.py` 啟動，再用瀏覽器開啟搜尋頁。這是獨立專案，內含 197 道台灣料理與小吃，每道都換算自公開食譜資料集，並附來源連結（清單見 `docs/DATA_SOURCES.md`）。
 
-## 啟動 CLIP 搜尋
+## 下載、安裝與啟動
 
-需要 Python 3.10 以上。以下指令用 Windows 的 `py` 啟動 Python；macOS／Linux 沒有 `py`，把指令開頭的 `py` 換成 `python3`。
+第一次照順序做 1 到 5；之後每次使用只要第 4 步，更新專案看「更新到最新版」。以下指令用 Windows 的 `py` 啟動 Python；macOS／Linux 沒有 `py`，把指令開頭的 `py` 換成 `python3`。
+
+### 1. 先準備
+
+- Python 3.10 以上（64 位元）和 Git。用 `py --version`、`git --version` 確認。
+- 記憶體 8 GB 以上，硬碟留 10 GB（模型、套件和資料集照片）。不需要顯示卡。
+- 示範用的電腦請在前一天用穩定的網路做完第 1 到 5 步。
+
+### 2. 下載專案
+
+```bash
+git clone https://github.com/kjcurryshen-hub/BIR_final.git
+cd BIR_final
+```
+
+之後的指令都要在這個資料夾裡執行（看得到 `app.py` 的那一層）。出現 `can't open file 'app.py'` 就是資料夾不對，先用 `cd` 進到專案資料夾。
+
+### 3. 安裝套件
 
 ```bash
 py -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
 py -m pip install -r requirements.txt
+```
+
+已經安裝支援 CUDA 的 PyTorch 時跳過第一行，程式會自動使用顯示卡。
+
+### 4. 啟動網站
+
+```bash
 py app.py
 ```
 
-出現啟動畫面後，用瀏覽器開啟 `http://127.0.0.1:8765`（頁面最上方可以切換「小吃圖鑑」「算這一餐」「找店家」）。首次啟動會從 Hugging Face 下載模型，快取約需 2.4 GB（兩個大小的 Chinese-CLIP 和一個中文文字模型）；啟動後會在背景再下載切開便當照片用的模型（156 MB，只有第一次）；網路較慢可以先用 `py app.py --model chinese-clip`，只要約 0.8 GB。啟動時會依資料自動產生向量索引，之後可重複使用。專案內照片的向量已經存在 `data/photo_vectors.npz`，第一次啟動不用重算；自己下載的資料集照片要現算，沒有顯示卡時每張約 1 秒。如果先前 Lab 仍占用 8765，改用 `py app.py --port 8766`。
+看到「台灣小吃圖鑑已啟動」後，用瀏覽器開 `http://127.0.0.1:8765`，右上角要顯示「CLIP 已啟動」。頁面最上方可以切換「小吃圖鑑」「算這一餐」「找店家」；在執行的視窗按 `Ctrl+C` 結束。
 
-要用手機拍照直接搜尋：電腦和手機連同一個 Wi-Fi，執行 `py app.py --lan`，手機開啟畫面上印出的網址（`http://192.168.…:8765`），選「圖片搜尋」就能拍照上傳。Windows 防火牆第一次會詢問，要按「允許」。學校的無線網路可能不讓裝置互相連線，這時改用手機開熱點給電腦連。不加 `--lan` 時只有這台電腦能開。
+第一次啟動會從 Hugging Face 下載約 2.4 GB 的模型（兩個大小的 Chinese-CLIP 和一個中文文字模型），啟動後在背景再下載切開便當照片用的模型（156 MB）。之後不用再下載。網路較慢時可以先用 `py app.py --model chinese-clip`，只要約 0.8 GB。
+
+| 情況 | 指令 |
+| --- | --- |
+| 8765 已經被占用 | `py app.py --port 8766` |
+| 用手機拍照直接搜尋 | `py app.py --lan`，手機開畫面上印出的網址（見下面說明） |
+| 電腦太慢 | `py app.py --model chinese-clip` |
+| 只看介面、不下載模型 | `py app.py --preview`，或直接打開 `BIR_Final_Preview.html` |
+
+手機要和電腦連同一個 Wi-Fi，選「圖片搜尋」就能拍照上傳。Windows 防火牆第一次會詢問，要按「允許」。學校的無線網路可能不讓裝置互相連線，這時改用手機開熱點給電腦連。不加 `--lan` 時只有這台電腦能開。
+
+### 5. 加入資料集照片（建議做，辨識會比較準）
+
+資料集照片只能自己下載，不能放進 git。沒有這一步網站也能用，只是少約 1,000 張比對照片。
+
+1. 到 [tw-dataset-2024](https://huggingface.co/datasets/treeleaves30760/tw-dataset-2024) 登入 Hugging Face，按「Agree and access repository」。
+2. 到 [Hugging Face 的 token 頁面](https://huggingface.co/settings/tokens) 建立一個 Read token。
+3. 執行下面的指令，`login()` 會請你貼上 token：
+
+```bash
+py -m pip install -r requirements-datasets.txt
+py -c "from huggingface_hub import login; login()"
+py tools/download_datasets.py          # 下載約 1.6 GB，中斷後重新執行會接著下載
+py tools/import_dataset.py apply       # 挑出照片，放進 data/external/ 和 eval_photos/
+```
+
+再啟動 `py app.py` 就會用到這些照片。第一次會重算向量，沒有顯示卡時每張約 1 秒，之後直接使用。
+
+### 更新到最新版
+
+```bash
+git pull
+py -m pip install -r requirements.txt
+py tools/download_datasets.py          # 有做過第 5 步才需要這兩行：補上新增的照片，修正測試照片
+py tools/import_dataset.py extra
+py app.py
+```
+
+`git pull` 說 `data/catalog.json` 或 `docs/import_report.md` 會被覆蓋時，是以前匯入照片時改到的。自己沒有編輯過這兩個檔案的話，先執行 `git restore data/catalog.json docs/import_report.md` 再拉一次。
+
+### 確認安裝正確
+
+```bash
+py -m unittest discover -s tests -t .
+```
+
+最後一行是 `OK` 就代表程式正常（約一分鐘，不需要模型）。
+
+## 模型設定
 
 使用的模型由 `config.json` 的 `model` 決定，也可以用 `--model` 暫時指定：
 
@@ -41,8 +113,6 @@ py app.py --model openai-clip         # 比較用：OpenAI CLIP ViT-B/32 影像�
 ### 資料庫沒有的食物（未收錄類別）
 
 `data/unknown_labels.json` 列出 290 種資料庫沒有的食物（各國常見食物，以及沒收錄的台灣小吃，中文名稱可以自己改），例如熱狗堡、日式拉麵、墨西哥捲餅、筒仔米糕。照片辨識時，會把照片和「一張某某的照片」比對：資料庫的每道菜一句，加上這 290 種各一句（或 `prompts` 裡自己寫的句子）。所有相似度換成比例後，如果未收錄的食物合計超過 `min_share`（預設 0.7），而且最像的一句也是未收錄的食物，就回答「這看起來像熱狗堡，不是資料庫裡的台灣小吃」，並列出照片最接近的 3 道台灣菜當參考，不會硬配成台灣菜。聊天頁和首頁的圖片搜尋都會這樣回答；這些類別只用來拒答，不會出現在食譜搜尋結果裡。用合計比例判斷，所以名單上沒有的外國食物也有機會被認出來。`min_share` 調高會少誤拒台灣菜，也會少認出外國食物；和索引裡同一張的照片不會被拒答。
-
-已安裝支援 CUDA 的 PyTorch 時，可以省略 CPU 版 PyTorch 的安裝指令，程式會自動選擇可用的 GPU。
 
 ## 檢查介面
 
@@ -92,7 +162,7 @@ py tools/photo_review.py --serve    # 產生 docs/photo_review.html 並在 http:
 審核頁列出每道菜的資料集照片（索引和測試都有，也包含未知食物的測試照片）和 Wikimedia 照片，每張顯示它和自己菜名的 CLIP 相似度（預設用 Chinese-CLIP，因為菜名是中文）。每道菜由低到高排列，相似度低於全部照片第 15 百分位、或比同一道菜的中位數低 0.05 以上的照片標紅。勾選標錯的照片後按「匯出排除清單」：用 `--serve` 開的頁面會直接寫入 `data/photo_exclude.txt`；直接開檔案時會下載 `photo_exclude.txt`，請放到 `data/`。之後執行：
 
 ```bash
-py tools/import_dataset.py apply --unknown-per-class 3 --rebuild-index   # 資料集照片：重新匯入並重建索引
+py tools/import_dataset.py apply --rebuild-index                         # 資料集照片：重新匯入並重建索引
 py tools/fetch_photos.py --per-dish 5 --clip --rebuild-index             # Wikimedia 照片：刪除排除的並補抓
 ```
 
@@ -110,20 +180,18 @@ py tools/photo_review.py --serve --no-build    # 開啟現有的審核頁，不�
 
 ## 資料集照片（下載、對應與匯入）
 
-公開食物照片資料集用來補充料理照片和測試照片。照片不放進 git（`data/external/` 在 `.gitignore`），每位組員自己下載：
+公開食物照片資料集用來補充料理照片和測試照片。照片不放進 git（`data/external/` 在 `.gitignore`），每位組員自己下載（步驟見「加入資料集照片」）。所有指令：
 
 ```bash
-py -m pip install -r requirements-datasets.txt
-py -c "from huggingface_hub import login; login()"   # 第一次使用：貼上 Hugging Face 的 Read token
 py tools/download_datasets.py                         # 四個資料集都下載，並寫 docs/dataset_inventory.md
 py tools/download_datasets.py --only food101          # 只下載其中一個（tw-dataset-2024、food101、uec-food256、isia-food500）
 py tools/import_dataset.py map                        # 產生 data/dataset_mapping.csv 與 data/recipe_ids.csv
-py tools/import_dataset.py apply --unknown-per-class 3   # 依 data/dataset_mapping.csv 匯入照片（本專案用的設定）
-py tools/import_dataset.py extra                      # 已經匯入過的電腦：只補 data/photo_extra.txt 新列的照片
+py tools/import_dataset.py apply                      # 依 data/dataset_mapping.csv 匯入照片
+py tools/import_dataset.py extra                      # 已經匯入過的電腦：補 data/photo_extra.txt 新列的照片，修正測試照片
 py tools/coverage_report.py                           # 各來源照片數與「完整料理」數量
 ```
 
-組員第一次拿到專案時，`data/dataset_mapping.csv` 已經確認好，不用再執行 `map`：裝好套件、登入 Hugging Face 後依序執行 `download_datasets.py`、`import_dataset.py apply --unknown-per-class 3` 即可。隨機種子固定（預設 `--seed 2026`），同樣的下載內容會挑出同樣的照片；`data/catalog.json` 已記錄這些照片，沒有匯入的電腦只是不顯示，不會出錯。
+`data/dataset_mapping.csv` 已經確認好，組員不用執行 `map`。隨機種子固定（預設 `--seed 2026`），同樣的下載內容會挑出同樣的照片；`data/catalog.json` 已記錄這些照片，沒有匯入的電腦只是不顯示，不會出錯。
 
 | 資料集 | 取用範圍 | 說明 |
 | --- | --- | --- |
@@ -131,6 +199,8 @@ py tools/coverage_report.py                           # 各來源照片數與「
 | [ethz/food101](https://huggingface.co/datasets/ethz/food101) | validation split（101 類 × 250 張，約 1.3 GB） | 以串流方式讀取，不會在 Hugging Face 快取多存一份。 |
 | [UEC-Food256](https://huggingface.co/datasets/hieupth/uec256_384)（電氣通信大學） | 只讀 `data/photo_extra.txt` 列出的照片（約 20 MB） | 限非商業研究使用。 |
 | [ISIA Food-500](https://huggingface.co/datasets/advancedcv/isiafoodcap_all)（中科院計算所） | 只讀 `data/photo_extra.txt` 列出的照片（要讀幾百 MB） | 官方網頁沒有寫明授權條款，只在本機做非商業的學術用途，不轉散布。 |
+
+`data/eval_labels.txt` 列出標籤錯誤的測試照片（逐張看過）：看得出是資料庫裡另一道菜的改放到那道菜，其他的不用來測試。
 
 `data/photo_extra.txt` 列出另外加進索引的照片（tw-dataset-2024、UEC-Food256、ISIA Food-500），每一張都看過兩次，確定是那道菜才列入；`apply` 和 `extra` 都會加入這些照片，也不會用到測試照片。
 
@@ -148,7 +218,7 @@ py tools/coverage_report.py                           # 各來源照片數與「
 
 1. 用 imagehash 的感知雜湊（pHash，相差 ≤ 6 位元視為同一張）去重，也和 `web/images/` 現有的 Wikimedia 照片比對；同一張照片出現在不同菜的類別時兩邊都不用。
 2. `role=dish`：每道菜挑 `--index-per-dish` 張（預設 10）進索引、另挑 `--eval-per-dish` 張（預設 5）進 `eval_photos/<recipe_id>/`，兩邊不重複；同一道菜有多個來源時輪流挑。總數不夠時：≥ 6 張就索引 5 張、其餘進測試；< 6 張就全部進索引，並列在報告。
-3. `role=unknown`：每類挑 `--unknown-per-class` 張（預設 5）進 `eval_photos/_unknown/`。
+3. `role=unknown`：每類挑 `--unknown-per-class` 張（預設 3）進 `eval_photos/_unknown/`。
 4. 照片轉成 WebP、最長邊 720 px；索引照片存到 `data/external/<資料集>/<recipe_id>/`，並寫進 `data/catalog.json` 該食譜的 `photos`（`source_type=dataset`、`dataset`、`license`）。
 5. 輸出 `docs/import_report.md`：每道菜各來源的索引與測試張數、未知食物的類別、沒有任何照片的菜。
 
@@ -174,7 +244,7 @@ py tools/coverage_report.py                           # 各來源照片數與「
 
 ### 便當怎麼切開來算（`plates.py`）
 
-1. **先看是不是便當**：照片和 45 張便當照片、「便當」這類文字的相似度，減掉和 211 道菜的照片、菜名的相似度，差距夠大才切開。判斷錯時按「只認一道菜」或「這是便當，分開算每樣菜」。
+1. **先看是不是便當**：照片和 45 張便當照片、「便當」這類文字的相似度，減掉和 197 道菜的照片、菜名的相似度，差距夠大才切開。判斷錯時按「只認一道菜」或「這是便當，分開算每樣菜」。
 2. **切開**：SAM 2.1（Meta 的 Segment Anything，最小的版本 `facebook/sam2.1-hiera-tiny`）在照片上點 144 個點，每個點畫出它所在的那一塊，去掉重複、太小和太大的區塊。
 3. **認出每一塊**：Chinese-CLIP 比對每一塊和 53 樣便當菜的名稱（`data/side_dishes.json`），再加上和 45 張便當照片裡已經標好的 983 個區塊（`data/plate_regions.npz`）的相似度。背景（桌面、餐盒、筷子）也有自己的名稱，認成背景的區塊不算。兩個模型都只用預訓練權重。
 4. **估份量和熱量**：每樣菜先用便當裡常見的一份（公克數寫在 `data/side_dishes.json`），占照片裡食物面積的比例明顯比平常小或大時，改成小份或大份；蛋算顆數。熱量＝公克數 × 食藥署每 100 g 的數字，或用圖鑑裡同一道食譜的營養按重量換算，再加總。便當照片看不到飯時先算一份白飯，並在回覆裡說明。
@@ -235,7 +305,7 @@ py evaluate.py --report eval_report.md                      # 預設模型（con
 py evaluate.py --model chinese-clip                         # 指定模型
 py evaluate.py --compare-models --sweep --phone --chat --plate --report eval_report.md   # 模型比較、門檻掃描、手機照片狀況、聊天意圖、便當（沒有顯示卡時約 1 小時）
 py evaluate.py --phone                                      # 預設模型，另外把測試照片改成偏暗、模糊、拍太遠等狀況
-py evaluate.py --text                                       # 只算文字搜尋：227 句人工判定的測試句，約 1 分鐘
+py evaluate.py --text                                       # 只算文字搜尋：223 句人工判定的測試句，約 1 分鐘
 py evaluate.py --plate                                      # 只算便當照片切出每樣菜的正確率，約 1 分鐘
 py evaluate.py --compare-models --limit-per-dish 2          # 快速版：每道菜只用 2 張測試照片
 py evaluate.py --chat                                       # 只算聊天意圖正確率，不載入模型
@@ -258,6 +328,6 @@ py tools/calorie_audit.py                                   # 熱量檢查報告
 - 「食譜內容」的分數＝CLIP 文字相似度（先扣掉每道菜對任何句子的平均相似度，避免少數幾道菜什麼都像）＋ 0.5 × 中文文字模型的相似度＋加分。加分有：命中菜名 0.22（多道菜同時命中時，只給最長、最具體的菜名，例如「滷肉飯」不會讓別名「滷肉」的滷五花肉也加分）、每樣食材 0.03（最多三樣）、每個搜尋詞 0.08（最多兩個，例如「宵夜」「台南」）、類別標籤 0.1（例如「雞肉」「點心」）、口味與做法 0.08（例如「辣的」「早餐」「天氣冷」；「高蛋白」依蛋白質多少加分，「不要辣」時食譜有放辣椒的菜扣分；只說「湯」時，紅豆湯這類甜湯不加「湯」的分數），英文查詢再依英文菜名的字詞相符比例最多加 0.2。「料理照片」的分數＝文字和照片的相似度＋ 0.5 × 「食譜內容」的分數。「圖片搜尋」比對上傳照片與索引照片，再加上照片和菜名的相似度（`photo_name_weight`）；整張照片和中間的一半各算一次再平均（`photo_center_weight`），桌面拍進去太多時比較準；菜名容易誤會的菜可以在 `catalog.json` 填 `photo_prompt`（例如獅子頭用「紅燒獅子頭肉丸」比對）。放錯或不是成品的 Wikimedia 照片列在 `data/photo_exclude.txt`。只輸入一種食物（例如「芋頭」「有蝦的」）時，菜名裡有這個詞加 0.08、主要食材有加 0.08、其他食材有加 0.04。「圖文搜尋」的分數＝圖片搜尋的分數＋ 0.5 × 「食譜內容」的分數（兩邊各自先扣掉最低分）；文字點名的肉類、海鮮（「有雞肉」）或種類（「想喝湯」「想吃麵」），沒有的菜分數打 0.4 折，避免只是長得像照片的菜排到前面。`evaluate.py` 另外和只加名次的 reciprocal rank fusion（RRF）比較，分數相加比較準。
 - `data/catalog.json` 保存食譜、食材重量、份數、圖片、來源食譜（`source`）、份量規則（`portion_rule`）、調整說明（`adjustments`）與圖片授權。食材用量換算自公開食譜資料集：愛料理（Hugging Face 上的 `AWeirdDev/zh-tw-recipes-sm`、`kevin20694569/icook-llama3`，附 icook.tw 原網址）與下廚房食譜語料庫（`xzm1999/XiaChuFang_Recipe_Corpus`，沒有個別網址，以資料集＋食譜名＋匿名作者編號引用）。料理步驟為自行撰寫，未轉載原文。
 - 份量採店家／夜市一份：飲料 700 mL、飯麵主食 450 g、湯麵 600 g、小吃 220 g、菜餚 250 g 等；油炸料理計入食材重量 12% 的吸油；只寫配料的飯麵補上一碗主食。食藥署有市售成品樣本的 38 道菜（蚵仔煎、珍珠奶茶、肉粽…），熱量改用「成品樣本 × 一份重量」（`nutrition_reference`），食材加總值也顯示在詳情頁。步驟有用油但原食譜沒寫油量的菜，另計沙拉油每份 10 g（湯類 5 g、抹油的模具 2 g）。
-- 「一份的重量」有三種算法：（1）116 道用食材重量（不含湯水）除以店家份量，**一份的重量以生食材計**，煮好後會比較輕，詳情頁有註明；（2）38 道顯示食藥署成品樣本的熱量，是**可以直接吃的成品重量**，其中 13 道的食材加總用第（1）種算法；（3）其餘的菜依主食或肉的用量、個數、碗數或熟重分份，寫在詳情頁的「份量調整」。
+- 「一份的重量」有三種算法：（1）115 道用食材重量（不含湯水）除以店家份量，**一份的重量以生食材計**，煮好後會比較輕，詳情頁有註明；（2）38 道顯示食藥署成品樣本的熱量，是**可以直接吃的成品重量**，其中 13 道的食材加總用第（1）種算法；（3）其餘的菜依主食或肉的用量、個數、碗數或熟重分份，寫在詳情頁的「份量調整」。
 - `data/nutrients.json` 保存各食材的食藥署樣品名稱、整合編號與每 100 g 熱量／三大營養素。每項數值乘以食材重量後除以 100，全食譜加總後再除以人份。原表少數空欄以 0 估算，逐筆記在 `assumed_zero`；沒有完全相同樣品的食材以相近樣品代替，記在 `note`。[食品營養成分資料集](https://data.gov.tw/dataset/8543)
 - 要加入新食譜，向 `catalog.json` 加入一筆食譜並確認食材皆有對應的營養資料，再用 `py tools/fetch_photos.py --only <食譜 id> --per-dish 5 --clip` 補照片（自己拍的照片放進 `web/images/own/<食譜 id>/`）。重新啟動時會依更新後的資料重建向量索引。

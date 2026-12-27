@@ -48,7 +48,7 @@ class DataTests(unittest.TestCase):
 
     def test_added_oil_matches_its_note(self):
         noted = [recipe for recipe in RECIPES.values() if any("原食譜沒有寫油量" in note for note in recipe["adjustments"])]
-        self.assertEqual(len(noted), 34)
+        self.assertEqual(len(noted), 32)
         for recipe in noted:
             with self.subTest(recipe=recipe["title"]):
                 oil = [item for item in recipe["ingredients"] if item["nutrient_id"] == "M1800101"]
@@ -69,7 +69,7 @@ class DataTests(unittest.TestCase):
     def test_changed_ingredients_say_so(self):
         # Recipes adjusted to the plain Taiwanese version: the note is there and the taken out food is gone from the steps.
         changed = [recipe for recipe in RECIPES.values() if recipe["adjustments"] and recipe["adjustments"][0].startswith("配料依台灣原味調整")]
-        self.assertEqual(len(changed), 87)
+        self.assertEqual(len(changed), 79)
         for recipe in changed:
             note = recipe["adjustments"][0]
             if "拿掉" not in note or recipe["id"] == "four-herb-soup":
@@ -81,6 +81,12 @@ class DataTests(unittest.TestCase):
                     continue
                 with self.subTest(recipe=recipe["title"], food=food):
                     self.assertNotIn(food, "".join(recipe["steps"]) + recipe["description"])
+
+    def test_corrected_times(self):
+        # The minutes follow the steps of the source recipe, so 「30 分鐘內」 does not list dishes that need hours.
+        self.assertEqual({key: RECIPES[key]["minutes"] for key in ("douhua", "grass-jelly", "winter-melon-tea")},
+                         {"douhua": 190, "grass-jelly": 80, "winter-melon-tea": 80})
+        self.assertIn("小火熬約 1 小時", "".join(RECIPES["winter-melon-tea"]["steps"]))
 
     def test_every_recipe_is_complete(self):
         for recipe in RECIPES.values():

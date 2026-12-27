@@ -1247,48 +1247,6 @@
    }
   ]
  },
- "garlic-broccoli": {
-  "title": "蒜炒花椰菜",
-  "english": "garlic broccoli",
-  "candidates": [
-   {
-    "file": "Stir-fried broccoli.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Stir-fried_broccoli.jpg",
-    "license": "CC0",
-    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "credit": "Fumikas Sagisavas",
-    "from": "commons-search",
-    "desc": "Stir-fried broccoli"
-   },
-   {
-    "file": "Noodle stir fry with chicken, shrimp, and broccoli (18471621051).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Noodle_stir_fry_with_chicken,_shrimp,_and_broccoli_(18471621051).jpg",
-    "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0",
-    "credit": "jeffreyw",
-    "from": "commons-search",
-    "desc": "Mmm... noodle stir fry with chicken, shrimp, and broccoli"
-   },
-   {
-    "file": "Beef and broccoli stir fry.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Beef_and_broccoli_stir_fry.jpg",
-    "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0",
-    "credit": "Joy",
-    "from": "commons-search",
-    "desc": "A plate of American Chinese beef and broccoli"
-   },
-   {
-    "file": "Black pan with stir-fried vegetables (broccoli, onion, red pepper).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Black_pan_with_stir-fried_vegetables_(broccoli,_onion,_red_pepper).jpg",
-    "license": "Public domain",
-    "license_url": "",
-    "credit": "Wikimedia Commons contributor",
-    "from": "commons-search",
-    "desc": ""
-   }
-  ]
- },
  "garlic-clams": {
   "title": "蒜蒸蛤蜊",
   "english": "steamed clams with garlic",
@@ -1866,39 +1824,6 @@
    }
   ]
  },
- "oyster-sauce-lettuce": {
-  "title": "蠔油生菜",
-  "english": "lettuce with oyster sauce",
-  "candidates": [
-   {
-    "file": "202601 炸醬雲吞撈麵配蠔油生菜.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:202601_%E7%82%B8%E9%86%AC%E9%9B%B2%E5%90%9E%E6%92%88%E9%BA%B5%E9%85%8D%E8%A0%94%E6%B2%B9%E7%94%9F%E8%8F%9C.jpg",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "credit": "Jonashtand",
-    "from": "commons-search",
-    "desc": "​炸醬雲吞撈麵配蠔油生菜，在香港深水埗一家麵檔"
-   },
-   {
-    "file": "12月11日.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:12%E6%9C%8811%E6%97%A5.jpg",
-    "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0",
-    "credit": "Singzy",
-    "from": "commons-search",
-    "desc": "從左至右：\n紅邊大盤：茄汁黃豆，米色大盤：鹵雞爪，白色大盤：牛肉片，米色小盤：皮蛋拌豆腐，白色小盤：鹵雞蛋和鹵豆腐乾，白色大碗：涼拌黃瓜腐竹木耳，綠色大盤：香煎"
-   },
-   {
-    "file": "2月5日 補的年夜飯.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:2%E6%9C%885%E6%97%A5_%E8%A3%9C%E7%9A%84%E5%B9%B4%E5%A4%9C%E9%A3%AF.jpg",
-    "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0",
-    "credit": "Singzy",
-    "from": "commons-search",
-    "desc": "從上往下：\n黑色盤子：芋頭糕、馬蹄糕、年糕；白色小盤：鹵雞蛋、鹵豆腐乾配黃瓜；白色小盤：叉燒配黃瓜；白色大盤：梅菜扣肉；白色大碗：番茄魚配豆腐；白色小盤：炸花生"
-   }
-  ]
- },
  "oyster-vermicelli": {
   "title": "蚵仔麵線",
   "english": "Taiwanese oyster vermicelli",
@@ -2468,48 +2393,6 @@
    }
   ]
  },
- "seaweed-egg-soup": {
-  "title": "紫菜蛋花湯",
-  "english": "seaweed egg drop soup",
-  "candidates": [
-   {
-    "file": "Twice cooked pork, carrot and egg fritter, wakame seaweed soup, brown rice 回鍋肉、にんじんしりしり、ワカメスープ、玄米.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Twice_cooked_pork,_carrot_and_egg_fritter,_wakame_seaweed_soup,_brown_rice_%E5%9B%9E%E9%8D%8B%E8%82%89%E3%80%81%E3%81%AB%E3%82%93%E3%81%98%E3%82%93%E3%81%97%E3%82%8A%E3%81%97%E3%82%8A%E3%80%81%E3%83%AF%E3%82%AB%E3%83%A1%E3%82%B9%E3%83%BC%E3%83%97%E3%80%81%E7%8E%84%E7%B1%B3.jpg",
-    "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0",
-    "credit": "naotakem",
-    "from": "commons-search",
-    "desc": "Japanese food"
-   },
-   {
-    "file": "Clear Soup 2018-04-02 (1).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Clear_Soup_2018-04-02_(1).jpg",
-    "license": "CC0",
-    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "credit": "Index Librorum Permissorum",
-    "from": "commons-search",
-    "desc": "A clear soup, known in Thai as kaeng chuet (literally, \"insipid soup\"), as sold "
-   },
-   {
-    "file": "Clear Soup 2018-04-02 (2).jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Clear_Soup_2018-04-02_(2).jpg",
-    "license": "CC0",
-    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-    "credit": "Index Librorum Permissorum",
-    "from": "commons-search",
-    "desc": "A clear soup, known in Thai as kaeng chuet (literally, \"insipid soup\"), as sold "
-   },
-   {
-    "file": "Chicken and egg domburi over brown rice with seaweed and scallion miso soup 玄米の親子丼とワカメとネギの味噌汁.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Chicken_and_egg_domburi_over_brown_rice_with_seaweed_and_scallion_miso_soup_%E7%8E%84%E7%B1%B3%E3%81%AE%E8%A6%AA%E5%AD%90%E4%B8%BC%E3%81%A8%E3%83%AF%E3%82%AB%E3%83%A1%E3%81%A8%E3%83%8D%E3%82%AE%E3%81%AE%E5%91%B3%E5%99%8C%E6%B1%81.jpg",
-    "license": "CC BY 2.0",
-    "license_url": "https://creativecommons.org/licenses/by/2.0",
-    "credit": "naotakem",
-    "from": "commons-search",
-    "desc": "Japanese food"
-   }
-  ]
- },
  "sesame-noodles": {
   "title": "麻醬麵",
   "english": "sesame paste noodles",
@@ -2882,48 +2765,6 @@
     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
     "credit": "Maypollyanna",
     "from": "wikidata"
-   }
-  ]
- },
- "sweet-potato-leaves": {
-  "title": "地瓜葉",
-  "english": "blanched sweet potato leaves",
-  "candidates": [
-   {
-    "file": "Ipomoea batatas (Sweet Potato) Flower.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_(Sweet_Potato)_Flower.jpg",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "credit": "Earth100",
-    "from": "commons-search",
-    "desc": "Earth100 captured this beautiful shot of Earth100's Purple Sweet potato variety "
-   },
-   {
-    "file": "Sweet potato leaves insect damage.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Sweet_potato_leaves_insect_damage.jpg",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "credit": "Jidanni",
-    "from": "commons-search",
-    "desc": "These purple deeply indented Ipomoea batatas leaves have been bitten off by some"
-   },
-   {
-    "file": "Framed by Sweet Potato Leaves – A Cat in Nature’s Circle.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Framed_by_Sweet_Potato_Leaves_%E2%80%93_A_Cat_in_Nature%E2%80%99s_Circle.jpg",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "credit": "Sato619A",
-    "from": "commons-search",
-    "desc": "This is an image with the theme \"Farm to Plate\" from:"
-   },
-   {
-    "file": "Framed by Sweet Potato Leaves, A Cat in Nature’s Circle.jpg",
-    "page": "https://commons.wikimedia.org/wiki/File:Framed_by_Sweet_Potato_Leaves,_A_Cat_in_Nature%E2%80%99s_Circle.jpg",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "credit": "Sato619A",
-    "from": "commons-search",
-    "desc": "This is an image with the theme \"Farm to Plate\" from:"
    }
   ]
  },

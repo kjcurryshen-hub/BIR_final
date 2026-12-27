@@ -113,7 +113,7 @@ const WELL_KNOWN = [...wheel.map(({ id }) => id),
   "rice-pudding-wagui", "pepper-bun", "oyster-vermicelli", "pork-ribs-herbal-soup", "taro-balls", "iron-egg",
   "fish-ball-soup", "caozai-guo", "tempura-tianbula", "pork-thick-soup", "hakka-rice-noodles", "fried-rice-noodles",
   "lei-cha", "peanut-mochi", "sun-cake", "pineapple-cake", "rou-yuan", "egg-yolk-pastry", "chiayi-turkey-rice",
-  "grass-jelly", "papaya-milk", "duck-blood", "stewed-pig-trotters", "fish-soup-rice-noodles", "scallion-pancake",
+  "grass-jelly", "papaya-milk", "stewed-pig-trotters", "fish-soup-rice-noodles", "scallion-pancake",
   "smoked-duck", "hakka-mochi", "wonton-soup", "mi-tai-mu", "pumpkin-rice-noodles", "grilled-squid"];
 function browseRank(recipe) {
   const rank = WELL_KNOWN.indexOf(recipe.id);

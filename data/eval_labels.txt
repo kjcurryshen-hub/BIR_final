@@ -1,0 +1,70 @@
+# 標籤錯誤的測試照片（2026-12-27 逐張看過，沒有參考模型的答案）。格式：dataset/<資料集>/<類別>/<檔名> = <食譜 id>  # 看到的內容
+# 有寫食譜 id 的改放到那道菜的測試照片；沒有寫的不用來測試。py tools/import_dataset.py apply 和 extra 都會照這份清單處理。
+dataset/tw-dataset-2024/牛肉麵/牛肉麵-24.jpg  # 招牌、菜單或包裝，沒有食物
+dataset/tw-dataset-2024/牛肉麵/牛肉麵-33.jpg  # 牛奶湯頭的牛肉麵，不是紅燒牛肉麵
+dataset/tw-dataset-2024/魯肉飯/魯肉飯-47.jpg  # 自助餐檯，好幾種菜
+dataset/tw-dataset-2024/珍珠奶茶/珍珠奶茶-18.jpg  # 冰棒
+dataset/tw-dataset-2024/珍珠奶茶/珍珠奶茶-19.jpg  # 招牌、菜單或包裝，沒有食物
+dataset/tw-dataset-2024/珍珠奶茶/珍珠奶茶-28.jpg  # 招牌、菜單或包裝，沒有食物
+dataset/tw-dataset-2024/蛋餅/蛋餅-40.jpg  # 人像，看不到這道菜
+dataset/tw-dataset-2024/蛋餅/蛋餅-43.jpg  # 高麗菜餡餅
+dataset/tw-dataset-2024/擔仔麵/擔仔麵-3.jpg  # 店面、攤位或街景，看不到這道菜
+dataset/tw-dataset-2024/擔仔麵/擔仔麵-30.jpg  # 店面、攤位或街景，看不到這道菜
+dataset/tw-dataset-2024/四神湯/四神湯-28.jpg  # 台南米糕（肉燥、魚鬆、小黃瓜）
+dataset/tw-dataset-2024/四神湯/四神湯-34.jpg = gua-bao  # 刈包（後面才是四神湯）
+dataset/tw-dataset-2024/雞排/雞排-14.jpg  # 招牌、菜單或包裝，沒有食物
+dataset/tw-dataset-2024/雞排/雞排-16.jpg  # 店面、攤位或街景，看不到這道菜
+dataset/tw-dataset-2024/雞排/雞排-34.jpg  # 包蔬菜的煎雞腿排
+dataset/tw-dataset-2024/雞排/雞排-4.jpg  # 人像，看不到這道菜
+dataset/food101/fried_rice/04361.jpg  # 生菜沙拉
+dataset/food101/spring_rolls/15773.jpg  # 越南生春捲
+dataset/tw-dataset-2024/刈包/刈包-47.jpg  # 人像，看不到這道菜
+dataset/tw-dataset-2024/蚵仔煎/蚵仔煎-38.jpg  # 煎台前的人，蚵仔煎很小
+dataset/tw-dataset-2024/蚵仔麵線/蚵仔麵線-19.jpg  # 店面、攤位或街景，看不到這道菜
+dataset/tw-dataset-2024/木瓜牛奶/木瓜牛奶-12.jpg  # 招牌、菜單或包裝，沒有食物
+dataset/tw-dataset-2024/木瓜牛奶/木瓜牛奶-15.jpg  # 店面、攤位或街景，看不到這道菜
+dataset/tw-dataset-2024/木瓜牛奶/木瓜牛奶-28.jpg  # 店面、攤位或街景，看不到這道菜
+dataset/tw-dataset-2024/木瓜牛奶/木瓜牛奶-33.jpg  # 招牌、菜單或包裝，沒有食物
+dataset/tw-dataset-2024/米粉湯/米粉湯-17.jpg  # 炸紅糟肉
+dataset/tw-dataset-2024/米粉湯/米粉湯-18.jpg  # 炸紅糟肉
+dataset/tw-dataset-2024/米粉湯/米粉湯-44.jpg  # 水晶餃
+dataset/tw-dataset-2024/米粉湯/米粉湯-47.jpg  # 糯米腸
+dataset/tw-dataset-2024/碗粿/碗粿-40.jpg  # 人像，看不到這道菜
+dataset/tw-dataset-2024/碗粿/碗粿-46.jpg  # 招牌、菜單或包裝，沒有食物
+dataset/tw-dataset-2024/肉圓/肉圓-32.jpg  # 人像，看不到這道菜
+dataset/tw-dataset-2024/肉圓/肉圓-7.jpg  # 整碗醬汁，看不出是哪道菜
+dataset/tw-dataset-2024/鹽水雞/鹽水雞-17.jpg  # 招牌、菜單或包裝，沒有食物
+dataset/tw-dataset-2024/鹽水雞/鹽水雞-21.jpg  # 店面、攤位或街景，看不到這道菜
+dataset/tw-dataset-2024/鹽水雞/鹽水雞-39.jpg  # 店面、攤位或街景，看不到這道菜
+dataset/tw-dataset-2024/鹽水雞/鹽水雞-46.jpg  # 店面、攤位或街景，看不到這道菜
+dataset/tw-dataset-2024/鹹酥雞/鹹酥雞-18.jpg  # 攤位上好幾種炸物
+dataset/tw-dataset-2024/大腸包小腸/大腸包小腸-17.jpg  # 店面、攤位或街景，看不到這道菜
+dataset/tw-dataset-2024/大腸包小腸/大腸包小腸-2.jpg  # 店面、攤位或街景，看不到這道菜
+dataset/tw-dataset-2024/大腸包小腸/大腸包小腸-43.jpg  # 店面、攤位或街景，看不到這道菜
+dataset/tw-dataset-2024/蔥油餅/蔥油餅-44.jpg  # 店面、攤位或街景，看不到這道菜
+dataset/tw-dataset-2024/燒餅油條/燒餅油條-15.jpg  # 燒餅店廚房，沒有夾油條
+dataset/tw-dataset-2024/燒餅油條/燒餅油條-16.jpg  # 店面、攤位或街景，看不到這道菜
+dataset/tw-dataset-2024/燒餅油條/燒餅油條-9.jpg  # 燒餅和油條攤，沒有夾在一起
+dataset/food101/dumplings/11762.jpg = potstickers  # 鍋貼
+dataset/food101/dumplings/11797.jpg = xiaolongbao  # 蟹黃小籠包
+dataset/food101/dumplings/11823.jpg  # 小籠包和蒸餃各半，沒有單一答案
+dataset/food101/dumplings/11887.jpg = xiaolongbao  # 小籠包
+dataset/food101/dumplings/11905.jpg = xiaolongbao  # 小籠包
+dataset/tw-dataset-2024/麻辣鍋/麻辣鍋-19.jpg  # 人像，看不到這道菜
+dataset/tw-dataset-2024/麻辣鍋/麻辣鍋-40.jpg  # 小菜
+dataset/tw-dataset-2024/麻辣鍋/麻辣鍋-47.jpg  # 調酒
+dataset/tw-dataset-2024/麻辣鍋/麻辣鍋-9.jpg  # 招牌、菜單或包裝，沒有食物
+dataset/tw-dataset-2024/潤餅/潤餅-2.jpg  # 整桌潤餅配料，還沒有包
+dataset/tw-dataset-2024/潤餅/潤餅-3.jpg  # 小孩在吃潤餅，看不清楚
+dataset/tw-dataset-2024/潤餅/潤餅-31.jpg  # 炒蛋（潤餅配料）
+dataset/tw-dataset-2024/潤餅/潤餅-5.jpg  # 店面、攤位或街景，看不到這道菜
+dataset/tw-dataset-2024/花枝羹/花枝羹-31.jpg  # 炸蚵嗲
+dataset/tw-dataset-2024/花枝羹/花枝羹-35.jpg  # 店面、攤位或街景，看不到這道菜
+dataset/tw-dataset-2024/臭豆腐/臭豆腐-40.jpg  # 店面、攤位或街景，看不到這道菜
+dataset/tw-dataset-2024/糖葫蘆/糖葫蘆-29.jpg  # 拿著糖葫蘆的人
+dataset/tw-dataset-2024/糖葫蘆/糖葫蘆-9.jpg  # 糖葫蘆攤和人
+dataset/tw-dataset-2024/甜不辣/甜不辣-20.jpg  # 牙齒模型
+dataset/tw-dataset-2024/甜不辣/甜不辣-31.jpg  # 人像，看不到這道菜
+dataset/tw-dataset-2024/紅豆餅/紅豆餅-22.jpg  # 店面、攤位或街景，看不到這道菜
+dataset/tw-dataset-2024/紅豆餅/紅豆餅-39.jpg  # 人像，看不到這道菜
+dataset/tw-dataset-2024/紅豆餅/紅豆餅-9.jpg  # 店面、攤位或街景，看不到這道菜

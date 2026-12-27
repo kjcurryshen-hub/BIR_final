@@ -2,6 +2,7 @@
 
 import io
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -318,7 +319,7 @@ class ApplyTest(unittest.TestCase):
         settings = dict(index_per_dish=10, eval_per_dish=5, unknown_per_class=3, raw=self.raw, mapping=self.mapping,
                         catalog=self.catalog, external=self.external, eval_dir=self.eval, web=self.web,
                         report=self.report, hasher=block_hash, exclude=self.root / "no_exclude.txt",
-                        extra=self.root / "photo_extra.txt", out=io.StringIO())
+                        extra=self.root / "photo_extra.txt", labels=self.root / "eval_labels.txt", out=io.StringIO())
         settings.update(options)
         return mapper.run_apply(**settings)
 
@@ -391,6 +392,31 @@ class ApplyTest(unittest.TestCase):
         recipes = {recipe["id"]: recipe for recipe in json.loads(self.catalog.read_text(encoding="utf-8"))["recipes"]}
         self.assertEqual(len(recipes["oyster-omelette"]["photos"]), 6)
 
+    def test_importing_the_same_photos_again_leaves_the_repository_files_unchanged(self):
+        self.apply()
+        data = json.loads(self.catalog.read_text(encoding="utf-8"))
+        recipe = next(recipe for recipe in data["recipes"] if len(recipe.get("photos", [])) > 5)
+        recipe["photos"].reverse()
+        mapper.write_catalog_json(self.catalog, data)
+        report = self.report.read_text(encoding="utf-8")
+        self.report.write_text(re.sub("產生日期：[0-9-]+", "產生日期：2026-01-02", report), encoding="utf-8")
+        before = self.catalog.read_bytes(), self.report.read_bytes()
+        self.apply()
+        self.assertEqual((self.catalog.read_bytes(), self.report.read_bytes()), before)
+
+    def test_a_listed_photo_with_a_copy_elsewhere_is_imported(self):
+        # 蚵仔煎-91 is a copy of a photo in web/images/, 雞排-90 of a photo in the class 蚵仔煎.
+        (self.root / "photo_extra.txt").write_text("dataset/tw-dataset-2024/蚵仔煎/蚵仔煎-91.jpg  # 蚵仔煎\n"
+                                                   "dataset/tw-dataset-2024/雞排/雞排-90.jpg  # 雞排\n", encoding="utf-8")
+        result = self.apply()
+        self.assertIn("蚵仔煎-91.jpg", self.names(result["dishes"]["oyster-omelette"]["index"]))
+        self.assertIn("雞排-90.jpg", self.names(result["dishes"]["fried-chicken-cutlet"]["index"]))
+        self.assertEqual([record["path"].name for record, reason in result["dropped"] if reason == "同一張照片出現在不同的類別"], ["蚵仔煎-2.jpg"])
+        self.assertEqual(mapper.run_extra(raw=self.raw, mapping=self.mapping, catalog=self.catalog, external=self.external,
+                                          eval_dir=self.eval, web=self.web, exclude=self.root / "no_exclude.txt",
+                                          extra=self.root / "photo_extra.txt", labels=self.root / "eval_labels.txt",
+                                          hasher=block_hash, out=io.StringIO()), 0)
+
     def test_excluded_photos_are_replaced_and_the_rest_stays(self):
         first = self.apply()
         oyster = first["dishes"]["oyster-omelette"]
@@ -427,7 +453,8 @@ class ApplyTest(unittest.TestCase):
                 if i != 2 and f"dataset/tw-dataset-2024/蚵仔煎/蚵仔煎-{i}.jpg" not in used][:3]
         (self.root / "photo_extra.txt").write_text("\n".join(["# 看過的照片", *free[:2], test_photo]), encoding="utf-8")
         options = dict(raw=self.raw, mapping=self.mapping, catalog=self.catalog, external=self.external,
-                       exclude=self.root / "no_exclude.txt", extra=self.root / "photo_extra.txt", out=io.StringIO())
+                       exclude=self.root / "no_exclude.txt", extra=self.root / "photo_extra.txt", eval_dir=self.eval,
+                       labels=self.root / "eval_labels.txt", out=io.StringIO())
         self.assertEqual(mapper.run_extra(**options), 2)
         self.assertEqual(mapper.run_extra(**options), 0)  # nothing new the second time
         recipe = next(r for r in json.loads(self.catalog.read_text(encoding="utf-8"))["recipes"] if r["id"] == "oyster-omelette")
@@ -437,6 +464,36 @@ class ApplyTest(unittest.TestCase):
         again = self.apply()["dishes"]["oyster-omelette"]
         self.assertEqual({mapper.exclusion_key(r) for r in again["index"]}, {mapper.exclusion_key(r) for r in plan["index"]} | set(free[:2]))
         self.assertEqual(self.names(again["eval"]), self.names(plan["eval"]))
+
+    def test_wrong_test_labels_are_corrected(self):
+        plan = self.apply()["dishes"]["oyster-omelette"]
+        wrong, other = (mapper.exclusion_key(record) for record in plan["eval"][:2])
+        labels = self.root / "eval_labels.txt"
+        labels.write_text(f"# 看過的照片\n{wrong} = three-cup-chicken  # 三杯雞\n{other}  # 招牌\n", encoding="utf-8")
+        out = io.StringIO()
+        options = dict(raw=self.raw, mapping=self.mapping, catalog=self.catalog, external=self.external, eval_dir=self.eval,
+                       exclude=self.root / "no_exclude.txt", extra=self.root / "photo_extra.txt", labels=labels, out=out)
+
+        def files():
+            return sorted(path.relative_to(self.eval).as_posix() for path in self.eval.rglob("*.webp"))
+
+        before = files()
+        # Photos that were imported earlier: extra moves one test photo and deletes the other one.
+        self.assertEqual(mapper.run_extra(**options), 0)
+        self.assertIn("1 張改到正確的菜，1 張標籤錯誤不再使用", out.getvalue())
+        after = files()
+        self.assertEqual(len(after), len(before) - 1)
+        self.assertEqual([name for name in after if name.startswith("three-cup-chicken/")],
+                         [f"three-cup-chicken/tw-dataset-2024-{Path(wrong).stem}.webp"])
+        written = json.loads((self.external / "imported.json").read_text(encoding="utf-8"))
+        self.assertEqual(sorted(written["eval"]), after)
+        self.assertEqual({key.removeprefix("eval/") for key in written["sources"] if key.startswith("eval/")}, set(after))
+        mapper.run_extra(**options)
+        self.assertEqual(files(), after)   # nothing left to correct
+        # A new import gives the same test photos, and the index does not change.
+        again = self.apply()["dishes"]
+        self.assertEqual(files(), after)
+        self.assertEqual(self.names(again["oyster-omelette"]["index"]), self.names(plan["index"]))
 
     def test_picked_photos_name_their_recipe(self):
         # UEC-Food256 photos are not in dataset_mapping.csv: the line in photo_extra.txt names the recipe.
@@ -450,7 +507,7 @@ class ApplyTest(unittest.TestCase):
         out = io.StringIO()
         added = mapper.run_extra(raw=self.raw, mapping=self.mapping, catalog=self.catalog, external=self.external,
                                  web=self.web, exclude=self.root / "no_exclude.txt", hasher=block_hash, out=out,
-                                 extra=self.root / "photo_extra.txt")
+                                 extra=self.root / "photo_extra.txt", eval_dir=self.eval, labels=self.root / "eval_labels.txt")
         self.assertEqual(added, 2)  # 9 is a copy of a test photo, 77 is not on disk
         self.assertIn("9.jpg：和現有的照片重複", out.getvalue())
         self.assertIn("1 張還沒下載", out.getvalue())

@@ -18,8 +18,9 @@
 #            (data/unknown_labels.json). These photos are only scored: they never choose a threshold or a label.
 #   holdout  data/external/raw/food101/<class>/ for HOLDOUT_CLASSES, food that is neither in the database nor in
 #            data/unknown_labels.json: how well the rejection works for food nobody listed.
-#   checked  the part of `main` whose label was confirmed by eye (data/photo_visual_check.csv): the datasets hold
-#            photos of shops, people and other dishes under a dish name, which no system can answer.
+#   checked  the part of `main` whose label was confirmed by eye (data/photo_visual_check.csv, data/eval_labels.txt): the
+#            datasets hold photos of shops, people and other dishes under a dish name, which no system can answer. Left out
+#            of the report when that is all of `main`.
 #   sanity   the main photo of every dish, changed in one of five ways (crop, flip, colour, rotation, small). The
 #            original photo is in the index, so this only checks robustness, not generalisation ("sanity check").
 #   phone    the checked photos changed like problems of a phone photo, with and without the closer middle view.
@@ -45,6 +46,7 @@ import numpy as np
 from PIL import Image, ImageEnhance, ImageFilter, ImageOps
 
 from catalog import DATA, ROOT, load_catalog, load_side_dishes, photo_file
+from tools.download_datasets import read_photo_list
 
 K = 3
 TOP_K = (1, 3, 5)
@@ -66,6 +68,7 @@ HOLDOUT_CLASSES = ("baklava", "beef_carpaccio", "beet_salad", "bread_pudding", "
                    "huevos_rancheros", "lobster_bisque", "ravioli", "scallops", "shrimp_and_grits", "tuna_tartare")
 HOLDOUT_PER_CLASS = 3
 EXCLUDE = DATA / "photo_exclude.txt"
+EVAL_LABELS = DATA / "eval_labels.txt"
 SEARCH_QUERIES = DATA / "search_queries.json"
 VISUAL_CHECK = DATA / "photo_visual_check.csv"
 IMPORTED = DATA / "external" / "imported.json"
@@ -144,16 +147,18 @@ def eval_photos(folder=EVAL_PHOTOS, recipe_ids=None, limit=None):
     return known, unknown, ignored
 
 
-def checked_labels(check=None, imported=None):
-    # {photo below eval_photos/: True when its label was confirmed by eye}; empty without the two files.
+def checked_labels(check=None, imported=None, corrected=None):
+    # {photo below eval_photos/: True when its label was confirmed by eye}; empty without the two files. A photo of
+    # data/eval_labels.txt is right below the dish named there.
     check, imported = check or VISUAL_CHECK, imported or IMPORTED
+    corrected = read_photo_list(corrected or EVAL_LABELS)
     if not (check.is_file() and imported.is_file()):
         return {}
     with check.open(encoding="utf-8-sig", newline="") as file:
         right = {row["照片"]: row["看圖結果"] == "正確" for row in csv.DictReader(file)}
     sources = json.loads(imported.read_text(encoding="utf-8")).get("sources", {})
-    return {name.removeprefix("eval/"): right[source] for name, source in sources.items()
-            if name.startswith("eval/") and source in right}
+    return {name.removeprefix("eval/"): name.split("/")[1] == corrected[source] if source in corrected else right[source]
+            for name, source in sources.items() if name.startswith("eval/") and source in right}
 
 
 def holdout_photos(folder=None, per_class=HOLDOUT_PER_CLASS):
@@ -412,7 +417,7 @@ def evaluate_index(index, recipes, queries, known, unknown, *, images=True, sani
         result["groups"][ALL_GROUP] = image_group(result["known"], index.threshold)
         labels = checked_labels()
         checked = [row for row in result["known"] if row["own"] or labels.get(row["label"])]
-        if labels and checked:
+        if checked and len(checked) < len(result["known"]):
             result["groups"][CHECKED_GROUP] = image_group(checked, index.threshold)
         for source in ("tw-dataset-2024", "food101"):
             rows = [row for row in result["known"] if row["label"].split("/", 1)[1].startswith(source + "-")]
@@ -524,6 +529,8 @@ def model_section(result, known_count, unknown_count):
         lines.append("")
         lines.append(f"誤拒率：自己資料庫有的菜，最高相似度低於門檻 {result['threshold']} 而回答「無法確定」的比例。")
         checked = checked_labels()
+        if all(row["own"] or checked.get(row["label"]) for row in result["known"]):
+            lines.append("這些照片的標籤都逐張看過；標籤錯誤的列在 data/eval_labels.txt，已改標或不使用。")
         shown = [row for row in result["known"] if "shown" in row and checked.get(row["label"])]
         if shown:
             found = sum(bool(set(row["relevant"]) & set(row["shown"])) for row in shown)
@@ -782,7 +789,7 @@ def exclusion_section(baseline, current):
         lines.append(f"這次排除 {count} 張照片（data/photo_exclude.txt），排除的照片從索引和測試集都拿掉，再從同一道菜的其他照片補足。")
     if not baseline:
         lines += ["", "還沒有排除前的數字可以比較：這份報告最後存了這次的數字，"
-                      "用照片審核頁匯出排除清單、執行 py tools/import_dataset.py apply --unknown-per-class 3 --rebuild-index "
+                      "用照片審核頁匯出排除清單、執行 py tools/import_dataset.py apply --rebuild-index "
                       "後重跑同一個指令，這一節就會列出前後比較。"]
         return lines
     lines += ["", f"排除前：{baseline['exclusions']['count']} 張排除；排除後：{count} 張排除。"
