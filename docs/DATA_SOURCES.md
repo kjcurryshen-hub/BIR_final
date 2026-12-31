@@ -1,13 +1,13 @@
 # 資料來源與熱量依據
 
-共 197 道料理。每道菜的食材與用量都換算自一筆公開食譜，再依店家份量重算；營養以衛福部食藥署「食品營養成分資料庫」計算。
+共 200 道料理。每道菜的食材與用量都換算自一筆公開食譜，再依店家份量重算；營養以衛福部食藥署「食品營養成分資料庫」計算。
 
 ## 食譜資料集
 
 | 資料集 | 道數 | 授權 | 說明 |
 | --- | ---: | --- | --- |
-| [AWeirdDev/zh-tw-recipes-sm](https://huggingface.co/datasets/AWeirdDev/zh-tw-recipes-sm) | 19 | MIT | 愛料理（icook）食譜，附原始網址 |
-| [kevin20694569/icook-llama3](https://huggingface.co/datasets/kevin20694569/icook-llama3) | 16 | Apache-2.0 | 愛料理食譜，附食譜編號，換成 icook.tw 網址 |
+| [AWeirdDev/zh-tw-recipes-sm](https://huggingface.co/datasets/AWeirdDev/zh-tw-recipes-sm) | 20 | MIT | 愛料理（icook）食譜，附原始網址 |
+| [kevin20694569/icook-llama3](https://huggingface.co/datasets/kevin20694569/icook-llama3) | 18 | Apache-2.0 | 愛料理食譜，附食譜編號，換成 icook.tw 網址 |
 | [xzm1999/XiaChuFang_Recipe_Corpus](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 162 | MIT | 下廚房 152 萬筆食譜（簡體），沒有個別網址，以「資料集＋食譜名＋匿名作者編號」引用 |
 
 愛料理兩個資料集合計只有約 4,600 筆，很多台灣小吃找不到用量完整的版本，所以大部分料理改用下廚房語料庫中同名的台式做法。愛料理網站的 robots.txt 不允許 AI 爬蟲，本專案沒有爬取網站，只用上面這些公開資料集。
@@ -16,11 +16,11 @@
 
 ## 料理照片
 
-目前索引用 1,782 張（197 道菜都有照片，每道至少 2 張），每一張都看過才使用；作者、網址和授權逐張記在 `data/catalog.json`，詳情頁會顯示。
+目前索引用 1,793 張（200 道菜都有照片，每道至少 2 張），每一張都看過才使用；作者、網址和授權逐張記在 `data/catalog.json`，詳情頁會顯示。
 
 | 來源 | 張數 | 授權 | 說明 |
 | --- | ---: | --- | --- |
-| [Wikimedia Commons](https://commons.wikimedia.org/) | 471 | CC BY、CC BY-SA、CC0、公有領域 | 放在專案裡 |
+| [Wikimedia Commons](https://commons.wikimedia.org/) | 482 | CC BY、CC BY-SA、CC0、公有領域 | 放在專案裡 |
 | [Open Images](https://storage.googleapis.com/openimages/web/index.html) | 138 | CC BY 2.0 | Flickr 照片；從照片標題找出寫著菜名的，再逐張確認 |
 | 政府開放資料：[餐飲－觀光資訊資料庫](https://data.gov.tw/dataset/7779)（交通部觀光署）、[農村地方美食小吃特色料理](https://data.gov.tw/dataset/6037)、[推薦農村優良伴手禮](https://data.gov.tw/dataset/13387)（農業部） | 136 | 政府資料開放授權條款－第1版 | 放在專案裡 |
 | [水產食譜](https://www.tfrin.gov.tw/theme_list.php?theme=recipe)（農業部水產試驗所） | 12 | [政府資料開放授權條款－第1版](https://www.tfrin.gov.tw/ws.php?id=523) | 放在專案裡 |
@@ -272,3 +272,6 @@
 | 195 | 麻糬 | 233 | 食材加總，一份約 90 g | [下廚房食譜語料庫：「台式麻糬」（author_24685）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 原食譜寫「適量」的花生粉、黑芝麻各以 50 g 計；依一份約 90 g（含水）分成 15 份；時間不含泡米 |
 | 196 | 麻辣鍋 | 484 | 食材加總，一份約 379 g | [下廚房食譜語料庫：「麻辣鍋」（author_249653）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 配料依台灣原味調整（每份）：拿掉豬里肌、小杏鮑菇、蒜苗、蛋白、太白粉；加入五花肉片 60 g、鴨血 80 g、豆腐 80 g、高麗菜 80 g、金針菇 30 g、沙拉油 10 g。克數依台灣常見做法估計；調整後一份約 379 g（生食材，不含湯水）；原食譜份量 ×0.98，換算成店家份量（原本一份約 200 g，不含湯水）的 4 份 |
 | 197 | 麻醬麵 | 448 | 食材加總，一份約 280 g | [下廚房食譜語料庫：「芝麻醬麵」（author_1726）](https://huggingface.co/datasets/xzm1999/XiaChuFang_Recipe_Corpus) | 依店家一碗（份）的飯或麵量換算為 10 份 |
+| 198 | 爌肉飯 | 785 | 食材加總，一份約 344 g | [愛料理 icook：滷控肉 爌肉飯](https://icook.tw/recipes/382848)（經 [kevin20694569/icook-llama3](https://huggingface.co/datasets/kevin20694569/icook-llama3)） | 原食譜只有滷肉，依店家一碗一片肉（生重約 100 g）換算為 8 份，並補上主食（每份約 200 g 白飯） |
+| 199 | 小卷米粉 | 327 | 食材加總，一份約 190 g | [愛料理 icook：小卷米粉湯](https://icook.tw/recipes/361379)（經 [kevin20694569/icook-llama3](https://huggingface.co/datasets/kevin20694569/icook-llama3)） | 小卷一隻以 150 g、米粉一包以 200 g 計，換算為 3 份 |
+| 200 | 鍋燒意麵 | 621 | 食材加總，一份約 345 g | [愛料理 icook：快速上桌鍋燒麵](https://icook.tw/recipes/453645)（經 [AWeirdDev/zh-tw-recipes-sm](https://huggingface.co/datasets/AWeirdDev/zh-tw-recipes-sm)） | 鍋燒麵改用台南常見的炸意麵，加入雞蛋 1 顆；蔬菜以高麗菜 80 g 計 |

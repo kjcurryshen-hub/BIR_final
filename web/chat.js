@@ -1,18 +1,19 @@
 // 聊天問答 page. With the full version (py app.py) every message goes to POST /api/chat; in the preview mode
 // (py app.py --preview, BIR_Final_Chat.html) ChatEngine (chat-engine.js) answers in the browser.
 // 找店家 lists only these cities (places.PAGE_REGION).
-const SHOP_CITIES = ["雲林", "嘉義", "台南"];
+const SHOP_CITIES = ["嘉義", "台南", "高雄"];
 const $ = (id) => document.getElementById(id);
 const DATA = JSON.parse($("chat-data").textContent);
 const { recipes, engine } = DATA;
 const links = DATA.links || { home: "./" };
 const STORE_KEY = "bir-chat-v1";
+const DAY_KEY = "bir-day-v1";
 const MAX_CONVERSATIONS = 20;
 const MAX_TURNS = 60;
 const MAX_PHOTO_BYTES = 15 * 1024 * 1024;
 const EXAMPLES = [
-  { text: "上傳這一餐的照片", note: "認出是哪道菜，算出營養", photo: true },
-  { text: "上傳便當的照片", note: "把每樣菜切開來認，估出總熱量", photo: true, message: "這是便當，分開算每樣菜" },
+  { text: "上傳這一餐的照片", note: "菜填滿畫面一半以上，旁邊放筷子或湯匙", photo: true },
+  { text: "上傳便當的照片", note: "每樣菜分開算，估出總熱量", photo: true, message: "這是便當，分開算每樣菜" },
   { text: "我吃了滷肉飯和兩碗貢丸湯", note: "一次算好幾道" },
   { text: "兩人、海鮮、30 分鐘內", note: "用條件找料理" },
   { text: "冰箱有雞肉和高麗菜，熱量不要太高", note: "冰箱推薦" },
@@ -26,6 +27,11 @@ const recipeById = new Map(recipes.map((recipe) => [recipe.id, recipe]));
 // The foods of a bento (data/side_dishes.json): they are only used for the meal.
 const sides = DATA.sides || [];
 const foodById = new Map([...recipes, ...sides].map((food) => [food.id, food]));
+// Foods that are not in the database come with the answer (context.custom), with Gemini's estimate.
+function learnFoods() {
+  for (const food of currentConversation()?.context?.custom || []) foodById.set(food.id, food);
+}
+
 // lastPhoto: the photo of the last message, to look at it again in the other way (one dish or every food).
 const state = { store: { conversations: [], current: null }, photo: null, lastPhoto: null, busy: false };
 const AGAIN_RE = /^(這是便當，分開算每樣菜|只認一道菜)$/;
@@ -180,6 +186,7 @@ function plateCardHtml(card, turn) {
         ${editable ? `<select data-plate="portion" data-index="${index}" aria-label="${escapeHtml(food.title)}的份量">${Object.entries(ChatEngine.PORTIONS).map(([key, [text]]) =>
           `<option value="${key}"${key === food.portion ? " selected" : ""}>${text}</option>`).join("")}</select>` : `<span>${escapeHtml(food.portion_label)}</span>`}
         <span>${food.grams ? `約 ${food.grams} g` : ""}${food.count !== 1 ? ` · ${food.count} 份` : ""}</span>
+        ${foodById.get(food.id)?.source === "Gemini 估計" ? '<span class="plate-estimate">Gemini 估計</span>' : ""}
         ${food.sure ? "" : `<span class="plate-unsure">${food.hidden ? "照片沒拍到" : "不太確定"}</span>`}
         ${editable ? `<button type="button" data-plate-remove="${index}">刪除</button>` : ""}
       </div>
@@ -292,19 +299,33 @@ function turnHtml(turn) {
     </div>`;
   }
   return `<div class="msg-bot">${avatar()}<div class="bot-content">
-    <p class="bot-text">${replyHtml(turn.answer)}</p>${cardsHtml(turn)}</div></div>`;
+    <p class="bot-text">${replyHtml(turn.answer)}</p>${viewHtml(turn)}${cardsHtml(turn)}</div></div>`;
+}
+
+// Whether the food was large enough on the photo, and what its size was compared with (view: chat.photo_view).
+function viewHtml(turn) {
+  const { view } = turn.answer;
+  if (!view) return "";
+  const conversation = currentConversation();
+  const last = conversation?.turns[conversation.turns.length - 1] === turn;
+  const zoom = view.small && last && !(turn.answer.cards || []).some(({ type }) => type === "meal") && state.lastPhoto?.image && state.lastPhoto.conversation === conversation.id;
+  const size = view.reference ? `份量是和照片裡的${escapeHtml(view.reference)}比大小估的。`
+    : view.by ? "照片裡沒有筷子或湯匙可以比大小，份量比較不準。" : "";
+  return view.small ? `<div class="photo-note is-small"><p><b>菜拍得太小了</b>，只占照片約 ${Math.max(1, Math.round(view.share * 100))}%，菜名和份量都可能不準。請靠近一點重拍，讓菜填滿畫面一半以上。${size}</p>
+      ${zoom ? '<button type="button" class="action-outline" data-zoom>放大這張再認一次</button>' : ""}</div>`
+    : size ? `<p class="photo-note">${size}</p>` : "";
 }
 
 function welcomeHtml() {
   return `<div class="msg-bot">${avatar()}<div class="bot-content welcome">
     <h2>這一餐吃了什麼？</h2>
-    <p>拍一張照片，或直接打菜名，我會把每一道的熱量、蛋白質、脂肪和碳水加起來。便當和餐盤會把每樣菜切開來算。數字是店家一份的估算，根據圖鑑裡 ${recipes.length} 道食譜和食藥署營養資料。</p>
+    <p>拍一張照片，或直接打菜名，我會把每一道的熱量、蛋白質、脂肪和碳水加起來。便當和餐盤會把每樣菜分開算。${DATA.gemini ? "照片會傳給 Google 的 Gemini 辨識，請不要上傳拍到臉或個人資料的照片。" : ""}拍照時讓菜填滿畫面一半以上，旁邊放一雙筷子或湯匙，份量會估得比較準。數字是店家一份的估算，根據圖鑑裡 ${recipes.length} 道食譜和食藥署營養資料。</p>
     <div class="examples">${EXAMPLES.map((example, index) => `<button type="button" data-example="${index}">${escapeHtml(example.text)}<small>${escapeHtml(example.note)}</small></button>`).join("")}</div>
   </div></div>`;
 }
 
 // Cutting a photo into its foods takes a while: say so.
-const BUSY_TEXT = "正在看照片；如果有好幾樣菜會一樣一樣切開來認，大約需要半分鐘";
+const BUSY_TEXT = DATA.gemini ? "正在看照片裡有哪些菜、各有多少" : "正在看照片；如果有好幾樣菜會一樣一樣切開來認，大約需要半分鐘";
 
 function renderThread(typing = false) {
   const conversation = currentConversation();
@@ -340,6 +361,113 @@ function slipName({ id, title }) {
   return recipe ? `<a href="${escapeHtml(recipeLink(recipe))}" target="_blank" rel="noopener">${escapeHtml(title)}</a>` : `<span class="slip-name">${escapeHtml(title)}</span>`;
 }
 
+// ---------- today: the meals that were noted down (day.js) ----------
+
+function loadDays() {
+  try {
+    return DayLog.clean(JSON.parse(localStorage.getItem(DAY_KEY) || "null"));
+  } catch {
+    return DayLog.clean(null);
+  }
+}
+
+// day: the shown day, null for today (the page can stay open over midnight).
+const daily = { log: loadDays(), day: null };
+
+function saveDays(log) {
+  daily.log = log;
+  try {
+    localStorage.setItem(DAY_KEY, JSON.stringify(log));
+  } catch { /* blocked or full: the record lasts until the page is closed */ }
+  renderDay();
+}
+
+// The page is open in another tab too: show what was noted there.
+window.addEventListener("storage", (event) => {
+  if (event.key !== DAY_KEY) return;
+  daily.log = loadDays();
+  renderDay();
+});
+
+function showTab(tab) {
+  for (const [name, body] of [["meal", "slip-body"], ["day", "day-body"]]) {
+    $(`tab-${name}`).setAttribute("aria-selected", String(name === tab));
+    $(body).hidden = name !== tab;
+  }
+}
+
+function recordHtml() {
+  const now = DayLog.slotOf(new Date());
+  return `<div class="slip-record"><label for="record-slot">這是</label><select id="record-slot">${Object.entries(DayLog.SLOTS).map(([slot, label]) =>
+    `<option value="${slot}"${slot === now ? " selected" : ""}>${label}</option>`).join("")}</select>
+    <button type="button" class="action-primary" data-record>記到今天</button></div>`;
+}
+
+function renderDay() {
+  const today = DayLog.dateKey(new Date());
+  const key = daily.day || today;
+  const { log } = daily;
+  const { total, left, share, slots, count } = DayLog.summary(log, key);
+  const name = key === today ? "今天" : `${Number(key.slice(5, 7))}/${Number(key.slice(8))}`;
+  const tip = key === today && count ? DayLog.suggest(log, key, new Date(), recipes) : null;
+  const round = 2 * Math.PI * 52;
+  const rows = slots.filter(({ slot, foods }) => foods.length || slot !== "snack").map(({ slot, label, foods, kcal }) => `<li>
+      <span class="day-slot"><b>${label}</b><span>${foods.length ? `${Math.round(kcal)} kcal` : key === today ? "還沒記" : "沒有記錄"}</span></span>
+      <span class="slip-bar"><i style="width:${Math.min(100, 100 * kcal / log.goal)}%"></i></span>
+      ${foods.map((food) => `<span class="day-food">${escapeHtml(food.title)}${food.count !== 1 ? ` × ${food.count}` : ""}${food.portion_label && food.portion_label !== "中份" ? `（${escapeHtml(food.portion_label)}）` : ""}
+        <button type="button" data-day-remove="${food.index}" aria-label="刪除${escapeHtml(food.title)}">刪除</button></span>`).join("")}
+      ${tip && tip.slot === slot ? `<span class="day-tip">可以吃 <a href="${escapeHtml(recipeLink(tip.id))}" target="_blank" rel="noopener">${escapeHtml(tip.title)}</a>，${tip.kcal} kcal，不會超過目標</span>` : ""}
+    </li>`).join("");
+  const days = DayLog.week(log, today);
+  const top = Math.max(log.goal, ...days.map(({ kcal }) => kcal)) * 1.05;
+  const chart = days.map(({ day, kcal, known }) => `<button type="button" data-day="${day}" aria-pressed="${day === key}"
+      aria-label="${Number(day.slice(5, 7))} 月 ${Number(day.slice(8))} 日，${known ? `${Math.round(kcal)} kcal` : "沒有記錄"}">
+      <span class="day-value">${known ? Math.round(kcal) : ""}</span><span class="day-column"><i style="height:${100 * kcal / top}%"></i></span>
+      <span class="day-date">${day === today ? "今天" : `${Number(day.slice(5, 7))}/${Number(day.slice(8))}`}</span></button>`).join("");
+  $("day-body").innerHTML = `<div class="day-ring${left < 0 ? " is-over" : ""}">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"></circle><circle class="day-eaten" cx="60" cy="60" r="52" stroke-dasharray="${Math.min(1, share) * round} ${round}"></circle></svg>
+      <p><span>${left < 0 ? "超過目標" : key === today ? "還可以吃" : "離目標還有"}</span><strong>${Math.abs(left)}</strong><span>kcal</span></p>
+    </div>
+    <p class="day-goal">${name === "今天" ? name : `${name} `}已吃 <b>${Math.round(total.kcal)}</b>，目標 <input type="number" id="day-goal" value="${log.goal}" min="${DayLog.GOAL_RANGE[0]}" max="${DayLog.GOAL_RANGE[1]}" step="50" aria-label="每天的熱量目標"> kcal</p>
+    <ul class="macros day-macros"><li class="protein">蛋白質 <b>${total.protein}</b> g</li><li class="fat">脂肪 <b>${total.fat}</b> g</li><li class="carbs">碳水 <b>${total.carbs}</b> g</li></ul>
+    ${count ? "" : `<p class="slip-empty">${name}還沒有記錄。${key === today ? "在「這一餐」加好菜，再按「記到今天」。" : ""}</p>`}
+    <ul class="day-slots">${rows}</ul>
+    <h3 class="day-week-title">最近 7 天</h3>
+    <div class="day-week"><span class="day-line" style="--goal:${log.goal / top}"></span>${chart}</div>
+    <p class="slip-note">虛線是每天的目標。2000 kcal 是成人營養標示的參考值，每個人需要的不一樣，可以自己改。記錄只存在這個瀏覽器。</p>`;
+}
+
+$("tab-meal").addEventListener("click", () => showTab("meal"));
+$("tab-day").addEventListener("click", () => { daily.day = null; renderDay(); showTab("day"); });
+$("day-body").addEventListener("change", (event) => {
+  if (event.target.id === "day-goal") saveDays({ ...daily.log, goal: DayLog.goalOf(event.target.value) });
+});
+$("day-body").addEventListener("click", (event) => {
+  const day = event.target.closest("[data-day]")?.dataset.day;
+  const { dayRemove } = event.target.dataset;
+  if (day) {
+    daily.day = day === DayLog.dateKey(new Date()) ? null : day;
+    renderDay();
+  } else if (dayRemove !== undefined) {
+    saveDays(DayLog.remove(daily.log, daily.day || DayLog.dateKey(new Date()), Number(dayRemove)));
+  }
+});
+
+// The meal goes to today and is empty again, so the next one starts from nothing and nothing is counted twice.
+function recordMeal() {
+  const meal = mealOf().filter(({ id }) => foodById.has(id));
+  if (!meal.length || state.busy) return;
+  const { items } = ChatEngine.mealCard(meal, foodById);
+  daily.day = null;
+  saveDays(DayLog.add(daily.log, DayLog.dateKey(new Date()), $("record-slot").value, items));
+  // 「拿掉滷肉飯」 under the last answer has nothing left to do.
+  const last = currentConversation().turns.findLast(({ role }) => role === "bot");
+  if (last) last.answer.suggestions = [];
+  $("suggestions").innerHTML = "";
+  editMeal((foods) => { foods.length = 0; });
+  showTab("day");
+}
+
 function renderSlip() {
   const meal = mealOf().filter(({ id }) => foodById.has(id));
   $("slip-button").textContent = meal.length ? `這一餐 ${meal.length} 道` : "這一餐";
@@ -362,6 +490,7 @@ function renderSlip() {
     <dl class="slip-bars">${rows.map(([label, key, unit]) => `<div class="${key}"><dt>${label}</dt><dd>${total[key]} ${unit}</dd>
       <dd class="slip-share">${daily[key]}%</dd><span class="slip-bar"><i style="width:${Math.min(100, daily[key])}%"></i></span></div>`).join("")}</dl>
     <p class="slip-note">百分比是和成人一天 2000 kcal 的參考值比。份量是店家一份的估算，實際會因店家不同。</p>
+    ${recordHtml()}
     <button type="button" class="action-outline" data-send="清空這一餐">清空</button>`;
 }
 
@@ -382,6 +511,7 @@ $("slip-body").addEventListener("change", (event) => {
 $("slip-body").addEventListener("click", (event) => {
   const { count, step, remove } = event.target.dataset;
   if (count !== undefined) editMeal((meal) => { meal[Number(count)].count = Math.min(20, meal[Number(count)].count + Number(step)); });
+  if (event.target.dataset.record !== undefined) recordMeal();
   if (remove !== undefined) editMeal((meal) => { meal.splice(Number(remove), 1); });
 });
 $("slip-button").addEventListener("click", () => {
@@ -390,7 +520,9 @@ $("slip-button").addEventListener("click", () => {
 });
 
 function render(typing = false) {
+  learnFoods();
   renderSlip();
+  renderDay();
   renderSidebar();
   renderThread(typing);
 }
@@ -436,7 +568,7 @@ async function pickPhoto(file) {
   try {
     const image = await loadImage(url);
     state.image = image;
-    state.photo = { data: toDataUrl(image, 900, 0.9), thumb: toDataUrl(image, 260, 0.72), card: toDataUrl(image, 640, 0.75), name: file.name || "貼上的照片" };
+    state.photo = { image, data: toDataUrl(image, 900, 0.9), thumb: toDataUrl(image, 260, 0.72), card: toDataUrl(image, 640, 0.75), name: file.name || "貼上的照片" };
     $("photo-chip-img").src = state.photo.thumb;
     $("photo-chip-name").textContent = state.photo.name;
     $("photo-chip").hidden = false;
@@ -498,6 +630,64 @@ $("split-stage").addEventListener("pointerup", (event) => {
 });
 $("split-undo").addEventListener("click", () => { split.boxes.pop(); drawBoxes(); });
 $("split-cancel").addEventListener("click", () => $("split-dialog").close());
+// The part of the last photo with the food (view.box), with room around it.
+function zoomPhoto() {
+  const conversation = currentConversation();
+  const view = conversation?.turns[conversation.turns.length - 1]?.answer?.view;
+  const image = state.lastPhoto?.image;
+  if (!view || !image || state.busy) return;
+  const [left, top, right, bottom] = view.box.map((value) => value / 1000);
+  const [w, h] = [(right - left) * 1.4, (bottom - top) * 1.4].map((side) => Math.min(1, side));
+  const box = { x: Math.min(1 - w, Math.max(0, (left + right - w) / 2)), y: Math.min(1 - h, Math.max(0, (top + bottom - h) / 2)), w, h };
+  state.photo = { data: toDataUrl(image, 900, 0.9, box), thumb: toDataUrl(image, 260, 0.72, box), card: toDataUrl(image, 640, 0.75, box), name: "放大的照片" };
+  void send("放大再認一次");
+}
+
+// ---------- the camera, with a circle to put the food in ----------
+
+const camera = { stream: null };
+
+function closeCamera() {
+  camera.stream?.getTracks().forEach((track) => track.stop());
+  camera.stream = null;
+  $("camera-video").srcObject = null;
+  $("camera-shoot").disabled = true;
+}
+
+async function openCamera() {
+  setError();
+  $("camera-dialog").showModal();
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment", width: { ideal: 1920 } } });
+    if (!$("camera-dialog").open) {   // closed while the browser was asking
+      stream.getTracks().forEach((track) => track.stop());
+      return;
+    }
+    camera.stream = stream;
+    $("camera-video").srcObject = stream;
+  } catch (error) {
+    $("camera-dialog").close();
+    setError(error.name === "NotAllowedError" ? "瀏覽器沒有允許使用相機，可以改用左邊的按鈕附加照片。" : "這台裝置找不到可以用的相機，可以改用左邊的按鈕附加照片。");
+  }
+}
+
+$("camera-button").hidden = !navigator.mediaDevices?.getUserMedia;
+$("camera-button").addEventListener("click", () => { void openCamera(); });
+$("camera-video").addEventListener("loadeddata", () => { $("camera-shoot").disabled = false; });
+$("camera-dialog").addEventListener("close", closeCamera);
+$("camera-cancel").addEventListener("click", () => $("camera-dialog").close());
+$("camera-shoot").addEventListener("click", () => {
+  const video = $("camera-video");
+  const canvas = document.createElement("canvas");
+  canvas.width = video.videoWidth;
+  canvas.height = video.videoHeight;
+  canvas.getContext("2d").drawImage(video, 0, 0);
+  canvas.toBlob((blob) => {
+    $("camera-dialog").close();
+    if (blob) void pickPhoto(new File([blob], "剛拍的照片.jpg", { type: "image/jpeg" }));
+  }, "image/jpeg", 0.92);
+});
+
 $("photo-plate").addEventListener("click", () => { void send("這是便當，分開算每樣菜"); });
 $("split-done").addEventListener("click", async () => {
   const { image } = state;
@@ -602,6 +792,10 @@ $("recent-list").addEventListener("click", (event) => {
   closeSidebar();
 });
 document.addEventListener("click", (event) => {
+  if (event.target.closest("[data-zoom]")) {
+    zoomPhoto();
+    return;
+  }
   const action = event.target.closest("[data-send]");
   if (action) {
     void send(action.dataset.send);
@@ -662,7 +856,10 @@ function addFromHash() {
 }
 window.addEventListener("hashchange", addFromHash);
 
-$("engine-note").textContent = engine === "clip" ? "" : "預覽模式：照片辨識需要完整版";
+$("engine-note").textContent = engine !== "clip" ? "預覽模式：照片辨識需要完整版" : DATA.gemini ? "照片會傳給 Google Gemini 辨識" : "";
+// Gemini lists every food by itself.
+$("photo-plate").hidden = Boolean(DATA.gemini);
+if (DATA.gemini) document.querySelector(".sidebar-note").textContent = "營養來自資料庫的食譜和食藥署資料；資料庫沒有的食物標示「Gemini 估計」";
 state.store = loadStore();
 if (!currentConversation()) {
   const empty = state.store.conversations.find(({ turns }) => !turns.length);

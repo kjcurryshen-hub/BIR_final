@@ -272,7 +272,7 @@ def with_data(template, payload):
 # The scripts and styles of each page, in load order. app.py serves them, the single-file previews embed them.
 PAGE_ASSETS = {
     "index.html": (["styles.css"], ["nav.js", "conditions.js", "preview-search.js", "dish-art.js", "app.js"]),
-    "chat.html": (["styles.css", "chat.css"], ["nav.js", "conditions.js", "preview-search.js", "chat-engine.js", "dish-art.js", "chat.js"]),
+    "chat.html": (["styles.css", "chat.css"], ["nav.js", "conditions.js", "preview-search.js", "chat-engine.js", "dish-art.js", "day.js", "chat.js"]),
     "places.html": (["styles.css", "places.css"], ["nav.js", "places.js"]),
 }
 # Addresses of the pages on the server, and the file names of the single-file previews (keep them in one folder).
@@ -341,11 +341,12 @@ def recipe_grams(recipe):
     return reference.get("grams") or (recipe.get("portion_rule") or {})["grams"]
 
 
-def render_chat_page(catalog, engine, **options):
+def render_chat_page(catalog, engine, gemini=False, **options):
     # The 「算這一餐」 page (chat and the meal). The foods of a bento go with it: they are only used for the meal.
+    # gemini: photos are sent to Gemini, which the page says.
     keys = ("id", "side", "title", "aliases", "group", "grams", "count", "nutrition", "recipe_id", "source")
     sides = [{key: side[key] for key in keys} for side in load_side_dishes(catalog["recipes"])["sides"]]
-    return render_site_page("chat.html", catalog, engine, {"sides": sides}, **options)
+    return render_site_page("chat.html", catalog, engine, {"sides": sides, "gemini": gemini}, **options)
 
 
 def render_places_page(catalog, engine, google=False, **options):

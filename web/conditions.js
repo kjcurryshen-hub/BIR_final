@@ -262,7 +262,7 @@ const QueryConditions = (() => {
 
   // What is left of a text that only says how a dish must be, once the conditions are taken out (「推薦不要辣的」).
   const FOOD_FILLER = /[\s、,，。.!！?？]|有|加|含|和|跟|與|及|或|用|包|想吃|想喝|我|要|的|做|料理|菜|小吃|食物|東西|點心|可以/g;
-  const CONDITION_FILLER = new RegExp(FOOD_FILLER.source + "|吃|喝|想|找|推薦|適合|什麼|甚麼|台灣|一道|幾道|一些|午餐|晚餐|正餐|幫|請|給|嗎|呢|好", "g");
+  const CONDITION_FILLER = new RegExp(FOOD_FILLER.source + "|吃|喝|想|找|推薦|適合|什麼|甚麼|台灣|一道|幾道|一些|午餐|晚餐|正餐|幫|請|給|嗎|呢|好|列出來|列出|列|顯示|告訴|介紹|查|搜尋|看看|看|所有|全部|哪些|哪|每一道|都|能|來|道|種|而且|並且|同時|也", "g");
   const VEGETARIAN = /素食|吃素|不吃肉|蔬食|全素|純素|素菜|素的|(?:沒有|不要|不含|無)肉/g;
 
   // The text names no dish, food or taste, only what a dish must keep to (「素食」, 「不要辣」, 「30 分鐘內」).
@@ -295,6 +295,10 @@ const QueryConditions = (() => {
     return [...words].filter((word) => /^[一-鿿]{2,}$/.test(word)).sort((a, b) => b.length - a.length || (a < b ? -1 : 1));
   }
 
+  // Another food made of the one before it (「花生粉」, 「豆腐乳」), as in conditions.py.
+  const PRODUCT = "(?:粉|乳|皮(?!蛋)|油(?![條炸麵菜飯豆])|醬|漿)";
+  const PRODUCT_START = new RegExp("^" + PRODUCT);
+
   function namedFoods(query, words, dishNames = []) {
     let text = normalize(query);
     [...dishNames].sort((a, b) => b.length - a.length).forEach((name) => { text = text.split(name).join("#".repeat(name.length)); });
@@ -309,6 +313,7 @@ const QueryConditions = (() => {
       }
       const word = words.find((item) => rest.startsWith(item));
       if (word && (!best || word.length > best[1])) best = [word, word.length];
+      if (best && best[1] >= 2 && PRODUCT_START.test(rest.slice(best[1]))) best = [rest.slice(0, best[1] + 1), best[1] + 1];
       if (best && !foods.includes(best[0])) foods.push(best[0]);
       position += best ? best[1] : 1;
     }
@@ -322,12 +327,37 @@ const QueryConditions = (() => {
     return foods.length > 0 && !text.replace(FOOD_FILLER, "");
   }
 
+  // Different foods with similar names, as in conditions.py: 地瓜粉 is no 地瓜 and 臭豆腐 no 豆腐, but 嫩豆腐 and 玉米粒 are kinds
+  // and cuts of the food.
+  const OTHER_FOODS = ["臭豆腐", "杏仁豆腐", "魷魚", "章魚", "墨魚", "玉米", "糯米粉", "在來米粉", "玉米粉", "紅蘿蔔", "胡蘿蔔", "鮮奶油", "小白菜"];
+  const CUTS = /^(?:片|絲|丁|塊|粒|碎|末|泥|茸|糜|仁|段|節|卷|柳|肚|排|頭|子|籽|肉|茶葉|茶湯|罐頭)*$/;
+  const OTHER_NAMES = { 蛤蜊: ["文蛤"], 蚵仔: ["鮮蚵"] };
+
+  function hideOtherFoods(text, food) {
+    return OTHER_FOODS.filter((other) => other !== food && other.includes(food))
+      .reduce((rest, other) => rest.split(other).join("#".repeat(other.length)), text);
+  }
+
+  function sameFood(food, name) {
+    const text = hideOtherFoods(name, food);
+    const at = text.indexOf(food);
+    return at >= 0 && CUTS.test(text.slice(at + food.length));
+  }
+
+  function textNamesFood(text, food) {
+    return new RegExp(food.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + `(?!${PRODUCT})`).test(hideOtherFoods(text, food));
+  }
+
   // The dish has the food in its name, search words, meat tags or ingredients (「虱目魚」 counts for 「虱目魚肚」).
   function hasNamedFood(recipe, food) {
-    if (recipe.title.includes(food) || (recipe.search_terms || []).some((term) => term.includes(food))) return true;
+    const texts = [recipe.title, ...(recipe.search_terms || [])];
+    const all = recipe.ingredients.flatMap(names);
     if (MEAT_TAGS.some((tag) => food.includes(tag) && (recipe.tags || []).includes(tag))) return true;
-    return recipe.ingredients.some((item) => names(item).some((name) =>
-      (AVOID[food] ? AVOID[food][1].test(name) : name.includes(food)) || (name.length >= 2 && food.includes(name))));
+    if (food.length === 1) return [...texts, ...all].some((text) => AVOID[food][1].test(text));
+    const words = AVOID[food] ? AVOID[food][0].source.slice(3, -1).split("|").filter((word) => word.length >= 2) : [food];
+    words.push(...(OTHER_NAMES[food] || []));
+    return words.some((word) => texts.some((text) => textNamesFood(text, word))
+      || all.some((name) => sameFood(word, name) || (name.length >= 2 && sameFood(name, word))));
   }
 
   // How well the results fit, 0 to 1, as retrieval.fit_results: the median score counts as 0, the best dish as 1, and a
@@ -351,10 +381,25 @@ const QueryConditions = (() => {
       return { result, raw: Math.max(0, result.score - base), food, other };
     });
     const lead = ({ raw, food }) => raw * (foodsOnly ? food : 1);
-    const first = rows.reduce((best, row) => (best && lead(best) >= lead(row) ? best : row), null);
+    const has = ({ raw, food }) => !foodsOnly || (food > MISSING_FOOD && raw > 0);
+    const first = rows.reduce((best, row) => (best && (has(best) - has(row) || lead(best) - lead(row)) >= 0 ? best : row), null);
     if (!first || lead(first) <= 0) return results.map((result) => ({ ...result, fit: 0 }));
     rows.forEach((row) => { row.fit = row === first ? 1 : Math.min(1, row.raw * row.food * row.other / lead(first)); });
-    return rows.sort((a, b) => (b === first) - (a === first) || b.fit - a.fit).map(({ result, fit }) => ({ ...result, fit }));
+    // A plain list of foods: the dishes with none of them come last (地瓜粥 is no answer to 「地瓜粉」).
+    const without = (row) => foodsOnly && row.food <= MISSING_FOOD && first.food > MISSING_FOOD;
+    const lowest = Math.min(MISSING_FOOD, ...rows.filter((row) => !without(row)).map(({ fit }) => fit));
+    rows.filter(without).forEach((row) => { row.fit = Math.min(row.fit, lowest); });
+    return rows.sort((a, b) => (b === first) - (a === first) || without(a) - without(b) || b.fit - a.fit).map(({ result, fit }) => ({ ...result, fit }));
+  }
+
+  // Whether a food of the fridge can be used as the ingredient `name`, as pantry_match in conditions.py.
+  const POULTRY = { 雞: /雞(?!蛋)/, 鴨: /鴨(?!皮蛋)/ };
+
+  function pantryMatch(food, name) {
+    if (food === name) return true;
+    if (POULTRY[food]) return POULTRY[food].test(name);
+    if (food.length === 1 && AVOID[food]) return AVOID[food][1].test(name);
+    return (name.includes(food) && textNamesFood(name, food)) || (name.length >= 2 && food.includes(name) && textNamesFood(food, name));
   }
 
   function pantryCoverage(recipe, pantry) {
@@ -362,7 +407,7 @@ const QueryConditions = (() => {
     const missing = [];
     recipe.ingredients.forEach((item) => {
       if (isStaple(item)) return;
-      const matched = pantry.some((p) => names(item).some((name) => name.includes(p) || (name.length >= 2 && p.includes(name))));
+      const matched = pantry.some((food) => names(item).some((name) => pantryMatch(food, name)));
       (matched ? have : missing).push(item.name);
     });
     return { have, missing };
@@ -453,7 +498,7 @@ const QueryConditions = (() => {
     return kept.sort((a, b) => b.score - a.score);
   }
 
-  return { parse, labels, clean, onlyConditions, apply, check, preferences, pantryCoverage, parseNumber, foodWords, namedFoods, onlyFoods, hasNamedFood, fitResults };
+  return { parse, labels, clean, onlyConditions, apply, check, preferences, pantryCoverage, parseNumber, foodWords, namedFoods, onlyFoods, hasNamedFood, textNamesFood, fitResults };
 })();
 
 if (typeof module !== "undefined") module.exports = QueryConditions;

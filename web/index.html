@@ -18,10 +18,13 @@
       <div class="cover-text cover-whole" id="cover-whole">
         <h1 id="page-title"><span id="dish-count"></span> 道<br>台灣小吃</h1>
         <p>查熱量，也找得到店</p>
-        <button type="button" class="cover-main" id="cover-sit">開動</button>
+        <div class="cover-actions">
+          <button type="button" class="cover-main" id="cover-sit">開動</button>
+          <button type="button" class="cover-main cover-draw" data-draw>隨機抽一道</button>
+        </div>
       </div>
       <div class="cover-text cover-dish" id="cover-dish" hidden>
-        <div aria-live="polite">
+        <div id="cover-facts" aria-live="polite">
           <h2 id="cover-title"></h2>
           <p class="cover-kcal" id="cover-kcal"></p>
           <p class="cover-intro" id="cover-intro"></p>
@@ -30,9 +33,10 @@
           <button type="button" class="turn-button" id="turn-back" aria-label="上一道"><span aria-hidden="true">←</span></button>
           <button type="button" class="cover-main" id="cover-open">看這道菜</button>
           <button type="button" class="turn-button" id="turn-next" aria-label="下一道"><span aria-hidden="true">→</span></button>
-          <button type="button" class="cover-link" id="cover-back">看整桌</button>
         </div>
+        <button type="button" class="cover-main cover-draw" data-draw>隨機抽一道</button>
       </div>
+      <div class="cover-confetti" id="cover-confetti" aria-hidden="true"></div>
       <button type="button" class="cover-down" id="cover-down">搜尋和全部菜單 <span aria-hidden="true">↓</span></button>
     </section>
 

@@ -12,6 +12,11 @@ const PreviewSearch = (() => {
     return query.includes(value);
   }
 
+  // An ingredient in the query, but not 地瓜 for 「地瓜粉」 (see conditions.js).
+  function namesFood(query, name) {
+    return hasTerm(query, name) && (/^[a-z0-9 ]+$/.test(normalized(name)) || QueryConditions.textNamesFood(query, normalized(name)));
+  }
+
   function longestName(query, recipe) {
     let found = "";
     for (const text of [recipe.title, recipe.english, ...recipe.aliases]) {
@@ -30,9 +35,9 @@ const PreviewSearch = (() => {
 
   function textScore(query, recipe, target, nameMatch, named = []) {
     const terms = target === "photo" ? recipe.visual_terms : recipe.search_terms;
-    const clues = [...new Set(terms.filter((term) => hasTerm(query, term)))];
+    const clues = [...new Set(terms.filter((term) => namesFood(query, term)))];
     const foods = recipe.ingredients
-      .filter(({ name, aliases = [], nutrient_id }) => nutrient_id !== "water" && [name, ...aliases].some((term) => hasTerm(query, term)))
+      .filter(({ name, aliases = [], nutrient_id }) => nutrient_id !== "water" && [name, ...aliases].some((term) => namesFood(query, term)))
       .map(({ name }) => name);
     const score = (nameMatch ? 9 : 0) + clues.length * 2.5 + Math.max(foods.length, named.filter((food) => QueryConditions.hasNamedFood(recipe, food)).length) * (target === "photo" ? 1 : 2);
     return { score, signals: { name_match: nameMatch, matched_ingredients: foods, matched_terms: clues } };
@@ -122,6 +127,8 @@ const PreviewSearch = (() => {
   // conditions: already parsed (and possibly changed) conditions, used by the chat follow-ups.
   async function search({ mode, target, query, photo, conditions }, recipes) {
     const found = conditions || QueryConditions.parse(mode === "image" ? "" : query);
+    // Nothing but conditions (「列出 500 kcal 以下沒有海鮮」): every dish that meets them is listed.
+    const onlyConditions = mode === "text" && QueryConditions.onlyConditions(query, found);
     const terms = normalized(query);
     const names = nameMatches(terms, recipes);
     const dishNames = recipes.map((recipe) => longestName(terms, recipe)).filter((name) => name && !/^[a-z0-9 ]+$/.test(name));
@@ -157,13 +164,13 @@ const PreviewSearch = (() => {
     if (found.pantry.length) {
       const top = Math.max(...results.map(({ score }) => score), 1e-9);
       results = results.map((result) => ({ ...result, fit: result.score / top }));
-    } else if (mode !== "text" || !QueryConditions.onlyConditions(query, found)) {
+    } else if (!onlyConditions) {
       results = QueryConditions.fitResults(results, scores, recipes, found, foods, QueryConditions.onlyFoods(cleaned, foods));
     } else {
       results = results.map((result) => ({ ...result, fit: 1 }));  // nothing but conditions: every dish that meets them fits
     }
     const fitting = results.filter(({ fit }) => fit >= FIT_SHOWN).length;
-    results = results.slice(0, Math.min(SEARCH_LIMIT, Math.max(MIN_RESULTS, fitting)));
+    if (!onlyConditions) results = results.slice(0, Math.min(SEARCH_LIMIT, Math.max(MIN_RESULTS, fitting)));
     return { results, conditions: QueryConditions.labels(found), people: found.people, query };
   }
 

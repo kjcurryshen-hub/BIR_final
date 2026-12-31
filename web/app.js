@@ -653,9 +653,11 @@ function updatePortions(change) {
 // The cover is a round table seen from above with the plates of `wheel` around its edge. zoom 0 shows the whole table,
 // zoom 1 sits down at it: the table is larger than the screen and the front plate is at the top of the circle.
 // turn is the dish in front, also between two dishes while the table turns; it is not limited to 0…n.
+// places: the dish on every plate. A drawn dish that is not one of `wheel` is a guest and takes a plate until the next draw.
 const cover = {
   turn: 0, turnTarget: 0, zoom: 0, zoomTarget: 0, frame: 0, front: -1, size: null,
   wheelRun: 0, wheelTime: 0, wheelFree: false, scrollTime: 0, settle: 0, drag: null, dragged: false,
+  places: wheel.map(({ id }) => id), guests: [], drawing: false, drawn: [],
 };
 const plateCount = wheel.length;
 const wrap = (value) => ((value % plateCount) + plateCount) % plateCount;
@@ -663,6 +665,7 @@ const mix = (from, to, share) => from + (to - from) * share;
 const ORBIT = .8;         // the plates' distance from the centre, as a share of the table's radius
 const PLATE = .23;        // the size of a plate, likewise
 const NAMES = .55;       // the dish names inside the plates, likewise
+const DRAW_TIME = 3600;   // how long the table spins for a drawn dish, in milliseconds
 
 function measureCover() {
   const width = $("cover").clientWidth;
@@ -718,13 +721,19 @@ function drawCover() {
 
 function showFront(index) {
   cover.front = index;
-  const recipe = recipeById.get(wheel[index].id);
+  // While a dish is drawn, the names of all dishes run past, not only those on the table.
+  if (cover.drawing) {
+    $("cover-title").textContent = recipes[Math.floor(Math.random() * recipes.length)].title;
+    return;
+  }
+  const recipe = recipeById.get(cover.places[index]);
   $("cover-title").textContent = recipe.title;
   $("cover-kcal").innerHTML = `一份 <b>${Math.round(recipe.nutrition.kcal)}</b> kcal，蛋白質 ${formatNumber.format(recipe.nutrition.protein)} g`;
   $("cover-intro").textContent = recipe.description;
 }
 
 function moveCover({ turn = cover.turnTarget, zoom = cover.zoomTarget }) {
+  if (cover.drawing) return;
   cover.turnTarget = turn;
   cover.zoomTarget = zoom;
   if (reduceMotion) {
@@ -749,6 +758,78 @@ function moveCover({ turn = cover.turnTarget, zoom = cover.zoomTarget }) {
 
 // ← and →: the next dish, sitting down first when the whole table is shown.
 const turnBy = (steps) => moveCover({ turn: Math.round(cover.turnTarget) + steps, zoom: 1 });
+
+function setPlace(index, id) {
+  const recipe = recipeById.get(id);
+  const plate = wheel.find((item) => item.id === id);
+  const [button, name] = $("plates").children[index].children;
+  cover.places[index] = id;
+  button.dataset.recipe = id;
+  button.setAttribute("aria-label", `看${recipe.title}`);
+  button.innerHTML = plate ? `<img src="${escapeHtml(plate.image)}" alt="" draggable="false">` : photoTag(recipe, 'alt="" draggable="false"');
+  name.textContent = recipe.title;
+}
+
+// Draws one of all dishes: the table spins and stops at it. Every dish has the same chance, but the last ones do not
+// come again right away.
+function drawDish() {
+  if (cover.drawing) return;
+  const start = Math.round(cover.turnTarget);
+  const front = wrap(start);
+  // Earlier guests leave, except one in front: it goes with the next draw.
+  cover.guests.filter((index) => index !== front).forEach((index) => setPlace(index, wheel[index].id));
+  cover.guests = cover.guests.filter((index) => index === front);
+  const choices = recipes.filter(({ id }) => ![...cover.drawn, cover.places[front], wheel[front].id].includes(id));
+  const { id } = choices[Math.floor(Math.random() * choices.length)];
+  cover.drawn = [...cover.drawn, id].slice(-Math.min(20, Math.floor(recipes.length / 4)));
+  let place = cover.places.indexOf(id);
+  if (place < 0) {
+    // The guest sits down on the far side of the table, which is out of sight.
+    place = wrap(start + Math.floor(plateCount / 2));
+    setPlace(place, id);
+    cover.guests.push(place);
+  }
+  const from = cover.turn;
+  const to = start + 2 * plateCount + wrap(place - start);
+  const zoom = cover.zoom;
+  clearTimeout(cover.settle);
+  cancelAnimationFrame(cover.frame);
+  Object.assign(cover, { frame: 0, turnTarget: to, zoomTarget: 1, drag: null });
+  if (reduceMotion) {
+    finishDraw();
+    return;
+  }
+  cover.drawing = true;
+  $("cover-facts").setAttribute("aria-live", "off");
+  $("cover-dish").classList.remove("is-drawn");
+  $("cover-dish").classList.add("is-drawing");
+  const began = performance.now();
+  const step = (now) => {
+    const share = Math.min(1, Math.max(0, now - began) / DRAW_TIME);
+    cover.turn = mix(from, to, 1 - (1 - share) ** 4);
+    cover.zoom = mix(zoom, 1, 1 - (1 - Math.min(1, share * 3)) ** 3);
+    drawCover();
+    if (share < 1) cover.frame = requestAnimationFrame(step);
+    else finishDraw();
+  };
+  cover.frame = requestAnimationFrame(step);
+}
+
+function finishDraw() {
+  Object.assign(cover, { drawing: false, frame: 0, front: -1, turn: cover.turnTarget, zoom: 1 });
+  $("cover-facts").setAttribute("aria-live", "polite");
+  $("cover-dish").classList.remove("is-drawing");
+  $("cover-dish").classList.add("is-drawn");
+  drawCover();
+  document.querySelectorAll("[data-draw]").forEach((button) => { button.textContent = "再抽一道"; });
+  if (reduceMotion) return;
+  $("cover-confetti").style.top = $("cover-dish").style.top;
+  $("cover-confetti").innerHTML = Array.from({ length: 36 }, (_, i) => {
+    const angle = Math.PI * (1.08 + .84 * Math.random());
+    const far = 160 + 300 * Math.random();
+    return `<i style="background:${["#f4b60d", "#b8442f", "#1b4c9b", "#fff"][i % 4]};--x:${Math.round(Math.cos(angle) * far)}px;--y:${Math.round(Math.sin(angle) * far)}px;--turn:${Math.round(720 * Math.random() - 360)}deg"></i>`;
+  }).join("");
+}
 
 // The mouse wheel first sits down at the table, then turns it. It leaves the page alone when the page is already being
 // scrolled past the cover or can still go up, and after one full round, so nobody gets stuck on the cover.
@@ -829,8 +910,8 @@ function setupCover() {
   }).join("");
   $("plates").addEventListener("click", (event) => {
     const button = event.target.closest("button[data-recipe]");
-    if (!button || cover.dragged) return;
-    const offset = wrap(wheel.findIndex(({ id }) => id === button.dataset.recipe) - Math.round(cover.turnTarget));
+    if (!button || cover.dragged || cover.drawing) return;
+    const offset = wrap(cover.places.indexOf(button.dataset.recipe) - Math.round(cover.turnTarget));
     turnBy(offset > plateCount / 2 ? offset - plateCount : offset);
     openRecipe(button.dataset.recipe);
   });
@@ -847,8 +928,8 @@ function setupCover() {
   $("turn-back").addEventListener("click", () => turnBy(-1));
   $("turn-next").addEventListener("click", () => turnBy(1));
   $("cover-sit").addEventListener("click", () => moveCover({ zoom: 1 }));
-  $("cover-back").addEventListener("click", () => moveCover({ zoom: 0 }));
-  $("cover-open").addEventListener("click", () => openRecipe(wheel[wrap(Math.round(cover.turnTarget))].id));
+  document.querySelectorAll("[data-draw]").forEach((button) => button.addEventListener("click", drawDish));
+  $("cover-open").addEventListener("click", () => openRecipe(cover.places[wrap(Math.round(cover.turnTarget))]));
   $("cover-down").addEventListener("click", showMenu);
   measureCover();
 }

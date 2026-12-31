@@ -45,6 +45,7 @@
             <button type="button" class="attach-button" id="attach-button" aria-label="附加照片" title="附加照片（也可以拖曳或 Ctrl+V 貼上）">
               <span class="attach-icon" aria-hidden="true"></span>
             </button>
+            <button type="button" class="camera-button" id="camera-button" hidden>開相機</button>
             <label class="sr-only" for="chat-input">輸入問題</label>
             <textarea id="chat-input" rows="1" maxlength="400" placeholder="例如：我吃了滷肉飯和兩碗貢丸湯，或附上一張照片" title="Enter 送出，Shift+Enter 換行"></textarea>
             <button type="submit" class="send-button" id="send-button">送出</button>
@@ -55,8 +56,12 @@
     </main>
 
     <aside class="slip" id="slip" aria-label="這一餐">
-      <h2>這一餐</h2>
-      <div id="slip-body"></div>
+      <div class="slip-tabs" role="tablist" aria-label="這一餐或今天">
+        <button type="button" role="tab" id="tab-meal" aria-controls="slip-body" aria-selected="true">這一餐</button>
+        <button type="button" role="tab" id="tab-day" aria-controls="day-body" aria-selected="false">今天</button>
+      </div>
+      <div id="slip-body" role="tabpanel" aria-labelledby="tab-meal"></div>
+      <div id="day-body" role="tabpanel" aria-labelledby="tab-day" hidden></div>
     </aside>
   </div>
   <dialog class="split-dialog" id="split-dialog" aria-labelledby="split-title">
@@ -69,6 +74,22 @@
       <button type="button" class="action-outline" id="split-cancel">取消</button>
     </div>
   </dialog>
+  <dialog class="camera-dialog" id="camera-dialog" aria-labelledby="camera-title">
+    <h2 id="camera-title">把菜放進圓框裡</h2>
+    <p>整個碗或盤子都要拍到，剛好填滿圓框最準。筷子或湯匙放在旁邊一起拍，用來比大小。</p>
+    <div class="camera-stage">
+      <video id="camera-video" autoplay playsinline muted></video>
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <circle cx="190" cy="150" r="118"></circle>
+        <path d="M340 42V258M352 42V258"></path>
+        <text x="346" y="284">筷子放這裡</text>
+      </svg>
+    </div>
+    <div class="card-actions">
+      <button type="button" class="action-primary" id="camera-shoot" disabled>拍照</button>
+      <button type="button" class="action-outline" id="camera-cancel">取消</button>
+    </div>
+  </dialog>
   <div class="drop-overlay" id="drop-overlay" hidden><span>放開就附上這張照片</span></div>
 
   <script id="chat-data" type="application/json"></script>
@@ -77,6 +98,7 @@
   <script src="preview-search.js" defer></script>
   <script src="chat-engine.js" defer></script>
   <script src="dish-art.js" defer></script>
+  <script src="day.js" defer></script>
   <script src="chat.js" defer></script>
 </body>
 </html>

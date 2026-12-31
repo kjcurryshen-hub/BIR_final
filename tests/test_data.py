@@ -69,7 +69,7 @@ class DataTests(unittest.TestCase):
     def test_changed_ingredients_say_so(self):
         # Recipes adjusted to the plain Taiwanese version: the note is there and the taken out food is gone from the steps.
         changed = [recipe for recipe in RECIPES.values() if recipe["adjustments"] and recipe["adjustments"][0].startswith("配料依台灣原味調整")]
-        self.assertEqual(len(changed), 79)
+        self.assertEqual(len(changed), 80)
         for recipe in changed:
             note = recipe["adjustments"][0]
             if "拿掉" not in note or recipe["id"] == "four-herb-soup":

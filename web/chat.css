@@ -146,6 +146,7 @@
 .plate-edit { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; color: var(--muted); font-size: .86rem; }
 .plate-edit button { margin-left: auto; border: 0; background: none; color: var(--accent); font: inherit; padding: 2px 4px; }
 .plate-unsure { padding: 0 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-hover); font-weight: 700; }
+.plate-estimate { padding: 0 8px; border: 1px dashed var(--muted); border-radius: 999px; font-weight: 700; }
 .plate-more { display: flex; align-items: center; gap: 8px; font-size: .86rem; color: var(--muted); }
 .plate-total { display: flex; align-items: baseline; gap: 6px; margin: 4px 0 0; font-weight: 700; }
 .plate-total span { margin-right: auto; }
@@ -203,7 +204,9 @@
 
 /* ---------- the order slip of this meal ---------- */
 .slip { overflow-y: auto; padding: 22px 20px 26px; background: var(--slip); border-left: 1px dashed var(--accent); }
-.slip h2 { padding-bottom: 8px; border-bottom: 3px double var(--accent); color: var(--accent); font-size: 1.45rem; font-weight: 900; }
+.slip-tabs { display: flex; gap: 22px; border-bottom: 3px double var(--accent); }
+.slip-tabs button { border: 0; background: none; padding: 0 0 8px; margin-bottom: -3px; border-bottom: 3px solid transparent; color: var(--muted); font-size: 1.45rem; font-weight: 900; }
+.slip-tabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
 .slip-empty { margin-top: 14px; color: var(--muted); }
 .slip-items { list-style: none; margin: 0 0 14px; padding: 0; }
 .slip-items li { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; padding: 11px 0; border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent); }
@@ -228,6 +231,55 @@
 .slip-bars .fat i { background: var(--fat); }
 .slip-bars .carbs i { background: var(--carbs); }
 .slip-note { margin-bottom: 14px; color: var(--muted); font-size: .8rem; }
+.slip-record { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-weight: 700; }
+.slip-record select { flex: 1; min-width: 0; font: inherit; padding: 7px 6px; color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: 4px; }
+
+/* ---------- today ---------- */
+.day-ring { position: relative; width: 176px; margin: 18px auto 10px; }
+.day-ring svg { display: block; transform: rotate(-90deg); }
+.day-ring circle { fill: none; stroke: color-mix(in srgb, var(--accent) 18%, var(--white)); stroke-width: 11; }
+.day-ring .day-eaten { stroke: var(--green); }
+.day-ring.is-over .day-eaten { stroke: var(--accent); }
+.day-ring p { position: absolute; inset: 0; margin: 0; display: grid; place-content: center; text-align: center; font-size: .84rem; }
+.day-ring strong { font-size: 2.1rem; line-height: 1.1; font-weight: 900; font-variant-numeric: tabular-nums; }
+.day-goal { margin: 0 0 8px; text-align: center; }
+.day-goal input { width: 5.2em; padding: 3px 4px; color: var(--ink); background: var(--white); border: 1px solid var(--line); border-radius: 4px; text-align: right; }
+.day-macros { justify-content: center; }
+.day-slots { list-style: none; margin: 16px 0; padding: 0; display: grid; gap: 14px; }
+.day-slots li { display: grid; gap: 4px; }
+.day-slot { display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+.day-slots .slip-bar { display: block; }
+.day-food, .day-tip { color: var(--muted); font-size: .86rem; }
+.day-food { display: flex; justify-content: space-between; gap: 10px; }
+.day-food button { flex: none; border: 0; background: none; color: var(--accent); padding: 0 2px; }
+.day-tip a { color: var(--accent); font-weight: 800; }
+.day-week-title { margin: 0 0 8px; padding-top: 14px; border-top: 1px dashed var(--accent); font-size: 1rem; }
+.day-week { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 12px; }
+.day-week button { display: grid; gap: 2px; border: 0; background: none; padding: 0; font-size: .7rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.day-value, .day-date { height: 1.4em; line-height: 1.4; white-space: nowrap; }
+.day-column { display: flex; align-items: flex-end; height: 92px; border-bottom: 1px solid var(--muted); }
+.day-column i { display: block; width: 100%; background: color-mix(in srgb, var(--accent) 45%, var(--slip)); border-radius: 3px 3px 0 0; }
+.day-week button[aria-pressed="true"] { color: var(--ink); font-weight: 800; }
+.day-week button[aria-pressed="true"] i { background: var(--accent); }
+.day-line { position: absolute; left: 0; right: 0; top: calc(.7rem * 1.4 + 2px + 92px * (1 - var(--goal))); border-top: 1px dashed var(--ink); pointer-events: none; }
+
+/* ---------- how the food sits in the photo ---------- */
+.photo-note { margin: 0; color: var(--muted); font-size: .86rem; }
+.photo-note p { margin: 0; }
+.photo-note.is-small { display: grid; justify-items: start; gap: 8px; padding: 10px 14px; border: 1px solid var(--gold); border-left-width: 5px; border-radius: 4px; color: var(--ink); }
+
+.camera-button { flex: 0 0 auto; height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--white); color: var(--ink); font-size: .86rem; font-weight: 700; }
+.camera-button:hover { color: var(--accent); border-color: var(--accent); }
+.camera-dialog { width: min(720px, calc(100% - 28px)); padding: 22px; overflow: auto; }
+.split-dialog, .camera-dialog { height: fit-content; max-height: calc(100dvh - 28px); margin: auto; }
+#chat-input::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.camera-dialog p { margin: 4px 0 12px; color: var(--muted); }
+.camera-stage { position: relative; display: grid; margin-bottom: 14px; background: #15201b; overflow: hidden; border-radius: 4px; }
+.camera-stage video { display: block; width: 100%; height: min(58dvh, 480px); object-fit: contain; }
+.camera-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.camera-stage circle, .camera-stage path { fill: none; stroke: #fff; stroke-width: 2.5; stroke-dasharray: 8 6; filter: drop-shadow(0 0 2px #000); }
+.camera-stage text { fill: #fff; font-size: 12px; font-weight: 700; text-anchor: middle; paint-order: stroke; stroke: #000a; stroke-width: 3px; }
+
 .meal-card { display: none; }
 .meal-card table { width: 100%; max-width: 460px; border-collapse: collapse; font-size: .92rem; }
 .meal-card th, .meal-card td { padding: 6px 0; border-bottom: 1px solid var(--line); text-align: right; }

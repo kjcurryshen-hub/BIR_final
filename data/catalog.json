@@ -43349,6 +43349,516 @@
      "url": "http://123.57.42.89/FoodComputing-Dataset/ISIA-Food500.html"
     }
    ]
+  },
+  {
+   "id": "pork-belly-rice",
+   "title": "爌肉飯",
+   "english": "braised pork belly rice / khong bah png",
+   "description": "一大片帶皮五花肉用醬油和糖滷到軟，整塊放在白飯上，再淋滷汁。",
+   "aliases": [
+    "焢肉飯",
+    "控肉飯",
+    "炕肉飯",
+    "khong bah png",
+    "braised pork belly rice"
+   ],
+   "search_terms": [
+    "彰化",
+    "滷肉",
+    "滷汁",
+    "白米飯",
+    "便當",
+    "古早味"
+   ],
+   "visual_terms": [
+    "白飯",
+    "整片五花肉",
+    "滷汁",
+    "醬色",
+    "油亮",
+    "飯碗"
+   ],
+   "main_ingredients": [
+    "五花肉",
+    "熟白飯"
+   ],
+   "tags": [
+    "豬肉",
+    "飯"
+   ],
+   "minutes": 90,
+   "servings": 8,
+   "image": "images/dishes/pork-belly-rice.webp",
+   "photo_position": "center",
+   "photo_source": null,
+   "source": {
+    "url": "https://icook.tw/recipes/382848",
+    "label": "愛料理 icook：滷控肉 爌肉飯",
+    "dataset": "kevin20694569/icook-llama3",
+    "dataset_url": "https://huggingface.co/datasets/kevin20694569/icook-llama3"
+   },
+   "portion_rule": {
+    "category": "main",
+    "grams": 344
+   },
+   "adjustments": [
+    "原食譜只有滷肉，依店家一碗一片肉（生重約 100 g）換算為 8 份，並補上主食（每份約 200 g 白飯）"
+   ],
+   "ingredients": [
+    {
+     "name": "熟白飯",
+     "grams": 1600.0,
+     "nutrient_id": "A0550601",
+     "source_text": "（依店家份量補足主食，每份約 200 g 白飯）",
+     "aliases": [
+      "白飯",
+      "米",
+      "米飯"
+     ]
+    },
+    {
+     "name": "五花肉",
+     "grams": 800.0,
+     "nutrient_id": "I0308201",
+     "source_text": "豬五花800公克",
+     "aliases": [
+      "帶皮五花肉"
+     ]
+    },
+    {
+     "name": "醬油",
+     "grams": 175.0,
+     "nutrient_id": "P0700101",
+     "source_text": "醬油50ml；醬油125ml"
+    },
+    {
+     "name": "米酒",
+     "grams": 50.0,
+     "nutrient_id": "zero:米酒",
+     "source_text": "米酒50ml"
+    },
+    {
+     "name": "砂糖",
+     "grams": 45.0,
+     "nutrient_id": "N0100201",
+     "source_text": "糖3大匙"
+    },
+    {
+     "name": "青蔥",
+     "grams": 30.0,
+     "nutrient_id": "E23001",
+     "source_text": "蔥2支"
+    },
+    {
+     "name": "蒜頭",
+     "grams": 25.0,
+     "nutrient_id": "E2100101",
+     "source_text": "蒜頭5瓣"
+    },
+    {
+     "name": "薑",
+     "grams": 10.0,
+     "nutrient_id": "E1900103",
+     "source_text": "薑片3片",
+     "aliases": [
+      "老薑"
+     ]
+    },
+    {
+     "name": "蝦米",
+     "grams": 8.0,
+     "nutrient_id": "J2300201",
+     "source_text": "蝦米1大匙"
+    },
+    {
+     "name": "辣椒",
+     "grams": 10.0,
+     "nutrient_id": "E75006",
+     "source_text": "辣椒1根"
+    },
+    {
+     "name": "水",
+     "grams": 750.0,
+     "nutrient_id": "water",
+     "source_text": "水750ml"
+    }
+   ],
+   "steps": [
+    "五花肉切成厚片，放進鍋裡煎到兩面金黃。",
+    "加入蔥、蒜頭、薑、辣椒和蝦米炒香，放砂糖炒到上色。",
+    "倒入醬油、米酒和水，煮滾後轉小火滷 60–70 分鐘，滷到筷子能輕鬆插入。",
+    "盛一碗白飯，放上一片爌肉，淋一點滷汁。"
+   ],
+   "steps_note": "步驟為本專案依調整後的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "images/dishes/pork-belly-rice/2e2ba9bcab61.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Food_%E7%84%A2%E8%82%89%E9%A3%AF_%E5%8F%B0%E5%8C%97_(24735872013).jpg",
+     "credit": "bryan... from Taipei, Taiwan",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "file": "Food 焢肉飯 台北 (24735872013).jpg"
+    },
+    {
+     "image": "images/dishes/pork-belly-rice/6b9014a36a4d.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:%E5%BD%B0%E5%8C%96%E7%88%8C%E8%82%89%E8%B2%A9.jpg",
+     "credit": "Fcuk1203",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "file": "彰化爌肉販.jpg"
+    },
+    {
+     "image": "images/dishes/pork-belly-rice/cd4dd2052fd2.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:%E6%96%B0%E5%85%89%E8%8F%AF%E5%95%86%E5%A0%B4%E9%A4%90%E5%BB%B3_%E7%84%A2%E8%82%89%E9%A3%AF_20080723.jpg",
+     "credit": "Tianmu peter（裁切）",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "file": "新光華商場餐廳 焢肉飯 20080723.jpg"
+    },
+    {
+     "image": "images/dishes/pork-belly-rice/9929511bf0c0.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Khong_bah_png_Tukuyomi_Akihabara.jpg",
+     "credit": "Cassiopeia sweet",
+     "license": "Public domain",
+     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "file": "Khong bah png Tukuyomi Akihabara.jpg"
+    },
+    {
+     "image": "images/dishes/pork-belly-rice/941375d42222.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Taiwanese_khong_bah_png,_Tofu,_Milkfish_Skin_Soup.jpg",
+     "credit": "迷惘的人生（裁切）",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "file": "Taiwanese khong bah png, Tofu, Milkfish Skin Soup.jpg"
+    },
+    {
+     "image": "images/dishes/pork-belly-rice/4069521c0d14.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Kungroufan_set_served_with_three_classic_side_dishes.jpg",
+     "credit": "Bagoto（裁切）",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "file": "Kungroufan set served with three classic side dishes.jpg"
+    }
+   ]
+  },
+  {
+   "id": "squid-rice-noodles",
+   "title": "小卷米粉",
+   "english": "squid rice noodle soup",
+   "description": "整隻小卷切成圈，燙熟後放進清湯和粗米粉裡，撒芹菜末，湯頭清甜。",
+   "aliases": [
+    "小卷米粉湯",
+    "小管米粉",
+    "透抽米粉",
+    "squid rice noodle soup"
+   ],
+   "search_terms": [
+    "台南",
+    "小管",
+    "海鮮",
+    "清湯",
+    "米粉"
+   ],
+   "visual_terms": [
+    "清湯",
+    "小卷圈",
+    "白色粗米粉",
+    "芹菜末"
+   ],
+   "main_ingredients": [
+    "小卷",
+    "米粉",
+    "芹菜"
+   ],
+   "tags": [
+    "海鮮",
+    "湯",
+    "麵"
+   ],
+   "minutes": 20,
+   "servings": 3,
+   "image": "images/dishes/squid-rice-noodles.webp",
+   "photo_position": "center",
+   "photo_source": null,
+   "source": {
+    "url": "https://icook.tw/recipes/361379",
+    "label": "愛料理 icook：小卷米粉湯",
+    "dataset": "kevin20694569/icook-llama3",
+    "dataset_url": "https://huggingface.co/datasets/kevin20694569/icook-llama3"
+   },
+   "portion_rule": {
+    "category": "bowl-soup",
+    "grams": 190
+   },
+   "adjustments": [
+    "原食譜只寫「2隻」和「1包」，小卷一隻以 150 g、米粉一包以 200 g 計，換算為 3 份"
+   ],
+   "ingredients": [
+    {
+     "name": "小卷",
+     "grams": 300.0,
+     "nutrient_id": "J3500501",
+     "source_text": "小卷2隻",
+     "aliases": [
+      "鎖管",
+      "透抽",
+      "小管"
+     ]
+    },
+    {
+     "name": "米粉",
+     "grams": 200.0,
+     "nutrient_id": "R1100201",
+     "source_text": "埔里水粉1包"
+    },
+    {
+     "name": "芹菜",
+     "grams": 40.0,
+     "nutrient_id": "E3700202",
+     "source_text": "芹菜1株"
+    },
+    {
+     "name": "鹽",
+     "grams": 15.0,
+     "nutrient_id": "P0300101",
+     "source_text": "精鹽3茶匙"
+    },
+    {
+     "name": "昆布",
+     "grams": 6.0,
+     "nutrient_id": "F0710101",
+     "source_text": "乾燥昆布6小片",
+     "aliases": [
+      "海帶"
+     ]
+    },
+    {
+     "name": "砂糖",
+     "grams": 4.0,
+     "nutrient_id": "N0100201",
+     "source_text": "台糖二砂1茶匙"
+    },
+    {
+     "name": "柴魚片",
+     "grams": 2.0,
+     "nutrient_id": "J0800401",
+     "source_text": "柴魚片2片"
+    },
+    {
+     "name": "白胡椒粉",
+     "grams": 1.5,
+     "nutrient_id": "P0101101",
+     "source_text": "胡椒鹽1/2茶匙"
+    }
+   ],
+   "steps": [
+    "昆布和柴魚片放進水裡煮出湯頭，撈掉不要。",
+    "米粉先燙軟，撈到碗裡。",
+    "小卷去內臟洗淨切圈，放進滾湯燙到剛熟就撈起，以免變硬。",
+    "湯裡加鹽、糖和白胡椒粉，倒進米粉碗，放上小卷，撒芹菜末。"
+   ],
+   "steps_note": "步驟為本專案依調整後的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "images/dishes/squid-rice-noodles/b665dc72999d.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:%E8%91%89%E5%AE%B6%E5%B0%8F%E5%8D%B7%E7%B1%B3%E7%B2%89_Yie%27s_Neritic_Squid_Rice_Noodles-20191218.jpg",
+     "credit": "tntchn",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "file": "葉家小卷米粉 Yie's Neritic Squid Rice Noodles-20191218.jpg"
+    },
+    {
+     "image": "images/dishes/squid-rice-noodles/2a075f977e95.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:%E6%96%BD%E5%AE%B6%E5%B0%8F%E5%8D%B7%E7%B1%B3%E7%B2%89_Shih%27s_Neritic_Squid_Rice_Noodles-20210827.jpg",
+     "credit": "tntchn",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "file": "施家小卷米粉 Shih's Neritic Squid Rice Noodles-20210827.jpg"
+    }
+   ]
+  },
+  {
+   "id": "guoshao-noodles",
+   "title": "鍋燒意麵",
+   "english": "Taiwanese hot pot yi noodles",
+   "description": "炸過的意麵和肉片、蝦、蛤蜊、丸子、青菜、蛋一起煮成一鍋，麵吸滿高湯。",
+   "aliases": [
+    "鍋燒麵",
+    "鍋燒湯麵",
+    "guo shao yi mian"
+   ],
+   "search_terms": [
+    "台南",
+    "小鍋",
+    "高湯",
+    "宵夜",
+    "熱湯"
+   ],
+   "visual_terms": [
+    "小鍋",
+    "炸過的意麵",
+    "雞蛋",
+    "蝦",
+    "蛤蜊",
+    "高麗菜"
+   ],
+   "main_ingredients": [
+    "意麵",
+    "雞蛋",
+    "蝦",
+    "豬肉片",
+    "高麗菜"
+   ],
+   "tags": [
+    "湯",
+    "麵",
+    "海鮮",
+    "豬肉",
+    "蛋"
+   ],
+   "minutes": 15,
+   "servings": 1,
+   "image": "images/dishes/guoshao-noodles.webp",
+   "photo_position": "center",
+   "photo_source": null,
+   "source": {
+    "url": "https://icook.tw/recipes/453645",
+    "label": "愛料理 icook：快速上桌鍋燒麵",
+    "dataset": "AWeirdDev/zh-tw-recipes-sm",
+    "dataset_url": "https://huggingface.co/datasets/AWeirdDev/zh-tw-recipes-sm"
+   },
+   "portion_rule": {
+    "category": "bowl-soup",
+    "grams": 345
+   },
+   "adjustments": [
+    "配料依台灣原味調整（每份）：鍋燒麵用台南常見的炸意麵，加入雞蛋 1 顆",
+    "原食譜寫「適量」的蔬菜以高麗菜 80 g 計；意麵一球以 75 g 計，蛤蜊 4 個取肉約 20 g"
+   ],
+   "ingredients": [
+    {
+     "name": "高麗菜",
+     "grams": 80.0,
+     "nutrient_id": "E30001",
+     "source_text": "蔬菜適量"
+    },
+    {
+     "name": "意麵",
+     "grams": 75.0,
+     "nutrient_id": "R2000601",
+     "source_text": "鍋燒麵1球（用炸意麵）",
+     "aliases": [
+      "鍋燒意麵",
+      "麵條"
+     ]
+    },
+    {
+     "name": "雞蛋",
+     "grams": 50.0,
+     "nutrient_id": "K0100101",
+     "source_text": "（依台灣原味補上 1 顆）"
+    },
+    {
+     "name": "豬肉片",
+     "grams": 45.0,
+     "nutrient_id": "I0302201",
+     "source_text": "火鍋肉片3片",
+     "aliases": [
+      "豬肉"
+     ]
+    },
+    {
+     "name": "魚丸",
+     "grams": 40.0,
+     "nutrient_id": "R6100401",
+     "source_text": "丸子2個"
+    },
+    {
+     "name": "蝦",
+     "grams": 30.0,
+     "nutrient_id": "J21009",
+     "source_text": "蝦子2隻",
+     "aliases": [
+      "白蝦"
+     ]
+    },
+    {
+     "name": "蛤蜊",
+     "grams": 20.0,
+     "nutrient_id": "J3101001",
+     "source_text": "蛤蜊3–4個",
+     "aliases": [
+      "文蛤"
+     ]
+    },
+    {
+     "name": "高湯塊",
+     "grams": 5.0,
+     "nutrient_id": "P0500201",
+     "source_text": "雞湯塊1/2塊"
+    },
+    {
+     "name": "水",
+     "grams": 650.0,
+     "nutrient_id": "water",
+     "source_text": "水600–700cc"
+    }
+   ],
+   "steps": [
+    "小鍋裡倒水和高湯塊煮滾，放入高麗菜和魚丸煮 3 分鐘。",
+    "放入意麵煮軟。",
+    "加入豬肉片、蝦和蛤蜊，煮到肉變色、蛤蜊打開。",
+    "打入雞蛋，蓋上鍋蓋燜 1 分鐘，連鍋端上桌。"
+   ],
+   "steps_note": "步驟為本專案依調整後的食材自行撰寫，未轉載原文。",
+   "photos": [
+    {
+     "image": "images/dishes/guoshao-noodles/ba3d1fb06aca.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Taiwanese_Nabeyaki_egg_noodles_20181103.jpg",
+     "credit": "bryan...",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "file": "Taiwanese Nabeyaki egg noodles 20181103.jpg"
+    },
+    {
+     "image": "images/dishes/guoshao-noodles/548c397a4fe6.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Hot_pot_noodle_of_Jusen_Breakfast_Shop,_Green_Island_20160227.jpg",
+     "credit": "Wei-Te Wong from Taipei City, Taiwan, Republic of China",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "file": "Hot pot noodle of Jusen Breakfast Shop, Green Island 20160227.jpg"
+    },
+    {
+     "image": "images/dishes/guoshao-noodles/a906a221ec2b.webp",
+     "source_type": "wikimedia",
+     "dataset": null,
+     "url": "https://commons.wikimedia.org/wiki/File:Food_%E9%AD%A9%E4%BB%94%E9%AD%9A%E7%82%92%E9%A3%AF,_%E7%87%99%E4%B9%BE%E8%9A%B5,_%E9%8D%8B%E7%87%92%E6%84%8F%E9%BA%B5,_%E7%85%8E%E8%99%B1%E7%9B%AE%E9%AD%9A%E8%82%9A,_%E6%9D%B1%E7%9F%B3%E5%90%B3%E8%9A%B5%E4%BB%94%E7%85%8E%E5%B0%8F%E5%90%83%E5%BA%97,_%E5%8D%97%E6%A9%9F%E5%A0%B4%E5%A4%9C%E5%B8%82,_%E5%8F%B0%E5%8C%97_(21944629765).jpg",
+     "credit": "bryan... from Taipei, Taiwan（裁切）",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "file": "Food 魩仔魚炒飯, 燙乾蚵, 鍋燒意麵, 煎虱目魚肚, 東石吳蚵仔煎小吃店, 南機場夜市, 台北 (21944629765).jpg"
+    }
+   ]
   }
  ]
 }

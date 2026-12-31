@@ -15,7 +15,7 @@ from conditions import (  # noqa: E402
     check_recipe,
     AVOID, apply_conditions, clean_query, condition_labels, embedded_text, food_words, has_food, has_named_food, named_foods,
     only_conditions, only_foods,
-    pantry_coverage, parse_conditions, parse_number,
+    pantry_coverage, pantry_match, parse_conditions, parse_number,
     preferences,
 )
 
@@ -145,7 +145,8 @@ class ConditionTests(unittest.TestCase):
             self.assertEqual(clean_query(query, parse_conditions(query)), expected)
 
     def test_only_conditions(self):
-        for query in ("素食", "吃素", "不要辣", "不辣的小吃", "30 分鐘內", "推薦 500 大卡以下的料理", "不要牛肉", "30分鐘內不要辣的素食", "快速料理", "鹹的"):
+        for query in ("素食", "吃素", "不要辣", "不辣的小吃", "30 分鐘內", "推薦 500 大卡以下的料理", "不要牛肉", "30分鐘內不要辣的素食", "快速料理", "鹹的",
+                      "幫我列出500kcal以下沒有海鮮", "有哪些 30 分鐘內的", "列出全部素食"):
             self.assertTrue(only_conditions(query, parse_conditions(query)), query)
         for query in ("", "素食的麵", "不要辣的牛肉麵", "辣的", "湯", "30 分鐘內的蛋料理", "不要太甜", "冰箱有蛋和番茄", "蚵仔煎", "含牛肉", "好吃的"):
             self.assertFalse(only_conditions(query, parse_conditions(query)), query)
@@ -165,6 +166,16 @@ class ConditionTests(unittest.TestCase):
             found = parse_conditions(query)
             self.assertEqual(preferences(by_title["紅豆湯"], found)[1], sweet, query)
         self.assertEqual(preferences(by_title["蛤蜊湯"], parse_conditions("湯"))[1], 1)
+
+    def test_pantry_keeps_similar_foods_apart(self):
+        cover = lambda title, *pantry: pantry_coverage(next(r for r in RECIPES if r["title"] == title), list(pantry))[0]
+        self.assertEqual(cover("地瓜粥", "雞蛋", "小白菜", "地瓜粉"), [])
+        self.assertEqual(cover("地瓜粥", "地瓜"), ["地瓜"])
+        self.assertEqual(cover("魚丸湯", "小白菜"), [])
+        for food, name, same in (("地瓜粉", "地瓜", False), ("地瓜", "地瓜粉", False), ("豆腐", "豆腐乳", False), ("豆腐", "嫩豆腐", True),
+                                 ("鮮奶油", "鮮奶", False), ("雞", "雞腿肉", True), ("雞", "雞蛋", False), ("雞蛋", "雞", False),
+                                 ("蛋", "蛋黃", True), ("雞腿肉", "雞腿", True), ("紅蘿蔔", "蘿蔔", False), ("地瓜粉", "地瓜粉", True)):
+            self.assertEqual(pantry_match(food, name), same, (food, name))
 
     def test_pantry_ignores_staples(self):
         oyster = next(r for r in RECIPES if r["id"] == "oyster-omelette")
@@ -213,6 +224,17 @@ class ConditionTests(unittest.TestCase):
         self.assertTrue(has_named_food(by_title["虱目魚粥"], "虱目魚肚"))
         self.assertFalse(has_named_food(by_title["雞排"], "蚵仔"))
 
+    def test_foods_with_similar_names_are_different(self):
+        words = food_words(RECIPES)
+        self.assertEqual(named_foods("地瓜粉", words), ["地瓜粉"])
+        by_title = {recipe["title"]: recipe for recipe in RECIPES}
+        for title, food, has in (("雞排", "地瓜粉", True), ("地瓜粥", "地瓜粉", False), ("地瓜粥", "地瓜", True), ("雞排", "地瓜", False),
+                                 ("芋圓", "芋頭", True), ("剉冰", "芋頭", False), ("麻婆豆腐", "豆腐", True), ("臭豆腐", "豆腐", False),
+                                 ("杏仁豆腐", "豆腐", False), ("烤魷魚", "魚", False), ("紅燒魚", "魚", True), ("碗粿", "在來米粉", True),
+                                 ("炒米粉", "在來米粉", False), ("豆花", "花生粉", False), ("烤玉米", "玉米粉", False)):
+            with self.subTest(title=title, food=food):
+                self.assertEqual(has_named_food(by_title[title], food), has)
+
     def test_words_after_a_time_limit_belong_to_it(self):
         for query, rest in (("有蛋 有蚵仔 三十分鐘內可解決", "有蛋 有蚵仔"), ("30 分鐘可以做好的湯", "湯")):
             found = parse_conditions(query)
@@ -225,7 +247,7 @@ class ConditionTests(unittest.TestCase):
         const QC = require({json.dumps(str(ROOT / "web" / "conditions.js"))});
         const recipes = JSON.parse(require("fs").readFileSync(0, "utf8"));
         const cases = {json.dumps(CASES, ensure_ascii=False)};
-        const pantry = ["雞蛋", "番茄", "蔥", "油條", "油豆腐", "豆漿", "水餃皮"];
+        const pantry = ["雞蛋", "番茄", "蔥", "油條", "油豆腐", "豆漿", "水餃皮", "地瓜粉", "小白菜", "雞", "豆腐"];
         const cover = recipes.map((recipe) => QC.pantryCoverage(recipe, pantry));
         const out = cases.map(({{ query }}) => {{
           const found = QC.parse(query);
@@ -237,7 +259,7 @@ class ConditionTests(unittest.TestCase):
         result = subprocess.run(["node", "-e", script], input=json.dumps(RECIPES, ensure_ascii=False),
                                 capture_output=True, text=True, check=True, encoding="utf-8")
         result = json.loads(result.stdout)
-        pantry = ["雞蛋", "番茄", "蔥", "油條", "油豆腐", "豆漿", "水餃皮"]
+        pantry = ["雞蛋", "番茄", "蔥", "油條", "油豆腐", "豆漿", "水餃皮", "地瓜粉", "小白菜", "雞", "豆腐"]
         for recipe, got in zip(RECIPES, result["cover"]):
             self.assertEqual((got["have"], got["missing"]), pantry_coverage(recipe, pantry), recipe["title"])
         for case, got in zip(CASES, result["out"]):
@@ -253,9 +275,9 @@ class ConditionTests(unittest.TestCase):
         queries += ["不吃牛肉的麵", "清淡的湯", "有飯的", "不要湯麵", "好吃的麵包", "會爆湯汁的小包子", "沒有飯的", "不要麵條", "想喝湯",
                     "不要辣", "高蛋白", "三十分鐘內的高蛋白料理", "1小時內的牛肉料理", "半小時可以做好的菜", "一個半小時以內",
                     "燉了兩小時的牛肉", "有蛋 有蚵仔 三十分鐘內可解決", "低於 300 kcal 的甜點", "500大卡以上的飯", "沒有肉的湯", "全素的點心", "不要肉鬆的飯糰", "冰箱只有蛋和番茄",
-                    "素食", "吃素", "不辣的小吃", "不要太辣", "30 分鐘內", "推薦 500 大卡以下的料理", "不要牛肉", "快速料理", "鹹的", "湯", "熱湯", "甜湯",
+                    "地瓜粉", "豆腐乳", "花生粉和蛋", "豆腐皮蛋", "在來米粉", "魚", "番茄", "蛤蠣", "芋頭", "素食", "吃素", "不辣的小吃", "不要太辣", "30 分鐘內", "推薦 500 大卡以下的料理", "不要牛肉", "快速料理", "鹹的", "湯", "熱湯", "甜湯",
                     "天氣熱想喝湯", "不要太甜", "不要炸的", "想吃不油膩的", "不要湯也不要甜的", "沒有肉的", "適合晚餐的素食",
-                    "特別辣的麵", "不怕辣", "怕辣", "不要辣的牛肉麵", "不要甜點", "不要炸物也不要太辣"]
+                    "幫我列出500kcal以下沒有海鮮", "有哪些 30 分鐘內的", "特別辣的麵", "不怕辣", "怕辣", "不要辣的牛肉麵", "不要甜點", "不要炸物也不要太辣"]
         keys = ("max_minutes", "max_kcal", "min_protein", "people", "prefer_tags", "require_tags", "exclude_tags", "prefer_traits", "exclude_traits", "pantry")
         script = f"""
         const QC = require({json.dumps(str(ROOT / "web" / "conditions.js"))});

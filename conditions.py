@@ -153,6 +153,9 @@ def has_food(recipe, food):
 # where a word begins and ends.
 FOOD_START = re.compile(r"(?:^|[\s、,，有加含和跟與及或用包放配是吃想])$")
 NOT_ONE_FOOD = ("海鮮", "內臟", "酒", "味精")
+# In a sentence a food with one of these words after it is another food: 「花生粉」 and 「豆腐乳」 do not name 花生 and 豆腐.
+PRODUCT = "(?:粉|乳|皮(?!蛋)|油(?![條炸麵菜飯豆])|醬|漿)"
+OTHER_NAMES = {"蛤蜊": ("文蛤",), "蚵仔": ("鮮蚵",)}
 FOOD_FILLER = re.compile(r"[\s、,，。.!！?？]|有|加|含|和|跟|與|及|或|用|包|想吃|想喝|我|要|的|做|料理|菜|小吃|食物|東西|點心|可以")
 
 
@@ -173,6 +176,8 @@ def named_foods(text, words, dish_names=()):
                 and (match := re.compile(typed).match(text, position))
                 and (match.end() - position >= 2 or (FOOD_START.search(text[:position]) and AVOID_END.match(text, match.end())))]
         hits += [(len(word), word) for word in words if text.startswith(word, position)]
+        hits += [(length + 1, text[position:position + length + 1]) for length, _ in hits
+                 if length >= 2 and re.compile(PRODUCT).match(text, position + length)]
         if hits:
             length, food = max(hits, key=lambda hit: hit[0])
             foods += [food] if food not in foods else []
@@ -190,14 +195,45 @@ def only_foods(text, foods):
     return bool(foods) and not FOOD_FILLER.sub("", text)
 
 
+# Different foods with similar names. A food in front of another word is usually something else (地瓜粉 is a flour, 豆腐乳 a
+# sauce, 芋圓 no 芋頭), a food after another word is usually a kind of it (嫩豆腐, 小番茄). OTHER_FOODS are the exceptions
+# to the second rule, CUTS the words after a food that only say how it is cut.
+OTHER_FOODS = ("臭豆腐", "杏仁豆腐", "魷魚", "章魚", "墨魚", "玉米", "糯米粉", "在來米粉", "玉米粉", "紅蘿蔔", "胡蘿蔔", "鮮奶油", "小白菜")
+CUTS = re.compile("(?:片|絲|丁|塊|粒|碎|末|泥|茸|糜|仁|段|節|卷|柳|肚|排|頭|子|籽|肉|茶葉|茶湯|罐頭)*")
+
+
+def hide_other_foods(text, food):
+    # The text without the OTHER_FOODS whose names contain the food.
+    for other in OTHER_FOODS:
+        if other != food and food in other:
+            text = text.replace(other, "#" * len(other))
+    return text
+
+
+def same_food(food, name):
+    # The ingredient `name` is the food or a kind or cut of it: 地瓜 and 地瓜塊, 豆腐 and 嫩豆腐, but not 地瓜粉 or 臭豆腐.
+    name = hide_other_foods(name, food)
+    at = name.find(food)
+    return at >= 0 and bool(CUTS.fullmatch(name, at + len(food)))
+
+
+def text_names_food(text, food):
+    # A sentence or dish name contains the food and not only another food with a similar name.
+    return bool(re.search(re.escape(food) + f"(?!{PRODUCT})", hide_other_foods(text, food)))
+
+
 def has_named_food(recipe, food):
     # The dish has the food in its name, search words, meat tags or ingredients (「虱目魚」 counts for 「虱目魚肚」).
-    if food in recipe["title"] or any(food in term for term in recipe.get("search_terms", ())):
-        return True
+    texts = [recipe["title"], *recipe.get("search_terms", ())]
+    names = [name for item in recipe["ingredients"] for name in _names(item)]
     if any(tag in food and tag in recipe.get("tags", ()) for tag in MEAT_TAGS):
         return True
-    pattern = AVOID[food][1] if food in AVOID else re.escape(food)
-    return any(re.search(pattern, name) or (len(name) >= 2 and name in food) for item in recipe["ingredients"] for name in _names(item))
+    if len(food) == 1:
+        return any(re.search(AVOID[food][1], text) for text in (*texts, *names))
+    words = [word for word in AVOID[food][0].split("|") if len(word) >= 2] if food in AVOID else [food]
+    words += OTHER_NAMES.get(food, ())
+    return (any(text_names_food(text, word) for text in texts for word in words)
+            or any(same_food(word, name) or (len(name) >= 2 and same_food(name, word)) for name in names for word in words))
 
 
 NUMBER = r"(\d+|[一二兩三四五六七八九十]{1,3})"
@@ -363,7 +399,7 @@ def clean_query(query, found):
 
 
 # What is left of a text that only says how a dish must be, once the conditions are taken out (「素食料理」, 「推薦不要辣的」).
-CONDITION_FILLER = re.compile(FOOD_FILLER.pattern + "|吃|喝|想|找|推薦|適合|什麼|甚麼|台灣|一道|幾道|一些|午餐|晚餐|正餐|幫|請|給|嗎|呢|好")
+CONDITION_FILLER = re.compile(FOOD_FILLER.pattern + "|吃|喝|想|找|推薦|適合|什麼|甚麼|台灣|一道|幾道|一些|午餐|晚餐|正餐|幫|請|給|嗎|呢|好|列出來|列出|列|顯示|告訴|介紹|查|搜尋|看看|看|所有|全部|哪些|哪|每一道|都|能|來|道|種|而且|並且|同時|也")
 VEGETARIAN = re.compile("素食|吃素|不吃肉|蔬食|全素|純素|素菜|素的|(?:沒有|不要|不含|無)肉")
 # What a text without a dish is compared with (「不要辣」, 「30 分鐘內」), so that typical dishes come first.
 TYPICAL_DISH = "台灣小吃"
@@ -401,6 +437,23 @@ def is_staple(item):
     return any(hint in item["name"] for hint in STAPLE_HINTS) and not STAPLE_EXCEPTIONS.search(item["name"])
 
 
+# 「雞」 in the fridge is chicken, not an egg.
+POULTRY = {"雞": re.compile("雞(?!蛋)"), "鴨": re.compile("鴨(?!皮蛋)")}
+
+
+def pantry_match(food, name):
+    # Whether a food of the fridge can be used as the ingredient `name`: 雞腿 for 雞腿肉 and 蛋 for 蛋黃, but not 地瓜粉 for
+    # 地瓜 or 豆腐 for 豆腐乳.
+    if food == name:
+        return True
+    if food in POULTRY:
+        return bool(POULTRY[food].search(name))
+    if len(food) == 1 and food in AVOID:
+        return bool(re.search(AVOID[food][1], name))
+    # A one-character name (雞) must not match a longer pantry word (雞蛋).
+    return (food in name and text_names_food(name, food)) or (len(name) >= 2 and name in food and text_names_food(food, name))
+
+
 def pantry_coverage(recipe, pantry):
     # Return (have, missing) over the recipe's non-staple ingredients.
     have, missing = [], []
@@ -408,8 +461,7 @@ def pantry_coverage(recipe, pantry):
         if is_staple(item):
             continue
         names = _names(item)
-        # A one-character name (雞) must not match a longer pantry word (雞蛋).
-        matched = any(p in name or (len(name) >= 2 and name in p) for p in pantry for name in names)
+        matched = any(pantry_match(food, name) for food in pantry for name in names)
         (have if matched else missing).append(item["name"])
     return have, missing
 

@@ -1,13 +1,16 @@
-# Rule-based chat for the 「聊天問答」 page; no language model is used. Every sentence comes from a fixed template
-# and every number comes from the recipe database (catalog.json, TFDA nutrients) or from a retrieval score.
+# Rule-based chat for the 「聊天問答」 page. Every sentence comes from a fixed template and every number from the recipe
+# database (catalog.json, TFDA nutrients) or a retrieval score. A language model is only used to look at photos, when a
+# Gemini key is set (vision.py); foods the database does not have are then counted with its estimate and marked as such.
 #
-#   respond(message, photo, context, recipes, search, recognize, sides, read_plate)
+#   respond(message, photo, context, recipes, search, recognize, sides, read_plate, look)
 #     -> {"intent", "interpreted", "reply", "cards", "suggestions", "context"}
 #   search(query, conditions) -> ranked results, like ClipIndex.search("text", "recipe", ...)["results"]
 #   recognize(photo)          -> ClipIndex.recognize(photo), or None when photos cannot be recognised (preview)
 #   sides                     -> the foods of a bento (plates.load_side_dishes): only for the meal, never a search result
 #   read_plate(photo, recognition) -> the foods of a photo with several foods (plates.PlateReader), or None when the photo
 #                                shows one dish. recognition None: the user said that it is a bento.
+#   look(photo, message)      -> the foods of any photo as Gemini sees them (vision.GeminiReader), {"failed": reason} when it
+#                                cannot answer, or no function without a key. It goes before the models on this computer.
 #
 # web/chat-engine.js mirrors these rules for the preview mode (browser only). Both are checked against
 # data/chat_cases.json (py evaluate.py --chat).
@@ -38,6 +41,7 @@
 
 import re
 import unicodedata
+import zlib
 from urllib.parse import quote
 
 from conditions import LOW_KCAL, PANTRY_PATTERN, check_recipe, condition_labels, parse_conditions, parse_number
@@ -54,12 +58,15 @@ LOWER_KCAL = 0.8        # 「熱量再低一點」: the calorie limit times this
 RESULT_CARDS = 3
 REFERENCE_CARDS = 3     # closest dishes shown for a photo of food the database does not have
 REMEMBER = 5            # results kept in the context for 「第二個呢」
+SMALL_SHARE = 0.15   # food on less of a photo than this: the page asks for a closer photo (the first place gets much worse at 10%)
 DAILY = {"kcal": 2000, "protein": 60, "fat": 65, "carbs": 300}   # as in web/app.js
 MEAL_ITEMS = 16         # different dishes in one meal
 MEAL_COUNT = 20         # servings of one dish
 MEAL_PROTEIN = 20       # a meal below this many grams of protein gets a suggestion
 MEAL_KCAL = 800         # a meal above this gets a lighter suggestion
 RICE = "side-rice"
+ESTIMATE = "Gemini 估計"   # the source of a food that is not in the database
+MOST_CUSTOM = 40           # such foods kept in the context
 # As in retrieval.py, for the score breakdown.
 NAME_BONUS, INGREDIENT_BONUS, TERM_BONUS, SENTENCE_WEIGHT, ENGLISH_BONUS = 0.22, 0.03, 0.08, 0.5, 0.2
 
@@ -92,6 +99,7 @@ CUTTER_MISSING = "切開照片的模型沒有載入成功（第一次使用要�
 EGG_RE = re.compile(r"([半一二兩三四五六七八九十]|\d{1,2})\s*(?:顆|個|片|碗)(?:的|\s)*$")
 SPLIT_AGAIN = "這是便當，分開算每樣菜"
 PLATE_HELP = "請附上便當或餐盤的照片，我會把每樣菜切開來認，估出每一樣和整份的熱量。也可以直接打「便當裡有白飯、排骨、滷蛋和高麗菜」。"
+NO_FOOD = "這張照片裡沒看到食物。換一張試試，或直接打菜名，例如「我吃了滷肉飯和貢丸湯」。"
 PIECE_NOTE = "以顆、片計的先當成店家一份，不對的話可以改小份或說「半份」。"
 COUNT_BEFORE_RE = re.compile(COUNT + r"(?:大份|大碗|小份|小碗|中份|的|\s)*$")
 COUNT_AFTER_RE = re.compile(r"^\s*" + COUNT + r"(?=$|[，,、。.!！?？和跟與加\s])")
@@ -660,6 +668,9 @@ def explain_result(result, found):
 
 def why_sentence(recipe, entry, by_id):
     title = bold(recipe["title"])
+    if entry["kind"] == "vision":
+        return (f"Gemini 看了整張照片，從圖鑑的菜名裡選出{title}" + ("" if entry.get("sure") else "，但它自己也不太確定")
+                + "。熱量和營養素不是它算的，用的是圖鑑的食譜資料。想用照片比對的話，可以按「只認一道菜」。")
     unknown = entry.get("unknown")
     if (entry["kind"] == "photo" and isinstance(unknown, dict) and isinstance(unknown.get("name"), str)
             and all(isinstance(unknown.get(key), (int, float)) for key in ("score", "dish_score", "candidates"))):
@@ -739,6 +750,33 @@ def clean_meal(items, ids):
                            and isinstance(item.get("count"), (int, float)) and 0 < item["count"] <= MEAL_COUNT])
 
 
+def clean_food(food):
+    # A food that is not in the database, with Gemini's estimate, in the form of a food of a bento; None when the numbers
+    # make no sense. Also used for the ones the page sends back.
+    if not isinstance(food, dict) or not isinstance(food.get("title"), str) or not isinstance(food.get("nutrition"), dict):
+        return None
+    title = re.sub(r"[<>&\"'{}\s]+", "", food["title"])[:20]
+    limits = {"grams": 3000, "kcal": 5000, "protein": 500, "fat": 500, "carbs": 1000}
+    values = {"grams": food.get("grams"), **{key: food["nutrition"].get(key) for key in DAILY}}
+    if not title or any(isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value <= limits[key]
+                        for key, value in values.items()):
+        return None
+    values = {key: round(value) if key in ("grams", "kcal") else round(float(value), 1) for key, value in values.items()}
+    if not values["grams"] or (not values["kcal"] and any(values[key] for key in ("protein", "fat", "carbs"))):
+        return None
+    grams = values.pop("grams")
+    number = zlib.crc32(repr((title, grams, sorted(values.items()))).encode("utf-8"))
+    return {"id": f"ai-{number:08x}", "side": True, "title": title, "aliases": [], "group": ESTIMATE, "grams": grams,
+            "count": False, "nutrition": values, "recipe_id": None, "source": ESTIMATE}
+
+
+def custom_foods(context):
+    # The foods with an estimate that an earlier answer put into the context.
+    stored = context.get("custom") if isinstance(context, dict) else None
+    foods = [clean_food(food) for food in (stored if isinstance(stored, list) else [])[-MOST_CUSTOM:]]
+    return [food for food in foods if food]
+
+
 def clean_context(context, recipes, sides=()):
     # Keep only the expected fields of a context sent back by the page.
     ids = {recipe["id"] for recipe in recipes}
@@ -763,6 +801,10 @@ def clean_context(context, recipes, sides=()):
     for key in ("meal", "plate"):
         if isinstance(context.get(key), list):
             clean[key] = clean_meal(context[key], foods)
+    used = {item["id"] for key in ("meal", "plate") for item in clean.get(key, [])}
+    custom = [side for side in sides if side.get("source") == ESTIMATE and side["id"] in used]
+    if custom:
+        clean["custom"] = custom
     if context.get("city") in CITIES:
         clean["city"] = context["city"]
     if isinstance(context.get("explain"), dict):
@@ -807,7 +849,55 @@ def answer_plate(answer, items, by_id, lead, found=()):
     return answer
 
 
-def respond(message, photo, context, recipes, search, recognize, sides=(), read_plate=None):
+def photo_view(foods):
+    # How the food sits in the photo, from the outlines: the share of the photo inside the box around all foods, the box
+    # (left, top, right, bottom in thousandths) and what its size was compared with. None when no place is known.
+    points = [point for item in foods["items"] for line in item.get("outlines", ()) for point in line]
+    if not points:
+        return None
+    (left, right), (top, bottom) = ((min(values), max(values)) for values in zip(*points))
+    share = (right - left) * (bottom - top) / 1e6
+    return {"share": round(share, 3), "small": share < SMALL_SHARE, "box": [left, top, right, bottom],
+            "by": foods.get("by", ""), "reference": foods.get("reference", "")}
+
+
+def answer_look(answer, foods, message, context, by_id, recipes):
+    # Fill in the answer for what Gemini saw on a photo.
+    new, text = answer["context"], normalize(message)
+    for key in ("query", "extra", "selected"):
+        new.pop(key, None)
+    if not foods["items"]:
+        answer.update(reply=NO_FOOD, suggestions=["只認一道菜", "我吃了滷肉飯和貢丸湯"])
+        return answer
+    custom = [item["food"] for item in foods["items"] if item.get("food")]
+    by_id = {**by_id, **{food["id"]: food for food in custom}}
+    if custom:
+        new["custom"] = [*new.get("custom", []), *custom][-MOST_CUSTOM:]
+    answer["view"] = photo_view(foods)
+    items = [{key: item[key] for key in ("id", "portion", "count")} for item in foods["items"]]
+    names = "、".join(bold(by_id[item["id"]]["title"]) for item in items)
+    note = ("、".join(food["title"] for food in custom) + f"不在圖鑑裡，營養是 {foods['by']} 估的。") if custom else ""
+    answer["interpreted"] = [f"{foods['by']} 看照片：{len(items)} 樣"]
+    if MEAL_ADD_RE.search(text):
+        return answer_meal(answer, merge_meal(context.get("meal", []), items), by_id, recipes, f"照片裡有{names}，已加到這一餐。{note}")
+    first = items[0]
+    if len(items) == 1 and first["count"] == 1 and not by_id[first["id"]].get("side"):
+        # One dish of the site: its card, with the recipe and 「附近哪裡吃」.
+        recipe, sure = by_id[first["id"]], foods["items"][0]["sure"]
+        new.update(selected=recipe["id"], portion=first["portion"], results=[recipe["id"]],
+                   explain={recipe["id"]: {"kind": "vision", "sure": sure}})
+        answer["reply"] = f"這{'' if sure else '可能'}是{bold(recipe['title'])}。" + nutrition_sentence(recipe, first["portion"])
+        answer["cards"] = [dish_card(recipe, first["portion"])]
+        answer["suggestions"] = ["加到這一餐", "改成小份" if first["portion"] == "large" else "改成大份", "附近哪裡吃", "只認一道菜"]
+        return answer
+    answer_plate(answer, items, by_id, f"照片裡有 {len(items)} 樣：{names}。{note}", foods["items"])
+    # Gemini sees whether there is rice, so 「加一份白飯」 is no help here.
+    answer["suggestions"] = [item for item in answer["suggestions"] if item != "加一份白飯"][:3]
+    return answer
+
+
+def respond(message, photo, context, recipes, search, recognize, sides=(), read_plate=None, look=None):
+    sides = [*sides, *custom_foods(context)]
     by_id = {food["id"]: food for food in [*recipes, *sides]}
     context = clean_context(context, recipes, sides)
     plan = interpret(message, bool(photo), context, recipes, sides)
@@ -821,6 +911,13 @@ def respond(message, photo, context, recipes, search, recognize, sides=(), read_
     if intent == "photo":
         text = normalize(message)
         new.pop("plate", None)
+        seen = look(photo, message) if look and not ONE_DISH_RE.search(text) else None
+        if seen and not seen.get("failed"):
+            return answer_look(answer, seen, message, context, by_id, recipes)
+        if seen:
+            answer = respond(message, photo, context, recipes, search, recognize, sides, read_plate)
+            answer["reply"] = f"（{seen['failed']}，先用這台電腦上的模型看。）" + answer["reply"]
+            return answer
         # A bento is read food by food when the user says so, or when the photo looks like several foods.
         split = bool(PLATE_RE.search(text)) and not ONE_DISH_RE.search(text)
         foods = read_plate(photo, None) if split and read_plate else None
@@ -832,6 +929,7 @@ def respond(message, photo, context, recipes, search, recognize, sides=(), read_
             answer["reply"] = (CUTTER_MISSING if foods.get("failed") else NOTHING_CUT) + answer["reply"]
             return answer
         if foods:
+            answer["view"] = photo_view(foods)
             items = [{key: item[key] for key in ("id", "portion", "count")} for item in foods["items"]]
             seen = [by_id[item["id"]]["title"] for item in foods["items"] if not item.get("hidden")]
             names = "、".join(bold(title) for title in seen)

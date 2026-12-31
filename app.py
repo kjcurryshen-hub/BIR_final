@@ -12,6 +12,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote, urlsplit
 
 import places
+import vision
 from catalog import (PAGE_ASSETS, WEB, load_catalog, load_side_dishes, photo_file, photo_paths, render_chat_page,
                      render_page, render_places_page, set_main_photo)
 from encoders import MODELS
@@ -58,9 +59,10 @@ def chat_inputs(data):
     return message, photo, context
 
 
-def chat_answer(index, recipes, message, photo, context, sides=(), plates=None):
+def chat_answer(index, recipes, message, photo, context, sides=(), plates=None, gemini=None):
     # sides: the foods of a bento (catalog.load_side_dishes). plates: plates.PlateReader, or None to treat every photo as
     # one dish. Its model is loaded at the first bento photo: without a network (the first time) the photo is one dish.
+    # gemini: vision.GeminiReader, or None without a key. It looks at every photo first.
     import chat
 
     def search(query, conditions):
@@ -75,8 +77,14 @@ def chat_answer(index, recipes, message, photo, context, sides=(), plates=None):
             logging.exception("無法載入切開照片的模型")
             return {"items": [], "regions": 0, "failed": True}
 
+    def look(photo, message):
+        try:
+            return gemini.read(photo, message)
+        except vision.VisionError as error:
+            return {"failed": str(error)}
+
     return chat.respond(message, photo, context, recipes, search, index.recognize,
-                        sides, read_plate if plates else None)
+                        sides, read_plate if plates else None, look if gemini else None)
 
 
 def load_plates(plates):
@@ -147,7 +155,8 @@ class RecipeHandler(BaseHTTPRequestHandler):
         try:
             if route == "/api/chat":
                 result = chat_answer(self.server.index, self.server.recipes, *chat_inputs(data),
-                                     getattr(self.server, "sides", ()), getattr(self.server, "plates", None))
+                                     getattr(self.server, "sides", ()), getattr(self.server, "plates", None),
+                                     getattr(self.server, "gemini", None))
             elif route == "/api/places":
                 result = places.search(data, self.server.recipes, places.api_key())
             else:
@@ -217,12 +226,14 @@ def main():
         server.assets = assets
         server.index = index
         server.page = render_page(catalog, engine).encode("utf-8")
-        server.chat_page = render_chat_page(catalog, engine).encode("utf-8")
+        gemini_key = vision.api_key() if index is not None else ""
+        server.chat_page = render_chat_page(catalog, engine, bool(gemini_key)).encode("utf-8")
         google = bool(places.api_key())
         server.places_page = render_places_page(catalog, engine, google).encode("utf-8")
         server.recipes = catalog["recipes"]
         side_dishes = load_side_dishes(catalog["recipes"])
         server.sides = side_dishes["sides"]
+        server.gemini = vision.GeminiReader(catalog["recipes"], server.sides, gemini_key) if gemini_key else None
         if index is not None:
             from plates import PlateReader
             server.plates = PlateReader(index, side_dishes)
@@ -233,6 +244,9 @@ def main():
             print(f"手機請連同一個 Wi-Fi，開啟 http://{address}:{server.server_port}" if address
                   else "找不到區域網路位址，請確認電腦已連上 Wi-Fi。", flush=True)
         print("找店家頁：" + ("使用 Google 地圖評分" if google else f"沒有設定 {places.KEY_NAME}，使用觀光署開放資料"), flush=True)
+        if index is not None:
+            print("算這一餐的照片：" + (f"傳給 Gemini（{server.gemini.model}）辨識" if gemini_key
+                                 else f"沒有設定 {vision.KEY_NAME}，用這台電腦上的模型辨識"), flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

@@ -24,7 +24,7 @@ fake_models.install()
 import retrieval  # noqa: E402
 from app import RecipeHandler, search_inputs  # noqa: E402
 from catalog import WEB, load_catalog  # noqa: E402
-from conditions import clean_query, parse_conditions  # noqa: E402
+from conditions import check_recipe, clean_query, parse_conditions  # noqa: E402
 from evaluate import metrics  # noqa: E402
 
 CATALOG = load_catalog()
@@ -175,7 +175,8 @@ class RetrievalTests(unittest.TestCase):
         foods = dict(same, a=0.4)
         self.assertEqual([item["id"] for item in retrieval.fit_results(results, scores, foods, same, False, 0.55, 0.25)[0]][:2], ["a", "b"])
         ranked, count = retrieval.fit_results(results, scores, foods, same, True, 0.55, 0.25)
-        self.assertEqual([(item["id"], item["fit"]) for item in ranked[:3]], [("b", 1.0), ("a", 0.5), ("c", 0.5)])
+        self.assertEqual([(item["id"], item["fit"]) for item in ranked[:3]], [("b", 1.0), ("c", 0.5), ("d", 0.0)])
+        self.assertEqual([(item["id"], item["fit"]) for item in ranked[-1:]], [("a", 0.0)])  # without the only food: last
         # When even the best dish is hardly better than an ordinary one, nothing fits.
         ranked, count = retrieval.fit_results(results, scores, same, same, False, 0.55, 1.0)
         self.assertEqual((ranked[0]["fit"], count), (0.5, 0))
@@ -185,7 +186,7 @@ class RetrievalTests(unittest.TestCase):
         for arguments in (("text", "recipe", "有蛋 有蚵仔 三十分鐘內可解決", None), ("text", "photo", "蚵仔煎", None),
                           ("hybrid", "recipe", "有雞肉", data_url(WEB / CATALOG["sample"]["image"])),
                           ("image", "recipe", "", data_url(WEB / CATALOG["sample"]["image"])),
-                          ("text", "recipe", "冰箱有雞蛋、番茄、蔥", None), ("text", "recipe", "30 分鐘內", None)):
+                          ("text", "recipe", "冰箱有雞蛋、番茄、蔥", None)):
             with self.subTest(mode=arguments[0], query=arguments[2]):
                 results = self.index.search(*arguments)["results"]
                 fits = [item["fit"] for item in results]
@@ -199,7 +200,17 @@ class RetrievalTests(unittest.TestCase):
     def test_conditions_alone_fit_every_dish_that_meets_them(self):
         for query in ("素食", "不要辣", "30 分鐘內"):
             results = self.index.search("text", "recipe", query, None)["results"]
-            self.assertEqual((len(results), {item["fit"] for item in results}), (retrieval.SEARCH_LIMIT, {1.0}), query)
+            self.assertEqual({item["fit"] for item in results}, {1.0}, query)
+            self.assertGreater(len(results), retrieval.SEARCH_LIMIT)
+            self.assertEqual(len(self.index.search("text", "recipe", query, None, everything=True)["results"]), retrieval.SEARCH_LIMIT)
+        # All of them are listed, and the words around the conditions change nothing.
+        by_id = {recipe["id"]: recipe for recipe in CATALOG["recipes"]}
+        found = parse_conditions("500 大卡以下 不要海鮮")
+        meet = {recipe["id"] for recipe in CATALOG["recipes"] if check_recipe(recipe, found)[0]}
+        for query in ("幫我列出500kcal以下沒有海鮮", "列出所有 500 大卡以下、不要海鮮的料理", "有哪些不含海鮮而且 500 kcal 以下"):
+            results = self.index.search("text", "recipe", query, None)["results"]
+            self.assertEqual({item["id"] for item in results}, meet, query)
+            self.assertTrue(all(by_id[item["id"]]["nutrition"]["kcal"] <= 500 for item in results))
         # With a photo the photo decides, in the order of a search with the photo alone.
         photo = data_url(WEB / CATALOG["sample"]["image"])
         alone = self.index.search("image", "recipe", "", photo, everything=True)["results"]
@@ -220,6 +231,16 @@ class RetrievalTests(unittest.TestCase):
         self.assertFalse(only_foods)
         self.assertEqual(others["beef-noodles"], 1.0)  # named in the text
         self.assertLess(others["douhua"], retrieval.MISSING_KIND)
+
+    def test_dishes_without_the_only_food_come_last(self):
+        # Even when their words are more alike: 地瓜粥 for 「地瓜粉」.
+        results = [{"id": key} for key in ("chicken-cutlet", "congee", "oysters", "tea")]
+        scores = {"chicken-cutlet": 1.0, "congee": 1.8, "oysters": .5, "tea": 0.0}
+        foods = {"chicken-cutlet": 1.0, "congee": retrieval.MISSING_FOOD, "oysters": 1.0, "tea": retrieval.MISSING_FOOD}
+        ranked, fitting = retrieval.fit_results(results, scores, foods, dict.fromkeys(scores, 1.0), True, .1, .25)
+        self.assertEqual([result["id"] for result in ranked[:2]], ["chicken-cutlet", "oysters"])
+        self.assertLessEqual(ranked[2]["fit"], ranked[1]["fit"])
+        self.assertLessEqual(fitting, 2)
 
     def test_similar_dishes_excludes_self(self):
         similar = self.index.similar_dishes()
@@ -281,6 +302,9 @@ class NameMatchTest(unittest.TestCase):
         self.assertFalse(has_ingredient("加雞蛋的麵", ["土雞", "雞"]))                    # 雞 is not 雞蛋
         self.assertTrue(has_ingredient(normalize_query("雞、飯"), ["土雞", "雞"]))
         self.assertFalse(has_ingredient("egg", ["eggplant"]))
+        self.assertFalse(has_ingredient("地瓜", ["地瓜粉"]))                             # a flour, not the vegetable
+        self.assertFalse(has_ingredient("地瓜粉", ["地瓜"]))
+        self.assertTrue(has_ingredient("地瓜粉", ["地瓜粉"]))
 
     def test_matched_terms(self):
         from retrieval import matched_terms

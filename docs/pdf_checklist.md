@@ -13,7 +13,7 @@
 
 | 部分 | 我們的做法 | 檔案 |
 | --- | --- | --- |
-| 1. Recipe Dataset Construction | 197 道台灣料理與小吃，食材和用量換算自公開食譜資料集（愛料理、下廚房），每道附來源；1,782 張照片（197 道都有照片，139 道滿 5 張），逐張看過並記錄作者與授權 | `data/catalog.json`、`docs/DATA_SOURCES.md`、`tools/` |
+| 1. Recipe Dataset Construction | 200 道台灣料理與小吃，食材和用量換算自公開食譜資料集（愛料理、下廚房），每道附來源；1,793 張照片（200 道都有照片，140 道滿 5 張），逐張看過並記錄作者與授權 | `data/catalog.json`、`docs/DATA_SOURCES.md`、`tools/` |
 | 2. Text and Image Preprocessing | 文字：全形半形統一、去掉條件字詞、食材別名；照片：依 EXIF 轉正、轉 RGB、縮放、用感知雜湊去掉重複，標錯的照片停用 | `retrieval.py`、`tools/import_dataset.py`、`tools/add_photos.py` |
 | 3. CLIP-based Multimodal Representation | Chinese-CLIP ViT-B/16 和 ViT-L/14 合併成一個 1,280 維向量，圖文同一個空間；只用預訓練權重 | `encoders.py` |
 | 4. Multimodal Information Retrieval | 文字→食譜、文字→照片、照片→食譜、圖文混合，加上條件篩選 | `retrieval.py`、`conditions.py` |
@@ -88,7 +88,7 @@ CLIP 有兩個編碼器：圖片編碼器（ViT）和文字編碼器（Transform
 
 不行，我們遇到四種情況：
 
-- **差距太小**：一句話和 197 道食譜的相似度多半在 0.45 到 0.70，前後名次常常只差 0.01 到 0.03。
+- **差距太小**：一句話和 200 道食譜的相似度多半在 0.45 到 0.70，前後名次常常只差 0.01 到 0.03。
 - **有些菜對什麼都像**：調整前，藥燉排骨、烤肉串在 30 句查詢裡有 24 句以上排進語意相似度前 10 名，所以要先扣掉每道菜的平均值。
 - **高分不代表認對**：資料庫有的菜，照片最高相似度的中位數是 0.88；資料庫沒有的外國食物也有 0.84，只靠門檻分不開。
 - **不懂否定和數字**：「不吃牛肉的麵」和牛肉麵很像，「30 分鐘以內」對向量幾乎沒有意義。

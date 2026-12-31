@@ -17,7 +17,7 @@ from PIL import Image, ImageOps, UnidentifiedImageError
 import catalog
 from catalog import ROOT, photo_file
 from conditions import (KIND_TAGS, MEAT_TAGS, apply_conditions, condition_labels, embedded_text, food_words, has_named_food,
-                        named_foods, only_conditions, only_foods, parse_conditions, preferences)
+                        named_foods, only_conditions, only_foods, parse_conditions, preferences, same_food, text_names_food)
 from encoders import load_config, make_encoder, make_text_encoder
 
 # Vector caches: <model>-<fingerprint>.npz, so another model or other recipes and photos build a new index.
@@ -141,14 +141,18 @@ def has_ingredient(query, names):
         if len(name) < 2:
             if name and name in words:
                 return True
-        elif has_term(query, [text]) or (2 <= len(query) <= 3 and not query.isascii() and query in name):
+        elif name.isascii():
+            if has_term(query, [text]):
+                return True
+        elif text_names_food(query, name) or (2 <= len(query) <= 3 and not query.isascii() and same_food(query, name)):
             return True
     return False
 
 
 def matched_terms(query, recipe):
-    # Search words of the recipe that the query contains.
-    return [term for term in recipe["search_terms"] if len(term) >= 2 and has_term(query, [term])]
+    # Search words of the recipe that the query contains, but not 地瓜 for 「地瓜粉」.
+    return [term for term in recipe["search_terms"] if len(term) >= 2 and has_term(query, [term])
+            and (term.isascii() or text_names_food(query, normalize_query(term)))]
 
 
 ENGLISH_SKIP = frozenset("a an and the with of in on for to or not over from by is it taiwanese taiwan style dish food "
@@ -197,20 +201,17 @@ def one_word(query, found):
     return match.group(1) if match and not found["prefer_tags"] and not found["prefer_traits"] else ""
 
 
-COATING = re.compile("(?:地瓜|玉米|馬鈴薯)粉")  # flour for frying, not the vegetable: 鹽酥雞 is no 地瓜 dish
-
-
 def word_bonus(recipe, word):
     # Dishes named after the food or mainly made of it come before dishes that only have a little of it. A single
-    # character (「粥」、「茶」) counts in the dish name only, because 「冰」 is also in 冰糖.
+    # character (「粥」、「茶」) counts in the dish name only, because 「冰」 is also in 冰糖. Other foods with a similar name
+    # do not count: 鹽酥雞 has 地瓜粉 but is no 地瓜 dish.
     if not word:
         return 0.0
     names = [name for item in recipe["ingredients"] for name in (item["name"], *item.get("aliases", []))]
-    share = float(word in recipe["title"])
-    if len(word) >= 2:
-        main, names = ([COATING.sub("", name) if word not in ("地瓜粉", "玉米粉") else name for name in group]
-                       for group in (recipe.get("main_ingredients", ()), names))
-        share += any(word in name for name in main) + 0.5 * any(word in name for name in names)
+    if len(word) == 1:
+        return WORD_BONUS * (word in recipe["title"])
+    share = float(text_names_food(recipe["title"], word))
+    share += any(same_food(word, name) for name in recipe.get("main_ingredients", ())) + 0.5 * any(same_food(word, name) for name in names)
     return WORD_BONUS * share
 
 
@@ -392,19 +393,23 @@ def fit_results(results, scores, foods, others, foods_only, least, full):
     # results: the dishes that pass the conditions, best first. scores: {id: score} of every dish. foods and others:
     # {id: factor} for the named foods and for meat, kind and taste. least, full: FIT_SHOWN and FIT_FULL.
     # A sentence that describes a dish often names foods in other words than the recipe, so its best dish stays first;
-    # only a plain list of foods (「有蛋 有蚵仔」) puts a dish that has them all before it.
+    # only a plain list of foods (「有蛋 有蚵仔」) puts a dish that has them all before it. For such a list the dishes with none
+    # of the foods come last and do not fit: 地瓜粥 is no answer to 「地瓜粉」, however similar the words are.
     base = float(np.median(list(scores.values())))
     raw = {result["id"]: max(0.0, scores[result["id"]] - base) for result in results}
     if max(raw.values(), default=0) <= 0:
         return [dict(result, fit=0.0) for result in results], 0
-    first = max(raw, key=lambda key: raw[key] * (foods[key] if foods_only else 1))
+    first = max(raw, key=lambda key: ((foods[key] > MISSING_FOOD and raw[key] > 0, raw[key] * foods[key]) if foods_only else (True, raw[key])))
     top = raw[first] * (foods[first] if foods_only else 1)
     share = {key: min(1.0, value * foods[key] * others[key] / top) for key, value in raw.items()}
     share[first] = 1.0
-    results = sorted(results, key=lambda result: (result["id"] != first, -share[result["id"]]))
+    without = {key for key in share if foods_only and foods[key] <= MISSING_FOOD and foods[first] > MISSING_FOOD}
+    lowest = min((value for key, value in share.items() if key not in without), default=1.0)
+    share.update({key: min(share[key], lowest, MISSING_FOOD) for key in without})
+    results = sorted(results, key=lambda result: (result["id"] != first, result["id"] in without, -share[result["id"]]))
     strength = min(1.0, top / full)
     return ([dict(result, fit=round(share[result["id"]] * strength, 4)) for result in results],
-            sum(value >= least for value in share.values()) if strength >= NOTHING_FITS else 0)
+            sum(value >= least and key not in without for key, value in share.items()) if strength >= NOTHING_FITS else 0)
 
 
 def score_fusion(text_scores, image_scores, text_weight=0.5):
@@ -693,9 +698,10 @@ class ClipIndex:
             factors = (all_same, all_same, False) if mode == "image" else self.named_factors(query, embedded_query, found)
             results, fitting = fit_results(results, dict(zip(self.ids, scores.tolist())), *factors, FIT_SHOWN[kind], FIT_FULL[kind])
             if no_dish and mode == "text":
-                # Every dish that meets the conditions fits.
-                results, fitting = [dict(result, fit=1.0) for result in results], SEARCH_LIMIT
-        shown = min(len(results), SEARCH_LIMIT, max(MIN_RESULTS, fitting))
+                # Every dish that meets the conditions fits, and all of them are listed (「列出 500 kcal 以下沒有海鮮」).
+                results, fitting = [dict(result, fit=1.0) for result in results], len(results)
+        limit = len(results) if no_dish and mode == "text" and not everything else SEARCH_LIMIT
+        shown = min(len(results), limit, max(MIN_RESULTS, fitting))
         return {
             "results": results[:SEARCH_LIMIT if everything else shown],
             "shown": shown,
